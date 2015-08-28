@@ -1,0 +1,1856 @@
+# Copyright (C) 2015 Content Egg
+# This file is distributed under the same license as the Content Egg package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Content Egg 1.1.1\n"
+"Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
+"POT-Creation-Date: 2015-08-27 15:23:21+00:00\n"
+"PO-Revision-Date: 2015-08-27 18:25+0200\n"
+"Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
+"Language-Team: \n"
+"Language: en_EN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.6.5\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: application/Autoupdate.php:79
+msgid "Новая версия"
+msgstr "New version"
+
+#: application/Installer.php:76
+msgid ""
+"Вы используете Wordpress %s. <em>%s</em> требует минимум <strong>Wordpress "
+"%s</strong>."
+msgstr ""
+"You are using Wordpress %s. <em>%s</em> requires at least <strong>Wordpress "
+"%s</strong>."
+
+#: application/Installer.php:80
+msgid ""
+"На вашем сервере установлен PHP %s. <em>%s</em> требует минимум <strong>PHP "
+"%s</strong>."
+msgstr ""
+"PHP is installed on your server %s. <em>%s</em> requires at least "
+"<strong>PHP %s</strong>."
+
+#: application/Installer.php:85
+msgid "Требуется расширение <strong>%s</strong>."
+msgstr "Requires extension <strong>%s</strong>."
+
+#: application/Installer.php:91
+msgid "не может быть установлен!"
+msgstr "cannot be installed!"
+
+#: application/admin/EggMetabox.php:76
+msgid "Настройте и активируйте модули Content Egg плагин."
+msgstr "Configure and activate modules of Content Egg plugin"
+
+#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:68
+msgid "Настройки"
+msgstr "Settings"
+
+#: application/admin/GeneralConfig.php:86
+msgid "Язык сайта"
+msgstr "Website language"
+
+#: application/admin/GeneralConfig.php:87
+msgid ""
+"Модули, которые имеют поддержку мультиязычности, будут отдавать предпочтение "
+"контенту на этом языке. Также эта настройка указывает на язык для "
+"локализации шаблонов."
+msgstr ""
+"Modules, which have Multilanguage support, will have priority for this "
+"language. Also, this setting will point on language of output templates"
+
+#: application/admin/LicConfig.php:32
+msgid "Лицензия"
+msgstr "License"
+
+#: application/admin/LicConfig.php:40
+msgid "Ключ лицензии"
+msgstr "License key"
+
+#: application/admin/LicConfig.php:41
+msgid ""
+"Сюда необходимо ввести действующий ключ лицензии. Найти ключ вы можете в "
+"своей <a href=\"http://www.keywordrush.com/panel\">панели пользователя</a>. "
+"Если у вас еще нет ключа, вы можете приобрести его на <a href=\"http://www."
+"keywordrush.com/contentegg\">официальном сайте</a> плагина."
+msgstr ""
+"Here you must enter a valid license key. You can find key in your <a href="
+"\"http://www.keywordrush.com/en/panel\">user panel</a>. If you don't have a "
+"key you can buy it on <a href=\"http://www.keywordrush.com/en/contentegg"
+"\">the official website</a> of the plugin."
+
+#: application/admin/LicConfig.php:48
+msgid "Поле \"Ключ лицензии\" не может быть пустым."
+msgstr "The \"License key\" can not be empty"
+
+#: application/admin/LicConfig.php:52
+msgid "Неверный ключ лицензии."
+msgstr "Invalid license key"
+
+#: application/admin/LicConfig.php:56
+msgid ""
+"Ключ лицензии не принят. Убедитесь, что вы используйте действительный ключ. "
+"Если вы верите, что произошла ошибка, пожалуйста, обратитесь в <a href="
+"\"http://www.keywordrush.com/contact\">поддержку</a> плагина."
+msgstr ""
+"The license key is not accepted. Make sure you use a valid key. If you "
+"believe this is an error, please contact the <a href=\"http://www."
+"keywordrush.com/contact\">support</a> of plugin."
+
+#: application/admin/views/_metabox_results.php:9
+#: application/components/ParserModuleConfig.php:46
+#: application/modules/Youtube/YoutubeConfig.php:53
+#: application/modules/Youtube/views/search_panel.php:11
+msgid "Заголовок"
+msgstr "Title"
+
+#: application/admin/views/_metabox_results.php:10
+msgid "Описание"
+msgstr "Description"
+
+#: application/admin/views/_metabox_results.php:13
+msgid "Перейти"
+msgstr "Go to "
+
+#: application/admin/views/_metabox_results.php:14
+msgid "Удалить"
+msgstr "Delete"
+
+#: application/admin/views/lic_settings.php:2
+msgid "лицензия"
+msgstr "License"
+
+#: application/admin/views/metabox_general.php:8
+msgid "Введите ключевое слово"
+msgstr "Enter a keyword"
+
+#: application/admin/views/metabox_general.php:10
+msgid "Найти все"
+msgstr "Find all"
+
+#: application/admin/views/metabox_general.php:15
+#: application/admin/views/metabox_module.php:71
+msgid "Добавить все"
+msgstr "Add all"
+
+#: application/admin/views/metabox_general.php:16
+msgid "Вы действительно хотите удалить результаты всех модулей?"
+msgstr "Are you sure you want to delete the results of all modules?"
+
+#: application/admin/views/metabox_general.php:16
+#: application/admin/views/metabox_module.php:40
+msgid "Удалить все"
+msgstr "Delete all"
+
+#: application/admin/views/metabox_module.php:26
+msgid "Шаблон для шорткода"
+msgstr "Output Template for shortcode"
+
+#: application/admin/views/metabox_module.php:36
+msgid "Ключевое слово для автоматического обновления данных"
+msgstr "Keyword for the automatic update"
+
+#: application/admin/views/metabox_module.php:40
+msgid "Вы действительно хотите удалить все результаты?"
+msgstr "Are you sure you want to delete all results?"
+
+#: application/admin/views/metabox_module.php:45
+msgid "Данные не найдены..."
+msgstr "No data found..."
+
+#: application/admin/views/metabox_module.php:49
+msgid "Поиск"
+msgstr "Search"
+
+#: application/admin/views/metabox_module.php:55
+msgid "Ключевое слово для поиска"
+msgstr "Keyword for search"
+
+#: application/admin/views/metabox_module.php:57
+msgid "Найти"
+msgstr "Find"
+
+#: application/admin/views/metabox_module.php:79
+msgid "Не найдено..."
+msgstr "Not found..."
+
+#: application/admin/views/metabox_module.php:80
+msgid "Ошибка: "
+msgstr "Error:"
+
+#: application/admin/views/settings.php:13
+msgid "Content Egg Настройки"
+msgstr "Content Egg Settings"
+
+#: application/admin/views/settings.php:24
+#: application/admin/views/settings.php:47
+msgid "Общие настройки"
+msgstr "General settings"
+
+#: application/admin/views/settings.php:71
+msgid "Условия"
+msgstr "Conditions"
+
+#: application/admin/views/settings.php:95
+msgid "Множество дополнительных модулей и расширенный функционал."
+msgstr "Many additional modules and extended functions."
+
+#: application/admin/views/settings.php:97
+msgid "Контент модули:"
+msgstr "Content modules"
+
+#: application/admin/views/settings.php:99
+msgid "Bing картинки"
+msgstr "Bing images"
+
+#: application/admin/views/settings.php:100
+msgid "Flickr фотографии"
+msgstr "Flickr Photo"
+
+#: application/admin/views/settings.php:101
+msgid "Google книги"
+msgstr "Google Books"
+
+#: application/admin/views/settings.php:102
+msgid "Google новости"
+msgstr "Google news"
+
+#: application/admin/views/settings.php:103
+msgid "Яндекс.Маркет"
+msgstr "Yandex.Market"
+
+#: application/admin/views/settings.php:105
+msgid "ВКонтакте новости"
+msgstr "Vkontakte news"
+
+#: application/admin/views/settings.php:108
+msgid "Монетизация:"
+msgstr "Monetization:"
+
+#: application/admin/views/settings.php:116
+msgid "Узнать больше..."
+msgstr "Read more..."
+
+#: application/components/AffiliateParserModuleConfig.php:18
+msgid "Автоматическое обновление"
+msgstr "Automatic update"
+
+#: application/components/AffiliateParserModuleConfig.php:19
+msgid ""
+"Время жини кэша в секундах, через которое необходимо обновить товары, если "
+"задано ключевое слово для обновления. 0 - никогда не обновлять."
+msgstr ""
+"Lifetime of cache in seconds, after this period products will be updated if "
+"you set keyword for updating. 0 - never update"
+
+#: application/components/AffiliateParserModuleConfig.php:33
+msgid "Обновить товары"
+msgstr "Update products"
+
+#: application/components/AffiliateParserModuleConfig.php:34
+msgid ""
+"Время в секундах, через которое необходимо обновить цену, наличие и "
+"некоторую другую информацию по товарам. 0 - никогда не обновлять."
+msgstr ""
+"Time in seconds for updating prices, availability, etc. 0 - never update"
+
+#: application/components/ModuleConfig.php:53
+#: application/components/ModuleConfig.php:59
+msgid "настройки"
+msgstr "settings"
+
+#: application/components/ModuleTemplateManager.php:81
+msgid "[пользовательский]"
+msgstr "[user]"
+
+#: application/components/ParserModuleConfig.php:19
+msgid "Включить модуль"
+msgstr "Switch module"
+
+#: application/components/ParserModuleConfig.php:26
+msgid "Добавить"
+msgstr "Add"
+
+#: application/components/ParserModuleConfig.php:27
+msgid ""
+"Куда добавить контент этого модуля? Шорткоды работают всегда в независимости "
+"от настройки."
+msgstr ""
+"The place for content of module. Shortcodes will work in any place "
+"regardless of the setting."
+
+#: application/components/ParserModuleConfig.php:30
+msgid "В конец поста"
+msgstr "At the end of the post"
+
+#: application/components/ParserModuleConfig.php:31
+msgid "В начало поста"
+msgstr "At the beginning of the post"
+
+#: application/components/ParserModuleConfig.php:32
+msgid "Только шорткоды"
+msgstr "Shortcodes only"
+
+#: application/components/ParserModuleConfig.php:38
+msgid "Шаблон"
+msgstr "Template"
+
+#: application/components/ParserModuleConfig.php:39
+msgid "Шаблон по-умолчанию."
+msgstr "Default template"
+
+#: application/components/ParserModuleConfig.php:47
+msgid "Шаблоны могут использовать заголовок при выводе данных."
+msgstr "Templates may use title on data output."
+
+#: application/components/ParserModuleConfig.php:57
+msgid "Автоматически установить Featured image для поста."
+msgstr "Automatically set Featured image for post"
+
+#: application/components/ParserModuleConfig.php:60
+msgid "Не устанавливать"
+msgstr "Don't set"
+
+#: application/components/ParserModuleConfig.php:61
+msgid "Первый элемент"
+msgstr "First image"
+
+#: application/components/ParserModuleConfig.php:62
+msgid "Второй элемент"
+msgstr "Second image"
+
+#: application/components/ParserModuleConfig.php:63
+msgid "Случайный элемент"
+msgstr "Random image"
+
+#: application/components/ParserModuleConfig.php:64
+msgid "Последний элемент"
+msgstr "Last image"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:22
+msgid ""
+"Специальный ключ для доступа к Aliexpress API. Получить можно <a target="
+"\"_blank\" href=\"http://portals.aliexpress.com/adcenter/api_setting.htm"
+"\">здесь</a>."
+msgstr ""
+"Special key to access Aliexpress API. You can get it <a target=\"_blank\" "
+"href=\"http://portals.aliexpress.com/adcenter/api_setting.htm\">here</a>."
+
+#: application/modules/Aliexpress/AliexpressConfig.php:30
+#: application/modules/Flickr/FlickrConfig.php:29
+#: application/modules/Freebase/FreebaseConfig.php:29
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:29
+#: application/modules/Market/MarketConfig.php:29
+#: application/modules/Youtube/YoutubeConfig.php:29
+msgid "Поле \"API Key\" не может быть пустым."
+msgstr "The \"API Key\" can not be empty"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:37
+msgid ""
+"Укажите, если хотите посылать трафик через оригинальную партнерку "
+"Aliexpress. Найти можно <a target=\"_blank\" href=\"http://portals."
+"aliexpress.com/track_id_manage.htm\">здесь</a>. Опция должна быть задана до "
+"сохранения товаров в базу данных."
+msgstr ""
+"Specify if you want to send traffic through the original affiliate program "
+"Aliexpress. You can find it <a target=\"_blank\" href=\"http://portals."
+"aliexpress.com/track_id_manage.htm\">here</a>. This option must be set "
+"before saving products in database."
+
+#: application/modules/Aliexpress/AliexpressConfig.php:47
+msgid ""
+"Укажите этот параметр, если хотите посылать трафик через одну из CPA-сетей с "
+"поддержкой aliexpress и deeplink. Опция должна быть задана до сохранения "
+"товаров в базу данных."
+msgstr ""
+"Set this option, if you want to send traffic to one of CPA-network with "
+"support of aliexpress and deeplink. Option must be set before saving "
+"products to database"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:57
+#: application/modules/Amazon/AmazonConfig.php:66
+#: application/modules/BingImages/BingImagesConfig.php:35
+#: application/modules/Ebay/EbayConfig.php:87
+#: application/modules/Flickr/FlickrConfig.php:35
+#: application/modules/Freebase/FreebaseConfig.php:35
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:35
+#: application/modules/GoogleImages/GoogleImagesConfig.php:34
+#: application/modules/GoogleNews/GoogleNewsConfig.php:20
+#: application/modules/Market/MarketConfig.php:48
+#: application/modules/Twitter/TwitterConfig.php:80
+#: application/modules/VkNews/VkNewsConfig.php:20
+#: application/modules/Youtube/YoutubeConfig.php:35
+#: application/modules/Zanox/ZanoxConfig.php:46
+msgid "Результатов"
+msgstr "Results"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:58
+#: application/modules/Amazon/AmazonConfig.php:67
+#: application/modules/Ebay/EbayConfig.php:88
+#: application/modules/Zanox/ZanoxConfig.php:47
+msgid "Количество результатов для одного поискового запроса."
+msgstr "Number of results for one search query."
+
+#: application/modules/Aliexpress/AliexpressConfig.php:67
+#: application/modules/Aliexpress/AliexpressConfig.php:83
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:45
+msgid "Поле \"Результатов\" не может быть больше 40."
+msgstr "The \"Results\" can not be more than 40."
+
+#: application/modules/Aliexpress/AliexpressConfig.php:73
+#: application/modules/Amazon/AmazonConfig.php:82
+#: application/modules/Zanox/ZanoxConfig.php:62
+msgid "Результатов для обновления"
+msgstr "Results for updates "
+
+#: application/modules/Aliexpress/AliexpressConfig.php:74
+#: application/modules/Amazon/AmazonConfig.php:83
+#: application/modules/Zanox/ZanoxConfig.php:63
+msgid "Количество результатов для автоматического обновления."
+msgstr "Number of results for automatic updates."
+
+#: application/modules/Aliexpress/AliexpressConfig.php:89
+msgid "Категория"
+msgstr "Category "
+
+#: application/modules/Aliexpress/AliexpressConfig.php:90
+msgid "Ограничить поиск товаров этой категорией."
+msgstr "Limit the search of goods by this category."
+
+#: application/modules/Aliexpress/AliexpressConfig.php:93
+msgid "Все категории"
+msgstr "All categories"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:128
+msgid "Минимальная комиссия"
+msgstr "Minimal commission"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:129
+msgid "Минимальная комиссия в процентах. Например, 3"
+msgstr "Minimal commission (without %). Example, 3"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:138
+#: application/modules/Amazon/AmazonConfig.php:160
+#: application/modules/Ebay/EbayConfig.php:284
+#: application/modules/Zanox/ZanoxConfig.php:101
+msgid "Минимальная цена"
+msgstr "Minimal price"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:139
+msgid "Должна быть указана в USD. Например, 12.34"
+msgstr "Must be set in USD. Example, 12.34"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:148
+#: application/modules/Amazon/AmazonConfig.php:170
+#: application/modules/Ebay/EbayConfig.php:274
+#: application/modules/Zanox/ZanoxConfig.php:111
+msgid "Максимальная цена"
+msgstr "Maximal price"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:149
+msgid "Должна быть указана в USD. Например, 56.78"
+msgstr "Must be set in USD. Example, 56.78"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:158
+msgid "Минимальные продажи"
+msgstr "Minimal sales"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:159
+msgid "Минимальное число партнерских продаж за последний месяц. Например, 123"
+msgstr "Minimal number of partner sales for last month. Example, 123"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:168
+msgid "Максимальные продажи"
+msgstr "Maximal sales"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:169
+msgid "Максимальное число партнерских продаж за последний месяц. Например, 456"
+msgstr "Max number of partner sales for last month. Example, 456"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:178
+#: application/modules/Ebay/EbayConfig.php:122
+#: application/modules/Flickr/FlickrConfig.php:46
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:69
+#: application/modules/Twitter/TwitterConfig.php:96
+#: application/modules/Youtube/YoutubeConfig.php:46
+msgid "Сортировка"
+msgstr "Sorting"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:182
+msgid "По умолчанию"
+msgstr "Default"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:183
+msgid "Цена от низкой к выскокой"
+msgstr "Price low to high"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:184
+msgid "Цена от высокой к низкой"
+msgstr "Price high to low"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:185
+#: application/modules/Aliexpress/AliexpressConfig.php:195
+msgid "Рейтинг продавца"
+msgstr "Seller rating"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:186
+msgid "Комиссия от низкой к высокой"
+msgstr "Commission from low to high"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:187
+msgid "Комиссия от высокой к низкой"
+msgstr "Commission from high to low"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:188
+msgid "Продажи"
+msgstr "Sales"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:189
+msgid "Время жизни от низкого к высокому"
+msgstr "Lifetime from low to high"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:190
+msgid "Время жизни от высокого к низкому"
+msgstr "Lifetime from high to low"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:196
+msgid "Минимальный рейтинг продавца, например, 12"
+msgstr "Minimal seller rating, for example 12"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:206
+#: application/modules/BingImages/BingImagesConfig.php:71
+#: application/modules/Ebay/EbayConfig.php:337
+#: application/modules/Flickr/FlickrConfig.php:91
+#: application/modules/Freebase/FreebaseConfig.php:51
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:51
+#: application/modules/GoogleImages/GoogleImagesConfig.php:124
+#: application/modules/GoogleNews/GoogleNewsConfig.php:36
+#: application/modules/Market/MarketConfig.php:154
+#: application/modules/Twitter/TwitterConfig.php:108
+#: application/modules/VkNews/VkNewsConfig.php:31
+#: application/modules/Zanox/ZanoxConfig.php:153
+msgid "Сохранять картинки"
+msgstr "Save images"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:207
+#: application/modules/BingImages/BingImagesConfig.php:72
+#: application/modules/Ebay/EbayConfig.php:338
+#: application/modules/Flickr/FlickrConfig.php:92
+#: application/modules/Freebase/FreebaseConfig.php:52
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:52
+#: application/modules/GoogleImages/GoogleImagesConfig.php:125
+#: application/modules/GoogleNews/GoogleNewsConfig.php:37
+#: application/modules/Market/MarketConfig.php:155
+#: application/modules/Twitter/TwitterConfig.php:109
+#: application/modules/VkNews/VkNewsConfig.php:32
+#: application/modules/Zanox/ZanoxConfig.php:154
+msgid "Сохранять картинки на сервер"
+msgstr "Save images on server"
+
+#: application/modules/Aliexpress/AliexpressModule.php:28
+msgid "Добавляет товары aliexpress.com"
+msgstr "Adds items from aliexpress.com"
+
+#: application/modules/Amazon/AmazonConfig.php:22
+msgid "Специальный ключ для доступа к Amazon API."
+msgstr "Special key to access the Amazon API."
+
+#: application/modules/Amazon/AmazonConfig.php:30
+msgid "Поле \"Access Key ID\" не может быть пустым."
+msgstr "The \"Access Key ID\" can not be empty"
+
+#: application/modules/Amazon/AmazonConfig.php:37
+msgid "Еще один специальный ключ для доступа к Amazon API."
+msgstr "Another special key to access the Amazon API."
+
+#: application/modules/Amazon/AmazonConfig.php:45
+msgid "Поле \"Secret Access Key\" не может быть пустым."
+msgstr "The \"Secret Access Key\" can not be empty."
+
+#: application/modules/Amazon/AmazonConfig.php:52
+msgid ""
+"Связь с Вашим аккаунтом в партнерке. Чтобы получать комиссию от продаж, "
+"правильно укажите этот параметр."
+msgstr ""
+"Connection with your account in the affiliate program. In order to receive a "
+"commission from sales, specify this option correctly."
+
+#: application/modules/Amazon/AmazonConfig.php:60
+msgid "Поле \"Tracking ID\" не может быть пустым."
+msgstr "The \"Tracking ID\" can not be empty."
+
+#: application/modules/Amazon/AmazonConfig.php:76
+#: application/modules/Amazon/AmazonConfig.php:92
+#: application/modules/Freebase/FreebaseConfig.php:45
+#: application/modules/GoogleNews/GoogleNewsConfig.php:30
+#: application/modules/Market/MarketConfig.php:58
+#: application/modules/Twitter/TwitterConfig.php:90
+msgid "Поле \"Результатов\" не может быть больше 10."
+msgstr "The \"Results\" can not be more than 10."
+
+#: application/modules/Amazon/AmazonConfig.php:98
+#: application/modules/Ebay/EbayConfig.php:79
+msgid "Locale"
+msgstr "Locale"
+
+#: application/modules/Amazon/AmazonConfig.php:99
+msgid ""
+"Филиал amazon. Для каждого филиала необходима отдельная регистрация в "
+"соответствующей партнерской программе."
+msgstr ""
+"The branch of Amazon. Each branch requires a separate registration in "
+"certain affiliate program."
+
+#: application/modules/Amazon/AmazonConfig.php:106
+msgid "Вид ссылок"
+msgstr "Link type"
+
+#: application/modules/Amazon/AmazonConfig.php:107
+msgid ""
+"Вид партнерских ссылок. Узнайте больше про amazon <a target=\"_blank\" href="
+"\"https://affiliate-program.amazon.com/gp/associates/help/t2/a11\">90 day "
+"cookie</a>."
+msgstr ""
+"Type of partner links. Know more about amazon <a target=\"_blank\" href="
+"\"https://affiliate-program.amazon.com/gp/associates/help/t2/a11\">90 day "
+"cookie</a>."
+
+#: application/modules/Amazon/AmazonConfig.php:118
+msgid "Категория для поиска"
+msgstr "Categories for search"
+
+#: application/modules/Amazon/AmazonConfig.php:119
+msgid ""
+"Список категорий для US Amazon. Для локальных филиалов некоторые категории "
+"могут быть недоступны. Если Вы не зададите категорию для поиска, то никакие "
+"другие опции фильтрации кроме поиска по ключевому слову (например, "
+"минимальная цена или сортировка) работать не будут."
+msgstr ""
+"The list of categories for US Amazon. For local branches some of categories "
+"may be not available. If you do not set category for searching, no other "
+"filtering options in addition to searching for the keyword (for example, the "
+"minimal price or sorting) will not working. "
+
+#: application/modules/Amazon/AmazonConfig.php:126
+msgid "Порядок сортировки"
+msgstr "Sorting order"
+
+#: application/modules/Amazon/AmazonConfig.php:127
+msgid ""
+"Варианты сортировки зависят от locale и выбранной категории. Список "
+"доступных значений можно найти <a href=\"http://docs.amazonwebservices.com/"
+"AWSECommerceService/latest/DG/index.html?APPNDX_SortValuesArticle.html"
+"\">здесь</a>."
+msgstr ""
+"Sorting variants depend on locale and chosed category. List of all available "
+"values you can find <a href=\"http://docs.amazonwebservices.com/"
+"AWSECommerceService/latest/DG/index.html?APPNDX_SortValuesArticle.html"
+"\">here</a>."
+
+#: application/modules/Amazon/AmazonConfig.php:136
+msgid "Brouse node"
+msgstr "Brouse node"
+
+#: application/modules/Amazon/AmazonConfig.php:137
+msgid ""
+"Целочисленное ID \"узла\" на amazon. Поиск будет произведен только в этом "
+"\"узле\"."
+msgstr ""
+"Integer ID \"node\" on Amazon. The search will be made only in this \"node\"."
+
+#: application/modules/Amazon/AmazonConfig.php:146
+msgid "Поиск в названии"
+msgstr "Search in title"
+
+#: application/modules/Amazon/AmazonConfig.php:147
+msgid "Поиск будет произведет только по названиям товаров."
+msgstr "The search will produce only by product name."
+
+#: application/modules/Amazon/AmazonConfig.php:153
+msgid "Только Amazon"
+msgstr "Only Amazon"
+
+#: application/modules/Amazon/AmazonConfig.php:154
+msgid ""
+"Выбрать товары, которые продает Amazon. Другие продавцы исключаются из "
+"поиска."
+msgstr ""
+"Select products that are selling by Amazon. Other sellers are excluded from "
+"the search."
+
+#: application/modules/Amazon/AmazonConfig.php:161
+msgid "Например, 8.99"
+msgstr "Example, 8.99"
+
+#: application/modules/Amazon/AmazonConfig.php:171
+msgid "Например, 98.50"
+msgstr "Example, 98.50"
+
+#: application/modules/Amazon/AmazonConfig.php:180
+msgid "Минимальная скидка"
+msgstr "Minimal discount"
+
+#: application/modules/Amazon/AmazonConfig.php:181
+msgid ""
+"Выбрать товары со скидкой. Обязательно должна быть задана категория. "
+"Обратите внимание, эта опция работает не для всех категорий."
+msgstr ""
+"Choose products with discount. You must set category of product. Note, that "
+"this option works not for all categories."
+
+#: application/modules/Amazon/AmazonConfig.php:184
+msgid "Неважно"
+msgstr "Any"
+
+#: application/modules/Amazon/AmazonConfig.php:205
+msgid "Парсить отзывы"
+msgstr "Parse reviews"
+
+#: application/modules/Amazon/AmazonConfig.php:206
+msgid "Парсить отзывы покупателей по товарам. Это замедляет получение данных."
+msgstr "Parse customers reviews of products. This slows the receiving of data."
+
+#: application/modules/Amazon/AmazonConfig.php:212
+msgid "Отзывы в iframe."
+msgstr "Reviews in iframe."
+
+#: application/modules/Amazon/AmazonConfig.php:213
+msgid ""
+"Показывать отзывы покупателей в iframe с amazon (отключение этой опции, "
+"возможно, нарушает правила партнерской программы amazon)."
+msgstr ""
+"Show customer reviews in iframe with amazon (disabling this option possibly "
+"violates the rules of the affiliate program of amazon)."
+
+#: application/modules/Amazon/AmazonConfig.php:219
+#: application/modules/Market/MarketConfig.php:122
+msgid "Обрезать отзывы"
+msgstr "Cut reviews"
+
+#: application/modules/Amazon/AmazonConfig.php:220
+msgid ""
+"Количество символов для одного отзыва. 0 - максимально возможная длина "
+"текста."
+msgstr ""
+"Number of characters for one review. 0 - the maximal length of the text."
+
+#: application/modules/Amazon/AmazonConfig.php:230
+msgid "Товар с отзывами"
+msgstr "Products with reviews"
+
+#: application/modules/Amazon/AmazonConfig.php:231
+msgid "Парсить отзывы только для заданного количества товаров."
+msgstr "Parse reviews only for a certain amount of products."
+
+#: application/modules/Amazon/AmazonConfig.php:241
+msgid "Парсить отписание"
+msgstr "Parse description"
+
+#: application/modules/Amazon/AmazonConfig.php:242
+msgid "Парсить описание товаров от продавца."
+msgstr "Parse description of products from seller"
+
+#: application/modules/Amazon/AmazonConfig.php:248
+msgid "Вид описания"
+msgstr "Type of description"
+
+#: application/modules/Amazon/AmazonConfig.php:252
+msgid "Как на Amazon"
+msgstr "Like on Amazon"
+
+#: application/modules/Amazon/AmazonConfig.php:253
+msgid "Безопасный HTML"
+msgstr "Safe HTML"
+
+#: application/modules/Amazon/AmazonConfig.php:254
+msgid "Только разрешенные теги HTML"
+msgstr "Only allowed HTML tags"
+
+#: application/modules/Amazon/AmazonConfig.php:255
+msgid "Только текст"
+msgstr "Text only"
+
+#: application/modules/Amazon/AmazonConfig.php:261
+#: application/modules/Ebay/EbayConfig.php:326
+msgid "Размер описания"
+msgstr "Size of description"
+
+#: application/modules/Amazon/AmazonConfig.php:262
+#: application/modules/Ebay/EbayConfig.php:327
+msgid "Максимальный размер описания товара. 0 - не обрезать."
+msgstr "The maximum size of the item description. 0 - do not cut."
+
+#: application/modules/Amazon/AmazonModule.php:28
+msgid "Добавляет товары amazon."
+msgstr "Adds goods from Amazon."
+
+#: application/modules/Amazon/views/search_panel.php:2
+msgid "Мин. скидка"
+msgstr "Min. discount"
+
+#: application/modules/Amazon/views/search_panel.php:3
+msgid "5%"
+msgstr "5%"
+
+#: application/modules/Amazon/views/search_panel.php:4
+msgid "10%"
+msgstr "10%"
+
+#: application/modules/Amazon/views/search_panel.php:5
+msgid "15%"
+msgstr "15%"
+
+#: application/modules/Amazon/views/search_panel.php:6
+msgid "20%"
+msgstr "20%"
+
+#: application/modules/Amazon/views/search_panel.php:7
+msgid "25%"
+msgstr "25%"
+
+#: application/modules/Amazon/views/search_panel.php:8
+msgid "30%"
+msgstr "30%"
+
+#: application/modules/Amazon/views/search_panel.php:9
+msgid "35%"
+msgstr "35%"
+
+#: application/modules/Amazon/views/search_panel.php:10
+msgid "40%"
+msgstr "40%"
+
+#: application/modules/Amazon/views/search_panel.php:11
+msgid "50%"
+msgstr "50%"
+
+#: application/modules/Amazon/views/search_panel.php:12
+msgid "60%"
+msgstr "60%"
+
+#: application/modules/Amazon/views/search_panel.php:13
+msgid "70%"
+msgstr "70%"
+
+#: application/modules/Amazon/views/search_panel.php:14
+msgid "80%"
+msgstr "80%"
+
+#: application/modules/Amazon/views/search_panel.php:15
+msgid "90%"
+msgstr "90%"
+
+#: application/modules/BingImages/BingImagesConfig.php:21
+msgid ""
+"Ключ доступа к Bing API. Получить можно <a href=\"https://datamarket.azure."
+"com/account/keys\">здесь</a> (потребуется аккаунт в bing)."
+msgstr ""
+"Key access to Bing API. You can get <a href=\"https://datamarket.azure.com/"
+"account/keys\">here</a> (need bing account)."
+
+#: application/modules/BingImages/BingImagesConfig.php:29
+#: application/modules/Twitter/TwitterConfig.php:29
+#: application/modules/Twitter/TwitterConfig.php:44
+#: application/modules/Twitter/TwitterConfig.php:59
+#: application/modules/Twitter/TwitterConfig.php:74
+msgid "Поле \"Account Key\" не может быть пустым."
+msgstr "The \"Account Key\" can not be empty."
+
+#: application/modules/BingImages/BingImagesConfig.php:36
+msgid "Количество результатов для одного запроса."
+msgstr "Number of results for a single query."
+
+#: application/modules/BingImages/BingImagesConfig.php:45
+#: application/modules/GoogleImages/GoogleImagesConfig.php:44
+msgid "Поле \"Результатов\" не может быть больше 8."
+msgstr "The \"Results\" can not be more than 8."
+
+#: application/modules/BingImages/BingImagesConfig.php:51
+msgid "Фильтр"
+msgstr "Filter"
+
+#: application/modules/BingImages/BingImagesConfig.php:55
+#: application/modules/BingImages/views/search_panel.php:2
+msgid "Без фильтра"
+msgstr "Without filter"
+
+#: application/modules/BingImages/BingImagesConfig.php:56
+#: application/modules/BingImages/views/search_panel.php:3
+msgid "Маленькие изображения"
+msgstr "Small images"
+
+#: application/modules/BingImages/BingImagesConfig.php:57
+#: application/modules/BingImages/views/search_panel.php:4
+msgid "Средние изображения"
+msgstr "Medium images"
+
+#: application/modules/BingImages/BingImagesConfig.php:58
+#: application/modules/BingImages/views/search_panel.php:5
+msgid "Большие изображения"
+msgstr "Large images"
+
+#: application/modules/BingImages/BingImagesConfig.php:59
+#: application/modules/BingImages/views/search_panel.php:6
+#: application/modules/GoogleImages/GoogleImagesConfig.php:56
+msgid "Цветные"
+msgstr "Colored"
+
+#: application/modules/BingImages/BingImagesConfig.php:60
+#: application/modules/BingImages/views/search_panel.php:7
+#: application/modules/GoogleImages/GoogleImagesConfig.php:55
+msgid "Черно-белые"
+msgstr "Black and white"
+
+#: application/modules/BingImages/BingImagesConfig.php:61
+#: application/modules/BingImages/views/search_panel.php:8
+#: application/modules/GoogleImages/GoogleImagesConfig.php:104
+msgid "Фотографии"
+msgstr "Photo"
+
+#: application/modules/BingImages/BingImagesConfig.php:62
+#: application/modules/BingImages/views/search_panel.php:9
+msgid "Графика и иллюстрации"
+msgstr "Graphics and illustrations"
+
+#: application/modules/BingImages/BingImagesConfig.php:63
+#: application/modules/BingImages/views/search_panel.php:10
+msgid "Содержит лица"
+msgstr "Contains faces"
+
+#: application/modules/BingImages/BingImagesConfig.php:64
+#: application/modules/BingImages/views/search_panel.php:11
+msgid "Портреты"
+msgstr "Portraits"
+
+#: application/modules/BingImages/BingImagesConfig.php:65
+#: application/modules/BingImages/views/search_panel.php:12
+msgid "Не содержит лиц"
+msgstr "Does not contain faces"
+
+#: application/modules/BingImages/BingImagesConfig.php:79
+msgid "Ограничить поиск только этим доменом. Например, задайте: wikimedia.org"
+msgstr "Limit the search to only that domain. For example ask: wikimedia.org"
+
+#: application/modules/BingImages/templates/data_simple.php:5
+msgid "Simple"
+msgstr "Simple"
+
+#: application/modules/BingImages/templates/data_simple.php:18
+#: application/modules/GoogleImages/templates/data_simple.php:20
+msgid "Source: %s"
+msgstr "Source: %s"
+
+#: application/modules/Ebay/EbayConfig.php:22
+msgid ""
+"Ваш ID для доступа к eBay API. Поучить ключ вы можете в <a href=\"http://"
+"developer.ebay.com/join\">eBay Developers Program</a>."
+msgstr ""
+"API access key to Ebay. You can get it in <a href=\"http://developer.ebay."
+"com/join\">eBay Developers Program</a>."
+
+#: application/modules/Ebay/EbayConfig.php:30
+msgid "Поле \"Application ID (AppID)\" не может быть пустым."
+msgstr "Field \"Application ID (AppID)\" can't be empty"
+
+#: application/modules/Ebay/EbayConfig.php:37
+msgid ""
+"Это связь с партнерской программой EPN. Campaign ID валидный для всех "
+"программ, в которые вы были приняты на EPN. Если не задано - комиссия за "
+"продажи начисляться не будет."
+msgstr ""
+"This is connection with partner program EPN. Campaign ID is valid for all "
+"programs which were approved for you on EPN. If you leave this field blank - "
+"you will not get commissions from sales."
+
+#: application/modules/Ebay/EbayConfig.php:46
+msgid "EPN Custom ID (канал)"
+msgstr "EPN Custom ID (chanel)"
+
+#: application/modules/Ebay/EbayConfig.php:47
+msgid ""
+"Любое слово, например, имя домена. Custom ID будет включен в отчеты по "
+"продажам на EPN, таким образом, вы сможете дополнительно отслеживать трафик."
+msgstr ""
+"Any word, for example, name of domain. Custom ID will be included in sale "
+"report on EPN, so, you can additionally check your traffic. "
+
+#: application/modules/Ebay/EbayConfig.php:58
+msgid "Skimlinks Site ID"
+msgstr "Skimlinks Site ID"
+
+#: application/modules/Ebay/EbayConfig.php:59
+msgid ""
+"Указывайте, если хотите слать трафик через <a href=\"http://www.keywordrush."
+"com/go/skimlinks\">Skimlinks</a>. ID для соотвествущего домена можно найти "
+"<a href=\"https://hub.skimlinks.com/account\">здесь</a>."
+msgstr ""
+"Set this if you want to direct traffic over <a href=\"http://www.keywordrush."
+"com/go/skimlinks\">Skimlinks</a>. Id for domain you can find <a href="
+"\"https://hub.skimlinks.com/account\">here</a>."
+
+#: application/modules/Ebay/EbayConfig.php:69
+msgid "Viglink ID"
+msgstr "Viglink ID"
+
+#: application/modules/Ebay/EbayConfig.php:70
+msgid ""
+"Указывайте, если хотите слать трафик через <a href=\"http://www.keywordrush."
+"com/go/viglink\">Viglink</a>. Ваш ID можно найти <a href=\"http://www."
+"viglink.com/install\">здесь</a>, он одинаковый для всех доменов."
+msgstr ""
+"Set this if you want to direct traffic over <a href=\"http://www.keywordrush."
+"com/go/viglink\">Viglink</a>. Id for domain you can find <a href=\"http://"
+"www.viglink.com/install\">here</a>. Id is the same for all domains"
+
+#: application/modules/Ebay/EbayConfig.php:80
+msgid ""
+"Локальный сайт eBay. Для каждого локального филиала необходима отдельная "
+"регистрация в соответствующей партнерской программе."
+msgstr ""
+"Local site of Ebay. For each local site you must have separate registration "
+"in affiliate program."
+
+#: application/modules/Ebay/EbayConfig.php:97
+msgid "Поле \"Результатов\" не может быть больше 100."
+msgstr "Field \"Results\" can not be more than 100."
+
+#: application/modules/Ebay/EbayConfig.php:130
+msgid "Время завершения"
+msgstr "Ending time"
+
+#: application/modules/Ebay/EbayConfig.php:131
+msgid ""
+"Срок жизни лотов в секундах. Будут выбраны только лоты, которые закроются не "
+"позже указанного времени."
+msgstr ""
+"Lifetime of lots in seconds. Only lots which will be closed not later than "
+"the specified time will be chosen."
+
+#: application/modules/Ebay/EbayConfig.php:140
+msgid "Категориия"
+msgstr "Category "
+
+#: application/modules/Ebay/EbayConfig.php:141
+msgid ""
+"ID категории для поиска. ID категорий можно найти в URL категорий на <a href="
+"\"http://www.ebay.com/sch/allcategories/all-categories\">этой странице</a>. "
+"Можно задать до трех категорий через запятую, например, \"2195,2218,20094\"."
+msgstr ""
+"Id of category for searching. Id of categories you can find in URL of "
+"category on <a href=\"http://www.ebay.com/sch/allcategories/all-categories"
+"\">this page</a>. You can set maximum 3 categories separated with comma. "
+"Example, \"2195,2218,20094\"."
+
+#: application/modules/Ebay/EbayConfig.php:150
+msgid "Искать в описании"
+msgstr "Search in description"
+
+#: application/modules/Ebay/EbayConfig.php:151
+msgid ""
+"Включить поиск по описание товара в дополнение к названию товара. Это займет "
+"больше времени, чем поиск только по названию."
+msgstr ""
+"Include description of product in searching. This will take more time, than "
+"searching only by title."
+
+#: application/modules/Ebay/EbayConfig.php:157
+msgid "Логика поиска"
+msgstr "Searching logic"
+
+#: application/modules/Ebay/EbayConfig.php:165
+msgid "Состояние товара"
+msgstr "Product condition"
+
+#: application/modules/Ebay/EbayConfig.php:173
+msgid "Исключить категорию"
+msgstr "Exclude category"
+
+#: application/modules/Ebay/EbayConfig.php:174
+msgid ""
+"ID категории, которую необходимо исключить при поиске. ID категорий можно "
+"найти в URL категорий на <a href=\"http://www.ebay.com/sch/allcategories/all-"
+"categories\">этой странице</a>. Можно задать до 25 категорий через запятую, "
+"например, \"2195,2218,20094\"."
+msgstr ""
+"Id of category, which must be excluded while searching. Id of categories you "
+"can find in URL of category on <a href=\"http://www.ebay.com/sch/"
+"allcategories/all-categories\">this page</a>. You can set maximum 25 "
+"categories separated with comma. Example, \"2195,2218,20094\"."
+
+#: application/modules/Ebay/EbayConfig.php:183
+msgid "Минимальный ретинг продавца"
+msgstr "Minimal seller rating"
+
+#: application/modules/Ebay/EbayConfig.php:191
+msgid "Best Offer"
+msgstr "Best Offer"
+
+#: application/modules/Ebay/EbayConfig.php:192
+msgid "Только \"Best Offer\" лоты."
+msgstr "Only  \"Best Offer\" lots."
+
+#: application/modules/Ebay/EbayConfig.php:198
+msgid "Featured"
+msgstr "Featured"
+
+#: application/modules/Ebay/EbayConfig.php:199
+msgid "Только \"Featured\" лоты."
+msgstr "Only \"Featured\" lots."
+
+#: application/modules/Ebay/EbayConfig.php:205
+msgid "Free Shipping"
+msgstr "Free Shipping"
+
+#: application/modules/Ebay/EbayConfig.php:206
+msgid "Только лоты с бесплатной доставкой."
+msgstr "Only lots with free delivery"
+
+#: application/modules/Ebay/EbayConfig.php:212
+msgid "Local Pickup"
+msgstr "Local Pickup"
+
+#: application/modules/Ebay/EbayConfig.php:213
+msgid "Только лоты с опцией \"local pickup\"."
+msgstr "Only lots with \"local pickup\" option."
+
+#: application/modules/Ebay/EbayConfig.php:219
+msgid "Get It Fast"
+msgstr "Get It Fast"
+
+#: application/modules/Ebay/EbayConfig.php:220
+msgid "Только \"Get It Fast\" лоты."
+msgstr "Only \"Get It Fast\" lots."
+
+#: application/modules/Ebay/EbayConfig.php:226
+msgid "Top-rated seller"
+msgstr "Top-rated seller"
+
+#: application/modules/Ebay/EbayConfig.php:227
+msgid "Только товары от \"Top-rated\" продавцов."
+msgstr "Only products from Top-rated \"Top-rated\" vendors."
+
+#: application/modules/Ebay/EbayConfig.php:233
+msgid "Спрятать дубли"
+msgstr "Hide dublicates"
+
+#: application/modules/Ebay/EbayConfig.php:234
+msgid "Отфильтровать похожие лоты."
+msgstr "Filter similar lots"
+
+#: application/modules/Ebay/EbayConfig.php:240
+msgid "Тип аукциона"
+msgstr "Type of auction"
+
+#: application/modules/Ebay/EbayConfig.php:254
+msgid "Максимум ставок"
+msgstr "Maximum bids"
+
+#: application/modules/Ebay/EbayConfig.php:255
+msgid "Например, 10"
+msgstr "Example, 10"
+
+#: application/modules/Ebay/EbayConfig.php:264
+msgid "Минимум ставок"
+msgstr "Minimum bids"
+
+#: application/modules/Ebay/EbayConfig.php:265
+msgid "Например, 3"
+msgstr "Example, 3"
+
+#: application/modules/Ebay/EbayConfig.php:275
+msgid "Например, 300.50"
+msgstr "Example, 300.50"
+
+#: application/modules/Ebay/EbayConfig.php:285
+msgid "Например, 10.98"
+msgstr "Example, 10.98"
+
+#: application/modules/Ebay/EbayConfig.php:294
+msgid "Варианты оплаты"
+msgstr "Payment options"
+
+#: application/modules/Ebay/EbayConfig.php:319
+msgid "Получить описание"
+msgstr "Get description"
+
+#: application/modules/Ebay/EbayConfig.php:320
+msgid ""
+"Получить описание товара. Требует дополнительных запросов к eBay API, это "
+"замедляет работу поиска. Описание будет запрошено не более чем для 20 первых "
+"товаров за один поиск."
+msgstr ""
+"Get description of product. This takes more requests for Ebay API and slow "
+"down searching. Description will be requested only for 20 first products for "
+"one searching"
+
+#: application/modules/Ebay/EbayModule.php:30
+msgid ""
+"Добавляет товары eBay. Поддерживает различные локальные сайты. Несколько "
+"вариантов монетизации трафика."
+msgstr ""
+"Adds Ebay products. Supports different local sites. Several ways of "
+"moneymaking."
+
+#: application/modules/Flickr/FlickrConfig.php:21
+msgid ""
+"Ключ для использования Flickr API.  Получить можно <a href=\"http://www."
+"flickr.com/services/api/misc.api_keys.html\">здесь</a>."
+msgstr ""
+"The key for use Flickr API. You can get <a href=\"http://www.flickr.com/"
+"services/api/misc.api_keys.html\">here</a>."
+
+#: application/modules/Flickr/FlickrConfig.php:36
+#: application/modules/Freebase/FreebaseConfig.php:36
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:36
+#: application/modules/GoogleNews/GoogleNewsConfig.php:21
+#: application/modules/Market/MarketConfig.php:49
+#: application/modules/Twitter/TwitterConfig.php:81
+#: application/modules/VkNews/VkNewsConfig.php:21
+#: application/modules/Youtube/YoutubeConfig.php:36
+msgid "Количество результатов для одного запроса"
+msgstr "Number of results for a single query"
+
+#: application/modules/Flickr/FlickrConfig.php:50
+#: application/modules/Flickr/views/search_panel.php:10
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:73
+#: application/modules/Youtube/YoutubeConfig.php:52
+#: application/modules/Youtube/views/search_panel.php:10
+msgid "Релевантность"
+msgstr "Relevance"
+
+#: application/modules/Flickr/FlickrConfig.php:51
+#: application/modules/Flickr/views/search_panel.php:11
+msgid "Дата поста"
+msgstr "Date of post"
+
+#: application/modules/Flickr/FlickrConfig.php:52
+#: application/modules/Flickr/views/search_panel.php:12
+msgid "Дата съемки"
+msgstr "Date of shooting"
+
+#: application/modules/Flickr/FlickrConfig.php:53
+#: application/modules/Flickr/views/search_panel.php:13
+msgid "Сначала интересные"
+msgstr "First interesting"
+
+#: application/modules/Flickr/FlickrConfig.php:59
+#: application/modules/GoogleImages/GoogleImagesConfig.php:20
+#: application/modules/Youtube/YoutubeConfig.php:60
+msgid "Тип лицензии"
+msgstr "Type of license"
+
+#: application/modules/Flickr/FlickrConfig.php:63
+#: application/modules/Flickr/views/search_panel.php:2
+#: application/modules/GoogleImages/GoogleImagesConfig.php:24
+#: application/modules/GoogleImages/views/search_panel.php:2
+#: application/modules/Youtube/YoutubeConfig.php:64
+#: application/modules/Youtube/views/search_panel.php:2
+msgid "Любая лицензия"
+msgstr "Any license"
+
+#: application/modules/Flickr/FlickrConfig.php:64
+#: application/modules/Flickr/views/search_panel.php:3
+#: application/modules/GoogleImages/GoogleImagesConfig.php:25
+#: application/modules/GoogleImages/views/search_panel.php:3
+msgid "Любая Сreative Сommons"
+msgstr "Any Creative Commons"
+
+#: application/modules/Flickr/FlickrConfig.php:65
+#: application/modules/Flickr/views/search_panel.php:4
+#: application/modules/GoogleImages/GoogleImagesConfig.php:26
+#: application/modules/GoogleImages/views/search_panel.php:4
+msgid "Разрешено коммерческое использование"
+msgstr "With Allow of commercial use"
+
+#: application/modules/Flickr/FlickrConfig.php:66
+#: application/modules/Flickr/views/search_panel.php:5
+#: application/modules/GoogleImages/GoogleImagesConfig.php:27
+#: application/modules/GoogleImages/views/search_panel.php:5
+msgid "Разрешено изменение"
+msgstr "Allowed change"
+
+#: application/modules/Flickr/FlickrConfig.php:67
+#: application/modules/Flickr/views/search_panel.php:6
+#: application/modules/GoogleImages/GoogleImagesConfig.php:28
+#: application/modules/GoogleImages/views/search_panel.php:6
+msgid "Коммерческое использование и изменение"
+msgstr "Commercial use and change"
+
+#: application/modules/Flickr/FlickrConfig.php:73
+#: application/modules/GoogleImages/GoogleImagesConfig.php:84
+msgid "Размер"
+msgstr "Size"
+
+#: application/modules/Flickr/FlickrConfig.php:77
+msgid "75x75 пикселов"
+msgstr "75x75 pixels"
+
+#: application/modules/Flickr/FlickrConfig.php:78
+msgid "150x150 пикселов"
+msgstr "150x150 pixels"
+
+#: application/modules/Flickr/FlickrConfig.php:79
+msgid "100 пикселов по длинной стороне"
+msgstr "100 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:80
+msgid "240 пикселов по длинной стороне"
+msgstr "240 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:81
+msgid "320 пикселов по длинной стороне"
+msgstr "320 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:82
+msgid "500  пикселов по длинной стороне"
+msgstr "500 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:83
+msgid "640 пикселов по длинной стороне"
+msgstr "640 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:84
+msgid "800 пикселов по длинной стороне"
+msgstr "800 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:85
+msgid "1024 пикселов по длинной стороне"
+msgstr "1024 pixels on the long side"
+
+#: application/modules/Flickr/FlickrConfig.php:98
+#: application/modules/Freebase/FreebaseConfig.php:58
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:58
+#: application/modules/GoogleImages/GoogleImagesConfig.php:131
+#: application/modules/GoogleNews/GoogleNewsConfig.php:43
+#: application/modules/VkNews/VkNewsConfig.php:38
+#: application/modules/Youtube/YoutubeConfig.php:72
+#: application/modules/Zanox/ZanoxConfig.php:160
+msgid "Обрезать описание"
+msgstr "Trim description"
+
+#: application/modules/Flickr/FlickrConfig.php:99
+#: application/modules/Freebase/FreebaseConfig.php:59
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:59
+#: application/modules/GoogleImages/GoogleImagesConfig.php:132
+#: application/modules/GoogleNews/GoogleNewsConfig.php:44
+#: application/modules/VkNews/VkNewsConfig.php:39
+#: application/modules/Youtube/YoutubeConfig.php:73
+#: application/modules/Zanox/ZanoxConfig.php:161
+msgid "Размер описания в символах (0 - не обрезать)"
+msgstr "Description size in characters (0 - do not cut)"
+
+#: application/modules/Flickr/FlickrConfig.php:110
+msgid "Ограничить поиск только этим пользователем Flickr"
+msgstr "Limit search to only those user Flickr"
+
+#: application/modules/Flickr/templates/data_justified_gallery.php:62
+msgid "Фото: %s на Flickr"
+msgstr "Photo: %s on Flickr"
+
+#: application/modules/Freebase/FreebaseConfig.php:21
+msgid ""
+"Ключ для доступа к API. Получить можно в Google <a href=\"http://code.google."
+"com/apis/console\">API консоли</a>."
+msgstr ""
+"API access key. You can get it in Google <a href=\"http://code.google.com/"
+"apis/console\">API console</a>."
+
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:21
+#: application/modules/Youtube/YoutubeConfig.php:21
+msgid ""
+"Ключ для доступа к API. Получить можно в Google <a href=\"http://code.google."
+"com/apis/console\">API консоли</a>"
+msgstr ""
+"API access key. You can get it in Google <a href=\"http://code.google.com/"
+"apis/console\">API console</a>."
+
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:74
+msgid "Новизна"
+msgstr "Newness"
+
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:80
+msgid "Тип издания"
+msgstr "Publication type"
+
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:84
+msgid "Любые"
+msgstr "Any"
+
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:85
+msgid "Книги"
+msgstr "Books"
+
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:86
+msgid "Журналы"
+msgstr "Magazines"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:21
+msgid ""
+"Поиск изображений, которые можно использовать. Подробнее <a href=\"https://"
+"support.google.com/websearch/answer/29508\">здесь</a>."
+msgstr ""
+"Searching of images, which you can use. More about, <a href=\"https://"
+"support.google.com/websearch/answer/29508\">here</a>."
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:35
+msgid "Количество результатов для одного запроса. Не может быть больше 8."
+msgstr "Number of results for one query. Can not be more than 8."
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:50
+msgid "Цвет"
+msgstr "Color"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:54
+msgid "Любого цвета"
+msgstr "Any color"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:62
+msgid "Преобладание цвета"
+msgstr "Predominance of the color"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:66
+msgid "Любой цвет"
+msgstr "Any color"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:67
+msgid "Черный"
+msgstr "Black"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:68
+msgid "Синий"
+msgstr "Blue"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:69
+msgid "Коричневый"
+msgstr "Brown"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:70
+msgid "Серый"
+msgstr "Gray"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:71
+msgid "Зеленый"
+msgstr "Green"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:72
+msgid "Оранжевый"
+msgstr "Orange"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:73
+msgid "Розовый"
+msgstr "Pink"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:74
+msgid "Фиолетовый"
+msgstr "Purple"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:75
+msgid "Красный"
+msgstr "Red"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:76
+msgid "Бирюзовый"
+msgstr "Turquoise"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:77
+msgid "Белый"
+msgstr "White"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:78
+msgid "Желтый"
+msgstr "Yellow"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:88
+#: application/modules/GoogleImages/GoogleImagesConfig.php:102
+#: application/modules/GoogleImages/views/search_panel.php:11
+msgid "Любого размера"
+msgstr "Any size"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:89
+#: application/modules/GoogleImages/views/search_panel.php:12
+msgid "Маленькие"
+msgstr "Small"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:90
+#: application/modules/GoogleImages/views/search_panel.php:13
+msgid "Средние"
+msgstr "Medium"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:91
+#: application/modules/GoogleImages/views/search_panel.php:14
+msgid "Большие"
+msgstr "Large"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:92
+#: application/modules/GoogleImages/views/search_panel.php:15
+msgid "Огромные"
+msgstr "Huge"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:98
+msgid "Тип"
+msgstr "Type"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:103
+msgid "Лица"
+msgstr "Faces"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:105
+msgid "Клип-арт"
+msgstr "Clip-art"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:106
+msgid "Ч/б рисунки"
+msgstr "B/w pictures"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:112
+msgid "Безопасный поиск"
+msgstr "Safe search"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:116
+msgid "Включен"
+msgstr "Included"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:117
+msgid "Модерация"
+msgstr "Moderation"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:118
+msgid "Отключен"
+msgstr "Disabled"
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:143
+msgid ""
+"Ограничить поиск только этим доменом. Например, задайте: photobucket.com"
+msgstr "Limit search to only that domain. For example ask: photobucket.com"
+
+#: application/modules/Market/MarketConfig.php:21
+msgid ""
+"Ключ для доступа к Яндекс Маркет API. Отправить запрос на получение можно <a "
+"href=\"http://feedback2.yandex.ru/api-market-content/key/\">здесь</a>."
+msgstr ""
+"Access key to Yandex Market API. Send request to obtain is possible  <a href="
+"\"http://feedback2.yandex.ru/api-market-content/key/\">here<a/>."
+
+#: application/modules/Market/MarketConfig.php:35
+#: application/modules/Zanox/ZanoxConfig.php:90
+msgid "Регион"
+msgstr "Region"
+
+#: application/modules/Market/MarketConfig.php:39
+msgid "Россия"
+msgstr "Russia"
+
+#: application/modules/Market/MarketConfig.php:40
+msgid "Украина"
+msgstr "Ukraine"
+
+#: application/modules/Market/MarketConfig.php:41
+msgid "Казахстан"
+msgstr "Kazakhstan"
+
+#: application/modules/Market/MarketConfig.php:42
+msgid "Беларусь"
+msgstr "Belarus"
+
+#: application/modules/Market/MarketConfig.php:64
+msgid "Предложения"
+msgstr "Offers"
+
+#: application/modules/Market/MarketConfig.php:65
+msgid "Получить список предложений на модель."
+msgstr "Get a list of the offers on the model"
+
+#: application/modules/Market/MarketConfig.php:71
+msgid "Количество предложений"
+msgstr "Number of offers"
+
+#: application/modules/Market/MarketConfig.php:81
+msgid "Поле \"Количество предложений\" не может быть больше 30."
+msgstr "The \"Number of offers\" can not be more than 30."
+
+#: application/modules/Market/MarketConfig.php:87
+msgid "Отзывы"
+msgstr "Reviews"
+
+#: application/modules/Market/MarketConfig.php:88
+msgid "Получить отзывы о модели."
+msgstr "Get review about the model."
+
+#: application/modules/Market/MarketConfig.php:94
+msgid "Количество отзывов"
+msgstr "Number of reviews"
+
+#: application/modules/Market/MarketConfig.php:104
+msgid "Поле \"Количество отзывов\" не может быть больше 30."
+msgstr "The \"Number of reviews\" can not be more than 30."
+
+#: application/modules/Market/MarketConfig.php:110
+msgid "Сортировка отзывов"
+msgstr "Sorting of reviews"
+
+#: application/modules/Market/MarketConfig.php:114
+msgid "Сортировка по оценке пользователем модели"
+msgstr "Sorting by user ratings models"
+
+#: application/modules/Market/MarketConfig.php:115
+msgid "Сортировка по дате написания отзыва"
+msgstr "Sorting by date of review"
+
+#: application/modules/Market/MarketConfig.php:116
+msgid "Сортировка по полезности отзыва"
+msgstr "Sorting by usefulness of review"
+
+#: application/modules/Market/MarketConfig.php:123
+msgid "Размер отзывов в символах (0 - не обрезать)"
+msgstr "Size of reviews in characters (0 - do not cut)"
+
+#: application/modules/Market/MarketModule.php:28
+msgid "Добавляет товары из русскоязычного каталога Яндекс.Маркет"
+msgstr "Add products from the Russian-speaking catalog of Yandex.Market"
+
+#: application/modules/Market/templates/data_item.php:130
+msgid "All reviews on Yandex.Market"
+msgstr "All reviews on Yandex.Market"
+
+#: application/modules/Twitter/TwitterConfig.php:21
+#: application/modules/Twitter/TwitterConfig.php:36
+#: application/modules/Twitter/TwitterConfig.php:51
+#: application/modules/Twitter/TwitterConfig.php:66
+msgid "Получить можно <a href=\"https://dev.twitter.com/apps/\">здесь</a>."
+msgstr "Can get <a href=\"https://dev.twitter.com/apps/\">here<a/>."
+
+#: application/modules/Twitter/TwitterConfig.php:100
+#: application/modules/Twitter/views/search_panel.php:2
+msgid "Новые"
+msgstr "New"
+
+#: application/modules/Twitter/TwitterConfig.php:101
+#: application/modules/Twitter/views/search_panel.php:3
+msgid "Популярные"
+msgstr "Popular"
+
+#: application/modules/Twitter/TwitterConfig.php:102
+#: application/modules/Twitter/views/search_panel.php:4
+msgid "Микс"
+msgstr "Mix"
+
+#: application/modules/VkNews/VkNewsModule.php:25
+msgid "Добавляет новости из русскоязычной социальной сети vk.com"
+msgstr "Adds news from Russian-language social network vk.com"
+
+#: application/modules/Youtube/YoutubeConfig.php:50
+#: application/modules/Youtube/views/search_panel.php:8
+msgid "Дата"
+msgstr "Date"
+
+#: application/modules/Youtube/YoutubeConfig.php:51
+#: application/modules/Youtube/views/search_panel.php:9
+msgid "Рейтинг"
+msgstr "Rating"
+
+#: application/modules/Youtube/YoutubeConfig.php:54
+#: application/modules/Youtube/views/search_panel.php:12
+msgid "Просмотры"
+msgstr "Views"
+
+#: application/modules/Youtube/YoutubeConfig.php:61
+msgid ""
+"Многие видео на Youtube загружены с лицензией Creative Commons. <a href="
+"\"http://www.google.com/support/youtube/bin/answer.py?"
+"answer=1284989\">Узнать больше</a>."
+msgstr ""
+"Many videos on Youtube have Creative Commons license. <a href=\"http://www."
+"google.com/support/youtube/bin/answer.py?answer=1284989\">Know more</a>."
+
+#: application/modules/Youtube/YoutubeConfig.php:65
+msgid "Сreative Сommons лицензия"
+msgstr "Creative Commons license"
+
+#: application/modules/Youtube/YoutubeConfig.php:66
+#: application/modules/Youtube/views/search_panel.php:4
+msgid "Стандартная лицензия"
+msgstr "Standard license"
+
+#: application/modules/Youtube/views/search_panel.php:3
+msgid "Сreative Сommons"
+msgstr "Creative Commons"
+
+#: application/modules/Zanox/ZanoxConfig.php:22
+msgid ""
+"Специальный ключ для доступа к Zanox API, а также ваша связь с партнерской "
+"программой."
+msgstr ""
+"Special key for Zanox API, also this is your connection with the partner "
+"program."
+
+#: application/modules/Zanox/ZanoxConfig.php:30
+msgid "Поле \"Connect ID\" не может быть пустым."
+msgstr "The field \"Connect ID\" can not be empty."
+
+#: application/modules/Zanox/ZanoxConfig.php:56
+#: application/modules/Zanox/ZanoxConfig.php:72
+msgid "Поле \"Результатов\" не может быть больше 50."
+msgstr "The field \"Results\" can not be more than 50."
+
+#: application/modules/Zanox/ZanoxConfig.php:78
+msgid "Тип поиска"
+msgstr "Search type"
+
+#: application/modules/Zanox/ZanoxConfig.php:79
+msgid ""
+"\"Автоматически\" означает, что тип поиска будет выбран в зависимости от "
+"длины поисковой фразы."
+msgstr ""
+"\"Automatically\" means, that searching type will be chosen depending on "
+"length of the search phrase."
+
+#: application/modules/Zanox/ZanoxConfig.php:82
+msgid "Автоматически"
+msgstr "Automatically"
+
+#: application/modules/Zanox/ZanoxConfig.php:83
+msgid "Фраза"
+msgstr "Phrase"
+
+#: application/modules/Zanox/ZanoxConfig.php:84
+msgid "Контекстный"
+msgstr "Context"
+
+#: application/modules/Zanox/ZanoxConfig.php:91
+msgid "Ограничить результаты поиска выбранным регионом."
+msgstr "Limit the search of goods by this region."
+
+#: application/modules/Zanox/ZanoxConfig.php:94
+msgid "Любой регион"
+msgstr "Any region"
+
+#: application/modules/Zanox/ZanoxConfig.php:121
+msgid "ID программы"
+msgstr "Id of program"
+
+#: application/modules/Zanox/ZanoxConfig.php:122
+msgid ""
+"Ограничить результаты поиска конкретной программой. Вы можете указать "
+"несколько ID через запятую. Например: \"1234\", \"1234,5678,9123\". Если не "
+"указано, поиск будет произведен по всем вашим подключенным программам."
+msgstr ""
+"Limit search results to the specific program. You can specify several ID "
+"through a comma. For example: \"1234 \", \"1234,5678,9123 \". If it isn't "
+"specified, search will be run for all your connected programs."
+
+#: application/modules/Zanox/ZanoxConfig.php:142
+msgid "Партнерство"
+msgstr "Partnership"
+
+#: application/modules/Zanox/ZanoxConfig.php:143
+msgid ""
+"Если выбрано \"Все\", партнерские ссылки не будут включены в результат. "
+"Используйте только для оценки доступных товаров."
+msgstr ""
+"If you choose \"All \", partner links won't be included in result. Use only "
+"for an assessment of available products."
+
+#: application/modules/Zanox/ZanoxConfig.php:146
+msgid "Все"
+msgstr "All"
+
+#: application/modules/Zanox/ZanoxConfig.php:147
+msgid "Подтвержденные"
+msgstr "Approved"
+
+#: application/modules/Zanox/ZanoxModule.php:27
+msgid ""
+"Добавляет товары партнерской сети zanox.com. Вы должны получить аппрув от "
+"каждой программы отдельно."
+msgstr ""
+"Adds products from zanox.com. You must have approval from each program "
+"separately."
+
+#. Plugin Name of the plugin/theme
+msgid "Content Egg"
+msgstr "Content Egg"
+
+#. Plugin URI of the plugin/theme
+msgid "http://www.keywordrush.com/contentegg"
+msgstr "http://www.keywordrush.com/en/contentegg"
+
+#. Description of the plugin/theme
+msgid ""
+"Plugin for adding additional content for your posts. Let you to earn money "
+"from affiliate programs."
+msgstr ""
+"Plugin for adding additional content for your posts. Let you to earn money "
+"from affiliate programs."
+
+#. Author of the plugin/theme
+msgid "keywordrush.com"
+msgstr "keywordrush.com"
+
+#. Author URI of the plugin/theme
+msgid "http://www.keywordrush.com"
+msgstr "http://www.keywordrush.com/en"
+
+#~ msgid "Товары картинками"
+#~ msgstr "Products with photos"
+
+#~ msgid "Только товары с картинками."
+#~ msgstr "Only products with photos"
+
+#~ msgid "Сетка"
+#~ msgstr "Grid"
+
+#~ msgid "Список"
+#~ msgstr "List"
+
+#~ msgid "Tracking ID"
+#~ msgstr "Tracking ID"
+
+#~ msgid "Галерея"
+#~ msgstr "Gallery"
+
+#~ msgid "Простой"
+#~ msgstr "Simple"
+
+#~ msgid "Источник: %s"
+#~ msgstr "Source: %s"
+
+#~ msgid "Фото %s на Flickr"
+#~ msgstr "Photo %s on Flickr"
+
+#~ msgid "Источник:"
+#~ msgstr "Source:"
+
+#~ msgid "Отзывов:"
+#~ msgstr "Reviews:"
+
+#~ msgid "Средняя цена"
+#~ msgstr "Average price"
+
+#~ msgid "бесплатно"
+#~ msgstr "free"
+
+#~ msgid "Отзывы покупателей"
+#~ msgstr "Customer reviews"
+
+#~ msgid "Достоинства:"
+#~ msgstr "Positives:"
+
+#~ msgid "Недостатки:"
+#~ msgstr "Disadvantages:"
+
+#~ msgid "Комментарий:"
+#~ msgstr "Comment:"
+
+#~ msgid "Все отзывы на Яндекс.Маркете"
+#~ msgstr "All reviews on Yandex.Market"
+
+#~ msgid "Широкий"
+#~ msgstr "Wide"
+
+#~ msgid "Плитка"
+#~ msgstr "Tile"

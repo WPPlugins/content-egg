@@ -1,0 +1,92 @@
+<?php
+
+namespace ContentEgg\application\admin;
+
+use ContentEgg\application\Plugin;
+use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\components\ModuleApi;
+
+/**
+ * PluginAdmin class file
+ *
+ * @author keywordrush.com <support@keywordrush.com>
+ * @link http://www.keywordrush.com/
+ * @copyright Copyright &copy; 2015 keywordrush.com
+ */
+class PluginAdmin {
+
+    protected static $instance = null;
+
+    public static function getInstance()
+    {
+        if (self::$instance == null)
+            self::$instance = new self;
+
+        return self::$instance;
+    }
+
+    private function __construct()
+    {        
+        if (!\is_admin())
+            die('You are not authorized to perform the requested action.');
+
+        \add_action('admin_menu', array($this, 'add_admin_menu'));
+        \add_action('admin_enqueue_scripts', array($this, 'admin_load_scripts'));
+
+        if (isset($GLOBALS['pagenow']) && $GLOBALS['pagenow'] == 'plugins.php')
+        {
+            \add_filter('plugin_row_meta', array($this, 'add_plugin_row_meta'), 10, 2);
+        }
+
+        if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()))
+        {
+            GeneralConfig::getInstance()->adminInit();
+            ModuleManager::getInstance()->adminInit();
+            new EggMetabox;
+            new ModuleApi;
+            new FeaturedImage;
+        }
+        if (Plugin::isPro())
+            LicConfig::getInstance()->adminInit();
+    }
+
+    function admin_load_scripts()
+    {
+        //\wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
+        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css');
+        
+    }
+
+    public function add_plugin_row_meta(array $links, $file)
+    {
+        if ($file == plugin_basename(\ContentEgg\PLUGIN_FILE) && LicConfig::getInstance()->option('license_key'))
+        {
+            return array_merge(
+                    $links, array(
+					'<a href="' . get_bloginfo('wpurl') . '/wp-admin/admin.php?page=content-egg">' . __('Настройки', 'content-egg') . '</a>',
+                    )
+            );
+        }
+        return $links;
+    }
+
+    public function add_admin_menu()
+    {
+        \add_menu_page('Content Egg', 'Content Egg', 'publish_posts', Plugin::slug, null, 'dashicons-screenoptions');
+    }
+
+    public static function render($view_name, $_data = null)
+    {
+        if (is_array($_data))
+            extract($_data, EXTR_PREFIX_SAME, 'data');
+        else
+            $data = $_data;
+        
+        include \ContentEgg\PLUGIN_PATH . 'application/admin/views/' . TextHelper::clear($view_name) . '.php';
+    }
+
+
+
+}

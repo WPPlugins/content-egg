@@ -1,0 +1,125 @@
+.egg-container .products .rating > span {
+    display: inline-block;
+    position: relative;
+    font-size: 30px;
+    color: #337ACE;
+}
+
+.egg-container .products .rating_small > span {
+    display: inline-block;
+    position: relative;
+    font-size: 16px;
+    color: #337ACE;
+}     
+
+.egg-container .products .rating_default > span {
+    display: inline-block;
+    position: relative;
+    font-size: 22px;
+    color: #337ACE;
+}              
+
+.egg-container .products .cegg-price{
+    font-size: 32px;
+    line-height: 30px;
+}
+.egg-container .products .cegg-price small{
+    font-size: 22px;
+}
+.egg-container .products .offer_price{
+    font-weight: bold;
+}
+.egg-container .products span{
+    font-size: 14px;
+    font-weight: normal;
+}
+.egg-container .products .v-align{
+    vertical-align: middle;    
+}
+
+
+
+
+.egg-container .productbox {
+    background-color:#ffffff;
+    margin-bottom:10px;
+    padding-bottom:10px;
+    border: 1px solid white;
+}
+.egg-container .productbox:hover {
+    -webkit-box-shadow: 0 8px 6px -6px  #999;
+    -moz-box-shadow: 0 8px 6px -6px  #999;
+    box-shadow: 0 8px 6px -6px #999;
+    border: 1px solid #ccc;
+
+}
+.egg-container .producttitle, .egg-container .producttitle a {
+    color: black;
+    padding:5px 0 5px 0;
+    font-weight:bold;        
+    line-height: 20px;
+
+}
+
+.egg-container .producttitle span {
+    font-weight:normal;        
+    color: gray;
+    display: block;
+    line-height: 20px;
+}    
+
+.egg-container .productprice {
+    color: black;        
+    font-weight:bold;        
+    line-height: 20px;        
+}
+
+.egg-container .productprice strike {
+    color: grey;        
+    font-weight:normal;        
+}
+
+.egg-container .productprice span {
+    font-weight:normal;        
+}
+
+.egg-container .productbox img{
+    border: 0 none;
+    box-shadow: none;        
+}
+
+.egg-container .cegg-promotion {
+    line-height: 18px;
+}
+.egg-container .cegg-promotion {
+    border-radius: 4px;
+    top: 25px;
+    left: 0;
+    height: 24px;
+    position: absolute;
+    width: auto;
+    z-index: 10;
+}
+.egg-container .cegg-discount {
+    background: none repeat scroll 0 0 #eb5e58;
+    border-radius: 0 4px 4px 0;
+    color: #fff;
+    display: inline-block;
+    float: left;
+    font-size: 16px;
+    font-weight: lighter;
+    height: 100%;
+    padding: 3px 5px;
+}
+
+.egg-container .egg-padding-top {
+    padding-top: 22px;
+}
+
+.borderless tbody tr td, .borderless tbody tr th, .borderless thead tr th {
+    border: none;
+}
+
+.borderless td, .borderless th {
+    border: none;
+}

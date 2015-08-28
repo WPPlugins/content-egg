@@ -1,0 +1,218 @@
+# Copyright (C) 2015 Content Egg
+# This file is distributed under the same license as the Content Egg package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Content Egg 1.1.1\n"
+"Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
+"POT-Creation-Date: 2015-08-16 09:14:02+00:00\n"
+"PO-Revision-Date: 2015-08-16 12:23+0200\n"
+"Last-Translator: \n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.6.5\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n"
+"%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: application/helpers/TemplateHelper.php:26
+msgid "number_format_decimal_point"
+msgstr ","
+
+#: application/helpers/TemplateHelper.php:27
+msgid "number_format_thousands_sep"
+msgstr " "
+
+#: application/helpers/TemplateHelper.php:97
+msgid "d"
+msgstr "д"
+
+#: application/helpers/TemplateHelper.php:99
+msgid "h"
+msgstr "ч"
+
+#: application/helpers/TemplateHelper.php:101
+#: application/helpers/TemplateHelper.php:103
+#: application/modules/Ebay/templates/data_item.php:90
+#: application/modules/Ebay/templates/data_list.php:43
+msgid "m"
+msgstr "м"
+
+#: application/modules/Aliexpress/templates/data_grid.php:6
+#: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/Ebay/templates/data_grid.php:6
+#: application/modules/Zanox/templates/data_grid.php:6
+msgid "Grid"
+msgstr "Сетка"
+
+#: application/modules/Aliexpress/templates/data_item.php:6
+#: application/modules/Amazon/templates/data_item.php:6
+#: application/modules/Ebay/templates/data_item.php:6
+#: application/modules/Market/templates/data_item.php:5
+#: application/modules/Zanox/templates/data_item.php:6
+msgid "Product card"
+msgstr "Карточка товара"
+
+#: application/modules/Aliexpress/templates/data_item.php:50
+#: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/Ebay/templates/data_item.php:68
+#: application/modules/Zanox/templates/data_item.php:46
+msgid "BUY THIS ITEM"
+msgstr "КУПИТЬ СЕЙЧАС"
+
+#: application/modules/Aliexpress/templates/data_list.php:6
+#: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/Ebay/templates/data_list.php:6
+#: application/modules/Zanox/templates/data_list.php:6
+msgid "List"
+msgstr "Список"
+
+#: application/modules/Amazon/templates/data_item.php:52
+#: application/modules/Amazon/templates/data_list.php:44
+msgid "Too low to display"
+msgstr "Уточните на сайте"
+
+#: application/modules/Amazon/templates/data_item.php:57
+#: application/modules/Amazon/templates/data_list.php:49
+#: application/modules/Ebay/templates/data_item.php:99
+#: application/modules/Ebay/templates/data_list.php:70
+msgid "Free shipping"
+msgstr "Бесплатная доставка"
+
+#: application/modules/Amazon/templates/data_item.php:81
+msgid "Features"
+msgstr "Характеристики"
+
+#: application/modules/Amazon/templates/data_item.php:94
+#: application/modules/Market/templates/data_item.php:101
+msgid "Customer reviews"
+msgstr "Отзывы покупателей"
+
+#: application/modules/BingImages/templates/data_image.php:5
+#: application/modules/GoogleImages/templates/data_image.php:5
+msgid "Image"
+msgstr "Картинка"
+
+#: application/modules/BingImages/templates/data_justified_gallery.php:7
+#: application/modules/Flickr/templates/data_justified_gallery.php:7
+#: application/modules/GoogleImages/templates/data_justified_gallery.php:7
+msgid "Gallery"
+msgstr "Галерея"
+
+#: application/modules/BingImages/templates/data_simple.php:17
+msgid "Source: %s"
+msgstr "Источник: %s"
+
+#: application/modules/Ebay/templates/data_grid.php:51
+#: application/modules/Ebay/templates/data_item.php:45
+#: application/modules/Ebay/templates/data_item.php:52
+#: application/modules/Ebay/templates/data_list.php:63
+msgid "Buy It Now"
+msgstr "Buy It Now"
+
+#: application/modules/Ebay/templates/data_grid.php:53
+#: application/modules/Ebay/templates/data_item.php:76
+#: application/modules/Ebay/templates/data_list.php:65
+msgid "Bids:"
+msgstr "Ставки"
+
+#: application/modules/Ebay/templates/data_item.php:54
+msgid "Current Price"
+msgstr "Текущая цена"
+
+#: application/modules/Ebay/templates/data_item.php:68
+#, fuzzy
+msgid "VIEW THIS ITEM"
+msgstr "КУПИТЬ СЕЙЧАС"
+
+#: application/modules/Ebay/templates/data_item.php:81
+msgid "Item condition:"
+msgstr "Состояние"
+
+#: application/modules/Ebay/templates/data_item.php:89
+#: application/modules/Ebay/templates/data_list.php:42
+msgid "Time left:"
+msgstr "Оставшееся время:"
+
+#: application/modules/Ebay/templates/data_item.php:94
+#: application/modules/Ebay/templates/data_list.php:47
+msgid "Ended:"
+msgstr "Завершен:"
+
+#: application/modules/Ebay/templates/data_item.php:103
+msgid "EEK:"
+msgstr "EEK:"
+
+#: application/modules/Flickr/templates/data_simple.php:5
+#: application/modules/Freebase/templates/data_simple.php:5
+#: application/modules/GoogleBooks/templates/data_simple.php:5
+#: application/modules/GoogleImages/templates/data_simple.php:5
+#: application/modules/Twitter/templates/data_simple.php:5
+#: application/modules/VkNews/templates/data_simple.php:5
+#: application/modules/Youtube/templates/data_simple.php:5
+msgid "Simple"
+msgstr "Простой"
+
+#: application/modules/Flickr/templates/data_simple.php:19
+msgid "Photo %s on Flickr"
+msgstr "Фото %s на Flickr"
+
+#: application/modules/Freebase/templates/data_simple.php:27
+msgid "Source:"
+msgstr "Источник:"
+
+#: application/modules/Market/templates/data_item.php:29
+msgid "Customer reviews:"
+msgstr "Отзывы покупателей:"
+
+#: application/modules/Market/templates/data_item.php:35
+msgid "Average price"
+msgstr "Средняя цена"
+
+#: application/modules/Market/templates/data_item.php:46
+msgid "Data from Yandex.Market"
+msgstr "Данные Яндекс.Маркет"
+
+#: application/modules/Market/templates/data_item.php:75
+msgid "free"
+msgstr "бесплатно"
+
+#: application/modules/Market/templates/data_item.php:82
+msgid "Pickup"
+msgstr "Самовывоз"
+
+#: application/modules/Market/templates/data_item.php:86
+msgid "In stock"
+msgstr "В наличии"
+
+#: application/modules/Market/templates/data_item.php:88
+msgid "Not available"
+msgstr "Нет в наличии"
+
+#: application/modules/Market/templates/data_item.php:93
+msgid "Visit store"
+msgstr "В магазин"
+
+#: application/modules/Market/templates/data_item.php:118
+msgid "Pros:"
+msgstr "Плюсы:"
+
+#: application/modules/Market/templates/data_item.php:119
+msgid "Cons:"
+msgstr "Минусы:"
+
+#: application/modules/Market/templates/data_item.php:120
+msgid "Comment:"
+msgstr "Комментарий:"
+
+#: application/modules/Youtube/templates/data_responsive_embed.php:5
+msgid "Large"
+msgstr "Широкий"
+
+#: application/modules/Youtube/templates/data_tile.php:5
+msgid "Tile"
+msgstr "Плитка"
+
+#~ msgid "http://www.keywordrush.com/contentegg"
+#~ msgstr "http://www.keywordrush.com/contentegg"

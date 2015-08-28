@@ -1,0 +1,116 @@
+.egg-container .deckgrid[deckgrid]::before {
+    content: '4 .col-md-3';
+    font-size: 0;
+    visibility: hidden;
+}
+
+.egg-container .animation-fade {
+    opacity:0;
+}
+
+.egg-container .animation-faded {
+    opacity:1;
+}
+
+.egg-container .animation-faded {
+    -webkit-transition: opacity 1s linear .2s;
+    -moz-transition: opacity 1s linear .2s;
+    -o-transition: opacity 1s linear .2s;
+    transition: opacity 1s linear .2s;
+}
+
+.egg-container .thumbnail-meta {
+    min-height:100px;
+}
+
+.egg-container .thumbnail:hover {
+    background: #f5f5f5 !important;
+    opacity: 1 !important;;
+}
+
+.egg-container .result_added{
+    opacity: 0.15 !important;
+    cursor: default !important;
+}
+
+.egg-container .search_panel, .egg-container .data_panel{
+    padding-top: 15px;
+    padding-bottom: 50px;
+}
+
+.egg-container .search_results, .egg-container .data_results{
+    max-height: 600px;
+    overflow-y:scroll;
+    padding-right: 20px;
+}
+
+.egg-container .search_results a {
+    cursor: pointer;
+}
+
+.egg-container a {
+    cursor: pointer;
+}
+
+.egg-container .added_data:hover{
+    background-color: #f5f5f5;
+}
+
+.egg-container .search_results_row{
+    cursor: pointer !important;
+    padding-bottom: 1px;
+}
+
+.egg-container .search_results_row:hover {
+    background: #f5f5f5;
+}
+
+.cegg-wrap {
+    position:relative;
+}
+
+.cegg-maincol {
+    margin-right: 260px;
+}
+.cegg-rightcol {
+    position: absolute;
+    width: 250px;
+    right: 0;
+    top: 0px;
+}
+
+@media (max-width:600px) {
+    .cegg-leftcol {margin: 0 0 20px 0}
+    .cegg-maincol {width: 100%; position:static}
+}
+
+.cegg-box {
+    border:1px solid #337ab7;
+    background-color:#fff;
+    padding:10px;
+    max-width:200px;
+}
+
+.cegg-box ul li {
+    padding-left: 15px;
+}
+
+.cegg_required{
+    color: #e32;
+}
+
+.cegg-pro-label
+{
+    display: inline;
+    padding: .2em .6em .3em;
+    font-size: 45%;
+    font-weight: bold;
+    color: #fff;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: .25em;
+    background-color: #337ab7;
+    position: relative;
+    top: -15px;    
+}

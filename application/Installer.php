@@ -1,0 +1,126 @@
+<?php
+
+namespace ContentEgg\application;
+
+use ContentEgg\application\Plugin;
+use ContentEgg\application\Autoupdate;
+
+/**
+ * Installer class file
+ *
+ * @author keywordrush.com <support@keywordrush.com>
+ * @link http://www.keywordrush.com/
+ * @copyright Copyright &copy; 2015 keywordrush.com
+ */
+class Installer {
+
+    const db_version = 1;
+
+    private static $instance = null;
+
+    public static function getInstance()
+    {
+
+        if (self::$instance == null)
+            self::$instance = new self;
+
+        return self::$instance;
+    }
+
+    private function __construct()
+    {
+
+        if (!empty($GLOBALS['pagenow']) && $GLOBALS['pagenow'] == 'plugins.php')
+        {
+            \add_action('admin_init', array($this, 'requirements'), 0);
+        }
+
+        \add_action('admin_init', array($this, 'upgrade'));
+        \add_action('admin_init', array($this, 'redirect_after_activation'));
+     }
+
+    static public function dbVesrion()
+    {
+        return self::db_version;
+    }
+
+    public static function activate()
+    {
+        if (!\current_user_can('activate_plugins'))
+            return;
+			
+		self::requirements();
+			
+        \add_option(Plugin::slug . '_do_activation_redirect', true);
+        self::upgrade_tables();
+    }
+
+    public static function deactivate()
+    {
+        
+    }
+
+    public static function requirements()
+    {
+        $php_min_version = '5.3';
+        $extensions = array(
+            'simplexml',
+            'mbstring',
+        );
+
+        $errors = array();
+        $name = get_file_data(\ContentEgg\PLUGIN_FILE, array('Plugin Name'), 'plugin');
+
+        global $wp_version;
+        if (version_compare(Plugin::wp_requires, $wp_version, '>'))
+            $errors[] = sprintf(__("Вы используете Wordpress %s. <em>%s</em> требует минимум <strong>Wordpress %s</strong>.", 'content-egg'), $wp_version, $name[0], Plugin::wp_requires);
+
+        $php_current_version = phpversion();
+        if (version_compare($php_min_version, $php_current_version, '>'))
+            $errors[] = sprintf(__("На вашем сервере установлен PHP %s. <em>%s</em> требует минимум <strong>PHP %s</strong>.", 'content-egg'), $php_current_version, $name[0], $php_min_version);
+
+        foreach ($extensions as $extension)
+        {
+            if (!extension_loaded($extension))
+                $errors[] = sprintf(__("Требуется расширение <strong>%s</strong>.", 'content-egg'), $extension);
+        }
+        if (!$errors)
+            return;
+        unset($_GET['activate']);
+        deactivate_plugins(plugin_basename(\ContentEgg\PLUGIN_FILE));
+        $e = sprintf('<div class="error"><p>%1$s</p><p><em>%2$s</em> ' . __('не может быть установлен!', 'content-egg') . '</p></div>', join('</p><p>', $errors), $name[0]);
+        wp_die($e);
+    }
+
+    private static function upgrade_tables()
+    {
+        update_option(Plugin::slug . '_db_version', self::dbVesrion());
+    }
+
+    public static function uninstall()
+    {
+        global $wpdb;
+        if (!current_user_can('activate_plugins'))
+            return;
+
+        delete_option(Plugin::slug . '_db_version');
+        delete_option(LicConfig::getInstance()->option_name());
+    }
+
+    public static function upgrade()
+    {
+        $db_version = get_option(Plugin::slug . '_db_version');
+        if ($db_version >= self::dbVesrion())
+            return;
+        self::upgrade_tables();
+    }
+
+    public function redirect_after_activation()
+    {
+        if (\get_option(Plugin::slug . '_do_activation_redirect', false))
+        {
+            \delete_option(Plugin::slug . '_do_activation_redirect');
+            \wp_redirect(\get_admin_url(\get_current_blog_id(), 'admin.php?page=' . Plugin::slug));
+        }
+    }
+}

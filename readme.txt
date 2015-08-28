@@ -1,0 +1,108 @@
+﻿=== Content Egg ===
+Contributors: keywordrush
+Tags: content, affiliate, amazon, flickr, youtube, images, wikipedia, freebase, autoblogging, ecommerce, links, shortcode, monetize, search engine optimization, moneymaking, price comparison, google images, timesaving
+Requires at least: 4.2.2
+Tested up to: 4.3
+Stable tag: 1.6.0
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+
+Plugin for adding additional content for your posts. Help you to make better posts and monetize them.
+
+== Description ==
+
+Content is a king. This was, is and will be true in all times. Good content posts with relevate images, videos, usefull information always get tons of traffic and easy for monetization. Such posts make your site useful for visitors and increase value in search engines.
+
+But how much time do you spend to add images, relevant videos, books, news, photos and affiliate products to post? You have to go on youtube, find videos, then on google images, flickr, amazon, twitter, google news, etc. Searching relevant additional content, formatting, adding to post takes too much time for each article.
+
+Good news, we solved this problem for our projects and we want to offer you the best, all in one instrument for adding additional content from open sources to your posts and best affiliate offers from different affiliate systems to make moneymaking process as easy as possible. All modules have many options to search only the best content. For example, you can enable searching only the best deals from Amazon or only products with definite price.
+
+> <strong>PRO version</strong><br>
+>Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
+>
+>Modules of free version: Amazon, Google images, Youtube, Freebase.
+>
+>Additional modules of PRO version: Ebay, Zanox, Aliexpress, Flickr, Bing images, Google books, Google News, Twitter, Vk news, Yandex Market.
+>
+>And we don't stop on these modules. All buyers of pro version can suggest us new module. 
+>
+>Visit us at [www.keywordrush.com/en/contentegg](http://www.keywordrush.com/en/contentegg "Content Egg Pro").
+
+It's very easy to use - just insert keyword, plugin will search all available content from modules, choose items which you want to insert. That's all. Plugin can insert blocks automatically in the end, begining of post or with shortcodes. So, you can mix content from different modules with default shortcodes of your theme. Also, plugin can store images from modules to your server and even set featured image to your post.
+
+Of course, plugin can update price and availability in affiliate modules like Amazon, etc. It's a great way to monetize your sites!
+
+[youtube https://www.youtube.com/watch?v=SdDfdJaVRlg]
+
+**Features include:**
+
+* Tons of content: images, videos, news, offers.
+* Multilanguage: make site on any language.
+* Easy interface: add all content from post admin page.
+* Custom output templates.
+* Works with any theme.
+* Option to search across content with Creative Common license.
+* Works through official API.
+* Auto updating product lists and prices.
+* Works with wordpress shortcodes. 
+
+= How it works? =
+
+* You just enter a keyword and click "Search"
+* Plugin searches and displays the results to you.
+* Now you can choose what to add to the post and edit the results.
+* It's very simple and fast: multiple search and add data directly to the post editing page without reloading the page.
+
+= Multilanguage =
+
+Most modules of Content Egg plug-in has Multi-language support. This means that you can make websites in different languages.
+
+= Some great monetizing features =
+
+* Option to choose 90 day cookie links for Amazon products
+* Option to search only products with discount (you can set minimal discount)
+* Creating comparison price list of products
+* Automatically adds your partner ID to links
+* Custom templates
+
+== Installation ==
+
+**Requirements**
+
+* PHP 5.3+ (note, Wordpress without plugin needs PHP 5.2.4+).
+* Wordpress 4.2.2+.
+
+This section describes how to install the plugin and get it working.
+
+1. Upload `content-egg` folder to the `/wp-content/plugins/` directory
+1. Activate the plugin through the 'Plugins' menu in WordPress
+1. Configure plugin settings 
+1. You can find manual how to configure each module - [Content Egg Manual](http://www.keywordrush.com/manuals/content_egg_manual.en.pdf)
+
+== Frequently Asked Questions ==
+
+= How to use plugin for monetization =
+
+Content Egg has Amazon module. Just insert your API key and you can add different products from Amazon to posts. You can set lifetime for updating price of products. Also, you can create list of best offers and insert key for autoupdating, so, plugin will update list with actual offers from Amazon. PRO version has many other modules, like Ebay, Zanox, Aliexpress and others.
+
+= Is it possible to use plugin without Amazon module. For example, only for youtube videos? =
+
+Of course, you can activate only one module if you want.
+
+= Is it difficult to make templates for the modules? =
+
+If you can do any Wordpress page templates – you can do also templates for Content Egg. It's just html code with output variables and macros.
+
+== Screenshots ==
+
+1. Searching keywords inside post
+2. Settings of modules
+3. Amazon product cart output template
+4. Amazon grid output template
+5. Output template
+
+
+== Changelog ==
+
+= 1.6.0 =
+* Initial release.
