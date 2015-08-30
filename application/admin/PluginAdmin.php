@@ -61,7 +61,7 @@ class PluginAdmin {
 
     public function add_plugin_row_meta(array $links, $file)
     {
-        if ($file == plugin_basename(\ContentEgg\PLUGIN_FILE) && LicConfig::getInstance()->option('license_key'))
+        if ($file == plugin_basename(\ContentEgg\PLUGIN_FILE) && (Plugin::isActivated() || Plugin::isFree()))
         {
             return array_merge(
                     $links, array(

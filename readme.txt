@@ -3,7 +3,7 @@ Contributors: keywordrush
 Tags: content, affiliate, amazon, flickr, youtube, images, wikipedia, freebase, autoblogging, ecommerce, links, shortcode, monetize, search engine optimization, moneymaking, price comparison, google images, timesaving
 Requires at least: 4.2.2
 Tested up to: 4.3
-Stable tag: 1.6.0
+Stable tag: 1.6.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Good news, we solved this problem for our projects and we want to offer you the 
 > <strong>PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
 >
->Modules of free version: Amazon, Google images, Youtube, Freebase.
+>Modules of free version: Amazon, Google Images, Youtube, Freebase.
 >
 >Additional modules of PRO version: Ebay, Zanox, Aliexpress, Flickr, Bing images, Google books, Google News, Twitter, Vk news, Yandex Market.
 >
@@ -103,6 +103,9 @@ If you can do any Wordpress page templates – you can do also templates for Con
 
 
 == Changelog ==
+
+= 1.6.1 = 
+* Fix: Error in uninstallation process.
 
 = 1.6.0 =
 * Initial release.

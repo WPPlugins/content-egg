@@ -3,7 +3,7 @@
 namespace ContentEgg\application;
 
 use ContentEgg\application\Plugin;
-use ContentEgg\application\Autoupdate;
+use ContentEgg\application\admin\LicConfig;
 
 /**
  * Installer class file
@@ -37,7 +37,7 @@ class Installer {
 
         \add_action('admin_init', array($this, 'upgrade'));
         \add_action('admin_init', array($this, 'redirect_after_activation'));
-     }
+    }
 
     static public function dbVesrion()
     {
@@ -48,9 +48,9 @@ class Installer {
     {
         if (!\current_user_can('activate_plugins'))
             return;
-			
-		self::requirements();
-			
+
+        self::requirements();
+
         \add_option(Plugin::slug . '_do_activation_redirect', true);
         self::upgrade_tables();
     }
@@ -87,14 +87,14 @@ class Installer {
         if (!$errors)
             return;
         unset($_GET['activate']);
-        deactivate_plugins(plugin_basename(\ContentEgg\PLUGIN_FILE));
+        \deactivate_plugins(\plugin_basename(\ContentEgg\PLUGIN_FILE));
         $e = sprintf('<div class="error"><p>%1$s</p><p><em>%2$s</em> ' . __('не может быть установлен!', 'content-egg') . '</p></div>', join('</p><p>', $errors), $name[0]);
-        wp_die($e);
+        \wp_die($e);
     }
 
     private static function upgrade_tables()
     {
-        update_option(Plugin::slug . '_db_version', self::dbVesrion());
+        \update_option(Plugin::slug . '_db_version', self::dbVesrion());
     }
 
     public static function uninstall()
@@ -103,8 +103,9 @@ class Installer {
         if (!current_user_can('activate_plugins'))
             return;
 
-        delete_option(Plugin::slug . '_db_version');
-        delete_option(LicConfig::getInstance()->option_name());
+        \delete_option(Plugin::slug . '_db_version');
+        if (Plugin::isPro())
+            \delete_option(LicConfig::getInstance()->option_name());
     }
 
     public static function upgrade()
@@ -123,4 +124,5 @@ class Installer {
             \wp_redirect(\get_admin_url(\get_current_blog_id(), 'admin.php?page=' . Plugin::slug));
         }
     }
+
 }
