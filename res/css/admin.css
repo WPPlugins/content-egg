@@ -114,3 +114,9 @@
     position: relative;
     top: -15px;    
 }
+
+@media (max-width: 768px) {
+    .cegg-maincol{ margin: 0}
+    .cegg-rightcol{ position: static;    width: auto;}
+    .cegg-box{ max-width: 1000px}
+}

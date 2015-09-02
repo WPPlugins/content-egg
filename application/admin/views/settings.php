@@ -94,6 +94,16 @@
             <p>
                 <?php _e('Множество дополнительных модулей и расширенный функционал.', 'content-egg'); ?>
             </p>
+            
+            <h3><?php _e('Монетизация:', 'content-egg'); ?></h3>
+            <ul>
+                <li>Aliexpress</li>
+                <li>eBay</li>
+                <li>CJ Products</li>                
+                <li>Zanox</li>
+                <li>...</li>
+            </ul>  
+            
             <h3><?php _e('Контент модули:', 'content-egg'); ?></h3>
             <ul>
                 <li><?php _e('Bing картинки', 'content-egg'); ?></li>
@@ -105,13 +115,7 @@
                 <li><?php _e('ВКонтакте новости', 'content-egg'); ?></li>
                 <li>...</li>
             </ul>
-            <h3><?php _e('Монетизация:', 'content-egg'); ?></h3>
-            <ul>
-                <li>Aliexpress</li>
-                <li>eBay</li>
-                <li>Zanox</li>
-                <li>...</li>
-            </ul>            
+          
             <p>
                 <a class="button button-primary" href="http://www.keywordrush.com/<?php if(!in_array(\get_locale(), array('ru_RU', 'uk'))) echo 'en/' ?>contentegg"><?php _e('Узнать больше...', 'content-egg'); ?></a>
             </p>

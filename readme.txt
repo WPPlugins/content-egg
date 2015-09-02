@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush
-Tags: content, affiliate, amazon, flickr, youtube, images, wikipedia, freebase, autoblogging, ecommerce, links, shortcode, monetize, search engine optimization, moneymaking, price comparison, google images, timesaving
+Tags: content, affiliate, amazon, flickr, youtube, commission junction, cj, coupons, images, wikipedia, freebase, autoblogging, ecommerce, links, shortcode, monetize, search engine optimization, moneymaking, price comparison, google images, timesaving
 Requires at least: 4.2.2
 Tested up to: 4.3
-Stable tag: 1.6.1
+Stable tag: 1.7.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,9 +20,9 @@ Good news, we solved this problem for our projects and we want to offer you the 
 > <strong>PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
 >
->Modules of free version: Amazon, Google Images, Youtube, Freebase.
+>Modules of free version: Amazon, Google Images, Youtube, Commission Junction Links, Freebase.
 >
->Additional modules of PRO version: Ebay, Zanox, Aliexpress, Flickr, Bing images, Google books, Google News, Twitter, Vk news, Yandex Market.
+>Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market.
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
@@ -99,10 +99,16 @@ If you can do any Wordpress page templates – you can do also templates for Con
 2. Settings of modules
 3. Amazon product cart output template
 4. Amazon grid output template
-5. Output template
+5. CJ Links output template
+6. Output template
 
 
 == Changelog ==
+
+= 1.7.1 = 
+* New: CJ Links module.
+* Enhancement: Module templates.
+* Fix: Admin panel interface.
 
 = 1.6.1 = 
 * Fix: Error in uninstallation process.

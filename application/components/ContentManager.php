@@ -130,6 +130,9 @@ class ContentManager {
         } elseif ($key === 'description')
         {
             $data = \wp_kses_post($data);
+        } elseif ($key === 'linkHtml')
+        {
+            $data; //cj link
         } elseif ($key === 'title')
         {
             $data = \sanitize_text_field($data);

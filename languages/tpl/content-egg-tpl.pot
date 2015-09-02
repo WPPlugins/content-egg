@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 1.5.2\n"
+"Project-Id-Version: Content Egg 1.6.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2015-08-26 08:29:30+00:00\n"
+"POT-Creation-Date: 2015-09-02 07:49:22+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -31,12 +31,13 @@ msgstr ""
 #: application/helpers/TemplateHelper.php:101
 #: application/helpers/TemplateHelper.php:103
 #: application/modules/Ebay/templates/data_item.php:90
-#: application/modules/Ebay/templates/data_list.php:43
+#: application/modules/Ebay/templates/data_list.php:42
 msgid "m"
 msgstr ""
 
 #: application/modules/Aliexpress/templates/data_grid.php:6
 #: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/CjProducts/templates/data_grid.php:6
 #: application/modules/Ebay/templates/data_grid.php:6
 #: application/modules/Zanox/templates/data_grid.php:6
 msgid "Grid"
@@ -44,6 +45,7 @@ msgstr ""
 
 #: application/modules/Aliexpress/templates/data_item.php:6
 #: application/modules/Amazon/templates/data_item.php:6
+#: application/modules/CjProducts/templates/data_item.php:6
 #: application/modules/Ebay/templates/data_item.php:6
 #: application/modules/Market/templates/data_item.php:5
 #: application/modules/Zanox/templates/data_item.php:6
@@ -52,6 +54,7 @@ msgstr ""
 
 #: application/modules/Aliexpress/templates/data_item.php:50
 #: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
 #: application/modules/Zanox/templates/data_item.php:46
 msgid "BUY THIS ITEM"
@@ -59,29 +62,30 @@ msgstr ""
 
 #: application/modules/Aliexpress/templates/data_list.php:6
 #: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/CjProducts/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_item.php:52
-#: application/modules/Amazon/templates/data_list.php:44
+#: application/modules/Amazon/templates/data_list.php:45
 msgid "Too low to display"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_item.php:57
-#: application/modules/Amazon/templates/data_list.php:49
+#: application/modules/Amazon/templates/data_list.php:50
 #: application/modules/Ebay/templates/data_item.php:99
-#: application/modules/Ebay/templates/data_list.php:70
+#: application/modules/Ebay/templates/data_list.php:69
 msgid "Free shipping"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:81
+#: application/modules/Amazon/templates/data_item.php:77
 msgid "Features"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:94
-#: application/modules/Market/templates/data_item.php:104
+#: application/modules/Amazon/templates/data_item.php:90
+#: application/modules/Market/templates/data_item.php:106
 msgid "Customer reviews"
 msgstr ""
 
@@ -96,16 +100,32 @@ msgstr ""
 msgid "Gallery"
 msgstr ""
 
+#: application/modules/CjLinks/templates/data_universal.php:6
+msgid "Universal"
+msgstr ""
+
+#: application/modules/CjLinks/templates/data_universal.php:35
+msgid "Coupon code:"
+msgstr ""
+
+#: application/modules/CjLinks/templates/data_universal.php:37
+msgid "Ends:"
+msgstr ""
+
+#: application/modules/CjLinks/templates/data_universal.php:46
+msgid "Shop Sale"
+msgstr ""
+
 #: application/modules/Ebay/templates/data_grid.php:51
 #: application/modules/Ebay/templates/data_item.php:45
 #: application/modules/Ebay/templates/data_item.php:52
-#: application/modules/Ebay/templates/data_list.php:63
+#: application/modules/Ebay/templates/data_list.php:62
 msgid "Buy It Now"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_grid.php:53
 #: application/modules/Ebay/templates/data_item.php:76
-#: application/modules/Ebay/templates/data_list.php:65
+#: application/modules/Ebay/templates/data_list.php:64
 msgid "Bids:"
 msgstr ""
 
@@ -122,12 +142,12 @@ msgid "Item condition:"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:89
-#: application/modules/Ebay/templates/data_list.php:42
+#: application/modules/Ebay/templates/data_list.php:41
 msgid "Time left:"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:94
-#: application/modules/Ebay/templates/data_list.php:47
+#: application/modules/Ebay/templates/data_list.php:46
 msgid "Ended:"
 msgstr ""
 
@@ -153,10 +173,6 @@ msgstr ""
 msgid "Source:"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:21
-msgid "Поиск изображений, которые можно использовать. Подробнее <a href=\"https://support.google.com/websearch/answer/29508\">здесь</a>."
-msgstr ""
-
 #: application/modules/Market/templates/data_item.php:32
 msgid "Customer reviews:"
 msgstr ""
@@ -169,35 +185,35 @@ msgstr ""
 msgid "Data from Yandex.Market"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:78
+#: application/modules/Market/templates/data_item.php:79
 msgid "free"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:85
+#: application/modules/Market/templates/data_item.php:86
 msgid "Pickup"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:89
+#: application/modules/Market/templates/data_item.php:90
 msgid "In stock"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:91
+#: application/modules/Market/templates/data_item.php:92
 msgid "Not available"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:96
+#: application/modules/Market/templates/data_item.php:97
 msgid "Visit store"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:121
+#: application/modules/Market/templates/data_item.php:123
 msgid "Pros:"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:122
+#: application/modules/Market/templates/data_item.php:124
 msgid "Cons:"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:123
+#: application/modules/Market/templates/data_item.php:125
 msgid "Comment:"
 msgstr ""
 
@@ -210,20 +226,4 @@ msgid "Tile"
 msgstr ""
 #. Plugin Name of the plugin/theme
 msgid "Content Egg"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "http://www.keywordrush.com/contentegg"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "Plugin for adding additional content for your posts. Let you to earn money from affiliate programs."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "keywordrush.com"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "http://www.keywordrush.com"
 msgstr ""

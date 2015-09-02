@@ -103,4 +103,31 @@ class TemplateHelper {
             return '<1' . __('m', 'content-egg-tpl');
     }
 
+    public static function filterData($data, $field_name, $field_values, $extra = false, $inverse = false)
+    {
+        $results = array();
+        foreach ($data as $key => $d)
+        {
+            if ($extra)
+            {
+                if (!isset($d['extra']) || !isset($d['extra'][$field_name]))
+                    continue;
+                $value = $d['extra'][$field_name];
+            } else
+            {
+                if (!isset($d[$field_name]))
+                    continue;
+                $value = $d[$field_name];
+            }
+            if (!is_array($field_values))
+                $field_values = array($field_values);
+            
+            if (!$inverse && in_array($value, $field_values))
+                $results[$key] = $d;
+            elseif ($inverse && !in_array($value, $field_values))
+                $results[$key] = $d;
+        }
+        return $results;
+    }
+
 }

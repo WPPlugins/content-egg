@@ -4447,10 +4447,10 @@ a.egg-container .badge:focus {
 .egg-container .media-bottom {
   vertical-align: bottom;
 }
-/*.egg-container .media-heading {
+.egg-container .media-heading {
   margin-top: 0;
-  margin-bottom: 10px;
-}*/
+ /* margin-bottom: 10px;*/
+}
 .egg-container .media-list {
   padding-left: 0;
   list-style: none;

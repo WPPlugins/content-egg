@@ -27,6 +27,7 @@ $rand = rand(0, 100000);
         </a>
     <?php endforeach; ?>
 </div>
+
 <script>
     jQuery(document).ready(function() {
 

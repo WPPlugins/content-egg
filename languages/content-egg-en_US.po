@@ -4,18 +4,18 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2015-08-27 15:23:21+00:00\n"
-"PO-Revision-Date: 2015-08-27 18:25+0200\n"
+"POT-Creation-Date: 2015-09-02 07:49:18+00:00\n"
+"PO-Revision-Date: 2015-09-02 17:51+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.6.5\n"
+"X-Generator: Poedit 1.6.10\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: application/Autoupdate.php:79
+#: application/Autoupdate.php:83
 msgid "Новая версия"
 msgstr "New version"
 
@@ -232,7 +232,7 @@ msgstr "Vkontakte news"
 msgid "Монетизация:"
 msgstr "Monetization:"
 
-#: application/admin/views/settings.php:116
+#: application/admin/views/settings.php:117
 msgid "Узнать больше..."
 msgstr "Read more..."
 
@@ -375,6 +375,8 @@ msgstr ""
 #: application/modules/Aliexpress/AliexpressConfig.php:57
 #: application/modules/Amazon/AmazonConfig.php:66
 #: application/modules/BingImages/BingImagesConfig.php:35
+#: application/modules/CjLinks/CjLinksConfig.php:50
+#: application/modules/CjProducts/CjProductsConfig.php:50
 #: application/modules/Ebay/EbayConfig.php:87
 #: application/modules/Flickr/FlickrConfig.php:35
 #: application/modules/Freebase/FreebaseConfig.php:35
@@ -391,6 +393,8 @@ msgstr "Results"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:58
 #: application/modules/Amazon/AmazonConfig.php:67
+#: application/modules/CjLinks/CjLinksConfig.php:51
+#: application/modules/CjProducts/CjProductsConfig.php:51
 #: application/modules/Ebay/EbayConfig.php:88
 #: application/modules/Zanox/ZanoxConfig.php:47
 msgid "Количество результатов для одного поискового запроса."
@@ -404,17 +408,22 @@ msgstr "The \"Results\" can not be more than 40."
 
 #: application/modules/Aliexpress/AliexpressConfig.php:73
 #: application/modules/Amazon/AmazonConfig.php:82
+#: application/modules/CjLinks/CjLinksConfig.php:61
+#: application/modules/CjProducts/CjProductsConfig.php:61
 #: application/modules/Zanox/ZanoxConfig.php:62
 msgid "Результатов для обновления"
 msgstr "Results for updates "
 
 #: application/modules/Aliexpress/AliexpressConfig.php:74
 #: application/modules/Amazon/AmazonConfig.php:83
+#: application/modules/CjLinks/CjLinksConfig.php:62
+#: application/modules/CjProducts/CjProductsConfig.php:62
 #: application/modules/Zanox/ZanoxConfig.php:63
 msgid "Количество результатов для автоматического обновления."
 msgstr "Number of results for automatic updates."
 
 #: application/modules/Aliexpress/AliexpressConfig.php:89
+#: application/modules/CjLinks/CjLinksConfig.php:123
 msgid "Категория"
 msgstr "Category "
 
@@ -436,6 +445,7 @@ msgstr "Minimal commission (without %). Example, 3"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:138
 #: application/modules/Amazon/AmazonConfig.php:160
+#: application/modules/CjProducts/CjProductsConfig.php:96
 #: application/modules/Ebay/EbayConfig.php:284
 #: application/modules/Zanox/ZanoxConfig.php:101
 msgid "Минимальная цена"
@@ -447,6 +457,7 @@ msgstr "Must be set in USD. Example, 12.34"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:148
 #: application/modules/Amazon/AmazonConfig.php:170
+#: application/modules/CjProducts/CjProductsConfig.php:106
 #: application/modules/Ebay/EbayConfig.php:274
 #: application/modules/Zanox/ZanoxConfig.php:111
 msgid "Максимальная цена"
@@ -473,6 +484,7 @@ msgid "Максимальное число партнерских продаж �
 msgstr "Max number of partner sales for last month. Example, 456"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:178
+#: application/modules/CjProducts/CjProductsConfig.php:156
 #: application/modules/Ebay/EbayConfig.php:122
 #: application/modules/Flickr/FlickrConfig.php:46
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:69
@@ -524,6 +536,7 @@ msgstr "Minimal seller rating, for example 12"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:206
 #: application/modules/BingImages/BingImagesConfig.php:71
+#: application/modules/CjProducts/CjProductsConfig.php:216
 #: application/modules/Ebay/EbayConfig.php:337
 #: application/modules/Flickr/FlickrConfig.php:91
 #: application/modules/Freebase/FreebaseConfig.php:51
@@ -539,6 +552,7 @@ msgstr "Save images"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:207
 #: application/modules/BingImages/BingImagesConfig.php:72
+#: application/modules/CjProducts/CjProductsConfig.php:217
 #: application/modules/Ebay/EbayConfig.php:338
 #: application/modules/Flickr/FlickrConfig.php:92
 #: application/modules/Freebase/FreebaseConfig.php:52
@@ -637,6 +651,7 @@ msgstr ""
 "minimal price or sorting) will not working. "
 
 #: application/modules/Amazon/AmazonConfig.php:126
+#: application/modules/CjProducts/CjProductsConfig.php:175
 msgid "Порядок сортировки"
 msgstr "Sorting order"
 
@@ -945,6 +960,87 @@ msgstr "Simple"
 msgid "Source: %s"
 msgstr "Source: %s"
 
+#: application/modules/CjLinks/CjLinksConfig.php:21
+#: application/modules/CjProducts/CjProductsConfig.php:21
+msgid ""
+"Ключ для доступа к CJ API. Получить нужно <a href=\"https://api.cj.com/"
+"sign_up.cj\">здесь</a>."
+msgstr ""
+"CJ API access key. You can get it in Google <a href=\"https://api.cj.com/"
+"sign_up.cj\">here</a>."
+
+#: application/modules/CjLinks/CjLinksConfig.php:29
+#: application/modules/CjProducts/CjProductsConfig.php:29
+msgid "Поле \"Developer Key\" не может быть пустым."
+msgstr "The \"Developer Key\" can not be empty"
+
+#: application/modules/CjLinks/CjLinksConfig.php:44
+#: application/modules/CjProducts/CjProductsConfig.php:44
+msgid "Поле \"Website ID\" не может быть пустым."
+msgstr "The field \"Website ID\" can not be empty."
+
+#: application/modules/CjLinks/CjLinksConfig.php:72
+#: application/modules/CjProducts/CjProductsConfig.php:72
+msgid "Рекламодатели"
+msgstr "Advertisers"
+
+#: application/modules/CjLinks/CjLinksConfig.php:86
+#: application/modules/CjLinks/CjLinksConfig.php:110
+msgid "Любой"
+msgstr "Any"
+
+#: application/modules/CjLinks/CjLinksConfig.php:127
+msgid "Любая"
+msgstr "Any"
+
+#: application/modules/CjLinks/CjLinksModule.php:27
+msgid ""
+"Добавляет текстовые ссылки, купоны и баннеры партнерской сети Commission "
+"Junction. Вы должны получить аппрув в каждой программы отдельно."
+msgstr ""
+"Adds text links, coupons, banners from CJ.com. You must have approval from "
+"each program separately."
+
+#: application/modules/CjProducts/CjProductsConfig.php:116
+msgid "Минимальная цена распродажи"
+msgstr "Minimum sale price"
+
+#: application/modules/CjProducts/CjProductsConfig.php:126
+msgid "Максимальная цена распродажи"
+msgstr "Maximum sale price"
+
+#: application/modules/CjProducts/CjProductsConfig.php:223
+#: application/modules/Flickr/FlickrConfig.php:98
+#: application/modules/Freebase/FreebaseConfig.php:58
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:58
+#: application/modules/GoogleImages/GoogleImagesConfig.php:131
+#: application/modules/GoogleNews/GoogleNewsConfig.php:43
+#: application/modules/VkNews/VkNewsConfig.php:38
+#: application/modules/Youtube/YoutubeConfig.php:72
+#: application/modules/Zanox/ZanoxConfig.php:160
+msgid "Обрезать описание"
+msgstr "Trim description"
+
+#: application/modules/CjProducts/CjProductsConfig.php:224
+#: application/modules/Flickr/FlickrConfig.php:99
+#: application/modules/Freebase/FreebaseConfig.php:59
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:59
+#: application/modules/GoogleImages/GoogleImagesConfig.php:132
+#: application/modules/GoogleNews/GoogleNewsConfig.php:44
+#: application/modules/VkNews/VkNewsConfig.php:39
+#: application/modules/Youtube/YoutubeConfig.php:73
+#: application/modules/Zanox/ZanoxConfig.php:161
+msgid "Размер описания в символах (0 - не обрезать)"
+msgstr "Description size in characters (0 - do not cut)"
+
+#: application/modules/CjProducts/CjProductsModule.php:27
+msgid ""
+"Добавляет товары партнерской сети Commission Junction. Вы должны получить "
+"аппрув в каждой программы отдельно."
+msgstr ""
+"Adds products from CJ.com. You must have approval from each program "
+"separately."
+
 #: application/modules/Ebay/EbayConfig.php:22
 msgid ""
 "Ваш ID для доступа к eBay API. Поучить ключ вы можете в <a href=\"http://"
@@ -1244,6 +1340,14 @@ msgstr "First interesting"
 msgid "Тип лицензии"
 msgstr "Type of license"
 
+#: application/modules/Flickr/FlickrConfig.php:60
+msgid ""
+"Многие фотографии на Flickr загружены с лицензией Creative Commons. "
+"Подробнее <a href=\"http://www.flickr.com/creativecommons/\">здесь</a>."
+msgstr ""
+"Many photos on Flickr have Creative Commons license. <a href=\"http://www."
+"flickr.com/creativecommons/\">Know more</a>."
+
 #: application/modules/Flickr/FlickrConfig.php:63
 #: application/modules/Flickr/views/search_panel.php:2
 #: application/modules/GoogleImages/GoogleImagesConfig.php:24
@@ -1321,28 +1425,6 @@ msgstr "800 pixels on the long side"
 #: application/modules/Flickr/FlickrConfig.php:85
 msgid "1024 пикселов по длинной стороне"
 msgstr "1024 pixels on the long side"
-
-#: application/modules/Flickr/FlickrConfig.php:98
-#: application/modules/Freebase/FreebaseConfig.php:58
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:58
-#: application/modules/GoogleImages/GoogleImagesConfig.php:131
-#: application/modules/GoogleNews/GoogleNewsConfig.php:43
-#: application/modules/VkNews/VkNewsConfig.php:38
-#: application/modules/Youtube/YoutubeConfig.php:72
-#: application/modules/Zanox/ZanoxConfig.php:160
-msgid "Обрезать описание"
-msgstr "Trim description"
-
-#: application/modules/Flickr/FlickrConfig.php:99
-#: application/modules/Freebase/FreebaseConfig.php:59
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:59
-#: application/modules/GoogleImages/GoogleImagesConfig.php:132
-#: application/modules/GoogleNews/GoogleNewsConfig.php:44
-#: application/modules/VkNews/VkNewsConfig.php:39
-#: application/modules/Youtube/YoutubeConfig.php:73
-#: application/modules/Zanox/ZanoxConfig.php:161
-msgid "Размер описания в символах (0 - не обрезать)"
-msgstr "Description size in characters (0 - do not cut)"
 
 #: application/modules/Flickr/FlickrConfig.php:110
 msgid "Ограничить поиск только этим пользователем Flickr"

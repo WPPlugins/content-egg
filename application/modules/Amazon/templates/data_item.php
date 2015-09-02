@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 ?>
 
 
-<div class="egg-container">
+<div class="egg-container egg-item">
     
     <?php if ($title): ?>
         <h3><?php echo esc_html($title);?></h3>
@@ -63,11 +63,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                                 <small>Amazon</small>
                             </div>
                         </div>    
-
-
-
                     </div>
-
                 </div>
             </div>
             <div class="row">

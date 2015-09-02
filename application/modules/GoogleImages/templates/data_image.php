@@ -6,7 +6,7 @@ __('Image', 'content-egg-tpl');
 ?>
 <?php \wp_enqueue_style('egg-bootstrap'); ?>
 
-<div class="egg-container">
+<div class="egg-container egg-image">
     <?php if ($title): ?>
         <h3><?php echo esc_html($title); ?></h3>
     <?php endif; ?>    

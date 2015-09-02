@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 \wp_enqueue_style('content-egg-products');
 ?>
 
-<div class="egg-container">
+<div class="egg-container egg-grid">
     <?php if ($title): ?>
         <h3><?php echo esc_html($title); ?></h3>
     <?php endif; ?>
