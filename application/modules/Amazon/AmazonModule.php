@@ -29,6 +29,11 @@ class AmazonModule extends AffiliateParserModule {
         );
     }
 
+    public function getParserType()
+    {
+        return self::PARSER_TYPE_PRODUCT;
+    }
+    
     public function defaultTemplateName()
     {
         return 'data_item';
@@ -47,7 +52,6 @@ class AmazonModule extends AffiliateParserModule {
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
         $options = array();
-
 
         $search_index = $this->config('search_index');
         // Если не задана категория для поиска, то все остальные опции фильтрации работать не будут!

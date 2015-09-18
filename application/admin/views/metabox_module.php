@@ -18,8 +18,8 @@
                     
                     <div class="col-sm-3">
                         <?php
-                        $tpl_manager = new ContentEgg\application\components\ModuleTemplateManager($module_id);
-                        $templates = $tpl_manager->getDataTemplatesList(true);
+                        $tpl_manager = ContentEgg\application\components\ModuleTemplateManager::getInstance($module_id);
+                        $templates = $tpl_manager->getTemplatesList(true);
                         ?>
                         <?php if($templates): ?>
                         <select ng-model="selectedTemplate_<?php echo $module_id; ?>" ng-change="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>);">

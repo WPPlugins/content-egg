@@ -38,5 +38,4 @@ class ArrayHelper {
         }
         return $difference;
     }
-
 }

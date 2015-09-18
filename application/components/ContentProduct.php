@@ -23,4 +23,6 @@ class ContentProduct extends Content {
     public $reviewsCount;
     public $availability;
     public $orig_url;
+    public $ean;
+    public $upc;
 }

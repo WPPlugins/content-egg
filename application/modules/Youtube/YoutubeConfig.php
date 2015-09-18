@@ -55,6 +55,7 @@ class YoutubeConfig extends ParserModuleConfig {
                 ),
                 'default' => 'relevance',
                 'section' => 'default',
+                'metaboxInit' => true,                
             ),
             'license' => array(
                 'title' => __('Тип лицензии', 'content-egg'),
@@ -67,6 +68,7 @@ class YoutubeConfig extends ParserModuleConfig {
                 ),
                 'default' => 'any',
                 'section' => 'default',
+                'metaboxInit' => true,                
             ),
             'description_size' => array(
                 'title' => __('Обрезать описание', 'content-egg'),

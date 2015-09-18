@@ -13,6 +13,8 @@ contentEgg.controller('ContentEggController', function($scope, ModuleService) {
     $scope.shortcodes = {};
 
     $scope.processCounter = 0;
+    $scope.blockShortcode = '[content-egg-block]';
+    $scope.selectedBlockTemplate;
     $scope.active_modules = contentegg_params.active_modules;
     angular.forEach($scope.active_modules, function(module_id, key) {
         $scope.models[module_id] = new ModuleService(module_id);
@@ -148,6 +150,12 @@ contentEgg.controller('ContentEggController', function($scope, ModuleService) {
         shortcode += ']';
         $scope.shortcodes[module_id] = shortcode;
     };
+    
+    $scope.buildBlockShortcode = function() {
+        $scope.blockShortcode = '[content-egg-block template=' + $scope.selectedBlockTemplate + ']';
+    };    
+    
+    
 
 });
 

@@ -90,7 +90,8 @@ class AmazonProduct extends RestClient {
      */
     public function setLocale($locale)
     {
-        //не все urls соответствуют документации
+        // не все urls соответствуют документации
+        // @link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/AnatomyOfaRESTRequest.html
         $urls = array(
             'us' => 'http://ecs.amazonaws.com/onca/xml',
             'uk' => 'http://ecs.amazonaws.co.uk/onca/xml',
@@ -101,8 +102,8 @@ class AmazonProduct extends RestClient {
             'it' => 'http://webservices.amazon.it/onca/xml',
             'es' => 'http://webservices.amazon.es/onca/xml',
             'ca' => 'http://ecs.amazonaws.ca/onca/xml',
-            'br' => 'http://ecs.amazonaws.br/onca/xml',
-            'in' => 'http://ecs.amazonaws.in/onca/xml',
+            'br' => 'http://webservices.amazon.com.br/onca/xml',
+            'in' => 'http://webservices.amazon.in/onca/xml',
         );
         if (!isset($urls[$locale]))
         {
@@ -182,7 +183,7 @@ class AmazonProduct extends RestClient {
             $item_id = implode(',', $item_id);
         }
         $params['ItemId'] = $item_id;
-        
+
         $response = $this->signedGet('', $params);
         $decoded = $this->_decodeResponse($response);
         return $this->_parseResult($decoded);

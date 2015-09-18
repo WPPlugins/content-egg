@@ -200,6 +200,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                     ),
                 'default' => '',
                 'section' => 'default',
+                'metaboxInit' => true,                
             ),            
             'customer_reviews' => array(
                 'title' => __('Парсить отзывы', 'content-egg'),

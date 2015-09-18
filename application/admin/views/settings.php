@@ -7,7 +7,7 @@
 
 <?php if (\ContentEgg\application\Plugin::isFree()): ?>
     <div class="cegg-maincol">
- <?php endif; ?>
+    <?php endif; ?>
     <div class="wrap">
         <h2>
             <?php _e('Content Egg Настройки', 'content-egg'); ?>
@@ -86,24 +86,24 @@
     </div>    
     <div class="cegg-rightcol">
         <div class="cegg-box" style="margin-top: 95px;">
-            <h2>
-                Content Egg Pro
-                <span class="cegg-pro-label">pro</span>                
-            </h2>
+            <h2><?php _e('Работай, как профи', 'content-egg'); ?></h2>
+            <img src="<?php echo ContentEgg\PLUGIN_RES; ?>/img/ce_pro_header.png" class="cegg-imgcenter" />
+            <h4><?php _e('Все включено: контент + монетизация.', 'content-egg'); ?></h4>
 
-            <p>
-                <?php _e('Множество дополнительных модулей и расширенный функционал.', 'content-egg'); ?>
-            </p>
-            
             <h3><?php _e('Монетизация:', 'content-egg'); ?></h3>
             <ul>
                 <li>Aliexpress</li>
+                <?php if (\ContentEgg\application\admin\GeneralConfig::getInstance()->option('lang') == 'ru'): ?>
+                    <li>Где Слон</li>
+                <?php endif; ?>
                 <li>eBay</li>
                 <li>CJ Products</li>                
+                <li>Affilinet Products</li>
+                <li>Linkshare</li>
                 <li>Zanox</li>
                 <li>...</li>
             </ul>  
-            
+
             <h3><?php _e('Контент модули:', 'content-egg'); ?></h3>
             <ul>
                 <li><?php _e('Bing картинки', 'content-egg'); ?></li>
@@ -115,9 +115,8 @@
                 <li><?php _e('ВКонтакте новости', 'content-egg'); ?></li>
                 <li>...</li>
             </ul>
-          
             <p>
-                <a class="button button-primary" href="http://www.keywordrush.com/<?php if(!in_array(\get_locale(), array('ru_RU', 'uk'))) echo 'en/' ?>contentegg"><?php _e('Узнать больше...', 'content-egg'); ?></a>
+                <a class="button-cegg-banner" href="http://www.keywordrush.com/<?php if (!in_array(\get_locale(), array('ru_RU', 'uk'))) echo 'en/' ?>contentegg">Get it now!</a>
             </p>
         </div>
     </div>

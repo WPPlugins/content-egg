@@ -90,11 +90,6 @@ class RestClient {
             //Get WP http client
             self::$_httpClient = new WpHttpClient();
             self::$_httpClient->setHeaders('Accept-Charset', 'ISO-8859-1,utf-8');
-
-            
-            
-
-            
             self::$_httpClient->setRedirection($_opts['redirection']);
             self::$_httpClient->setTimeout($_opts['timeout']);
             self::$_httpClient->setSslVerify($_opts['sslverify']);

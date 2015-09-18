@@ -5,6 +5,7 @@ namespace ContentEgg\application;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleTemplateManager;
+use ContentEgg\application\components\Shortcoded;
 
 /**
  * ModuleViewer class file
@@ -20,7 +21,6 @@ class ModuleViewer {
 
     public static function getInstance()
     {
-
         if (self::$instance == null)
             self::$instance = new self;
 
@@ -39,10 +39,11 @@ class ModuleViewer {
     }
 
     public function viewData($content)
-    {       
+    {
+        global $post;
         /*
-        if (!is_single())
-            return $content;
+          if (!is_single())
+          return $content;
          * 
          */
         foreach (ModuleManager::getInstance()->getModules(true) as $module)
@@ -51,7 +52,7 @@ class ModuleViewer {
             if ($embed_at != 'post_bottom' && $embed_at != 'post_top')
                 continue;
 
-            if (Shortcode::isShortcoded($module->getId()))
+            if (Shortcoded::getInstance($post->ID)->isShortcoded($module->getId()))
                 continue;
 
             $render = $this->viewModuleData($module->getId());
@@ -75,27 +76,33 @@ class ModuleViewer {
         if (!$data)
             return '';
 
+        if (!isset($this->module_data_pointer[$post_id]))
+            $this->module_data_pointer[$post_id] = array();
         // next param
         if (!empty($params['next']))
         {
-            if (!isset($this->module_data_pointer[$module_id]))
-                $this->module_data_pointer[$module_id] = 0;
-            $data = array_splice($data, $this->module_data_pointer[$module_id], $params['next']);
+            if (!isset($this->module_data_pointer[$post_id][$module_id]))
+                $this->module_data_pointer[$post_id][$module_id] = 0;
+
+            $data = array_splice($data, $this->module_data_pointer[$post_id][$module_id], $params['next']);
             if (count($data) < $params['next'])
                 $params['next'] = count($data);
-            $this->module_data_pointer[$module_id] += $params['next'];
+
+            $this->module_data_pointer[$post_id][$module_id] += $params['next'];
         } elseif (!empty($params['limit']))
         {
             if (!isset($params['offset']))
                 $params['offset'] = 0;
-                
+
             $data = array_splice($data, $params['offset'], $params['limit']);
-            $this->module_data_pointer[$module_id] = $params['offset'] + $params['limit'];
+            $this->module_data_pointer[$post_id][$module_id] = $params['offset'] + $params['limit'];
         }
+        if (!$data)
+            return;
 
         // template
-        $tpl_manager = new ModuleTemplateManager($module->getId());
-        if (!empty($params['template']) && $tpl_manager->isDataTemplateExists($params['template']))
+        $tpl_manager = ModuleTemplateManager::getInstance($module->getId());
+        if (!empty($params['template']) && $tpl_manager->isTemplateExists($params['template']))
             $template = $params['template'];
         else
             $template = $module->config('template');

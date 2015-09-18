@@ -77,6 +77,7 @@
     width: 250px;
     right: 0;
     top: 0px;
+    z-index: 99999;
 }
 
 @media (max-width:600px) {
@@ -85,14 +86,15 @@
 }
 
 .cegg-box {
-    border:1px solid #337ab7;
+    border:1px solid #30BFAB;
     background-color:#fff;
     padding:10px;
     max-width:200px;
+    text-align: center;
 }
-
+.cegg-box h2{ text-align: center; color: #30BFAB !important; margin-top: 10px}
 .cegg-box ul li {
-    padding-left: 15px;
+    /*padding-left: 15px;*/
 }
 
 .cegg_required{
@@ -120,3 +122,20 @@
     .cegg-rightcol{ position: static;    width: auto;}
     .cegg-box{ max-width: 1000px}
 }
+.cegg-imgcenter{ display: block; margin: 0 auto; max-width: 100%}
+.button-cegg-banner{background: #f18400;
+background: -moz-linear-gradient(top,  #f18400 0%, #e66600 100%);
+background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f18400), color-stop(100%,#e66600));
+background: -webkit-linear-gradient(top,  #f18400 0%,#e66600 100%);
+background: -o-linear-gradient(top,  #f18400 0%,#e66600 100%);
+background: -ms-linear-gradient(top,  #f18400 0%,#e66600 100%);
+background: linear-gradient(to bottom,  #f18400 0%,#e66600 100%);
+filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f18400', endColorstr='#e66600',GradientType=0 );
+color: #fff !important; text-shadow: 0 0 2px #e66600; display: inline-block;
+text-decoration: none;
+font-size: 15px;
+margin: 0;
+padding: 6px 10px;
+cursor: pointer;
+}
+.button-cegg-banner:hover{ color: #fff !important; opacity: 0.9}

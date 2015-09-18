@@ -13,7 +13,7 @@ use ContentEgg\application\admin\GeneralConfig;
  */
 class Plugin {
 
-    const version = '1.7.1';
+    const version = '1.8.0';
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
     const api_base = 'http://www.keywordrush.com/api/v1';
@@ -36,7 +36,8 @@ class Plugin {
         if (self::isFree() || (self::isPro() && self::isActivated()))
         {
             \add_action('wp_enqueue_scripts', array($this, 'registerScripts'));
-            Shortcode::getInstance();
+            EggShortcode::getInstance();
+            BlockShortcode::getInstance();
             ModuleViewer::getInstance()->init();
             ModuleUpdater::getInstance()->init();
         }

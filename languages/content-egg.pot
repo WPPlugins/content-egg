@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 1.6.1\n"
+"Project-Id-Version: Content Egg 1.8.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2015-09-02 07:49:18+00:00\n"
+"POT-Creation-Date: 2015-09-16 13:48:25+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -91,6 +91,11 @@ msgstr ""
 msgid "Удалить"
 msgstr ""
 
+#: application/admin/views/_metabox_search_results.php:11
+#: application/modules/CjLinks/views/search_results.php:16
+msgid "Код купона:"
+msgstr ""
+
 #: application/admin/views/lic_settings.php:2
 msgid "лицензия"
 msgstr ""
@@ -103,16 +108,16 @@ msgstr ""
 msgid "Найти все"
 msgstr ""
 
-#: application/admin/views/metabox_general.php:15
+#: application/admin/views/metabox_general.php:40
 #: application/admin/views/metabox_module.php:71
 msgid "Добавить все"
 msgstr ""
 
-#: application/admin/views/metabox_general.php:16
+#: application/admin/views/metabox_general.php:41
 msgid "Вы действительно хотите удалить результаты всех модулей?"
 msgstr ""
 
-#: application/admin/views/metabox_general.php:16
+#: application/admin/views/metabox_general.php:41
 #: application/admin/views/metabox_module.php:40
 msgid "Удалить все"
 msgstr ""
@@ -166,44 +171,44 @@ msgstr ""
 msgid "Условия"
 msgstr ""
 
-#: application/admin/views/settings.php:95
-msgid "Множество дополнительных модулей и расширенный функционал."
+#: application/admin/views/settings.php:89
+msgid "Работай, как профи"
 msgstr ""
 
-#: application/admin/views/settings.php:97
-msgid "Контент модули:"
+#: application/admin/views/settings.php:91
+msgid "Все включено: контент + монетизация."
 msgstr ""
 
-#: application/admin/views/settings.php:99
-msgid "Bing картинки"
-msgstr ""
-
-#: application/admin/views/settings.php:100
-msgid "Flickr фотографии"
-msgstr ""
-
-#: application/admin/views/settings.php:101
-msgid "Google книги"
-msgstr ""
-
-#: application/admin/views/settings.php:102
-msgid "Google новости"
-msgstr ""
-
-#: application/admin/views/settings.php:103
-msgid "Яндекс.Маркет"
-msgstr ""
-
-#: application/admin/views/settings.php:105
-msgid "ВКонтакте новости"
-msgstr ""
-
-#: application/admin/views/settings.php:108
+#: application/admin/views/settings.php:93
 msgid "Монетизация:"
 msgstr ""
 
-#: application/admin/views/settings.php:117
-msgid "Узнать больше..."
+#: application/admin/views/settings.php:107
+msgid "Контент модули:"
+msgstr ""
+
+#: application/admin/views/settings.php:109
+msgid "Bing картинки"
+msgstr ""
+
+#: application/admin/views/settings.php:110
+msgid "Flickr фотографии"
+msgstr ""
+
+#: application/admin/views/settings.php:111
+msgid "Google книги"
+msgstr ""
+
+#: application/admin/views/settings.php:112
+msgid "Google новости"
+msgstr ""
+
+#: application/admin/views/settings.php:113
+msgid "Яндекс.Маркет"
+msgstr ""
+
+#: application/admin/views/settings.php:115
+msgid "ВКонтакте новости"
 msgstr ""
 
 #: application/components/AffiliateParserModuleConfig.php:18
@@ -225,10 +230,6 @@ msgstr ""
 #: application/components/ModuleConfig.php:53
 #: application/components/ModuleConfig.php:59
 msgid "настройки"
-msgstr ""
-
-#: application/components/ModuleTemplateManager.php:81
-msgid "[пользовательский]"
 msgstr ""
 
 #: application/components/ParserModuleConfig.php:19
@@ -291,6 +292,167 @@ msgstr ""
 msgid "Последний элемент"
 msgstr ""
 
+#: application/components/TemplateManager.php:83
+msgid "[пользовательский]"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:29
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:29
+msgid "Поле \"Publisher ID\" не может быть пустым."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:36
+msgid "Ключ для доступа к Publisher Webservice. Найти можно <a href=\"https://publisher.affili.net/Account/techSettingsPublisherWS.aspx\">здесь</a>."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:44
+msgid "Поле \"Publisher Webservice Password\" не может быть пустым."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
+#: application/modules/Aliexpress/AliexpressConfig.php:57
+#: application/modules/Amazon/AmazonConfig.php:66
+#: application/modules/BingImages/BingImagesConfig.php:35
+#: application/modules/CjLinks/CjLinksConfig.php:50
+#: application/modules/CjProducts/CjProductsConfig.php:50
+#: application/modules/Ebay/EbayConfig.php:87
+#: application/modules/Flickr/FlickrConfig.php:35
+#: application/modules/Freebase/FreebaseConfig.php:35
+#: application/modules/GdeSlon/GdeSlonConfig.php:45
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:35
+#: application/modules/GoogleImages/GoogleImagesConfig.php:35
+#: application/modules/GoogleNews/GoogleNewsConfig.php:20
+#: application/modules/Linkshare/LinkshareConfig.php:35
+#: application/modules/Market/MarketConfig.php:48
+#: application/modules/Twitter/TwitterConfig.php:80
+#: application/modules/VkNews/VkNewsConfig.php:20
+#: application/modules/Youtube/YoutubeConfig.php:35
+#: application/modules/Zanox/ZanoxConfig.php:46
+msgid "Результатов"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
+#: application/modules/Aliexpress/AliexpressConfig.php:58
+#: application/modules/Amazon/AmazonConfig.php:67
+#: application/modules/CjLinks/CjLinksConfig.php:51
+#: application/modules/CjProducts/CjProductsConfig.php:51
+#: application/modules/Ebay/EbayConfig.php:88
+#: application/modules/GdeSlon/GdeSlonConfig.php:46
+#: application/modules/Linkshare/LinkshareConfig.php:36
+#: application/modules/Zanox/ZanoxConfig.php:47
+msgid "Количество результатов для одного поискового запроса."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
+#: application/modules/Aliexpress/AliexpressConfig.php:73
+#: application/modules/Amazon/AmazonConfig.php:82
+#: application/modules/CjLinks/CjLinksConfig.php:61
+#: application/modules/CjProducts/CjProductsConfig.php:61
+#: application/modules/GdeSlon/GdeSlonConfig.php:61
+#: application/modules/Linkshare/LinkshareConfig.php:46
+#: application/modules/Zanox/ZanoxConfig.php:62
+msgid "Результатов для обновления"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
+#: application/modules/Aliexpress/AliexpressConfig.php:74
+#: application/modules/Amazon/AmazonConfig.php:83
+#: application/modules/CjLinks/CjLinksConfig.php:62
+#: application/modules/CjProducts/CjProductsConfig.php:62
+#: application/modules/GdeSlon/GdeSlonConfig.php:62
+#: application/modules/Linkshare/LinkshareConfig.php:47
+#: application/modules/Zanox/ZanoxConfig.php:63
+msgid "Количество результатов для автоматического обновления."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsModule.php:26
+msgid "Добавляет купоны партнерской сети Affili.net. Вы должны получить аппрув в каждой программе отдельно."
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:36
+msgid "Ключ для доступа к Product Webservice. Найти можно <a href=\"https://publisher.affili.net/Account/techSettingsPublisherWS.aspx\">здесь</a>."
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:44
+msgid "Поле \"Product Webservice Password\" не может быть пустым."
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
+#: application/modules/Aliexpress/AliexpressConfig.php:206
+#: application/modules/BingImages/BingImagesConfig.php:72
+#: application/modules/CjProducts/CjProductsConfig.php:216
+#: application/modules/Ebay/EbayConfig.php:337
+#: application/modules/Flickr/FlickrConfig.php:93
+#: application/modules/Freebase/FreebaseConfig.php:51
+#: application/modules/GdeSlon/GdeSlonConfig.php:110
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:51
+#: application/modules/GoogleImages/GoogleImagesConfig.php:126
+#: application/modules/GoogleNews/GoogleNewsConfig.php:36
+#: application/modules/Linkshare/LinkshareConfig.php:114
+#: application/modules/Market/MarketConfig.php:154
+#: application/modules/Twitter/TwitterConfig.php:109
+#: application/modules/VkNews/VkNewsConfig.php:31
+#: application/modules/Zanox/ZanoxConfig.php:153
+msgid "Сохранять картинки"
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
+#: application/modules/Aliexpress/AliexpressConfig.php:207
+#: application/modules/BingImages/BingImagesConfig.php:73
+#: application/modules/CjProducts/CjProductsConfig.php:217
+#: application/modules/Ebay/EbayConfig.php:338
+#: application/modules/Flickr/FlickrConfig.php:94
+#: application/modules/Freebase/FreebaseConfig.php:52
+#: application/modules/GdeSlon/GdeSlonConfig.php:111
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:52
+#: application/modules/GoogleImages/GoogleImagesConfig.php:127
+#: application/modules/GoogleNews/GoogleNewsConfig.php:37
+#: application/modules/Linkshare/LinkshareConfig.php:115
+#: application/modules/Market/MarketConfig.php:155
+#: application/modules/Twitter/TwitterConfig.php:110
+#: application/modules/VkNews/VkNewsConfig.php:32
+#: application/modules/Zanox/ZanoxConfig.php:154
+msgid "Сохранять картинки на сервер"
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:172
+#: application/modules/CjProducts/CjProductsConfig.php:223
+#: application/modules/Flickr/FlickrConfig.php:100
+#: application/modules/Freebase/FreebaseConfig.php:58
+#: application/modules/GdeSlon/GdeSlonConfig.php:117
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:58
+#: application/modules/GoogleImages/GoogleImagesConfig.php:133
+#: application/modules/GoogleNews/GoogleNewsConfig.php:43
+#: application/modules/Linkshare/LinkshareConfig.php:121
+#: application/modules/VkNews/VkNewsConfig.php:38
+#: application/modules/Youtube/YoutubeConfig.php:74
+#: application/modules/Zanox/ZanoxConfig.php:160
+msgid "Обрезать описание"
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:173
+#: application/modules/CjProducts/CjProductsConfig.php:224
+#: application/modules/Flickr/FlickrConfig.php:101
+#: application/modules/Freebase/FreebaseConfig.php:59
+#: application/modules/GdeSlon/GdeSlonConfig.php:118
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:59
+#: application/modules/GoogleImages/GoogleImagesConfig.php:134
+#: application/modules/GoogleNews/GoogleNewsConfig.php:44
+#: application/modules/Linkshare/LinkshareConfig.php:122
+#: application/modules/VkNews/VkNewsConfig.php:39
+#: application/modules/Youtube/YoutubeConfig.php:75
+#: application/modules/Zanox/ZanoxConfig.php:161
+msgid "Размер описания в символах (0 - не обрезать)"
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsModule.php:26
+msgid "Добавляет товары партнерской сети Affili.net. Вы должны получить аппрув в каждой программе отдельно."
+msgstr ""
+
 #: application/modules/Aliexpress/AliexpressConfig.php:22
 msgid "Специальный ключ для доступа к Aliexpress API. Получить можно <a target=\"_blank\" href=\"http://portals.aliexpress.com/adcenter/api_setting.htm\">здесь</a>."
 msgstr ""
@@ -312,58 +474,15 @@ msgstr ""
 msgid "Укажите этот параметр, если хотите посылать трафик через одну из CPA-сетей с поддержкой aliexpress и deeplink. Опция должна быть задана до сохранения товаров в базу данных."
 msgstr ""
 
-#: application/modules/Aliexpress/AliexpressConfig.php:57
-#: application/modules/Amazon/AmazonConfig.php:66
-#: application/modules/BingImages/BingImagesConfig.php:35
-#: application/modules/CjLinks/CjLinksConfig.php:50
-#: application/modules/CjProducts/CjProductsConfig.php:50
-#: application/modules/Ebay/EbayConfig.php:87
-#: application/modules/Flickr/FlickrConfig.php:35
-#: application/modules/Freebase/FreebaseConfig.php:35
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:35
-#: application/modules/GoogleImages/GoogleImagesConfig.php:34
-#: application/modules/GoogleNews/GoogleNewsConfig.php:20
-#: application/modules/Market/MarketConfig.php:48
-#: application/modules/Twitter/TwitterConfig.php:80
-#: application/modules/VkNews/VkNewsConfig.php:20
-#: application/modules/Youtube/YoutubeConfig.php:35
-#: application/modules/Zanox/ZanoxConfig.php:46
-msgid "Результатов"
-msgstr ""
-
-#: application/modules/Aliexpress/AliexpressConfig.php:58
-#: application/modules/Amazon/AmazonConfig.php:67
-#: application/modules/CjLinks/CjLinksConfig.php:51
-#: application/modules/CjProducts/CjProductsConfig.php:51
-#: application/modules/Ebay/EbayConfig.php:88
-#: application/modules/Zanox/ZanoxConfig.php:47
-msgid "Количество результатов для одного поискового запроса."
-msgstr ""
-
 #: application/modules/Aliexpress/AliexpressConfig.php:67
 #: application/modules/Aliexpress/AliexpressConfig.php:83
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:45
 msgid "Поле \"Результатов\" не может быть больше 40."
 msgstr ""
 
-#: application/modules/Aliexpress/AliexpressConfig.php:73
-#: application/modules/Amazon/AmazonConfig.php:82
-#: application/modules/CjLinks/CjLinksConfig.php:61
-#: application/modules/CjProducts/CjProductsConfig.php:61
-#: application/modules/Zanox/ZanoxConfig.php:62
-msgid "Результатов для обновления"
-msgstr ""
-
-#: application/modules/Aliexpress/AliexpressConfig.php:74
-#: application/modules/Amazon/AmazonConfig.php:83
-#: application/modules/CjLinks/CjLinksConfig.php:62
-#: application/modules/CjProducts/CjProductsConfig.php:62
-#: application/modules/Zanox/ZanoxConfig.php:63
-msgid "Количество результатов для автоматического обновления."
-msgstr ""
-
 #: application/modules/Aliexpress/AliexpressConfig.php:89
-#: application/modules/CjLinks/CjLinksConfig.php:123
+#: application/modules/CjLinks/CjLinksConfig.php:125
+#: application/modules/Linkshare/LinkshareConfig.php:104
 msgid "Категория"
 msgstr ""
 
@@ -427,13 +546,16 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:156
 #: application/modules/Ebay/EbayConfig.php:122
 #: application/modules/Flickr/FlickrConfig.php:46
+#: application/modules/GdeSlon/GdeSlonConfig.php:77
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:69
+#: application/modules/Linkshare/LinkshareConfig.php:79
 #: application/modules/Twitter/TwitterConfig.php:96
 #: application/modules/Youtube/YoutubeConfig.php:46
 msgid "Сортировка"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:182
+#: application/modules/Linkshare/LinkshareConfig.php:83
 msgid "По умолчанию"
 msgstr ""
 
@@ -472,38 +594,6 @@ msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:196
 msgid "Минимальный рейтинг продавца, например, 12"
-msgstr ""
-
-#: application/modules/Aliexpress/AliexpressConfig.php:206
-#: application/modules/BingImages/BingImagesConfig.php:71
-#: application/modules/CjProducts/CjProductsConfig.php:216
-#: application/modules/Ebay/EbayConfig.php:337
-#: application/modules/Flickr/FlickrConfig.php:91
-#: application/modules/Freebase/FreebaseConfig.php:51
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:51
-#: application/modules/GoogleImages/GoogleImagesConfig.php:124
-#: application/modules/GoogleNews/GoogleNewsConfig.php:36
-#: application/modules/Market/MarketConfig.php:154
-#: application/modules/Twitter/TwitterConfig.php:108
-#: application/modules/VkNews/VkNewsConfig.php:31
-#: application/modules/Zanox/ZanoxConfig.php:153
-msgid "Сохранять картинки"
-msgstr ""
-
-#: application/modules/Aliexpress/AliexpressConfig.php:207
-#: application/modules/BingImages/BingImagesConfig.php:72
-#: application/modules/CjProducts/CjProductsConfig.php:217
-#: application/modules/Ebay/EbayConfig.php:338
-#: application/modules/Flickr/FlickrConfig.php:92
-#: application/modules/Freebase/FreebaseConfig.php:52
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:52
-#: application/modules/GoogleImages/GoogleImagesConfig.php:125
-#: application/modules/GoogleNews/GoogleNewsConfig.php:37
-#: application/modules/Market/MarketConfig.php:155
-#: application/modules/Twitter/TwitterConfig.php:109
-#: application/modules/VkNews/VkNewsConfig.php:32
-#: application/modules/Zanox/ZanoxConfig.php:154
-msgid "Сохранять картинки на сервер"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressModule.php:28
@@ -570,6 +660,7 @@ msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:126
 #: application/modules/CjProducts/CjProductsConfig.php:175
+#: application/modules/Linkshare/LinkshareConfig.php:93
 msgid "Порядок сортировки"
 msgstr ""
 
@@ -621,73 +712,73 @@ msgstr ""
 msgid "Неважно"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:205
+#: application/modules/Amazon/AmazonConfig.php:206
 msgid "Парсить отзывы"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:206
+#: application/modules/Amazon/AmazonConfig.php:207
 msgid "Парсить отзывы покупателей по товарам. Это замедляет получение данных."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:212
+#: application/modules/Amazon/AmazonConfig.php:213
 msgid "Отзывы в iframe."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:213
+#: application/modules/Amazon/AmazonConfig.php:214
 msgid "Показывать отзывы покупателей в iframe с amazon (отключение этой опции, возможно, нарушает правила партнерской программы amazon)."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:219
+#: application/modules/Amazon/AmazonConfig.php:220
 #: application/modules/Market/MarketConfig.php:122
 msgid "Обрезать отзывы"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:220
+#: application/modules/Amazon/AmazonConfig.php:221
 msgid "Количество символов для одного отзыва. 0 - максимально возможная длина текста."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:230
+#: application/modules/Amazon/AmazonConfig.php:231
 msgid "Товар с отзывами"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:231
+#: application/modules/Amazon/AmazonConfig.php:232
 msgid "Парсить отзывы только для заданного количества товаров."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:241
+#: application/modules/Amazon/AmazonConfig.php:242
 msgid "Парсить отписание"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:242
+#: application/modules/Amazon/AmazonConfig.php:243
 msgid "Парсить описание товаров от продавца."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:248
+#: application/modules/Amazon/AmazonConfig.php:249
 msgid "Вид описания"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:252
+#: application/modules/Amazon/AmazonConfig.php:253
 msgid "Как на Amazon"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:253
+#: application/modules/Amazon/AmazonConfig.php:254
 msgid "Безопасный HTML"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:254
+#: application/modules/Amazon/AmazonConfig.php:255
 msgid "Только разрешенные теги HTML"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:255
+#: application/modules/Amazon/AmazonConfig.php:256
 msgid "Только текст"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:261
+#: application/modules/Amazon/AmazonConfig.php:262
 #: application/modules/Ebay/EbayConfig.php:326
 msgid "Размер описания"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:262
+#: application/modules/Amazon/AmazonConfig.php:263
 #: application/modules/Ebay/EbayConfig.php:327
 msgid "Максимальный размер описания товара. 0 - не обрезать."
 msgstr ""
@@ -769,7 +860,7 @@ msgid "Количество результатов для одного запр�
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:45
-#: application/modules/GoogleImages/GoogleImagesConfig.php:44
+#: application/modules/GoogleImages/GoogleImagesConfig.php:45
 msgid "Поле \"Результатов\" не может быть больше 8."
 msgstr ""
 
@@ -799,19 +890,19 @@ msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:59
 #: application/modules/BingImages/views/search_panel.php:6
-#: application/modules/GoogleImages/GoogleImagesConfig.php:56
+#: application/modules/GoogleImages/GoogleImagesConfig.php:57
 msgid "Цветные"
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:60
 #: application/modules/BingImages/views/search_panel.php:7
-#: application/modules/GoogleImages/GoogleImagesConfig.php:55
+#: application/modules/GoogleImages/GoogleImagesConfig.php:56
 msgid "Черно-белые"
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:61
 #: application/modules/BingImages/views/search_panel.php:8
-#: application/modules/GoogleImages/GoogleImagesConfig.php:104
+#: application/modules/GoogleImages/GoogleImagesConfig.php:106
 msgid "Фотографии"
 msgstr ""
 
@@ -835,7 +926,7 @@ msgstr ""
 msgid "Не содержит лиц"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:79
+#: application/modules/BingImages/BingImagesConfig.php:80
 msgid "Ограничить поиск только этим доменом. Например, задайте: wikimedia.org"
 msgstr ""
 
@@ -869,16 +960,24 @@ msgid "Рекламодатели"
 msgstr ""
 
 #: application/modules/CjLinks/CjLinksConfig.php:86
-#: application/modules/CjLinks/CjLinksConfig.php:110
+#: application/modules/CjLinks/CjLinksConfig.php:111
 msgid "Любой"
 msgstr ""
 
-#: application/modules/CjLinks/CjLinksConfig.php:127
+#: application/modules/CjLinks/CjLinksConfig.php:129
 msgid "Любая"
 msgstr ""
 
 #: application/modules/CjLinks/CjLinksModule.php:27
 msgid "Добавляет текстовые ссылки, купоны и баннеры партнерской сети Commission Junction. Вы должны получить аппрув в каждой программы отдельно."
+msgstr ""
+
+#: application/modules/CjProducts/CjProductsConfig.php:36
+msgid "PID - идентификатор сайта в CJ. Войдите в свой аккаунт CJ и следуйте: \"Account -> Websites\""
+msgstr ""
+
+#: application/modules/CjProducts/CjProductsConfig.php:73
+msgid "Вы можете задать Adverticer ID (CID) через запятую для ограничения поиска только по этим рекламодателям. Введите \"joined\", чтобы искать по всем вашим рекламодателям."
 msgstr ""
 
 #: application/modules/CjProducts/CjProductsConfig.php:116
@@ -887,30 +986,6 @@ msgstr ""
 
 #: application/modules/CjProducts/CjProductsConfig.php:126
 msgid "Максимальная цена распродажи"
-msgstr ""
-
-#: application/modules/CjProducts/CjProductsConfig.php:223
-#: application/modules/Flickr/FlickrConfig.php:98
-#: application/modules/Freebase/FreebaseConfig.php:58
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:58
-#: application/modules/GoogleImages/GoogleImagesConfig.php:131
-#: application/modules/GoogleNews/GoogleNewsConfig.php:43
-#: application/modules/VkNews/VkNewsConfig.php:38
-#: application/modules/Youtube/YoutubeConfig.php:72
-#: application/modules/Zanox/ZanoxConfig.php:160
-msgid "Обрезать описание"
-msgstr ""
-
-#: application/modules/CjProducts/CjProductsConfig.php:224
-#: application/modules/Flickr/FlickrConfig.php:99
-#: application/modules/Freebase/FreebaseConfig.php:59
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:59
-#: application/modules/GoogleImages/GoogleImagesConfig.php:132
-#: application/modules/GoogleNews/GoogleNewsConfig.php:44
-#: application/modules/VkNews/VkNewsConfig.php:39
-#: application/modules/Youtube/YoutubeConfig.php:73
-#: application/modules/Zanox/ZanoxConfig.php:161
-msgid "Размер описания в символах (0 - не обрезать)"
 msgstr ""
 
 #: application/modules/CjProducts/CjProductsModule.php:27
@@ -958,6 +1033,7 @@ msgid "Локальный сайт eBay. Для каждого локально�
 msgstr ""
 
 #: application/modules/Ebay/EbayConfig.php:97
+#: application/modules/GdeSlon/GdeSlonConfig.php:55
 msgid "Поле \"Результатов\" не может быть больше 100."
 msgstr ""
 
@@ -986,6 +1062,7 @@ msgid "Включить поиск по описание товара в доп�
 msgstr ""
 
 #: application/modules/Ebay/EbayConfig.php:157
+#: application/modules/Linkshare/LinkshareConfig.php:67
 msgid "Логика поиска"
 msgstr ""
 
@@ -1143,95 +1220,95 @@ msgstr ""
 msgid "Сначала интересные"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:59
+#: application/modules/Flickr/FlickrConfig.php:60
 #: application/modules/GoogleImages/GoogleImagesConfig.php:20
-#: application/modules/Youtube/YoutubeConfig.php:60
+#: application/modules/Youtube/YoutubeConfig.php:61
 msgid "Тип лицензии"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:60
+#: application/modules/Flickr/FlickrConfig.php:61
 msgid "Многие фотографии на Flickr загружены с лицензией Creative Commons. Подробнее <a href=\"http://www.flickr.com/creativecommons/\">здесь</a>."
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:63
+#: application/modules/Flickr/FlickrConfig.php:64
 #: application/modules/Flickr/views/search_panel.php:2
 #: application/modules/GoogleImages/GoogleImagesConfig.php:24
 #: application/modules/GoogleImages/views/search_panel.php:2
-#: application/modules/Youtube/YoutubeConfig.php:64
+#: application/modules/Youtube/YoutubeConfig.php:65
 #: application/modules/Youtube/views/search_panel.php:2
 msgid "Любая лицензия"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:64
+#: application/modules/Flickr/FlickrConfig.php:65
 #: application/modules/Flickr/views/search_panel.php:3
 #: application/modules/GoogleImages/GoogleImagesConfig.php:25
 #: application/modules/GoogleImages/views/search_panel.php:3
 msgid "Любая Сreative Сommons"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:65
+#: application/modules/Flickr/FlickrConfig.php:66
 #: application/modules/Flickr/views/search_panel.php:4
 #: application/modules/GoogleImages/GoogleImagesConfig.php:26
 #: application/modules/GoogleImages/views/search_panel.php:4
 msgid "Разрешено коммерческое использование"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:66
+#: application/modules/Flickr/FlickrConfig.php:67
 #: application/modules/Flickr/views/search_panel.php:5
 #: application/modules/GoogleImages/GoogleImagesConfig.php:27
 #: application/modules/GoogleImages/views/search_panel.php:5
 msgid "Разрешено изменение"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:67
+#: application/modules/Flickr/FlickrConfig.php:68
 #: application/modules/Flickr/views/search_panel.php:6
 #: application/modules/GoogleImages/GoogleImagesConfig.php:28
 #: application/modules/GoogleImages/views/search_panel.php:6
 msgid "Коммерческое использование и изменение"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:73
-#: application/modules/GoogleImages/GoogleImagesConfig.php:84
+#: application/modules/Flickr/FlickrConfig.php:75
+#: application/modules/GoogleImages/GoogleImagesConfig.php:85
 msgid "Размер"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:77
+#: application/modules/Flickr/FlickrConfig.php:79
 msgid "75x75 пикселов"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:78
+#: application/modules/Flickr/FlickrConfig.php:80
 msgid "150x150 пикселов"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:79
+#: application/modules/Flickr/FlickrConfig.php:81
 msgid "100 пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:80
+#: application/modules/Flickr/FlickrConfig.php:82
 msgid "240 пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:81
+#: application/modules/Flickr/FlickrConfig.php:83
 msgid "320 пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:82
+#: application/modules/Flickr/FlickrConfig.php:84
 msgid "500  пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:83
+#: application/modules/Flickr/FlickrConfig.php:85
 msgid "640 пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:84
+#: application/modules/Flickr/FlickrConfig.php:86
 msgid "800 пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:85
+#: application/modules/Flickr/FlickrConfig.php:87
 msgid "1024 пикселов по длинной стороне"
 msgstr ""
 
-#: application/modules/Flickr/FlickrConfig.php:110
+#: application/modules/Flickr/FlickrConfig.php:112
 msgid "Ограничить поиск только этим пользователем Flickr"
 msgstr ""
 
@@ -1241,6 +1318,62 @@ msgstr ""
 
 #: application/modules/Freebase/FreebaseConfig.php:21
 msgid "Ключ для доступа к API. Получить можно в Google <a href=\"http://code.google.com/apis/console\">API консоли</a>."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:20
+msgid "API ключ"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:21
+msgid "Ваш ключ для доступа к API. Войдите в систему -> \"Инструменты\" -> \"XML API\""
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:29
+msgid "Поле \"API ключ\" не может быть пустым."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:36
+msgid "Буквенный или цифровой идентификатор, чтобы сегментировать данные о трафике."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:71
+msgid "Поле \"Результатов для обновления\" не может быть больше 100."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:81
+msgid "По-умолчанию"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:82
+msgid "Цена"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:83
+msgid "Конверт"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:84
+msgid "Новинки"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:90
+msgid "Категории для поиска"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:91
+msgid "Ограничить поиск задаными категориями. Найти ID категорий можно Найти ID магазинов можно <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">здесь</a>. Можно задать несколько ID через запятую."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:100
+msgid "ID магазина"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:101
+msgid "Ограничить поиск по выбранному магазину. Найти ID магазинов можно <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">здесь</a>. Можно задать несколько ID через запятую."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonModule.php:26
+msgid "Добавляет товары партнерской сети gdeslon.ru"
 msgstr ""
 
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:21
@@ -1272,134 +1405,166 @@ msgstr ""
 msgid "Поиск изображений, которые можно использовать. Подробнее <a href=\"https://support.google.com/websearch/answer/29508\">здесь</a>."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:35
+#: application/modules/GoogleImages/GoogleImagesConfig.php:36
 msgid "Количество результатов для одного запроса. Не может быть больше 8."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:50
+#: application/modules/GoogleImages/GoogleImagesConfig.php:51
 msgid "Цвет"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:54
+#: application/modules/GoogleImages/GoogleImagesConfig.php:55
 msgid "Любого цвета"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:62
+#: application/modules/GoogleImages/GoogleImagesConfig.php:63
 msgid "Преобладание цвета"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:66
+#: application/modules/GoogleImages/GoogleImagesConfig.php:67
 msgid "Любой цвет"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:67
+#: application/modules/GoogleImages/GoogleImagesConfig.php:68
 msgid "Черный"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:68
+#: application/modules/GoogleImages/GoogleImagesConfig.php:69
 msgid "Синий"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:69
+#: application/modules/GoogleImages/GoogleImagesConfig.php:70
 msgid "Коричневый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:70
+#: application/modules/GoogleImages/GoogleImagesConfig.php:71
 msgid "Серый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:71
+#: application/modules/GoogleImages/GoogleImagesConfig.php:72
 msgid "Зеленый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:72
+#: application/modules/GoogleImages/GoogleImagesConfig.php:73
 msgid "Оранжевый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:73
+#: application/modules/GoogleImages/GoogleImagesConfig.php:74
 msgid "Розовый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:74
+#: application/modules/GoogleImages/GoogleImagesConfig.php:75
 msgid "Фиолетовый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:75
+#: application/modules/GoogleImages/GoogleImagesConfig.php:76
 msgid "Красный"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:76
+#: application/modules/GoogleImages/GoogleImagesConfig.php:77
 msgid "Бирюзовый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:77
+#: application/modules/GoogleImages/GoogleImagesConfig.php:78
 msgid "Белый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:78
+#: application/modules/GoogleImages/GoogleImagesConfig.php:79
 msgid "Желтый"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:88
-#: application/modules/GoogleImages/GoogleImagesConfig.php:102
+#: application/modules/GoogleImages/GoogleImagesConfig.php:89
+#: application/modules/GoogleImages/GoogleImagesConfig.php:104
 #: application/modules/GoogleImages/views/search_panel.php:11
 msgid "Любого размера"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:89
+#: application/modules/GoogleImages/GoogleImagesConfig.php:90
 #: application/modules/GoogleImages/views/search_panel.php:12
 msgid "Маленькие"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:90
+#: application/modules/GoogleImages/GoogleImagesConfig.php:91
 #: application/modules/GoogleImages/views/search_panel.php:13
 msgid "Средние"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:91
+#: application/modules/GoogleImages/GoogleImagesConfig.php:92
 #: application/modules/GoogleImages/views/search_panel.php:14
 msgid "Большие"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:92
+#: application/modules/GoogleImages/GoogleImagesConfig.php:93
 #: application/modules/GoogleImages/views/search_panel.php:15
 msgid "Огромные"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:98
+#: application/modules/GoogleImages/GoogleImagesConfig.php:100
 msgid "Тип"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:103
+#: application/modules/GoogleImages/GoogleImagesConfig.php:105
 msgid "Лица"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:105
+#: application/modules/GoogleImages/GoogleImagesConfig.php:107
 msgid "Клип-арт"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:106
+#: application/modules/GoogleImages/GoogleImagesConfig.php:108
 msgid "Ч/б рисунки"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:112
+#: application/modules/GoogleImages/GoogleImagesConfig.php:114
 msgid "Безопасный поиск"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:116
+#: application/modules/GoogleImages/GoogleImagesConfig.php:118
 msgid "Включен"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:117
+#: application/modules/GoogleImages/GoogleImagesConfig.php:119
 msgid "Модерация"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:118
+#: application/modules/GoogleImages/GoogleImagesConfig.php:120
 msgid "Отключен"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:143
+#: application/modules/GoogleImages/GoogleImagesConfig.php:145
 msgid "Ограничить поиск только этим доменом. Например, задайте: photobucket.com"
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:21
+msgid "Ключ для доступа к LinkShare API. Войдите в аккаунт Linkshare и следуйте: \"LINKS -> Web Service\"."
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:29
+msgid "Поле \"Web Services Token\" не может быть пустым."
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:58
+msgid "Ограничить поиск по Advertiser ID. Войдите в аккаунт LinkShare и следуйте: PROGRAMS -> My Advertisers -> Выбираете рекламодателя -> Advertiser Info."
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:71
+msgid "Искать по всем слова - AND"
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:72
+msgid "Любое из слов - OR"
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:73
+msgid "Точное вхождение - EXACT"
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareConfig.php:105
+msgid "Ограничить поиск по заданной категории. Каждый присоединенный продавец имеет свои категории."
+msgstr ""
+
+#: application/modules/Linkshare/LinkshareModule.php:26
+msgid "Добавляет товары партнерской сети Rakuten Linkshare. Вы должны получить аппрув в каждой программы отдельно."
 msgstr ""
 
 #: application/modules/Market/MarketConfig.php:21
@@ -1528,15 +1693,15 @@ msgstr ""
 msgid "Просмотры"
 msgstr ""
 
-#: application/modules/Youtube/YoutubeConfig.php:61
+#: application/modules/Youtube/YoutubeConfig.php:62
 msgid "Многие видео на Youtube загружены с лицензией Creative Commons. <a href=\"http://www.google.com/support/youtube/bin/answer.py?answer=1284989\">Узнать больше</a>."
 msgstr ""
 
-#: application/modules/Youtube/YoutubeConfig.php:65
+#: application/modules/Youtube/YoutubeConfig.php:66
 msgid "Сreative Сommons лицензия"
 msgstr ""
 
-#: application/modules/Youtube/YoutubeConfig.php:66
+#: application/modules/Youtube/YoutubeConfig.php:67
 #: application/modules/Youtube/views/search_panel.php:4
 msgid "Стандартная лицензия"
 msgstr ""
@@ -1551,6 +1716,10 @@ msgstr ""
 
 #: application/modules/Zanox/ZanoxConfig.php:30
 msgid "Поле \"Connect ID\" не может быть пустым."
+msgstr ""
+
+#: application/modules/Zanox/ZanoxConfig.php:37
+msgid "Вернуть партнерские ссылки для этого ad space."
 msgstr ""
 
 #: application/modules/Zanox/ZanoxConfig.php:56

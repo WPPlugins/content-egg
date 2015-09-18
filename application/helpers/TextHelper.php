@@ -262,20 +262,21 @@ class TextHelper {
 
     static public function unserialize_xml($input, $callback = null, $recurse = false)
     {
-//Отключение ошибок libxml 
+        //Отключение ошибок libxml 
         libxml_use_internal_errors(false);
 
-// Get input, loading an xml string with simplexml if its the top level of recursion
+        // Get input, loading an xml string with simplexml if its the top level of recursion
         $data = ((!$recurse) && is_string($input)) ? @simplexml_load_string($input, '\SimpleXMLElement', LIBXML_NOCDATA) : $input;
-// Convert SimpleXMLElements to array
+
+        // Convert SimpleXMLElements to array
         if ($data instanceof \SimpleXMLElement)
             $data = (array) $data;
 
-// Recurse into arrays
+        // Recurse into arrays
         if (is_array($data))
             foreach ($data as &$item)
                 $item = self::unserialize_xml($item, $callback, true);
-// Run callback and return
+        // Run callback and return
         return (!is_array($data) && is_callable($callback)) ? call_user_func($callback, $data) : $data;
     }
 
@@ -330,12 +331,11 @@ class TextHelper {
         }
     }
 
-    /*
-      public static function sanitizeUrl($url) {
+    public static function commaList($str, $input_delimer = ',', $return_delimer = ',')
+    {
+        $parts = explode($input_delimer, $str);
+        $parts = array_map('trim', $parts);
+        return join($return_delimer, $parts);
+    }
 
-      return preg_replace('/[^\-A-Za-z0-9+&@#/\%\?=~_|!:,\.;\(\)\[\]]/', '', $url);
-
-      }
-     * 
-     */
 }

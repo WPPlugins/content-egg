@@ -195,6 +195,25 @@ class ModuleManager {
         return array_keys($this->getParserModules($only_active));
     }
 
+    public function getParserModulesByTypes($types, $only_active = true)
+    {
+        if (!is_array($types))
+            $types = array($types);
+        $res = array();
+        foreach ($this->getParserModules($only_active) as $module)
+        {
+            if (in_array($module->getParserType(), $types))
+                $res[$module->getId()] = $module;
+        }
+        return $res;
+    }
+    
+    public function getParserModuleIdsByTypes($types, $only_active = true)
+    {
+        return array_keys($this->getParserModulesByTypes($types, $only_active));
+    }
+    
+
     public function getConfigurableModules()
     {
         $result = array();

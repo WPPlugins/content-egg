@@ -121,7 +121,11 @@
     border: none;
 }
 
-.egg-container .egg-listcontainer .row:before, .egg-container.egg-listcontainer .row:after{ display: none;}
+.egg-container .egg-padding-top15 {
+    padding-top: 15px;
+}
+
+.egg-container .egg-listcontainer .row:before, .egg-container .egg-listcontainer .row:after{ display: none;}
 .egg-container .egg-listcontainer {display: table; border-collapse: collapse; margin-bottom: 30px;table-layout: fixed;width: 100%;}
 .egg-container .egg-listcontainer .row-products{display: table-row;}
 .egg-container .egg-listcontainer .row-products > div{ display: table-cell; float: none; vertical-align: middle; border-bottom: 1px solid #ddd; padding: 10px 15px}
@@ -130,7 +134,7 @@
 .egg-container .row-products span {font-size: 14px;font-weight: normal;}
 
 @media (max-width: 768px) {
-    .egg-container .egg-listcontainer, .egg-container.egg-listcontainer .row-products, .egg-container.egg-listcontainer .row-products > div{ display: block;}
+    .egg-container .egg-listcontainer, .egg-container .egg-listcontainer .row-products, .egg-container .egg-listcontainer .row-products > div{ display: block;}
     .egg-container .egg-listcontainer .row-products > div{ border: none; padding: 0}
     .egg-container .egg-listcontainer .row-products{border-bottom: 1px solid #ddd; margin: 0; padding: 10px 0}
     .egg-container .egg-listcontainer .row-products:last-child{border: none;}

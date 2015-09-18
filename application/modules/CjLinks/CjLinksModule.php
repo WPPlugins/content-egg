@@ -4,7 +4,7 @@ namespace ContentEgg\application\modules\CjLinks;
 
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\cj\CjLinksRest;
-use ContentEgg\application\components\Content;
+use ContentEgg\application\components\ContentCoupon;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\helpers\TextHelper;
 
@@ -25,7 +25,7 @@ class CjLinksModule extends AffiliateParserModule {
             'name' => 'CJ Links',
             'api_agreement' => 'http://www.cj.com/legal/ws-terms',
             'description' => __('Добавляет текстовые ссылки, купоны и баннеры партнерской сети Commission Junction. Вы должны получить аппрув в каждой программы отдельно.', 'content-egg') .
-            ' You may use simple Boolean logic operators (' + ', ' - ') to obtain more relevant search results.'
+            '<br>You may use simple Boolean logic operators (\' + \', \' - \') to obtain more relevant search results.'
         );
     }
 
@@ -33,16 +33,21 @@ class CjLinksModule extends AffiliateParserModule {
     {
         return 'universal';
     }
+    
+    public function getParserType()
+    {
+        return self::PARSER_TYPE_COUPON;
+    }
 
     public function isItemsUpdateAvailable()
     {
         return false;
     }
-	
+
     public function isFree()
     {
         return true;
-    }	
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
@@ -95,7 +100,7 @@ class CjLinksModule extends AffiliateParserModule {
             if (empty($r['link-code-html']))
                 continue;
 
-            $content = new Content;
+            $content = new ContentCoupon;
             $content->unique_id = $r['link-id'];
 
             if (!empty($r['clickUrl']))
@@ -140,10 +145,10 @@ class CjLinksModule extends AffiliateParserModule {
             $content->extra->destination = ($r['destination']) ? $r['destination'] : '';
             $content->extra->linkName = ($r['link-name']) ? $r['link-name'] : '';
             $content->extra->linkType = ($r['link-type']) ? $r['link-type'] : '';
-            $content->extra->promotionStartDate = ($r['promotion-start-date']) ? strtotime($r['promotion-start-date']) : '';
-            $content->extra->promotionEndDate = ($r['promotion-end-date']) ? strtotime($r['promotion-end-date']) : '';
+            $content->startDate = $content->extra->promotionStartDate = ($r['promotion-start-date']) ? strtotime($r['promotion-start-date']) : '';
+            $content->endDate = $content->extra->promotionEndDate = ($r['promotion-end-date']) ? strtotime($r['promotion-end-date']) : '';
             $content->extra->promotionType = ($r['promotion-type']) ? $r['promotion-type'] : '';
-            $content->extra->couponCode = ($r['coupon-code']) ? $r['coupon-code'] : '';
+            $content->code = $content->extra->couponCode = ($r['coupon-code']) ? $r['coupon-code'] : '';
             $content->extra->category = ($r['category']) ? $r['category'] : '';
             $content->extra->linkHtml = ($r['link-code-html']) ? $r['link-code-html'] : '';
 

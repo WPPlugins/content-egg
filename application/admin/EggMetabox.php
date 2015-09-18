@@ -114,12 +114,20 @@ class EggMetabox {
 
     private function modulesOptionsInit()
     {
-        $options = array();
+        $init_options = array();
         foreach (ModuleManager::getInstance()->getModules(true) as $module)
         {
-            $options[$module->getId()] = $module->getConfigInstance()->getOptionValues();
+            $init_options[$module->getId()] = array();             
+            foreach ($module->getConfigInstance()->options() as $option_name => $option)
+            {
+                if (isset($option['metaboxInit']) && $option['metaboxInit'])
+                {
+                    $init_options[$module->getId()][$option_name] = $module->config($option_name);
+                }
+                    
+            }
         }
-        $this->addAppParam('modulesOptions', $options);
+        $this->addAppParam('modulesOptions', $init_options);
     }
 
     private function angularInit()

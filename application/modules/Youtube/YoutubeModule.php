@@ -26,6 +26,11 @@ class YoutubeModule extends ParserModule {
         );
     }
     
+    public function getParserType()
+    {
+        return self::PARSER_TYPE_VIDEO;
+    }
+    
     public function isFree()
     {
         return true;

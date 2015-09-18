@@ -101,6 +101,7 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                 ),
                 'default' => 'Text Link',
                 'section' => 'default',
+                'metaboxInit' => true,                
             ),            
             'promotion_type' => array(
                 'title' => 'Promotion type',
@@ -117,6 +118,7 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
+                'metaboxInit' => true,                                
             ),
 
             'category' => array(

@@ -28,6 +28,11 @@ class FreebaseModule extends ParserModule {
             'api_agreement' => 'https://developers.google.com/freebase/terms',
         );
     }
+    
+    public function getParserType()
+    {
+        return self::PARSER_TYPE_CONTENT;
+    }    
 
     public function isFree()
     {

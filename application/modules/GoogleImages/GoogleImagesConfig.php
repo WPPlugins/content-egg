@@ -29,6 +29,7 @@ class GoogleImagesConfig extends ParserModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
+                'metaboxInit' => true,                
             ),
             'entries_per_page' => array(
                 'title' => __('Результатов', 'content-egg'),
@@ -93,6 +94,7 @@ class GoogleImagesConfig extends ParserModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
+                'metaboxInit' => true,                
             ),
             'imgtype' => array(
                 'title' => __('Тип', 'content-egg'),

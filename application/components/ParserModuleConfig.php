@@ -13,7 +13,7 @@ abstract class ParserModuleConfig extends ModuleConfig {
 
     public function options()
     {
-        $tpl_manager = new ModuleTemplateManager($this->module_id);
+        $tpl_manager = ModuleTemplateManager::getInstance($this->module_id);
         $options = array(
             'is_active' => array(
                 'title' => __('Включить модуль', 'content-egg'),
@@ -38,7 +38,7 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 'title' => __('Шаблон', 'content-egg'),
                 'description' => __('Шаблон по-умолчанию.', 'content-egg'),
                 'callback' => array($this, 'render_dropdown'),
-                'dropdown_options' => $tpl_manager->getDataTemplatesList(),
+                'dropdown_options' => $tpl_manager->getTemplatesList(),
                 'default' => $this->getModuleInstance()->defaultTemplateName(),
                 'section' => 'default',
             ),    

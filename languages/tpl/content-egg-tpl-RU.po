@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
 "POT-Creation-Date: 2015-08-16 09:14:02+00:00\n"
-"PO-Revision-Date: 2015-08-16 12:23+0200\n"
+"PO-Revision-Date: 2015-09-09 16:24+0200\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
@@ -122,9 +122,8 @@ msgid "Current Price"
 msgstr "Текущая цена"
 
 #: application/modules/Ebay/templates/data_item.php:68
-#, fuzzy
 msgid "VIEW THIS ITEM"
-msgstr "КУПИТЬ СЕЙЧАС"
+msgstr "СМОТРЕТЬ"
 
 #: application/modules/Ebay/templates/data_item.php:81
 msgid "Item condition:"

@@ -4,16 +4,17 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ModuleTemplateManager;
+use ContentEgg\application\components\Shortcoded;
 use ContentEgg\application\helpers\TextHelper;
 
 /**
- * Shortcode class file
+ * EggShortcode class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
  * @copyright Copyright &copy; 2015 keywordrush.com
  */
-class Shortcode {
+class EggShortcode {
 
     const shortcode = 'content-egg';
 
@@ -21,8 +22,6 @@ class Shortcode {
 
     //private $items = array();
     //private $item_pointer = array();
-    
-    private static $shortcoded_module_ids = array();
 
     public static function getInstance()
     {
@@ -34,8 +33,8 @@ class Shortcode {
     private function __construct()
     {
         \add_shortcode(self::shortcode, array($this, 'viewData'));
-        \add_filter( 'term_description', 'shortcode_unautop');
-        \add_filter( 'term_description', 'do_shortcode' );
+        \add_filter('term_description', 'shortcode_unautop');
+        \add_filter('term_description', 'do_shortcode');
     }
 
     private function prepareAttr($atts)
@@ -46,54 +45,27 @@ class Shortcode {
             'offset' => 0,
             'next' => 0,
             'template' => '',
-            //'order' => 'asc',
+                //'order' => 'asc',
                 ), $atts);
         //$order_allowed = array('rand', 'title', 'price', 'manufacturer', 'in_stock', 'create_date', 'last_update', 'last_in_stock', 'shop_id');
 
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
         $a['offset'] = (int) $a['offset'];
+        $a['module'] = TextHelper::clear($a['module']);
 
-        if (ModuleTemplateManager::isCunstomTemplate($a['template']))
+        if ($a['template'] && $a['module'])
         {
-            $is_custom = true;
-            // del 'custom/' prefix
-            $a['template'] = substr($a['template'], 7);
+            $a['template'] = ModuleTemplateManager::getInstance($a['module'])->prepareShortcodeTempate($a['template']);
         } else
-            $is_custom = false;
-            
-        $a['template'] = TextHelper::clear($a['template']);
-        if ($is_custom)
-            $a['template'] = 'custom/' . $a['template'];
-        
-        if ($a['template'])
-        {
-            $a['template'] = ModuleTemplateManager::getFullTemplateId($a['template']);
-        }
-
-        /*
-        if ($a['order'])
-        {
-            $a['order'] = strtolower($a['order']);
-            $o_split = explode(' ', $a['order']);
-            $a['order'] = trim($o_split[0]);
-            if (isset($o_split[1]))
-            {
-                $o_split[1] = trim($o_split[1]);
-                if ($o_split[1] == 'desc')
-                    $a['order_asc_desc'] = $o_split[1];
-            }
-            if (!in_array($a['order'], $order_allowed))
-                $a['order'] = '';
-        }
-         * 
-         */
-
+            $a['template'] = '';
         return $a;
     }
 
     public function viewData($atts, $content = "")
     {
+        global $post;
+
         $a = $this->prepareAttr($atts);
 
         if (empty($a['module']))
@@ -101,8 +73,8 @@ class Shortcode {
         $module_id = $a['module'];
         if (!ModuleManager::getInstance()->isModuleActive($module_id))
             return;
-        
-        self::setShortcodedModule($module_id);
+
+        Shortcoded::getInstance($post->ID)->setShortcodedModule($module_id);
         return ModuleViewer::getInstance()->viewModuleData($module_id, null, $a);
     }
 
@@ -116,24 +88,5 @@ class Shortcode {
 
         array_multisort($sort_col, $dir, $arr);
     }
-    
-    public static function getShortcodedModuleIds()
-    {
-        return self::$shortcoded_module_ids;
-    }
-    
-    public static function setShortcodedModule($module_id)
-    {
-        self::$shortcoded_module_ids[$module_id] = $module_id;
-    }
-        
-    
-    public static function isShortcoded($module_id)
-    {
-        if (isset(self::$shortcoded_module_ids[$module_id]))
-            return true;
-        else
-            return false;
-    }    
 
 }

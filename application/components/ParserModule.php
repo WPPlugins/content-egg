@@ -13,7 +13,16 @@ use ContentEgg\application\helpers\ImageHelper;
  */
 abstract class ParserModule extends Module {
 
+    const PARSER_TYPE_CONTENT = 'CONTENT';
+    const PARSER_TYPE_PRODUCT = 'PRODUCT';
+    const PARSER_TYPE_COUPON = 'COUPON';
+    const PARSER_TYPE_IMAGE = 'IMAGE';
+    const PARSER_TYPE_VIDEO = 'VIDEO';
+    const PARSER_TYPE_OTHER = 'OTHER';
+
     abstract public function doRequest($keyword, $query_params = array(), $is_autoupdate = false);
+
+    abstract public function getParserType();
 
     public function isActive()
     {

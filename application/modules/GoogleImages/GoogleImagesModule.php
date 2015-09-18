@@ -26,6 +26,11 @@ class GoogleImagesModule extends ParserModule {
         );
     }
     
+    public function getParserType()
+    {
+        return self::PARSER_TYPE_IMAGE;
+    }    
+    
     public function defaultTemplateName()
     {
         return 'data_image';
