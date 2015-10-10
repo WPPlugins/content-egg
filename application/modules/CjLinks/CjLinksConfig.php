@@ -59,7 +59,7 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
             ),
             'entries_per_page_update' => array(
                 'title' => __('Результатов для обновления', 'content-egg'),
-                'description' => __('Количество результатов для автоматического обновления.', 'content-egg'),
+                'description' => __('Количество результатов для автоматического обновления и автоблоггинга.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 3,
                 'validator' => array(

@@ -6,6 +6,7 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleTemplateManager;
 use ContentEgg\application\components\Shortcoded;
+use ContentEgg\application\helpers\ArrayHelper;
 
 /**
  * ModuleViewer class file
@@ -46,21 +47,38 @@ class ModuleViewer {
           return $content;
          * 
          */
-        foreach (ModuleManager::getInstance()->getModules(true) as $module)
+        $top_modules_priorities = array();
+        $bottom_modules_priorities = array();
+        foreach (ModuleManager::getInstance()->getModules(true) as $module_id => $module)
         {
             $embed_at = $module->config('embed_at');
             if ($embed_at != 'post_bottom' && $embed_at != 'post_top')
                 continue;
-
             if (Shortcoded::getInstance($post->ID)->isShortcoded($module->getId()))
                 continue;
 
-            $render = $this->viewModuleData($module->getId());
-            if ($embed_at == 'post_bottom')
-                $content = $content . $render;
-            elseif ($embed_at == 'post_top')
-                $content = $render . $content;
+            $priority = (int) $module->config('priority');
+            if ($embed_at == 'post_top')
+                $top_modules_priorities[$module_id] = $priority;
+            elseif ($embed_at == 'post_bottom')
+                $bottom_modules_priorities[$module_id] = $priority;
         }
+
+        // sort by priority, keep module_id order
+        $top_modules_priorities = ArrayHelper::asortStable($top_modules_priorities);
+        $bottom_modules_priorities = ArrayHelper::asortStable($bottom_modules_priorities);
+        
+        // reverse for corret gluing order
+        $top_modules_priorities = array_reverse($top_modules_priorities, true);
+        foreach ($top_modules_priorities as $module_id => $p)
+        {
+            $content = $this->viewModuleData($module_id) . $content;
+        }
+        foreach ($bottom_modules_priorities as $module_id => $p)
+        {
+            $content = $content . $this->viewModuleData($module_id);
+        }
+
         return $content;
     }
 

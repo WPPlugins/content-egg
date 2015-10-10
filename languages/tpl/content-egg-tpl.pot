@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 1.8.0\n"
+"Project-Id-Version: Content Egg 1.9.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2015-09-16 13:48:31+00:00\n"
+"POT-Creation-Date: 2015-10-07 13:23:08+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -79,7 +79,7 @@ msgstr ""
 
 #: application/modules/AffilinetProducts/templates/data_item.php:50
 #: application/modules/Aliexpress/templates/data_item.php:50
-#: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/Amazon/templates/data_item.php:60
 #: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
 #: application/modules/GdeSlon/templates/data_item.php:46
@@ -99,25 +99,34 @@ msgstr ""
 msgid "List"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:52
+#: application/modules/Amazon/templates/data_compare.php:6
+#: application/modules/Amazon/templates/data_compare.php:26
+msgid "Compare"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_item.php:51
 #: application/modules/Amazon/templates/data_list.php:45
 msgid "Too low to display"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:57
+#: application/modules/Amazon/templates/data_item.php:56
 #: application/modules/Amazon/templates/data_list.php:50
 #: application/modules/Ebay/templates/data_item.php:99
 #: application/modules/Ebay/templates/data_list.php:69
 msgid "Free shipping"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:77
+#: application/modules/Amazon/templates/data_item.php:75
 msgid "Features"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:90
+#: application/modules/Amazon/templates/data_item.php:87
 #: application/modules/Market/templates/data_item.php:106
 msgid "Customer reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_item.php:90
+msgid "customer reviews"
 msgstr ""
 
 #: application/modules/BingImages/templates/data_image.php:5
@@ -254,4 +263,7 @@ msgstr ""
 
 #: templates/block_offers_list.php:9
 msgid "All offers list"
+msgstr ""
+#. Plugin Name of the plugin/theme
+msgid "Content Egg"
 msgstr ""

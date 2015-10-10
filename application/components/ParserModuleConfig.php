@@ -27,13 +27,24 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 'description' => __('Куда добавить контент этого модуля? Шорткоды работают всегда в независимости от настройки.', 'content-egg'),
                 'callback' => array($this, 'render_dropdown'),
                 'dropdown_options' => array(
-                    'post_bottom' => __('В конец поста', 'content-egg'),                                      
-                    'post_top' => __('В начало поста', 'content-egg'),                  
-                    'shortcode' => __('Только шорткоды', 'content-egg'),                  
+                    'post_bottom' => __('В конец поста', 'content-egg'),
+                    'post_top' => __('В начало поста', 'content-egg'),
+                    'shortcode' => __('Только шорткоды', 'content-egg'),
                 ),
                 'default' => 'post_bottom',
                 'section' => 'default',
-            ),          
+            ),
+            'priority' => array(
+                'title' => __('Приоритет', 'content-egg'),
+                'description' => __('Приоритет задает порядок включения модулей в пост. 0 - самый высокий приоритет.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => 10,
+                'validator' => array(
+                    'trim',
+                    'absint',
+                ),
+                'section' => 'default',
+            ),
             'template' => array(
                 'title' => __('Шаблон', 'content-egg'),
                 'description' => __('Шаблон по-умолчанию.', 'content-egg'),
@@ -41,7 +52,7 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 'dropdown_options' => $tpl_manager->getTemplatesList(),
                 'default' => $this->getModuleInstance()->defaultTemplateName(),
                 'section' => 'default',
-            ),    
+            ),
             'tpl_title' => array(
                 'title' => __('Заголовок', 'content-egg'),
                 'description' => __('Шаблоны могут использовать заголовок при выводе данных.', 'content-egg'),
@@ -51,7 +62,7 @@ abstract class ParserModuleConfig extends ModuleConfig {
                     'trim',
                 ),
                 'section' => 'default',
-            ),   
+            ),
             'featured_image' => array(
                 'title' => 'Featured image',
                 'description' => __('Автоматически установить Featured image для поста.', 'content-egg'),
@@ -65,7 +76,7 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
-            ),             
+            ),
         );
 
         return

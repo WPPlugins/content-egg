@@ -1,3 +1,5 @@
+.egg-container img { max-width: 100%; }
+
 .egg-container .products .rating > span {
     display: inline-block;
     position: relative;
@@ -19,9 +21,12 @@
     color: #337ACE;
 }              
 
+span.rating_small{white-space:nowrap}
+
 .egg-container .products .cegg-price{
     font-size: 32px;
     line-height: 30px;
+    white-space: nowrap;	
 }
 .egg-container .products .cegg-price small{
     font-size: 22px;
@@ -125,18 +130,25 @@
     padding-top: 15px;
 }
 
+.egg-compare .row{
+    border-bottom: 1px solid #ddd; padding: 5px 0px    
+}
+
 .egg-container .egg-listcontainer .row:before, .egg-container .egg-listcontainer .row:after{ display: none;}
-.egg-container .egg-listcontainer {display: table; border-collapse: collapse; margin-bottom: 30px;table-layout: fixed;width: 100%;}
+.egg-container .egg-listcontainer {display: table; border-collapse: collapse; margin-bottom: 30px;width: 100%;}
 .egg-container .egg-listcontainer .row-products{display: table-row;}
 .egg-container .egg-listcontainer .row-products > div{ display: table-cell; float: none; vertical-align: middle; border-bottom: 1px solid #ddd; padding: 10px 15px}
 .egg-container .egg-listcontainer .row-products:last-child > div{ border: none }
-.egg-container .row-products .offer_price {font-weight: bold;}
+.egg-container .row-products .offer_price {font-weight: bold;white-space:nowrap}
 .egg-container .row-products span {font-size: 14px;font-weight: normal;}
+.egg-container, .egg-list .row-products {clear: both; overflow: hidden;}
+.egg-list .row-products{margin-bottom:15px;margin-top:0}
+.egg-container .cegg-image-cell img { width: 100%;}
 
 @media (max-width: 768px) {
     .egg-container .egg-listcontainer, .egg-container .egg-listcontainer .row-products, .egg-container .egg-listcontainer .row-products > div{ display: block;}
     .egg-container .egg-listcontainer .row-products > div{ border: none; padding: 0}
     .egg-container .egg-listcontainer .row-products{border-bottom: 1px solid #ddd; margin: 0; padding: 10px 0}
     .egg-container .egg-listcontainer .row-products:last-child{border: none;}
+    .egg-item .col-md-6{padding:0; text-align:left !important}
 }
-

@@ -1238,7 +1238,7 @@
   line-height: 1;
   color: #777;
 }
-/*.egg-container h1,
+.egg-container h1,
 .egg-container .h1,
 .egg-container h2,
 .egg-container .h2,
@@ -1246,7 +1246,7 @@
 .egg-container .h3 {
   margin-top: 20px;
   margin-bottom: 10px;
-}*/
+}
 .egg-container h1 small,
 .egg-container .h1 small,
 .egg-container h2 small,
@@ -1284,7 +1284,7 @@
 .egg-container .h6 .small {
   font-size: 75%;
 }
-/*.egg-container h1,
+.egg-container h1,
 .egg-container .h1 {
   font-size: 36px;
 }
@@ -1310,7 +1310,7 @@
 }
 .egg-container p {
   margin: 0 0 10px;
-}*/
+}
 .egg-container .lead {
   margin-bottom: 20px;
   font-size: 16px;
@@ -1486,12 +1486,14 @@ a.egg-container .bg-danger:hover {
   font-size: 90%;
   text-transform: uppercase;
 }
+/*
 .egg-container blockquote {
   padding: 10px 20px;
   margin: 20px 0;
   font-size: 17.5px;
-  /*border-left: 5px solid #eee;*/
+  border-left: 5px solid #eee;
 }
+  */
 .egg-container blockquote p:last-child,
 .egg-container blockquote ul:last-child,
 .egg-container blockquote ol:last-child {
@@ -4449,7 +4451,7 @@ a.egg-container .badge:focus {
 }
 .egg-container .media-heading {
   margin-top: 0;
- /* margin-bottom: 10px;*/
+  margin-bottom: 10px;
 }
 .egg-container .media-list {
   padding-left: 0;

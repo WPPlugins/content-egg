@@ -65,13 +65,13 @@ class ModuleUpdater {
                 continue;
 
             $last_update = (int) \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module->getId(), true);
+            
             if ($last_update && time() - $last_update < $ttl)
                 continue;
 
             try
             {
                 $data = $module->doRequest($keyword, array(), true);
-
                 // nodata!
                 if (!$data)
                 {

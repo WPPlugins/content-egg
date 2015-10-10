@@ -3,7 +3,7 @@
 namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\ImageHelper;
-use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\helpers\ArrayHelper;
 
 /**
  * ContentManager class file
@@ -26,14 +26,21 @@ class ContentManager {
             self::deleteData($module_id, $post_id);
             return;
         }
+
+        foreach ($data as $i => $d)
+        {
+            if (is_object($d))
+                $data[$i] = ArrayHelper::object2Array($d);
+        }
+
         $data = self::setIds($data);
-        
+
         $old_data = \get_post_meta($post_id, self::META_PREFIX_DATA . $module_id, true);
         if (!$old_data)
             $old_data = array();
         $outdated = array();
         $data_changed = true;
-        
+
         if ($old_data)
         {
             $outdated = array_diff_key($old_data, $data);
@@ -64,8 +71,8 @@ class ContentManager {
         {
             self::touchUpdateTime($post_id, $module_id);
         }
-        
-        \do_action('content_egg_save_data', $data, $module_id);        
+
+        \do_action('content_egg_save_data', $data, $module_id);
     }
 
     public static function deleteData($module_id, $post_id)
@@ -79,8 +86,8 @@ class ContentManager {
         \delete_post_meta($post_id, self::META_PREFIX_LAST_ITEMS_UPDATE . $module_id);
 
         self::clearData($data);
-        
-        \do_action('content_egg_save_data', array(), $module_id);        
+
+        \do_action('content_egg_save_data', array(), $module_id);
     }
 
     private static function clearData($data)

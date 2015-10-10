@@ -5,8 +5,8 @@ namespace ContentEgg;
 /*
   Plugin Name: Content Egg
   Plugin URI: http://www.keywordrush.com/contentegg
-  Description: Plugin for adding additional content for your posts. Let you to earn money from affiliate programs.
-  Version: 1.8.0
+  Description: Easily adding auto updating products from affiliate systems and additional content to posts.
+  Version: 1.9.0
   Author: keywordrush.com
   Author URI: http://www.keywordrush.com
   Text Domain: content-egg

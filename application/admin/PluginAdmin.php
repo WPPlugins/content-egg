@@ -7,6 +7,7 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ModuleApi;
+use ContentEgg\application\components\FeaturedImage;
 
 /**
  * PluginAdmin class file
@@ -28,7 +29,7 @@ class PluginAdmin {
     }
 
     private function __construct()
-    {        
+    {
         if (!\is_admin())
             die('You are not authorized to perform the requested action.');
 
@@ -47,6 +48,7 @@ class PluginAdmin {
             new EggMetabox;
             new ModuleApi;
             new FeaturedImage;
+            new AutoblogController;
         }
         if (Plugin::isPro())
             LicConfig::getInstance()->adminInit();
@@ -54,9 +56,21 @@ class PluginAdmin {
 
     function admin_load_scripts()
     {
+        if ($GLOBALS['pagenow'] != 'admin.php' || empty($_GET['page']))
+            return;
+
+        $page_pats = explode('-', $_GET['page']);
+
+        if (count($page_pats) < 2 || $page_pats[0] . '-' . $page_pats[1] != 'content-egg')
+            return;
+
+        \wp_enqueue_script('content_egg_common', \ContentEgg\PLUGIN_RES . '/js/common.js', array('jquery'));
+        \wp_localize_script('content_egg_common', 'contenteggL10n', array(
+            'are_you_shure' => __('Вы уверены?', 'content-egg'),
+        ));
+
         //\wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
         \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css');
-        
     }
 
     public function add_plugin_row_meta(array $links, $file)
@@ -65,7 +79,7 @@ class PluginAdmin {
         {
             return array_merge(
                     $links, array(
-					'<a href="' . get_bloginfo('wpurl') . '/wp-admin/admin.php?page=content-egg">' . __('Настройки', 'content-egg') . '</a>',
+                '<a href="' . get_bloginfo('wpurl') . '/wp-admin/admin.php?page=content-egg">' . __('Настройки', 'content-egg') . '</a>',
                     )
             );
         }
@@ -83,10 +97,8 @@ class PluginAdmin {
             extract($_data, EXTR_PREFIX_SAME, 'data');
         else
             $data = $_data;
-        
+
         include \ContentEgg\PLUGIN_PATH . 'application/admin/views/' . TextHelper::clear($view_name) . '.php';
     }
-
-
 
 }

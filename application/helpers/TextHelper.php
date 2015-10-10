@@ -337,5 +337,19 @@ class TextHelper {
         $parts = array_map('trim', $parts);
         return join($return_delimer, $parts);
     }
+    
+    public static function prepareKeywords(array $keywords)
+    {
+        $result = array();
+        foreach ($keywords as $keyword)
+        {
+            $keyword = \sanitize_text_field($keyword);
+            $keyword = trim($keyword);
+            if (!$keyword)
+                continue;
+            $result[] = $keyword;
+        }
+        return $result;
+    }    
 
 }

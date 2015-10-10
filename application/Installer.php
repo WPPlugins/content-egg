@@ -14,8 +14,6 @@ use ContentEgg\application\admin\LicConfig;
  */
 class Installer {
 
-    const db_version = 1;
-
     private static $instance = null;
 
     public static function getInstance()
@@ -41,7 +39,7 @@ class Installer {
 
     static public function dbVesrion()
     {
-        return self::db_version;
+        return Plugin::db_version;
     }
 
     public static function activate()
@@ -51,13 +49,14 @@ class Installer {
 
         self::requirements();
 
+        AutoblogScheduler::addScheduleEvent(true);
         \add_option(Plugin::slug . '_do_activation_redirect', true);
-        self::upgrade_tables();
+        self::upgradeTables();
     }
 
     public static function deactivate()
     {
-        
+        AutoblogScheduler::clearScheduleEvent();
     }
 
     public static function requirements()
@@ -73,28 +72,23 @@ class Installer {
 
         global $wp_version;
         if (version_compare(Plugin::wp_requires, $wp_version, '>'))
-            $errors[] = sprintf(__("Вы используете Wordpress %s. <em>%s</em> требует минимум <strong>Wordpress %s</strong>.", 'content-egg'), $wp_version, $name[0], Plugin::wp_requires);
+            $errors[] = sprintf('You are using Wordpress %s. <em>%s</em> requires at least <strong>Wordpress %s</strong>.', $wp_version, $name[0], Plugin::wp_requires);
 
         $php_current_version = phpversion();
         if (version_compare($php_min_version, $php_current_version, '>'))
-            $errors[] = sprintf(__("На вашем сервере установлен PHP %s. <em>%s</em> требует минимум <strong>PHP %s</strong>.", 'content-egg'), $php_current_version, $name[0], $php_min_version);
+            $errors[] = sprintf('PHP is installed on your server %s. <em>%s</em> requires at least <strong>PHP %s</strong>.', $php_current_version, $name[0], $php_min_version);
 
         foreach ($extensions as $extension)
         {
             if (!extension_loaded($extension))
-                $errors[] = sprintf(__("Требуется расширение <strong>%s</strong>.", 'content-egg'), $extension);
+                $errors[] = sprintf('Requires extension <strong>%s</strong>.', $extension);
         }
         if (!$errors)
             return;
         unset($_GET['activate']);
         \deactivate_plugins(\plugin_basename(\ContentEgg\PLUGIN_FILE));
-        $e = sprintf('<div class="error"><p>%1$s</p><p><em>%2$s</em> ' . __('не может быть установлен!', 'content-egg') . '</p></div>', join('</p><p>', $errors), $name[0]);
+        $e = sprintf('<div class="error"><p>%1$s</p><p><em>%2$s</em> ' . 'cannot be installed!' . '</p></div>', join('</p><p>', $errors), $name[0]);
         \wp_die($e);
-    }
-
-    private static function upgrade_tables()
-    {
-        \update_option(Plugin::slug . '_db_version', self::dbVesrion());
     }
 
     public static function uninstall()
@@ -113,7 +107,23 @@ class Installer {
         $db_version = get_option(Plugin::slug . '_db_version');
         if ($db_version >= self::dbVesrion())
             return;
-        self::upgrade_tables();
+        self::upgradeTables();
+    }
+
+    private static function upgradeTables()
+    {
+        $models = array('AutoblogModel');
+        $sql = '';
+        foreach ($models as $model)
+        {
+            $m = "\\ContentEgg\\application\\models\\" . $model;
+            $sql .= $m::model()->getDump();
+            $sql .= "\r\n";
+        }
+        require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+        dbDelta($sql);
+
+        \update_option(Plugin::slug . '_db_version', self::dbVesrion());
     }
 
     public function redirect_after_activation()

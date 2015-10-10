@@ -13,10 +13,10 @@ __('Large', 'content-egg-tpl');
     <?php endif; ?>    
     
     <?php foreach ($items as $item): ?>
+        <h4><?php echo esc_html($item['title']); ?></h4>
         <div class="embed-responsive embed-responsive-16by9">
             <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php echo $item['extra']['guid']; ?>" frameborder="0" allowfullscreen></iframe>
         </div>
-        <h4><?php echo esc_html($item['title']); ?></h4>
         <?php if ($item['description']): ?>
             <p><?php echo $item['description']; ?></p>
         <?php endif; ?>    

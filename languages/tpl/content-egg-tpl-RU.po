@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2015-08-16 09:14:02+00:00\n"
-"PO-Revision-Date: 2015-09-09 16:24+0200\n"
+"POT-Creation-Date: 2015-10-07 13:23:08+00:00\n"
+"PO-Revision-Date: 2015-10-10 09:18+0200\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
@@ -35,58 +35,103 @@ msgstr "ч"
 #: application/helpers/TemplateHelper.php:101
 #: application/helpers/TemplateHelper.php:103
 #: application/modules/Ebay/templates/data_item.php:90
-#: application/modules/Ebay/templates/data_list.php:43
+#: application/modules/Ebay/templates/data_list.php:42
 msgid "m"
 msgstr "м"
 
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:6
+msgid "Coupons"
+msgstr "Купоны"
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:35
+#: application/modules/CjLinks/templates/data_universal.php:36
+msgid "Coupon code:"
+msgstr "Купон:"
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:37
+#: application/modules/CjLinks/templates/data_universal.php:38
+msgid "Ends:"
+msgstr "Окончание:"
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:46
+#: application/modules/CjLinks/templates/data_universal.php:49
+msgid "Shop Sale"
+msgstr "Купить со скидкой"
+
+#: application/modules/AffilinetProducts/templates/data_grid.php:6
 #: application/modules/Aliexpress/templates/data_grid.php:6
 #: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/CjProducts/templates/data_grid.php:6
 #: application/modules/Ebay/templates/data_grid.php:6
+#: application/modules/GdeSlon/templates/data_grid.php:6
+#: application/modules/Linkshare/templates/data_grid.php:6
 #: application/modules/Zanox/templates/data_grid.php:6
 msgid "Grid"
 msgstr "Сетка"
 
+#: application/modules/AffilinetProducts/templates/data_item.php:6
 #: application/modules/Aliexpress/templates/data_item.php:6
 #: application/modules/Amazon/templates/data_item.php:6
+#: application/modules/CjProducts/templates/data_item.php:6
 #: application/modules/Ebay/templates/data_item.php:6
+#: application/modules/GdeSlon/templates/data_item.php:6
+#: application/modules/Linkshare/templates/data_item.php:6
 #: application/modules/Market/templates/data_item.php:5
 #: application/modules/Zanox/templates/data_item.php:6
 msgid "Product card"
 msgstr "Карточка товара"
 
+#: application/modules/AffilinetProducts/templates/data_item.php:50
 #: application/modules/Aliexpress/templates/data_item.php:50
-#: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/Amazon/templates/data_item.php:60
+#: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
+#: application/modules/GdeSlon/templates/data_item.php:46
+#: application/modules/Linkshare/templates/data_item.php:46
 #: application/modules/Zanox/templates/data_item.php:46
 msgid "BUY THIS ITEM"
 msgstr "КУПИТЬ СЕЙЧАС"
 
+#: application/modules/AffilinetProducts/templates/data_list.php:6
 #: application/modules/Aliexpress/templates/data_list.php:6
 #: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/CjProducts/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
+#: application/modules/GdeSlon/templates/data_list.php:6
+#: application/modules/Linkshare/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
 msgstr "Список"
 
-#: application/modules/Amazon/templates/data_item.php:52
-#: application/modules/Amazon/templates/data_list.php:44
+#: application/modules/Amazon/templates/data_compare.php:6
+#: application/modules/Amazon/templates/data_compare.php:26
+msgid "Compare"
+msgstr "Сравнить"
+
+#: application/modules/Amazon/templates/data_item.php:51
+#: application/modules/Amazon/templates/data_list.php:45
 msgid "Too low to display"
 msgstr "Уточните на сайте"
 
-#: application/modules/Amazon/templates/data_item.php:57
-#: application/modules/Amazon/templates/data_list.php:49
+#: application/modules/Amazon/templates/data_item.php:56
+#: application/modules/Amazon/templates/data_list.php:50
 #: application/modules/Ebay/templates/data_item.php:99
-#: application/modules/Ebay/templates/data_list.php:70
+#: application/modules/Ebay/templates/data_list.php:69
 msgid "Free shipping"
 msgstr "Бесплатная доставка"
 
-#: application/modules/Amazon/templates/data_item.php:81
+#: application/modules/Amazon/templates/data_item.php:75
 msgid "Features"
 msgstr "Характеристики"
 
-#: application/modules/Amazon/templates/data_item.php:94
-#: application/modules/Market/templates/data_item.php:101
+#: application/modules/Amazon/templates/data_item.php:87
+#: application/modules/Market/templates/data_item.php:106
 msgid "Customer reviews"
+msgstr "Отзывы покупателей"
+
+#: application/modules/Amazon/templates/data_item.php:90
+#, fuzzy
+msgid "customer reviews"
 msgstr "Отзывы покупателей"
 
 #: application/modules/BingImages/templates/data_image.php:5
@@ -100,20 +145,20 @@ msgstr "Картинка"
 msgid "Gallery"
 msgstr "Галерея"
 
-#: application/modules/BingImages/templates/data_simple.php:17
-msgid "Source: %s"
-msgstr "Источник: %s"
+#: application/modules/CjLinks/templates/data_universal.php:6
+msgid "Universal"
+msgstr "Универсальный"
 
 #: application/modules/Ebay/templates/data_grid.php:51
 #: application/modules/Ebay/templates/data_item.php:45
 #: application/modules/Ebay/templates/data_item.php:52
-#: application/modules/Ebay/templates/data_list.php:63
+#: application/modules/Ebay/templates/data_list.php:62
 msgid "Buy It Now"
 msgstr "Buy It Now"
 
 #: application/modules/Ebay/templates/data_grid.php:53
 #: application/modules/Ebay/templates/data_item.php:76
-#: application/modules/Ebay/templates/data_list.php:65
+#: application/modules/Ebay/templates/data_list.php:64
 msgid "Bids:"
 msgstr "Ставки"
 
@@ -130,12 +175,12 @@ msgid "Item condition:"
 msgstr "Состояние"
 
 #: application/modules/Ebay/templates/data_item.php:89
-#: application/modules/Ebay/templates/data_list.php:42
+#: application/modules/Ebay/templates/data_list.php:41
 msgid "Time left:"
 msgstr "Оставшееся время:"
 
 #: application/modules/Ebay/templates/data_item.php:94
-#: application/modules/Ebay/templates/data_list.php:47
+#: application/modules/Ebay/templates/data_list.php:46
 msgid "Ended:"
 msgstr "Завершен:"
 
@@ -153,7 +198,7 @@ msgstr "EEK:"
 msgid "Simple"
 msgstr "Простой"
 
-#: application/modules/Flickr/templates/data_simple.php:19
+#: application/modules/Flickr/templates/data_simple.php:20
 msgid "Photo %s on Flickr"
 msgstr "Фото %s на Flickr"
 
@@ -161,47 +206,61 @@ msgstr "Фото %s на Flickr"
 msgid "Source:"
 msgstr "Источник:"
 
-#: application/modules/Market/templates/data_item.php:29
+#: application/modules/GdeSlon/GdeSlonConfig.php:91
+msgid ""
+"Ограничить поиск задаными категориями. Найти ID категорий можно Найти ID "
+"магазинов можно <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants"
+"\">здесь</a>. Можно задать несколько ID через запятую."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:101
+msgid ""
+"Ограничить поиск по выбранному магазину. Найти ID магазинов можно <a target="
+"\"_blank\" href=\"http://api.gdeslon.ru/merchants\">здесь</a>. Можно задать "
+"несколько ID через запятую."
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:32
 msgid "Customer reviews:"
 msgstr "Отзывы покупателей:"
 
-#: application/modules/Market/templates/data_item.php:35
+#: application/modules/Market/templates/data_item.php:38
 msgid "Average price"
 msgstr "Средняя цена"
 
-#: application/modules/Market/templates/data_item.php:46
+#: application/modules/Market/templates/data_item.php:49
 msgid "Data from Yandex.Market"
 msgstr "Данные Яндекс.Маркет"
 
-#: application/modules/Market/templates/data_item.php:75
+#: application/modules/Market/templates/data_item.php:79
 msgid "free"
 msgstr "бесплатно"
 
-#: application/modules/Market/templates/data_item.php:82
+#: application/modules/Market/templates/data_item.php:86
 msgid "Pickup"
 msgstr "Самовывоз"
 
-#: application/modules/Market/templates/data_item.php:86
+#: application/modules/Market/templates/data_item.php:90
 msgid "In stock"
 msgstr "В наличии"
 
-#: application/modules/Market/templates/data_item.php:88
+#: application/modules/Market/templates/data_item.php:92
 msgid "Not available"
 msgstr "Нет в наличии"
 
-#: application/modules/Market/templates/data_item.php:93
+#: application/modules/Market/templates/data_item.php:97
 msgid "Visit store"
 msgstr "В магазин"
 
-#: application/modules/Market/templates/data_item.php:118
+#: application/modules/Market/templates/data_item.php:123
 msgid "Pros:"
 msgstr "Плюсы:"
 
-#: application/modules/Market/templates/data_item.php:119
+#: application/modules/Market/templates/data_item.php:124
 msgid "Cons:"
 msgstr "Минусы:"
 
-#: application/modules/Market/templates/data_item.php:120
+#: application/modules/Market/templates/data_item.php:125
 msgid "Comment:"
 msgstr "Комментарий:"
 
@@ -212,6 +271,17 @@ msgstr "Широкий"
 #: application/modules/Youtube/templates/data_tile.php:5
 msgid "Tile"
 msgstr "Плитка"
+
+#: templates/block_offers_list.php:9
+msgid "All offers list"
+msgstr "Все предложения"
+
+#. Plugin Name of the plugin/theme
+msgid "Content Egg"
+msgstr ""
+
+#~ msgid "Source: %s"
+#~ msgstr "Источник: %s"
 
 #~ msgid "http://www.keywordrush.com/contentegg"
 #~ msgstr "http://www.keywordrush.com/contentegg"

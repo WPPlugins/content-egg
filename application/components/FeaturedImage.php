@@ -1,6 +1,6 @@
 <?php
 
-namespace ContentEgg\application\admin;
+namespace ContentEgg\application\components;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
@@ -19,11 +19,17 @@ class FeaturedImage {
 
     public function __construct()
     {
+        if (\is_admin())
+            $this->adminInit();
+    }
+
+    public function adminInit()
+    {
         // priority 11 - after meta save
         \add_action('save_post', array($this, 'setImage'), 11, 2);
     }
 
-    public function setImage($post_id, $post)
+    public function setImage($post_id)
     {
         if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
             return;

@@ -129,5 +129,31 @@ class TemplateHelper {
         }
         return $results;
     }
+    
+    public static function formatDatetime($datetime, $type = 'mysql', $separator = ' ')
+    {
+        if ('mysql' == $type)
+        {
+            return mysql2date(get_option('date_format'), $datetime) . $separator . mysql2date(get_option('time_format'), $datetime);
+        } else
+        {
+            return date_i18n(get_option('date_format'), $datetime) . $separator . date_i18n(get_option('time_format'), $datetime);
+        }
+    }    
+    
+    public static function splitAttributeName($attribute)
+    {
+        return trim(preg_replace('/([A-Z])/', ' $1', $attribute));
+    }
+    
+    public static function getAmazonLink(array $itemLinks, $description)
+    {
+        foreach ($itemLinks as $link)
+        {
+            if ($link['Description'] == $description)
+                return $link['URL'];
+        }
+        return false;
+    }
 
 }

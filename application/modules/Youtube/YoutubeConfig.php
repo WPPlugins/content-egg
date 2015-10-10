@@ -42,6 +42,17 @@ class YoutubeConfig extends ParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+            'entries_per_page_update' => array(
+                'title' => __('Результатов для автоблоггинга', 'content-egg'),
+                'description' => __('Количество результатов для автоблоггинга.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => 3,
+                'validator' => array(
+                    'trim',
+                    'absint',
+                ),
+                'section' => 'default',
+            ),             
             'order' => array(
                 'title' => __('Сортировка', 'content-egg'),
                 'description' => '',

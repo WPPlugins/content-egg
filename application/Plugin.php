@@ -13,7 +13,8 @@ use ContentEgg\application\admin\GeneralConfig;
  */
 class Plugin {
 
-    const version = '1.8.0';
+    const version = '1.9.0';
+    const db_version = 9;    
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
     const api_base = 'http://www.keywordrush.com/api/v1';
@@ -40,11 +41,15 @@ class Plugin {
             BlockShortcode::getInstance();
             ModuleViewer::getInstance()->init();
             ModuleUpdater::getInstance()->init();
+            AutoblogScheduler::initAction();
+            
         }
         if (Plugin::isPro() && Plugin::isActivated())
         {
             new Autoupdate(Plugin::version(), plugin_basename(\ContentEgg\PLUGIN_FILE), Plugin::getApiBase(), Plugin::slug);
         }
+        
+        //AutoblogScheduler::runAutoblog();
     }
 
     public function registerScripts()
@@ -111,5 +116,7 @@ class Plugin {
         if (file_exists($mo_file) && is_readable($mo_file))
             $v = \load_textdomain('content-egg-tpl', $mo_file);
     }
+    
+    
 
 }

@@ -47,6 +47,22 @@ class FreebaseConfig extends ParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+            'entries_per_page_update' => array(
+                'title' => __('Результатов для автоблоггинга', 'content-egg'),
+                'description' => __('Количество результатов для автоблоггинга.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => 1,
+                'validator' => array(
+                    'trim',
+                    'absint',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
+                        'arg' => 10,
+                        'message' => __('Поле "Результатов для автоблоггинга" не может быть больше 10.', 'content-egg'),
+                    ),
+                ),
+                'section' => 'default',
+            ),           
             'save_img' => array(
                 'title' => __('Сохранять картинки', 'content-egg'),
                 'description' => __('Сохранять картинки на сервер', 'content-egg'),

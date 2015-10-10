@@ -189,6 +189,18 @@ class ModuleManager {
         }
         return $parsers;
     }
+    
+    public function getAffiliateParsers($only_active = false)
+    {
+        $modules = $this->getModules($only_active);
+        $parsers = array();
+        foreach ($modules as $module)
+        {
+            if ($module->isAffiliateParser())
+                $parsers[$module->getId()] = $module;
+        }
+        return $parsers;
+    }    
 
     public function getParserModulesIdList($only_active = false)
     {

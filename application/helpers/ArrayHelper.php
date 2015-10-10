@@ -38,4 +38,29 @@ class ArrayHelper {
         }
         return $difference;
     }
+
+    /**
+     *  Full depth recursive conversion to array
+     * @param type $object
+     * @return array
+     */
+    public static function object2Array($object)
+    {
+        return json_decode(json_encode($object), true);
+    }
+
+    public static function asortStable(array $array, $order1 = SORT_ASC, $order2 = SORT_ASC)
+    {
+        if (!$array)
+            return $array;
+
+        foreach ($array as $key => $value)
+        {
+            $keys[] = $key;
+            $data[] = $value;
+        }
+        array_multisort($data, $order1, $keys, $order2, $array);
+        return $array;
+    }
+
 }

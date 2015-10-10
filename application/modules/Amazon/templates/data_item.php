@@ -37,7 +37,6 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <span class="rating"><?php echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
                         echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']); ?></span>
                     <?php endif; ?>
-
                     <div class="well-lg">
 
                         <div class="row">
@@ -73,7 +72,6 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>
 
                         <?php if ($item['extra']['itemAttributes']['Feature']): ?>
-                            <p>
                             <h3><?php _e('Features', 'content-egg-tpl'); ?></h3>
                             <ul>
                                 <?php foreach ($item['extra']['itemAttributes']['Feature'] as $k => $feature): ?>
@@ -81,13 +79,22 @@ use ContentEgg\application\helpers\TemplateHelper;
                                     <?php if($k >= 4) break; ?>                                    
                             <?php endforeach; ?>
                             </ul>
-                            </p>
                         <?php endif; ?>
 
-                <?php if ($item['extra']['customerReviews']): ?>
-
+                        <?php if ($item['extra']['customerReviews']): ?>
                         <?php if (!empty($item['extra']['customerReviews']['reviews'])): ?>
-                            <h3><?php _e('Customer reviews', 'content-egg-tpl'); ?></h3>
+                            <h3>
+                                <?php _e('Customer reviews', 'content-egg-tpl'); ?>
+                                <?php if (!empty($item['extra']['customerReviews']['TotalReviews'])):?>
+                                
+                                    <?php if ($link = TemplateHelper::getAmazonLink($item['extra']['itemLinks'], 'All Customer Reviews')): ?>
+                                        <small>(<a rel="nofollow" target="_blank" href="<?php echo $link; ?>">
+                                            <?php echo $item['extra']['customerReviews']['TotalReviews'];?> <?php _e('customer reviews', 'content-egg-tpl'); ?>
+                                        </a>)</small>
+                                    <?php endif; ?>
+                                
+                                <?php endif; ?>
+                            </h3>
                             <?php foreach ($item['extra']['customerReviews']['reviews'] as $review): ?>
                                 <div>
                                     <em><?php echo esc_html($review['Summary']); ?>, <small><?php echo date(get_option('date_format'), $review['Date']); ?></small></em>
@@ -111,8 +118,11 @@ use ContentEgg\application\helpers\TemplateHelper;
 
                 </div>
             </div>
-            <br>
-            <br>
         <?php endforeach; ?>
+    </div>
+    <div class="row">
+        <div class="col-sm-12 text-right text-muted">
+            <small><?php _e('as of:', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $item['last_update']); ?></small>
+        </div>
     </div>
 </div>

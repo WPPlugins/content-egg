@@ -45,6 +45,11 @@ class GoogleImagesModule extends ParserModule {
     {
         $options = array();
 
+        if ($is_autoupdate)
+            $options['rsz'] = $this->config('entries_per_page_update');
+        else
+            $options['rsz'] = $this->config('entries_per_page');
+        
         if (isset($query_params['license']))
             $options['as_rights'] = $query_params['license'];
         elseif ($this->config('license'))
@@ -55,8 +60,6 @@ class GoogleImagesModule extends ParserModule {
         elseif ($this->config('imgsz'))
             $options['imgsz'] = $this->config('imgsz');
         
-        $options['rsz'] = $this->config('entries_per_page');
-
         $options['hl'] = GeneralConfig::getInstance()->option('lang');
         if (!empty($_SERVER['REMOTE_ADDR']))
             $options['userip'] = $_SERVER['REMOTE_ADDR'];

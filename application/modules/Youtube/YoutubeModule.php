@@ -40,8 +40,13 @@ class YoutubeModule extends ParserModule {
     {
 
         $params = array();
+        
+        if ($is_autoupdate)
+            $params['maxResults'] = $this->config('entries_per_page_update');
+        else
+            $params['maxResults'] = $this->config('entries_per_page');
+        
         $params['relevanceLanguage'] = GeneralConfig::getInstance()->option('lang');
-        $params['maxResults'] = $this->config('entries_per_page');
         $params['key'] = $this->config('api_key');
 
         if (!empty($query_params['order']))

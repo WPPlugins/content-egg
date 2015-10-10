@@ -60,11 +60,11 @@ class CjLinksModule extends AffiliateParserModule {
 
         if (isset($query_params['promotion_type']))
             $options['promotion-type'] = $query_params['promotion_type'];
-        elseif ($this->config('license'))
+        elseif ($this->config('promotion_type'))
             $options['promotion-type'] = $this->config('promotion_type');
         if (isset($query_params['link_type']))
             $options['link-type'] = $query_params['link_type'];
-        elseif ($this->config('license'))
+        elseif ($this->config('link_type'))
             $options['link-type'] = $this->config('link_type');
 
         $fields = array(

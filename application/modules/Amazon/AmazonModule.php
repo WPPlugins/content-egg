@@ -33,7 +33,7 @@ class AmazonModule extends AffiliateParserModule {
     {
         return self::PARSER_TYPE_PRODUCT;
     }
-    
+
     public function defaultTemplateName()
     {
         return 'data_item';
@@ -345,7 +345,11 @@ class AmazonModule extends AffiliateParserModule {
                 isset($r['Offers']['Offer']) &&
                 isset($r['Offers']['Offer']['OfferListing']))
         {
-            $r['Price'] = $r['Offers']['Offer']['OfferListing']['Price'];
+            // SalePrice for amazon de?
+            if (isset($r['Offers']['Offer']['OfferListing']['SalePrice']))
+                $r['Price'] = $r['Offers']['Offer']['OfferListing']['SalePrice'];
+            else
+                $r['Price'] = $r['Offers']['Offer']['OfferListing']['Price'];
 
             if (isset($r['Offers']['Offer']['OfferListing']['AmountSaved']))
             {

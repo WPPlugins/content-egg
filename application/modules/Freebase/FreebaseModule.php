@@ -47,7 +47,11 @@ class FreebaseModule extends ParserModule {
          * @link: https://www.googleapis.com/freebase/v1/search?help=langs&indent=true
          */
         $params['lang'] = GeneralConfig::getInstance()->option('lang');
-        $params['limit'] = $this->config('entries_per_page');
+        
+        if ($is_autoupdate)
+            $params['limit'] = $this->config('entries_per_page_update');
+        else
+            $params['limit'] = $this->config('entries_per_page');
 
         try
         {

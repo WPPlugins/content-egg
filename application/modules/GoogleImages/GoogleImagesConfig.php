@@ -47,6 +47,22 @@ class GoogleImagesConfig extends ParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+            'entries_per_page_update' => array(
+                'title' => __('Результатов для автоблоггинга', 'content-egg'),
+                'description' => __('Количество результатов для автоблоггинга.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => 3,
+                'validator' => array(
+                    'trim',
+                    'absint',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
+                        'arg' => 8,
+                        'message' => __('Поле "Результатов для автоблоггинга" не может быть больше 8.', 'content-egg'),
+                    ),
+                ),
+                'section' => 'default',
+            ),              
             'imgc' => array(
                 'title' => __('Цвет', 'content-egg'),
                 'description' => '',
