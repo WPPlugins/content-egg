@@ -43,7 +43,7 @@ class ModuleViewer {
     {
         global $post;
         /*
-          if (!is_single())
+          if (!is_single() && !is_page)
           return $content;
          * 
          */

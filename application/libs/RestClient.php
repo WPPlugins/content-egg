@@ -194,7 +194,7 @@ class RestClient {
 
         $response_code = (int) \wp_remote_retrieve_response_code($response);
 
-        if ($response_code != 200)
+        if ($response_code != 200 && $response_code != 206)
         {
             $response_message = \wp_remote_retrieve_response_message($response);
             $error_mess = "HTTP request status fails: " . $response_code . " - " . $response_message . '.';

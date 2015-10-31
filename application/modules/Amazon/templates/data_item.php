@@ -42,7 +42,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <div class="row">
                             <div class="col-md-6">
                                 <?php if ($item['priceOld']): ?>
-                                <span class="text-muted"><strike><small><?php echo $item['currency']; ?></small><?php echo TemplateHelper::price_format_i18n($item['priceOld']); ?></strike></span><br>
+                                    <span class="text-muted"><strike><small><?php echo $item['currency']; ?></small><?php echo TemplateHelper::price_format_i18n($item['priceOld']); ?></strike></span><br>
                                 <?php endif; ?>
                                     
                                 <?php if ($item['price']): ?>
@@ -50,11 +50,26 @@ use ContentEgg\application\helpers\TemplateHelper;
                                 <?php elseif ($item['extra']['toLowToDisplay']): ?>
                                     <span class="text-muted"><?php _e('Too low to display', 'content-egg-tpl'); ?></span>
                                 <?php endif; ?>
-
-
+                                    
                                 <?php if ((bool) $item['extra']['IsEligibleForSuperSaverShipping']): ?>
-                                    <p class="text-muted"><small><?php _e('Free shipping', 'content-egg-tpl'); ?></small></p>
+                                    <br><small class="text-muted"><?php _e('Free shipping', 'content-egg-tpl'); ?></small>
                                 <?php endif; ?>                                
+                                    
+                                <span class="text-muted">
+                                    <?php if ($item['extra']['totalNew']): ?>
+                                        <br><?php echo $item['extra']['totalNew']; ?>
+                                        <?php _e('new', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
+                                        <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestNewPrice']); ?>
+                                    <?php endif; ?>
+                                    <?php if ($item['extra']['totalUsed']): ?>
+                                        <br><?php echo $item['extra']['totalUsed']; ?>
+                                        <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
+                                        <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestUsedPrice']); ?>
+                                    <?php endif; ?>
+                                </span>
+                                <span class="text-muted">
+                                    <br><small><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon'); ?></small>
+                                </span>
                             </div>
                             <div class="col-md-6 text-center text-muted">
                                 <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
@@ -119,10 +134,5 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </div>
             </div>
         <?php endforeach; ?>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 text-right text-muted">
-            <small><?php _e('as of:', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $item['last_update']); ?></small>
-        </div>
     </div>
 </div>

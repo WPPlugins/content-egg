@@ -81,6 +81,9 @@ class GeneralConfig extends Config {
 
     protected function options()
     {
+        $post_types = get_post_types( array( 'public' => true ), 'names' );         
+        if (isset($post_types['attachment']))
+            unset($post_types['attachment']);
         return array(
             'lang' => array(
                 'title' => __('Язык сайта', 'content-egg'),
@@ -88,6 +91,23 @@ class GeneralConfig extends Config {
                 'dropdown_options' => self::langs(),
                 'callback' => array($this, 'render_dropdown'),
                 'default' => self::getDefaultLang(),
+                'section' => 'default',
+            ),
+            'post_types' => array(
+                'title' => 'Post Types',
+                'description' => __('К каким типам постов добавить Content Egg metabox?', 'content-egg'),
+                'checkbox_options' => $post_types,
+                'callback' => array($this, 'render_checkbox_list'),
+                'default' => array('post', 'page'),
+                'section' => 'default',
+            ),
+            'filter_bots' => array(
+                'title' => __('Фильтровать ботов', 'content-egg'),
+                'description' => __('Боты не могут запускать парсеры.', 'content-egg') .
+                    '<p class="description">' . __('Обновление цены, а также обновление выдачи по ключевому слову происходит при открытии страницы поста. Если мы определим по useragent, что на страницу зашел один из известных ботов, никакие парсеры запускаться не будут.', 'content-egg') . '</p>',
+                'checkbox_options' => $post_types,
+                'callback' => array($this, 'render_checkbox'),
+                'default' => true,
                 'section' => 'default',
             ),
         );

@@ -201,14 +201,15 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'default' => '',
                 'section' => 'default',
                 'metaboxInit' => true,                
-            ),            
+            ),    
             'customer_reviews' => array(
-                'title' => __('Парсить отзывы', 'content-egg'),
-                'description' => __('Парсить отзывы покупателей по товарам. Это замедляет получение данных.', 'content-egg'),
+                'title' => __('Отзывы покупателей', 'content-egg'),
+                'description' => __('Получить отзывы покупателей. Отзывы будут показаны в iframe. iframe URL валидный 24 часа, используйте функцию автообноления, чтобы держать URL в актуальном состоянии.', 'content-egg'),
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
                 'section' => 'default',
             ),
+            /*
             'customer_reviews_iframe' => array(
                 'title' => __('Отзывы в iframe.', 'content-egg'),
                 'description' => __('Показывать отзывы покупателей в iframe с amazon (отключение этой опции, возможно, нарушает правила партнерской программы amazon).', 'content-egg'),
@@ -216,20 +217,22 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'default' => true,
                 'section' => 'default',
             ),
+             */             
             'truncate_reviews_at' => array(
                 'title' => __('Обрезать отзывы', 'content-egg'),
                 'description' => __('Количество символов для одного отзыва. 0 - максимально возможная длина текста.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
-                'default' => 250,
+                'default' => 500,
                 'validator' => array(
                     'trim',
                     'absint',
                 ),
                 'section' => 'default',
             ),
+            /*
             'review_products_number' => array(
                 'title' => __('Товар с отзывами', 'content-egg'),
-                'description' => __('Парсить отзывы только для заданного количества товаров.', 'content-egg'),
+                'description' => __('Отзывы только для заданного количества товаров.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 1,
                 'validator' => array(
@@ -238,6 +241,8 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+             * 
+             */
             'editorial_reviews' => array(
                 'title' => __('Парсить отписание', 'content-egg'),
                 'description' => __('Парсить описание товаров от продавца.', 'content-egg'),
@@ -270,7 +275,10 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
         );
-        return array_merge(parent::options(), $optiosn);
+        
+        $parent = parent::options();
+        $parent['ttl_items']['default'] = 86400;
+        return array_merge($parent, $optiosn);
     }
 
     public static function getLocalesList()

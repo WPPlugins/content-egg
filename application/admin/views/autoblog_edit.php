@@ -30,7 +30,7 @@
             <div id="post-body">
                 <div id="post-body-content">
                     <?php do_meta_boxes('person', 'normal', $item); ?>
-                    <input type="submit" value="Сохранить" id="autoblog_submit" class="button-primary" name="submit">
+                    <input type="submit" value="<?php _e('Сохранить', 'content-egg');?>" id="autoblog_submit" class="button-primary" name="submit">
                 </div>
             </div>
         </div>

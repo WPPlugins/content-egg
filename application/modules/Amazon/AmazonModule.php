@@ -123,13 +123,13 @@ class AmazonModule extends AffiliateParserModule {
         $options['ResponseGroup'] = 'Offers';
 
         // update iframe url  for customer reviews
-        if ($this->config('customer_reviews') && $this->config('customer_reviews_iframe'))
+        //if ($this->config('customer_reviews') && $this->config('customer_reviews_iframe'))
+        if ($this->config('customer_reviews'))
         {
             $options['ResponseGroup'] .= ',Reviews';
             $options['TruncateReviewsAt'] = $this->config('truncate_reviews_at');
             $options['IncludeReviewsSummary'] = true;
         }
-
 
         $results = $this->getAmazonClient()->ItemLookup($item_ids, $options);
 
@@ -220,32 +220,43 @@ class AmazonModule extends AffiliateParserModule {
             // Offers
             self::fillOfferVars($r, $content, $extra);
 
-            // Customer Reviews
-            if (isset($r['CustomerReviews']) && $key < $this->config('review_products_number'))
+            if (isset($r['CustomerReviews']))
             {
                 $extra->customerReviews = new ExtraAmazonCustomerReviews;
                 ExtraData::fillAttributes($extra->customerReviews, $r['CustomerReviews']);
-                if ($this->config('customer_reviews') &&
-                        !$this->config('customer_reviews_iframe') &&
-                        $key < $this->config('review_products_number'))
-                {
-                    $customer_reviews = $this->getAmazonClient()->parseCustomerReviews($r['CustomerReviews']['IFrameURL'], $this->config('locale'));
-                    ExtraData::fillAttributes($extra->customerReviews, $customer_reviews);
-
-                    if (isset($customer_reviews['Reviews']) && $customer_reviews['Reviews'])
-                    {
-                        foreach ($customer_reviews['Reviews'] as $review)
-                        {
-                            $customer_review = new ExtraAmazonCustomerReview;
-                            ExtraData::fillAttributes($customer_review, $review);
-                            $extra->customerReviews->reviews[] = $customer_review;
-                        }
-                    }
-                }
-
-                if ($extra->customerReviews->AverageRating)
-                    $content->rating = round($extra->customerReviews->AverageRating);
             }
+
+            // Customer Reviews
+            /*
+              if (isset($r['CustomerReviews']) && $key < $this->config('review_products_number'))
+              {
+              $extra->customerReviews = new ExtraAmazonCustomerReviews;
+              ExtraData::fillAttributes($extra->customerReviews, $r['CustomerReviews']);
+              if ($this->config('customer_reviews') &&
+              !$this->config('customer_reviews_iframe') &&
+              $key < $this->config('review_products_number'))
+              {
+              //$ruri = $r['CustomerReviews']['IFrameURL'];
+              $ruri = $this->getCustomerReviewsUri($extra->ASIN);
+              $customer_reviews = $this->getAmazonClient()->parseCustomerReviews($ruri, $this->config('locale'));
+              ExtraData::fillAttributes($extra->customerReviews, $customer_reviews);
+
+              if (isset($customer_reviews['Reviews']) && $customer_reviews['Reviews'])
+              {
+              foreach ($customer_reviews['Reviews'] as $review)
+              {
+              $customer_review = new ExtraAmazonCustomerReview;
+              ExtraData::fillAttributes($customer_review, $review);
+              $extra->customerReviews->reviews[] = $customer_review;
+              }
+              }
+              }
+
+              if ($extra->customerReviews->AverageRating)
+              $content->rating = round($extra->customerReviews->AverageRating);
+              }
+             * 
+             */
 
 
             // Editorial Reviews
@@ -273,7 +284,6 @@ class AmazonModule extends AffiliateParserModule {
 
             // Заполняем стандартные поля: title, description, url, price
             // все остальные данные в extra
-
             $content->url = $r['DetailPageURL'];
 
             if (isset($r['ItemAttributes']['Title']))
@@ -340,6 +350,23 @@ class AmazonModule extends AffiliateParserModule {
             $extra = json_decode(json_encode($extra), FALSE);
         }
 
+        // OfferSummary
+        if (isset($r['OfferSummary']))
+        {
+            if (!empty($r['OfferSummary']['LowestNewPrice']) && isset($r['OfferSummary']['LowestNewPrice']['Amount']))
+                $extra->lowestNewPrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestNewPrice']['Amount'], false);
+            if (!empty($r['OfferSummary']['LowestUsedPrice']) && isset($r['OfferSummary']['LowestUsedPrice']['Amount']))
+                $extra->lowestUsedPrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestUsedPrice']['Amount'], false);
+            if (!empty($r['OfferSummary']['LowestCollectiblePrice']) && isset($r['OfferSummary']['LowestCollectiblePrice']['Amount']))
+                $extra->lowestCollectiblePrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestCollectiblePrice']['Amount'], false);
+            if (!empty($r['OfferSummary']['LowestRefurbishedPrice']) && isset($r['OfferSummary']['LowestRefurbishedPrice']['Amount']))
+                $extra->lowestRefurbishedPrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestRefurbishedPrice']['Amount'], false);
+            $extra->totalNew = (int) $r['OfferSummary']['TotalNew'];
+            $extra->totalUsed = (int) $r['OfferSummary']['TotalUsed'];
+            $extra->totalCollectible = (int) $r['OfferSummary']['TotalCollectible'];
+            $extra->totalRefurbished = (int) $r['OfferSummary']['TotalRefurbished'];           
+        }
+
         // Offers
         if (isset($r['Offers']) &&
                 isset($r['Offers']['Offer']) &&
@@ -401,6 +428,50 @@ class AmazonModule extends AffiliateParserModule {
         }
     }
 
+    private function getLocaleSite($locale)
+    {
+        switch ($locale)
+        {
+            case 'uk':
+                return 'http://www.amazon.co.uk';
+            case 'de':
+                return 'http://www.amazon.de';
+                break;
+            case 'fr':
+                return 'http://www.amazon.fr';
+                break;
+            case 'jp':
+                return 'http://www.amazon.co.jp';
+                break;
+            case 'cn':
+                return 'http://www.amazon.cn';
+                break;
+            case 'it':
+                return 'http://www.amazon.it';
+                break;
+            case 'es':
+                return 'http://www.amazon.es';
+                break;
+            case 'ca':
+                return 'http://www.amazon.ca';
+                break;
+            case 'br':
+                return 'http://www.amazon.br';
+                break;
+            case 'in':
+                return 'http://www.amazon.in';
+                break;
+            default: //'us'
+                return 'http://www.amazon.com';
+                break;
+        }
+    }
+
+    private function getCustomerReviewsUri($asin)
+    {
+        return $this->getLocaleSite($this->config('locale')) . '/product-reviews/' . $asin;
+    }
+
     /**
      * Add to shopping cart url
      * @link: http://docs.amazonwebservices.com/AWSECommerceService/latest/DG/AddToCartForm.html
@@ -410,42 +481,7 @@ class AmazonModule extends AffiliateParserModule {
      */
     private function getAmazonAddToCartUrl()
     {
-        switch ($this->config('locale'))
-        {
-            case 'uk':
-                return 'http://www.amazon.co.uk/gp/aws/cart/add.html';
-                break;
-            case 'de':
-                return 'http://www.amazon.de/gp/aws/cart/add.html';
-                break;
-            case 'fr':
-                return 'http://www.amazon.fr/gp/aws/cart/add.html';
-                break;
-            case 'jp':
-                return 'http://www.amazon.co.jp/gp/aws/cart/add.html';
-                break;
-            case 'cn':
-                return 'http://www.amazon.cn/gp/aws/cart/add.html';
-                break;
-            case 'it':
-                return 'http://www.amazon.it/gp/aws/cart/add.html';
-                break;
-            case 'es':
-                return 'http://www.amazon.es/gp/aws/cart/add.html';
-                break;
-            case 'ca':
-                return 'http://www.amazon.ca/gp/aws/cart/add.html';
-                break;
-            case 'br':
-                return 'http://www.amazon.br/gp/aws/cart/add.html';
-                break;
-            case 'in':
-                return 'http://www.amazon.in/gp/aws/cart/add.html';
-                break;
-            default: //'us'
-                return 'http://www.amazon.com/gp/aws/cart/add.html';
-                break;
-        }
+        return $this->getLocaleSite($this->config('locale')) . '/gp/aws/cart/add.html';
     }
 
     public function renderResults()

@@ -51,5 +51,10 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </div>
             </div>
         <?php endforeach; ?>
+    </div>   
+    <div class="row">
+        <div class="col-md-12 text-right text-muted">
+            <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon'); ?></small>
+        </div>
     </div>        
 </div>

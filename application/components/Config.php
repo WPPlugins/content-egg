@@ -43,11 +43,11 @@ abstract class Config {
     public function adminInit()
     {
         global $pagenow;
-        add_action('admin_menu', array($this, 'add_admin_menu'));
+        \add_action('admin_menu', array($this, 'add_admin_menu'));
 
         if ($pagenow == 'options.php' || (!empty($_GET['page']) && $_GET['page'] == $this->page_slug))
         {
-            add_action('admin_init', array($this, 'register_settings'));
+            \add_action('admin_init', array($this, 'register_settings'));
         }
     }
 
@@ -93,11 +93,14 @@ abstract class Config {
 
     public function register_settings()
     {
-        register_setting(
+        \register_setting(
                 $this->page_slug, // group, used for settings_fields()
                 $this->option_name, // option name, used as key in database
                 array($this, 'validate')      // validation callback
         );
+
+        // reinit options for later plugin binding
+        $this->options = $this->options();
 
         foreach ($this->options as $id => $field)
         {
@@ -111,12 +114,14 @@ abstract class Config {
             );
             if (!empty($field['dropdown_options']))
                 $params['dropdown_options'] = $field['dropdown_options'];
+            if (!empty($field['checkbox_options']))
+                $params['checkbox_options'] = $field['checkbox_options'];
 
             if (!empty($field['render_after']))
                 $params['render_after'] = $field['render_after'];
             if (empty($field['section']))
                 $field['section'] = 'default';
-            add_settings_field(
+            \add_settings_field(
                     $id, $field['title'], $field['callback'], $this->page_slug, // menu slug
                     $field['section'], $params
             );
@@ -179,6 +184,34 @@ abstract class Config {
         }
     }
 
+    public function render_checkbox_list($args)
+    {
+
+        echo '<div class="cegg-checkboxgroup">';
+        foreach ($args['checkbox_options'] as $value => $name)
+        {
+            if (in_array($value, $args['value']))
+                $checked = ' checked="checked" ';
+            else
+                $checked = '';
+
+            echo '<div class="cegg-checkbox">';
+            echo '<label for="' . esc_attr($args['label_for'] . '-' . $value) . '">';
+            echo '<input type="checkbox" name="' . esc_attr($args['option_name']) . '['
+            . esc_attr($args['name']) . '][' . esc_attr($value) . ']" id="'
+            . esc_attr($args['label_for'] . '-' . $value), '"'
+            . $checked . ' value="' . esc_attr($value) . '" />';
+            echo $name;
+            echo '</label>';
+            echo '</div>';
+        }
+        echo '</div>';
+        if ($args['description'])
+        {
+            echo '<p class="description">' . $args['description'] . '</p>';
+        }
+    }
+
     public function option_exists($option)
     {
         if (array_key_exists($option, $this->options))
@@ -197,7 +230,8 @@ abstract class Config {
             if (!$this->option_exists($option))
                 continue;
 
-            $value = trim($value);
+            if (!is_array($value))
+                $value = trim($value);
 
             if ($validator = $this->get_validator($option))
             {
@@ -235,12 +269,12 @@ abstract class Config {
                         {
                             add_settings_error($option, $option, $v['message']);
                             $value = $this->get_current($option);
-                            
+
                             if (!empty($v['when']))
                             {
                                 $out[$v['when']] = $this->get_current($v['when']);
                             }
-                        
+
                             break;
                         }
                     }
@@ -278,12 +312,12 @@ abstract class Config {
         else
             return $input[$option];
     }
-    
+
     public function getOptionsList()
     {
         return array_keys($this->options());
     }
-    
+
     public function getOptionValues()
     {
         $result = array();
@@ -292,6 +326,6 @@ abstract class Config {
             $result[$option_name] = $this->get_current($option_name);
         }
         return $result;
-    }    
+    }
 
 }

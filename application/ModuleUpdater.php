@@ -4,7 +4,7 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
-use ContentEgg\application\admin\EggMetabox;
+use ContentEgg\application\admin\GeneralConfig;
 
 /**
  * ModuleUpdater class file
@@ -32,6 +32,18 @@ class ModuleUpdater {
 
     public function init()
     {
+        require_once \ContentEgg\PLUGIN_PATH . 'application/vendor/CrawlerDetect.php';
+        if (GeneralConfig::getInstance()->option('filter_bots'))
+        {
+            $CrawlerDetect = new \Jaybizzle\CrawlerDetect\CrawlerDetect();
+            // Check the user agent of the current 'visitor'
+            if ($CrawlerDetect->isCrawler())
+            {
+                // true if crawler user agent detected
+                return;
+            }
+        }
+        
         // priority = 10 because ModuleViewer added with a priority of 12 
         // & do_shortcode() is registered as a default filter on 'the_content' with a priority of 11.
         \add_filter('the_content', array($this, 'update'), 10);
@@ -39,7 +51,7 @@ class ModuleUpdater {
 
     public function update($content)
     {
-        if (!is_single())
+        if (!is_single() && !is_page())
             return $content;
 
         $this->updateByKeyword();
@@ -65,7 +77,7 @@ class ModuleUpdater {
                 continue;
 
             $last_update = (int) \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module->getId(), true);
-            
+
             if ($last_update && time() - $last_update < $ttl)
                 continue;
 
@@ -89,7 +101,7 @@ class ModuleUpdater {
             ContentManager::saveData($data, $module->getId(), $post->ID);
         }
     }
-    
+
     private function updateItems()
     {
         global $post;
@@ -104,14 +116,14 @@ class ModuleUpdater {
                 continue;
 
             $last_items_update = (int) \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module->getId(), true);
-            
+
             if (!$last_items_update || time() - $last_items_update < $ttl_items)
                 continue;
-            
+
             $items = \get_post_meta($post->ID, ContentManager::META_PREFIX_DATA . $module->getId(), true);
             if (!$items)
                 continue;
-            
+
             try
             {
                 $updated_data = $module->doRequestItems($items);
@@ -124,10 +136,9 @@ class ModuleUpdater {
 
             // save & update time
             ContentManager::saveData($updated_data, $module->getId(), $post->ID);
-            ContentManager::touchUpdateItemsTime($post->ID, $module->getId());            
+            ContentManager::touchUpdateItemsTime($post->ID, $module->getId());
         }
     }
-    
 
     /**
      *  Full depth recursive conversion to array

@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 1.9.0\n"
+"Project-Id-Version: Content Egg 2.0.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2015-10-07 13:23:08+00:00\n"
+"POT-Creation-Date: 2015-10-31 06:34:38+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,24 +12,24 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: application/helpers/TemplateHelper.php:26
+#: application/helpers/TemplateHelper.php:28
 msgid "number_format_decimal_point"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:27
+#: application/helpers/TemplateHelper.php:29
 msgid "number_format_thousands_sep"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:97
+#: application/helpers/TemplateHelper.php:99
 msgid "d"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:99
+#: application/helpers/TemplateHelper.php:101
 msgid "h"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:101
 #: application/helpers/TemplateHelper.php:103
+#: application/helpers/TemplateHelper.php:105
 #: application/modules/Ebay/templates/data_item.php:90
 #: application/modules/Ebay/templates/data_list.php:42
 msgid "m"
@@ -79,7 +79,9 @@ msgstr ""
 
 #: application/modules/AffilinetProducts/templates/data_item.php:50
 #: application/modules/Aliexpress/templates/data_item.php:50
-#: application/modules/Amazon/templates/data_item.php:60
+#: application/modules/Amazon/templates/data_compare.php:118
+#: application/modules/Amazon/templates/data_compare.php:239
+#: application/modules/Amazon/templates/data_item.php:75
 #: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
 #: application/modules/GdeSlon/templates/data_item.php:46
@@ -100,32 +102,99 @@ msgid "List"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:6
-#: application/modules/Amazon/templates/data_compare.php:26
+#: application/modules/Amazon/templates/data_compare.php:40
 msgid "Compare"
 msgstr ""
 
+#: application/modules/Amazon/templates/data_compare.php:58
+msgid "User Rating"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:67
+msgid "ratings"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:71
+msgid "See all reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:79
+msgid "Price"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:87
 #: application/modules/Amazon/templates/data_item.php:51
 #: application/modules/Amazon/templates/data_list.php:45
 msgid "Too low to display"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:56
-#: application/modules/Amazon/templates/data_list.php:50
+#: application/modules/Amazon/templates/data_compare.php:90
+#: application/modules/Amazon/templates/data_item.php:55
+#: application/modules/Amazon/templates/data_list.php:49
 #: application/modules/Ebay/templates/data_item.php:99
 #: application/modules/Ebay/templates/data_list.php:69
 msgid "Free shipping"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:75
+#: application/modules/Amazon/templates/data_compare.php:96
+#: application/modules/Amazon/templates/data_item.php:61
+msgid "new"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:96
+#: application/modules/Amazon/templates/data_compare.php:101
+#: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/Amazon/templates/data_item.php:66
+msgid "from"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:101
+#: application/modules/Amazon/templates/data_item.php:66
+msgid "used"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:106
+#: application/modules/Amazon/templates/data_item.php:71
+msgid "as of"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:114
+#: application/modules/Amazon/templates/data_compare.php:235
+msgid "Shop Now"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:127
+#: application/modules/Amazon/templates/data_item.php:90
 msgid "Features"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:87
+#: application/modules/Amazon/templates/data_compare.php:177
+msgid "User Reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:202
+msgid "Expert Reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:218
+msgid "Barcodes"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:246
+msgid "Images"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_grid.php:65
+#: application/modules/Amazon/templates/data_list.php:57
+msgid "Last updated on"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_item.php:102
 #: application/modules/Market/templates/data_item.php:106
 msgid "Customer reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:90
+#: application/modules/Amazon/templates/data_item.php:107
 msgid "customer reviews"
 msgstr ""
 
@@ -142,6 +211,17 @@ msgstr ""
 
 #: application/modules/CjLinks/templates/data_universal.php:6
 msgid "Universal"
+msgstr ""
+
+#: application/modules/Clickbank/templates/data_simple.php:6
+#: application/modules/Flickr/templates/data_simple.php:5
+#: application/modules/Freebase/templates/data_simple.php:5
+#: application/modules/GoogleBooks/templates/data_simple.php:5
+#: application/modules/GoogleImages/templates/data_simple.php:5
+#: application/modules/Twitter/templates/data_simple.php:5
+#: application/modules/VkNews/templates/data_simple.php:5
+#: application/modules/Youtube/templates/data_simple.php:5
+msgid "Simple"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_grid.php:51
@@ -183,30 +263,12 @@ msgstr ""
 msgid "EEK:"
 msgstr ""
 
-#: application/modules/Flickr/templates/data_simple.php:5
-#: application/modules/Freebase/templates/data_simple.php:5
-#: application/modules/GoogleBooks/templates/data_simple.php:5
-#: application/modules/GoogleImages/templates/data_simple.php:5
-#: application/modules/Twitter/templates/data_simple.php:5
-#: application/modules/VkNews/templates/data_simple.php:5
-#: application/modules/Youtube/templates/data_simple.php:5
-msgid "Simple"
-msgstr ""
-
 #: application/modules/Flickr/templates/data_simple.php:20
 msgid "Photo %s on Flickr"
 msgstr ""
 
 #: application/modules/Freebase/templates/data_simple.php:27
 msgid "Source:"
-msgstr ""
-
-#: application/modules/GdeSlon/GdeSlonConfig.php:91
-msgid "Ограничить поиск задаными категориями. Найти ID категорий можно Найти ID магазинов можно <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">здесь</a>. Можно задать несколько ID через запятую."
-msgstr ""
-
-#: application/modules/GdeSlon/GdeSlonConfig.php:101
-msgid "Ограничить поиск по выбранному магазину. Найти ID магазинов можно <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">здесь</a>. Можно задать несколько ID через запятую."
 msgstr ""
 
 #: application/modules/Market/templates/data_item.php:32
@@ -253,6 +315,10 @@ msgstr ""
 msgid "Comment:"
 msgstr ""
 
+#: application/modules/Market/templates/data_item.php:130
+msgid "All reviews on Yandex.Market"
+msgstr ""
+
 #: application/modules/Youtube/templates/data_responsive_embed.php:5
 msgid "Large"
 msgstr ""
@@ -263,7 +329,4 @@ msgstr ""
 
 #: templates/block_offers_list.php:9
 msgid "All offers list"
-msgstr ""
-#. Plugin Name of the plugin/theme
-msgid "Content Egg"
 msgstr ""

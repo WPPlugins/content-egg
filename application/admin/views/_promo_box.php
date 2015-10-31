@@ -19,6 +19,7 @@
             <li>Affilinet Products</li>
             <li>Linkshare</li>
             <li>Zanox</li>
+            <li>ClickBank</li>
             <li>...</li>
         </ul>  
 

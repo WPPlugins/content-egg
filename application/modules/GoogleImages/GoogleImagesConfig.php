@@ -157,7 +157,7 @@ class GoogleImagesConfig extends ParserModuleConfig {
                 'section' => 'default',
             ),
             'as_sitesearch' => array(
-                'title' => 'Поиск по сайту',
+                'title' => __('Поиск по сайту', 'content-egg'),
                 'description' => __('Ограничить поиск только этим доменом. Например, задайте: photobucket.com', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',

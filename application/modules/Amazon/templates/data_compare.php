@@ -37,7 +37,7 @@ $barcodes = array(
         <?php $first = reset($current_items); ?>
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <h4><?php _e('Compare', 'content-egg-tpl'); ?></h4>
+                <?php _e('Compare', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5">
@@ -89,13 +89,29 @@ $barcodes = array(
                     <?php if ((bool) $item['extra']['IsEligibleForSuperSaverShipping']): ?>
                         <p class="text-muted"><small><?php _e('Free shipping', 'content-egg-tpl'); ?></small></p>
                     <?php endif; ?>
+                        
+                    <span class="text-muted">
+                    <?php if ($item['extra']['totalNew']): ?>
+                        <?php echo $item['extra']['totalNew']; ?>
+                        <?php _e('new', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
+                        <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestNewPrice']); ?>
+                    <?php endif; ?>
+                    <?php if ($item['extra']['totalUsed']): ?>
+                        <br><?php echo $item['extra']['totalUsed']; ?>
+                        <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
+                        <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestUsedPrice']); ?>
+                    <?php endif; ?>
+                    </span>
+                    <span class="text-muted">
+                        <br><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon'); ?>
+                    </span>
                 </div>
             <?php endforeach; ?>
         </div>     
 
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <h4><?php _e('Shop Now', 'content-egg-tpl'); ?></h4>
+                <?php _e('Shop Now', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center">
@@ -216,7 +232,7 @@ $barcodes = array(
 
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <h4><?php _e('Shop Now', 'content-egg-tpl'); ?></h4>
+                <?php _e('Shop Now', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center">
@@ -227,7 +243,7 @@ $barcodes = array(
         
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <h4><?php _e('Images', 'content-egg-tpl'); ?></h4>
+                <?php _e('Images', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5">
@@ -238,9 +254,5 @@ $barcodes = array(
                 </div>
             <?php endforeach; ?>
         </div>         
-        <div class="text-right text-muted">
-            <small><?php _e('as of', 'content-egg-tpl');?> <?php echo date(get_option('date_format'), $first['last_update']); ?></small>
-        </div>
-        <br>
     <?php endfor; ?>
 </div>

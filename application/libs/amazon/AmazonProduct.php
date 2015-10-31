@@ -294,28 +294,6 @@ class AmazonProduct extends RestClient {
     }
 
     /**
-     * Parses error from XML result
-     *
-     * @param string $raw_result
-     * @return string Error message.
-     */
-    /*
-      private function _parseRawError($raw_result)
-      {
-
-      $data = Helper::unserialize_xml($raw_result);
-      $error = '';
-      if (isset($data['Error']['Code']))
-      $error = $data['Error']['Code'];
-
-      if (isset($data['Error']['Message']))
-      $error .= ' : ' . $data['Error']['Message'];
-      return $error;
-      }
-     * 
-     */
-
-    /**
      * Amazon customer reviews parser
      * @param string $url iframe reviews url
      */

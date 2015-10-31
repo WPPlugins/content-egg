@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+use ContentEgg\application\components\ContentManager;
+
 /**
  * TemplateHelper class file
  * 
@@ -14,7 +16,7 @@ class TemplateHelper {
 
     static public function currencyTyping($c)
     {
-        $types = array("RUB" => "руб.", "UAH" => "грн.", "USD" => "$", "CAD" => "C$", "GBP" => "&pound;", "EUR" => "&euro;", "JPY" => "&yen;", "CNY" => "&yen;", "INR" => "Rs.", "AUD" => "AU $", "RUR"=>'руб.');
+        $types = array("RUB" => "руб.", "UAH" => "грн.", "USD" => "$", "CAD" => "C$", "GBP" => "&pound;", "EUR" => "&euro;", "JPY" => "&yen;", "CNY" => "&yen;", "INR" => "Rs.", "AUD" => "AU $", "RUR" => 'руб.');
         if (key_exists($c, $types))
             return $types[$c];
         else
@@ -121,7 +123,7 @@ class TemplateHelper {
             }
             if (!is_array($field_values))
                 $field_values = array($field_values);
-            
+
             if (!$inverse && in_array($value, $field_values))
                 $results[$key] = $d;
             elseif ($inverse && !in_array($value, $field_values))
@@ -129,7 +131,7 @@ class TemplateHelper {
         }
         return $results;
     }
-    
+
     public static function formatDatetime($datetime, $type = 'mysql', $separator = ' ')
     {
         if ('mysql' == $type)
@@ -139,13 +141,13 @@ class TemplateHelper {
         {
             return date_i18n(get_option('date_format'), $datetime) . $separator . date_i18n(get_option('time_format'), $datetime);
         }
-    }    
-    
+    }
+
     public static function splitAttributeName($attribute)
     {
         return trim(preg_replace('/([A-Z])/', ' $1', $attribute));
     }
-    
+
     public static function getAmazonLink(array $itemLinks, $description)
     {
         foreach ($itemLinks as $link)
@@ -154,6 +156,21 @@ class TemplateHelper {
                 return $link['URL'];
         }
         return false;
+    }
+
+    public static function getLastUpdate($module_id)
+    {
+        global $post;
+        return \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module_id, true);
+    }
+
+    public static function getLastUpdateFormatted($module_id, $timezone = true)
+    {
+        $format = get_option('date_format') . ' ' . get_option('time_format');
+        if ($timezone)
+            $format .= ' T';
+        // local time
+        return get_date_from_gmt(date('Y-m-d H:i:s', self::getLastUpdate($module_id)), $format);
     }
 
 }

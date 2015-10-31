@@ -36,7 +36,7 @@ class EggMetabox {
 
     public function addMetabox($post_type)
     {
-        if (!in_array($post_type, array('post', 'page')))
+        if (!in_array($post_type, GeneralConfig::getInstance()->option('post_types')))
             return;
 
         if (!ModuleManager::getInstance()->getModules(true))

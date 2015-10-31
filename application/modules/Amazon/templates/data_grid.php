@@ -59,6 +59,11 @@ use ContentEgg\application\helpers\TemplateHelper;
             if ($i % 3 == 0): ?>
                 <div class="clearfix"></div>
             <?php endif; ?>
-        <?php endforeach; ?>
+        <?php endforeach; ?>                
+        <div class="row">
+            <div class="col-md-12 text-right text-muted">
+                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon'); ?></small>
+            </div>
+        </div>        
     </div>        
 </div>
