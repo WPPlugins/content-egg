@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2015-10-31 06:34:38+00:00\n"
-"PO-Revision-Date: 2015-10-31 08:46+0200\n"
+"POT-Creation-Date: 2015-12-04 11:30:27+00:00\n"
+"PO-Revision-Date: 2015-12-04 13:31+0200\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
@@ -61,10 +61,13 @@ msgstr "Купить со скидкой"
 #: application/modules/AffilinetProducts/templates/data_grid.php:6
 #: application/modules/Aliexpress/templates/data_grid.php:6
 #: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/CityadsProducts/templates/data_grid.php:6
 #: application/modules/CjProducts/templates/data_grid.php:6
 #: application/modules/Ebay/templates/data_grid.php:6
 #: application/modules/GdeSlon/templates/data_grid.php:6
 #: application/modules/Linkshare/templates/data_grid.php:6
+#: application/modules/Ozon/templates/data_grid.php:6
+#: application/modules/Shareasale/templates/data_grid.php:6
 #: application/modules/Zanox/templates/data_grid.php:6
 msgid "Grid"
 msgstr "Сетка"
@@ -72,11 +75,14 @@ msgstr "Сетка"
 #: application/modules/AffilinetProducts/templates/data_item.php:6
 #: application/modules/Aliexpress/templates/data_item.php:6
 #: application/modules/Amazon/templates/data_item.php:6
+#: application/modules/CityadsProducts/templates/data_item.php:6
 #: application/modules/CjProducts/templates/data_item.php:6
 #: application/modules/Ebay/templates/data_item.php:6
 #: application/modules/GdeSlon/templates/data_item.php:6
 #: application/modules/Linkshare/templates/data_item.php:6
 #: application/modules/Market/templates/data_item.php:5
+#: application/modules/Ozon/templates/data_item.php:6
+#: application/modules/Shareasale/templates/data_item.php:6
 #: application/modules/Zanox/templates/data_item.php:6
 msgid "Product card"
 msgstr "Карточка товара"
@@ -86,10 +92,15 @@ msgstr "Карточка товара"
 #: application/modules/Amazon/templates/data_compare.php:118
 #: application/modules/Amazon/templates/data_compare.php:239
 #: application/modules/Amazon/templates/data_item.php:75
+#: application/modules/CityadsProducts/templates/data_item.php:50
 #: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
 #: application/modules/GdeSlon/templates/data_item.php:46
 #: application/modules/Linkshare/templates/data_item.php:46
+#: application/modules/Ozon/templates/data_compare.php:87
+#: application/modules/Ozon/templates/data_compare.php:168
+#: application/modules/Ozon/templates/data_item.php:59
+#: application/modules/Shareasale/templates/data_item.php:50
 #: application/modules/Zanox/templates/data_item.php:46
 msgid "BUY THIS ITEM"
 msgstr "КУПИТЬ СЕЙЧАС"
@@ -97,20 +108,26 @@ msgstr "КУПИТЬ СЕЙЧАС"
 #: application/modules/AffilinetProducts/templates/data_list.php:6
 #: application/modules/Aliexpress/templates/data_list.php:6
 #: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/CityadsProducts/templates/data_list.php:6
 #: application/modules/CjProducts/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Linkshare/templates/data_list.php:6
+#: application/modules/Ozon/templates/data_list.php:6
+#: application/modules/Shareasale/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
 msgstr "Список"
 
 #: application/modules/Amazon/templates/data_compare.php:6
 #: application/modules/Amazon/templates/data_compare.php:40
+#: application/modules/Ozon/templates/data_compare.php:6
+#: application/modules/Ozon/templates/data_compare.php:28
 msgid "Compare"
 msgstr "Сравнить"
 
 #: application/modules/Amazon/templates/data_compare.php:58
+#: application/modules/Ozon/templates/data_compare.php:45
 msgid "User Rating"
 msgstr "Рейтинг"
 
@@ -119,10 +136,12 @@ msgid "ratings"
 msgstr "рейтинг"
 
 #: application/modules/Amazon/templates/data_compare.php:71
+#: application/modules/Ozon/templates/data_compare.php:57
 msgid "See all reviews"
 msgstr "Все отзывы"
 
 #: application/modules/Amazon/templates/data_compare.php:79
+#: application/modules/Ozon/templates/data_compare.php:65
 msgid "Price"
 msgstr "Цена"
 
@@ -159,37 +178,39 @@ msgstr "б.у."
 
 #: application/modules/Amazon/templates/data_compare.php:106
 #: application/modules/Amazon/templates/data_item.php:71
+#: application/modules/Ozon/templates/data_compare.php:75
 msgid "as of"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:114
 #: application/modules/Amazon/templates/data_compare.php:235
+#: application/modules/Ozon/templates/data_compare.php:83
+#: application/modules/Ozon/templates/data_compare.php:164
 msgid "Shop Now"
 msgstr "Купить"
 
 #: application/modules/Amazon/templates/data_compare.php:127
 #: application/modules/Amazon/templates/data_item.php:90
+#: application/modules/Ozon/templates/data_item.php:95
 msgid "Features"
 msgstr "Характеристики"
 
 #: application/modules/Amazon/templates/data_compare.php:177
-#, fuzzy
+#: application/modules/Ozon/templates/data_compare.php:137
 msgid "User Reviews"
 msgstr "Отзывы покупателей"
 
 #: application/modules/Amazon/templates/data_compare.php:202
-#, fuzzy
 msgid "Expert Reviews"
-msgstr "Отзывы покупателей"
+msgstr "От производителя"
 
 #: application/modules/Amazon/templates/data_compare.php:218
 msgid "Barcodes"
 msgstr "Код"
 
 #: application/modules/Amazon/templates/data_compare.php:246
-#, fuzzy
 msgid "Images"
-msgstr "Картинка"
+msgstr "Изображения"
 
 #: application/modules/Amazon/templates/data_grid.php:65
 #: application/modules/Amazon/templates/data_list.php:57
@@ -198,6 +219,7 @@ msgstr "Последнее обновление:"
 
 #: application/modules/Amazon/templates/data_item.php:102
 #: application/modules/Market/templates/data_item.php:106
+#: application/modules/Ozon/templates/data_item.php:80
 msgid "Customer reviews"
 msgstr "Отзывы покупателей"
 
@@ -213,6 +235,7 @@ msgstr "Картинка"
 #: application/modules/BingImages/templates/data_justified_gallery.php:7
 #: application/modules/Flickr/templates/data_justified_gallery.php:7
 #: application/modules/GoogleImages/templates/data_justified_gallery.php:7
+#: application/modules/Ozon/templates/data_compare.php:177
 msgid "Gallery"
 msgstr "Галерея"
 
@@ -326,6 +349,15 @@ msgstr "Комментарий:"
 msgid "All reviews on Yandex.Market"
 msgstr "Все отзывы на Яндекс.Маркет"
 
+#: application/modules/Ozon/templates/data_compare.php:54
+#: application/modules/Ozon/templates/data_item.php:41
+msgid "Reviews:"
+msgstr "Отзывы покупателей:"
+
+#: application/modules/Ozon/templates/data_compare.php:96
+msgid "Description"
+msgstr "Описание"
+
 #: application/modules/Youtube/templates/data_responsive_embed.php:5
 msgid "Large"
 msgstr "Широкий"
@@ -338,8 +370,27 @@ msgstr "Плитка"
 msgid "All offers list"
 msgstr "Все предложения"
 
+#. Plugin Name of the plugin/theme
+msgid "Content Egg"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "http://www.keywordrush.com/contentegg"
+msgstr "http://www.keywordrush.com/contentegg"
+
+#. Description of the plugin/theme
+msgid ""
+"Easily adding auto updating products from affiliate systems and additional "
+"content to posts."
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "keywordrush.com"
+msgstr "keywordrush.com"
+
+#. Author URI of the plugin/theme
+msgid "http://www.keywordrush.com"
+msgstr "http://www.keywordrush.com"
+
 #~ msgid "Source: %s"
 #~ msgstr "Источник: %s"
-
-#~ msgid "http://www.keywordrush.com/contentegg"
-#~ msgstr "http://www.keywordrush.com/contentegg"

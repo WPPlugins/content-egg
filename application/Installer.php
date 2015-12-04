@@ -65,6 +65,7 @@ class Installer {
         $extensions = array(
             'simplexml',
             'mbstring',
+            'hash',
         );
 
         $errors = array();

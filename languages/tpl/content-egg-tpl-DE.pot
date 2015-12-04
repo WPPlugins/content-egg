@@ -1,0 +1,435 @@
+# Copyright (C) 2015 Content Egg
+# This file is distributed under the same license as the Content Egg package.
+msgid ""
+msgstr ""
+<<<<<<< HEAD
+"Project-Id-Version: Content Egg 1.9.0\n"
+"Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
+"POT-Creation-Date: 2015-10-07 13:23:08+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2015-10-09 21:15+0200\n"
+=======
+"Project-Id-Version: Content Egg 2.0.0\n"
+"Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
+"POT-Creation-Date: 2015-10-31 06:34:38+00:00\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"PO-Revision-Date: 2015-11-27 02:21+0200\n"
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+"Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"X-Generator: Poedit 1.6.10\n"
+
+<<<<<<< HEAD
+#: application/helpers/TemplateHelper.php:26
+msgid "number_format_decimal_point"
+msgstr ","
+
+#: application/helpers/TemplateHelper.php:27
+msgid "number_format_thousands_sep"
+msgstr "."
+
+#: application/helpers/TemplateHelper.php:97
+msgid "d"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:99
+msgid "h"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:101
+#: application/helpers/TemplateHelper.php:103
+=======
+#: application/helpers/TemplateHelper.php:28
+msgid "number_format_decimal_point"
+msgstr ","
+
+#: application/helpers/TemplateHelper.php:29
+msgid "number_format_thousands_sep"
+msgstr "."
+
+#: application/helpers/TemplateHelper.php:99
+msgid "d"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:101
+msgid "h"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:103
+#: application/helpers/TemplateHelper.php:105
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Ebay/templates/data_item.php:90
+#: application/modules/Ebay/templates/data_list.php:42
+msgid "m"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:6
+msgid "Coupons"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:35
+#: application/modules/CjLinks/templates/data_universal.php:36
+msgid "Coupon code:"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:37
+#: application/modules/CjLinks/templates/data_universal.php:38
+msgid "Ends:"
+msgstr ""
+
+#: application/modules/AffilinetCoupons/templates/data_coupons.php:46
+#: application/modules/CjLinks/templates/data_universal.php:49
+msgid "Shop Sale"
+msgstr ""
+
+#: application/modules/AffilinetProducts/templates/data_grid.php:6
+#: application/modules/Aliexpress/templates/data_grid.php:6
+#: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/CjProducts/templates/data_grid.php:6
+#: application/modules/Ebay/templates/data_grid.php:6
+#: application/modules/GdeSlon/templates/data_grid.php:6
+#: application/modules/Linkshare/templates/data_grid.php:6
+#: application/modules/Zanox/templates/data_grid.php:6
+msgid "Grid"
+msgstr ""
+
+#: application/modules/AffilinetProducts/templates/data_item.php:6
+#: application/modules/Aliexpress/templates/data_item.php:6
+#: application/modules/Amazon/templates/data_item.php:6
+#: application/modules/CjProducts/templates/data_item.php:6
+#: application/modules/Ebay/templates/data_item.php:6
+#: application/modules/GdeSlon/templates/data_item.php:6
+#: application/modules/Linkshare/templates/data_item.php:6
+#: application/modules/Market/templates/data_item.php:5
+#: application/modules/Zanox/templates/data_item.php:6
+msgid "Product card"
+msgstr ""
+
+#: application/modules/AffilinetProducts/templates/data_item.php:50
+#: application/modules/Aliexpress/templates/data_item.php:50
+<<<<<<< HEAD
+#: application/modules/Amazon/templates/data_item.php:60
+=======
+#: application/modules/Amazon/templates/data_compare.php:118
+#: application/modules/Amazon/templates/data_compare.php:239
+#: application/modules/Amazon/templates/data_item.php:75
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/CjProducts/templates/data_item.php:46
+#: application/modules/Ebay/templates/data_item.php:68
+#: application/modules/GdeSlon/templates/data_item.php:46
+#: application/modules/Linkshare/templates/data_item.php:46
+#: application/modules/Zanox/templates/data_item.php:46
+msgid "BUY THIS ITEM"
+msgstr ""
+
+#: application/modules/AffilinetProducts/templates/data_list.php:6
+#: application/modules/Aliexpress/templates/data_list.php:6
+#: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/CjProducts/templates/data_list.php:6
+#: application/modules/Ebay/templates/data_list.php:6
+#: application/modules/GdeSlon/templates/data_list.php:6
+#: application/modules/Linkshare/templates/data_list.php:6
+#: application/modules/Zanox/templates/data_list.php:6
+msgid "List"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:6
+<<<<<<< HEAD
+#: application/modules/Amazon/templates/data_compare.php:26
+msgid "Compare"
+msgstr ""
+
+=======
+#: application/modules/Amazon/templates/data_compare.php:40
+msgid "Compare"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:58
+msgid "User Rating"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:67
+msgid "ratings"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:71
+msgid "See all reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:79
+msgid "Price"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:87
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Amazon/templates/data_item.php:51
+#: application/modules/Amazon/templates/data_list.php:45
+msgid "Too low to display"
+msgstr ""
+
+<<<<<<< HEAD
+#: application/modules/Amazon/templates/data_item.php:56
+#: application/modules/Amazon/templates/data_list.php:50
+=======
+#: application/modules/Amazon/templates/data_compare.php:90
+#: application/modules/Amazon/templates/data_item.php:55
+#: application/modules/Amazon/templates/data_list.php:49
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Ebay/templates/data_item.php:99
+#: application/modules/Ebay/templates/data_list.php:69
+msgid "Free shipping"
+msgstr ""
+
+<<<<<<< HEAD
+#: application/modules/Amazon/templates/data_item.php:75
+msgid "Features"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_item.php:87
+=======
+#: application/modules/Amazon/templates/data_compare.php:96
+#: application/modules/Amazon/templates/data_item.php:61
+msgid "new"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:96
+#: application/modules/Amazon/templates/data_compare.php:101
+#: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/Amazon/templates/data_item.php:66
+msgid "from"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:101
+#: application/modules/Amazon/templates/data_item.php:66
+msgid "used"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:106
+#: application/modules/Amazon/templates/data_item.php:71
+msgid "as of"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:114
+#: application/modules/Amazon/templates/data_compare.php:235
+msgid "Shop Now"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:127
+#: application/modules/Amazon/templates/data_item.php:90
+msgid "Features"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:177
+msgid "User Reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:202
+msgid "Expert Reviews"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:218
+msgid "Barcodes"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_compare.php:246
+msgid "Images"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_grid.php:65
+#: application/modules/Amazon/templates/data_list.php:57
+msgid "Last updated on"
+msgstr ""
+
+#: application/modules/Amazon/templates/data_item.php:102
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Market/templates/data_item.php:106
+msgid "Customer reviews"
+msgstr ""
+
+<<<<<<< HEAD
+#: application/modules/Amazon/templates/data_item.php:90
+=======
+#: application/modules/Amazon/templates/data_item.php:107
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+msgid "customer reviews"
+msgstr ""
+
+#: application/modules/BingImages/templates/data_image.php:5
+#: application/modules/GoogleImages/templates/data_image.php:5
+msgid "Image"
+msgstr ""
+
+#: application/modules/BingImages/templates/data_justified_gallery.php:7
+#: application/modules/Flickr/templates/data_justified_gallery.php:7
+#: application/modules/GoogleImages/templates/data_justified_gallery.php:7
+msgid "Gallery"
+msgstr ""
+
+#: application/modules/CjLinks/templates/data_universal.php:6
+msgid "Universal"
+msgstr ""
+
+<<<<<<< HEAD
+=======
+#: application/modules/Clickbank/templates/data_simple.php:6
+#: application/modules/Flickr/templates/data_simple.php:5
+#: application/modules/Freebase/templates/data_simple.php:5
+#: application/modules/GoogleBooks/templates/data_simple.php:5
+#: application/modules/GoogleImages/templates/data_simple.php:5
+#: application/modules/Twitter/templates/data_simple.php:5
+#: application/modules/VkNews/templates/data_simple.php:5
+#: application/modules/Youtube/templates/data_simple.php:5
+msgid "Simple"
+msgstr ""
+
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Ebay/templates/data_grid.php:51
+#: application/modules/Ebay/templates/data_item.php:45
+#: application/modules/Ebay/templates/data_item.php:52
+#: application/modules/Ebay/templates/data_list.php:62
+msgid "Buy It Now"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_grid.php:53
+#: application/modules/Ebay/templates/data_item.php:76
+#: application/modules/Ebay/templates/data_list.php:64
+msgid "Bids:"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_item.php:54
+msgid "Current Price"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_item.php:68
+msgid "VIEW THIS ITEM"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_item.php:81
+msgid "Item condition:"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_item.php:89
+#: application/modules/Ebay/templates/data_list.php:41
+msgid "Time left:"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_item.php:94
+#: application/modules/Ebay/templates/data_list.php:46
+msgid "Ended:"
+msgstr ""
+
+#: application/modules/Ebay/templates/data_item.php:103
+msgid "EEK:"
+msgstr ""
+
+<<<<<<< HEAD
+#: application/modules/Flickr/templates/data_simple.php:5
+#: application/modules/Freebase/templates/data_simple.php:5
+#: application/modules/GoogleBooks/templates/data_simple.php:5
+#: application/modules/GoogleImages/templates/data_simple.php:5
+#: application/modules/Twitter/templates/data_simple.php:5
+#: application/modules/VkNews/templates/data_simple.php:5
+#: application/modules/Youtube/templates/data_simple.php:5
+msgid "Simple"
+msgstr ""
+
+=======
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Flickr/templates/data_simple.php:20
+msgid "Photo %s on Flickr"
+msgstr ""
+
+#: application/modules/Freebase/templates/data_simple.php:27
+msgid "Source:"
+msgstr ""
+
+<<<<<<< HEAD
+#: application/modules/GdeSlon/GdeSlonConfig.php:91
+msgid ""
+"Ограничить поиск задаными категориями. Найти ID категорий можно Найти ID "
+"магазинов можно <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants"
+"\">здесь</a>. Можно задать несколько ID через запятую."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:101
+msgid ""
+"Ограничить поиск по выбранному магазину. Найти ID магазинов можно <a target="
+"\"_blank\" href=\"http://api.gdeslon.ru/merchants\">здесь</a>. Можно задать "
+"несколько ID через запятую."
+msgstr ""
+
+=======
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Market/templates/data_item.php:32
+msgid "Customer reviews:"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:38
+msgid "Average price"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:49
+msgid "Data from Yandex.Market"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:79
+msgid "free"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:86
+msgid "Pickup"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:90
+msgid "In stock"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:92
+msgid "Not available"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:97
+msgid "Visit store"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:123
+msgid "Pros:"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:124
+msgid "Cons:"
+msgstr ""
+
+#: application/modules/Market/templates/data_item.php:125
+msgid "Comment:"
+msgstr ""
+
+<<<<<<< HEAD
+=======
+#: application/modules/Market/templates/data_item.php:130
+msgid "All reviews on Yandex.Market"
+msgstr ""
+
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2
+#: application/modules/Youtube/templates/data_responsive_embed.php:5
+msgid "Large"
+msgstr ""
+
+#: application/modules/Youtube/templates/data_tile.php:5
+msgid "Tile"
+msgstr ""
+
+#: templates/block_offers_list.php:9
+msgid "All offers list"
+msgstr ""
+<<<<<<< HEAD
+
+#. Plugin Name of the plugin/theme
+msgid "Content Egg"
+msgstr ""
+=======
+>>>>>>> 669071453c6b15bb08f40cc27d1140b510150db2

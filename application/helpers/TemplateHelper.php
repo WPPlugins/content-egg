@@ -173,4 +173,16 @@ class TemplateHelper {
         return get_date_from_gmt(date('Y-m-d H:i:s', self::getLastUpdate($module_id)), $format);
     }
 
+    public static function formatPriceCurrency($price, $currencyCode)
+    {
+        $return = '';
+        $currency = self::currencyTyping($currencyCode);
+        $price = self::price_format_i18n($price);
+
+        if (in_array($currencyCode, array('RUB', 'UAH')))
+            return $price . ' ' . $currency;
+        else
+            return $currency . ' ' . $price;
+    }
+
 }

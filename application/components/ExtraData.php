@@ -15,11 +15,6 @@ class ExtraData {
     public $author;
     public $source;
 
-    //public $price;    
-    //public $currency;
-    //public $currencyCode;
-
-
     public static function fillAttributes($object_or_array, array $data)
     {
         foreach ($data as $key => $d)

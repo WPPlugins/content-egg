@@ -52,7 +52,7 @@ class AmazonModule extends AffiliateParserModule {
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
         $options = array();
-
+        
         $search_index = $this->config('search_index');
         // Если не задана категория для поиска, то все остальные опции фильтрации работать не будут!
         if ($search_index != 'All' && $search_index != 'Blended')
@@ -284,7 +284,8 @@ class AmazonModule extends AffiliateParserModule {
 
             // Заполняем стандартные поля: title, description, url, price
             // все остальные данные в extra
-            $content->url = $r['DetailPageURL'];
+            
+            $content->url = urldecode($r['DetailPageURL']); // urldecode???
 
             if (isset($r['ItemAttributes']['Title']))
                 $content->title = $r['ItemAttributes']['Title'];

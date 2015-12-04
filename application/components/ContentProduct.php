@@ -25,4 +25,7 @@ class ContentProduct extends Content {
     public $orig_url;
     public $ean;
     public $upc;
+    public $sku;
+    public $isbn;
+	
 }

@@ -19,10 +19,9 @@ class ParserClient {
     protected $url;
     protected static $_httpClient = null;
 
-	// @todo
+    // @todo
     private function __construct($url = null)
     {
-	
         if ($url)
             $this->setUrl($url);
     }

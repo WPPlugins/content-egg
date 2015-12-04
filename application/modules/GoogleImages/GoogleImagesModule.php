@@ -22,6 +22,7 @@ class GoogleImagesModule extends ParserModule {
     {
         return array(
             'name' => 'Google Images',
+            'description' => __('<span style="color:red;">Этот модуль больше не работает по причине закрытия Google Image Search API. Модуль оставлен в целях совместимости с предыдущими версиями плагина.</span>', 'content-egg'),
             'api_agreement' => 'https://developers.google.com/image-search/terms',
         );
     }
@@ -43,6 +44,15 @@ class GoogleImagesModule extends ParserModule {
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
+
+        // The Google Image Search API has been officially deprecated as 
+        // of May 26, 2011. It will continue to work as per our deprecation 
+        // policy, but the number of requests you may make per day may be 
+        // limited. We encourage you to use the Custom Search API, which now 
+        // supports image search.
+
+        throw new \Exception('The Google Image Search API has been officially closed.');
+        
         $options = array();
 
         if ($is_autoupdate)

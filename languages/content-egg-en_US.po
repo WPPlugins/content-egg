@@ -4,15 +4,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2015-10-31 06:43:29+00:00\n"
-"PO-Revision-Date: 2015-10-31 08:46+0200\n"
+"POT-Creation-Date: 2015-12-03 09:44:15+00:00\n"
+"PO-Revision-Date: 2015-12-03 21:05+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.6.5\n"
+"X-Generator: Poedit 1.6.10\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: application/Autoupdate.php:83
@@ -197,39 +197,39 @@ msgstr "Coupon code:"
 msgid "Работай, как профи"
 msgstr "Maximum profit with minimum efforts"
 
-#: application/admin/views/_promo_box.php:9
+#: application/admin/views/_promo_box.php:13
 msgid "Все включено: контент + монетизация."
 msgstr "Many additional modules and extended functions."
 
-#: application/admin/views/_promo_box.php:11
+#: application/admin/views/_promo_box.php:15
 msgid "Монетизация:"
 msgstr "Monetization"
 
-#: application/admin/views/_promo_box.php:26
+#: application/admin/views/_promo_box.php:33
 msgid "Контент модули:"
 msgstr "Content modules"
 
-#: application/admin/views/_promo_box.php:28
+#: application/admin/views/_promo_box.php:35
 msgid "Bing картинки"
 msgstr "Bing images"
 
-#: application/admin/views/_promo_box.php:29
+#: application/admin/views/_promo_box.php:36
 msgid "Flickr фотографии"
 msgstr "Flickr Photo"
 
-#: application/admin/views/_promo_box.php:30
+#: application/admin/views/_promo_box.php:37
 msgid "Google книги"
 msgstr "Google Books"
 
-#: application/admin/views/_promo_box.php:31
+#: application/admin/views/_promo_box.php:38
 msgid "Google новости"
 msgstr "Google news"
 
-#: application/admin/views/_promo_box.php:32
+#: application/admin/views/_promo_box.php:39
 msgid "Яндекс.Маркет"
 msgstr "Yandex.Market"
 
-#: application/admin/views/_promo_box.php:34
+#: application/admin/views/_promo_box.php:41
 msgid "ВКонтакте новости"
 msgstr "Vkontakte news"
 
@@ -268,6 +268,7 @@ msgstr "You can create automatic creating of posts with autoblogging"
 
 #: application/admin/views/autoblog_metabox.php:10
 #: application/models/AutoblogModel.php:65
+#: application/modules/Ozon/OzonConfig.php:82
 msgid "Название"
 msgstr "Name"
 
@@ -425,9 +426,11 @@ msgstr "This user will be author of posts."
 
 #: application/admin/views/autoblog_metabox.php:171
 #: application/modules/Aliexpress/AliexpressConfig.php:89
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:87
 #: application/modules/CjLinks/CjLinksConfig.php:125
 #: application/modules/Clickbank/ClickbankConfig.php:67
 #: application/modules/Linkshare/LinkshareConfig.php:104
+#: application/modules/Ozon/OzonConfig.php:91
 msgid "Категория"
 msgstr "Category "
 
@@ -569,7 +572,7 @@ msgstr "settings"
 
 #: application/components/ParserModuleConfig.php:19
 msgid "Включить модуль"
-msgstr "Switch module"
+msgstr "Enable module"
 
 #: application/components/ParserModuleConfig.php:26
 msgid "Добавить"
@@ -708,6 +711,7 @@ msgstr "The field \"Publisher Webservice Password\" can not be empty."
 #: application/modules/Aliexpress/AliexpressConfig.php:57
 #: application/modules/Amazon/AmazonConfig.php:66
 #: application/modules/BingImages/BingImagesConfig.php:35
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:35
 #: application/modules/CjLinks/CjLinksConfig.php:50
 #: application/modules/CjProducts/CjProductsConfig.php:50
 #: application/modules/Clickbank/ClickbankConfig.php:35
@@ -720,8 +724,10 @@ msgstr "The field \"Publisher Webservice Password\" can not be empty."
 #: application/modules/GoogleNews/GoogleNewsConfig.php:20
 #: application/modules/Linkshare/LinkshareConfig.php:35
 #: application/modules/Market/MarketConfig.php:48
+#: application/modules/Ozon/OzonConfig.php:40
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:35
 #: application/modules/RssFetcher/RssFetcherConfig.php:35
+#: application/modules/Shareasale/ShareasaleConfig.php:65
 #: application/modules/Twitter/TwitterConfig.php:80
 #: application/modules/VkNews/VkNewsConfig.php:20
 #: application/modules/Youtube/YoutubeConfig.php:35
@@ -733,12 +739,15 @@ msgstr "Results"
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
 #: application/modules/Aliexpress/AliexpressConfig.php:58
 #: application/modules/Amazon/AmazonConfig.php:67
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:36
 #: application/modules/CjLinks/CjLinksConfig.php:51
 #: application/modules/CjProducts/CjProductsConfig.php:51
 #: application/modules/Clickbank/ClickbankConfig.php:36
 #: application/modules/Ebay/EbayConfig.php:88
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Linkshare/LinkshareConfig.php:36
+#: application/modules/Ozon/OzonConfig.php:41
+#: application/modules/Shareasale/ShareasaleConfig.php:66
 #: application/modules/Zanox/ZanoxConfig.php:47
 msgid "Количество результатов для одного поискового запроса."
 msgstr "Number of results for one search query."
@@ -747,12 +756,15 @@ msgstr "Number of results for one search query."
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
 #: application/modules/Aliexpress/AliexpressConfig.php:73
 #: application/modules/Amazon/AmazonConfig.php:82
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:51
 #: application/modules/CjLinks/CjLinksConfig.php:61
 #: application/modules/CjProducts/CjProductsConfig.php:61
 #: application/modules/Clickbank/ClickbankConfig.php:51
 #: application/modules/Ebay/EbayConfig.php:103
 #: application/modules/GdeSlon/GdeSlonConfig.php:61
 #: application/modules/Linkshare/LinkshareConfig.php:46
+#: application/modules/Ozon/OzonConfig.php:51
+#: application/modules/Shareasale/ShareasaleConfig.php:76
 #: application/modules/Zanox/ZanoxConfig.php:62
 msgid "Результатов для обновления"
 msgstr "Results for updates "
@@ -761,12 +773,15 @@ msgstr "Results for updates "
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
 #: application/modules/Aliexpress/AliexpressConfig.php:74
 #: application/modules/Amazon/AmazonConfig.php:83
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:52
 #: application/modules/CjLinks/CjLinksConfig.php:62
 #: application/modules/CjProducts/CjProductsConfig.php:62
 #: application/modules/Clickbank/ClickbankConfig.php:52
 #: application/modules/Ebay/EbayConfig.php:104
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Linkshare/LinkshareConfig.php:47
+#: application/modules/Ozon/OzonConfig.php:52
+#: application/modules/Shareasale/ShareasaleConfig.php:77
 #: application/modules/Zanox/ZanoxConfig.php:63
 msgid "Количество результатов для автоматического обновления и автоблоггинга."
 msgstr "Number of results for automatic updates and autoblogging."
@@ -794,6 +809,7 @@ msgstr "The field \"Product Webservice Password\" can not be empty."
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
 #: application/modules/Aliexpress/AliexpressConfig.php:206
 #: application/modules/BingImages/BingImagesConfig.php:88
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:215
 #: application/modules/CjProducts/CjProductsConfig.php:216
 #: application/modules/Ebay/EbayConfig.php:334
 #: application/modules/Flickr/FlickrConfig.php:104
@@ -804,6 +820,8 @@ msgstr "The field \"Product Webservice Password\" can not be empty."
 #: application/modules/GoogleNews/GoogleNewsConfig.php:52
 #: application/modules/Linkshare/LinkshareConfig.php:114
 #: application/modules/Market/MarketConfig.php:170
+#: application/modules/Ozon/OzonConfig.php:178
+#: application/modules/Shareasale/ShareasaleConfig.php:107
 #: application/modules/Twitter/TwitterConfig.php:125
 #: application/modules/VkNews/VkNewsConfig.php:42
 #: application/modules/Zanox/ZanoxConfig.php:153
@@ -813,6 +831,7 @@ msgstr "Save images"
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
 #: application/modules/Aliexpress/AliexpressConfig.php:207
 #: application/modules/BingImages/BingImagesConfig.php:89
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:216
 #: application/modules/CjProducts/CjProductsConfig.php:217
 #: application/modules/Ebay/EbayConfig.php:335
 #: application/modules/Flickr/FlickrConfig.php:105
@@ -823,6 +842,8 @@ msgstr "Save images"
 #: application/modules/GoogleNews/GoogleNewsConfig.php:53
 #: application/modules/Linkshare/LinkshareConfig.php:115
 #: application/modules/Market/MarketConfig.php:171
+#: application/modules/Ozon/OzonConfig.php:179
+#: application/modules/Shareasale/ShareasaleConfig.php:108
 #: application/modules/Twitter/TwitterConfig.php:126
 #: application/modules/VkNews/VkNewsConfig.php:43
 #: application/modules/Zanox/ZanoxConfig.php:154
@@ -830,6 +851,7 @@ msgid "Сохранять картинки на сервер"
 msgstr "Save images on server"
 
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:172
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:222
 #: application/modules/CjProducts/CjProductsConfig.php:223
 #: application/modules/Clickbank/ClickbankConfig.php:158
 #: application/modules/Flickr/FlickrConfig.php:111
@@ -839,6 +861,8 @@ msgstr "Save images on server"
 #: application/modules/GoogleImages/GoogleImagesConfig.php:149
 #: application/modules/GoogleNews/GoogleNewsConfig.php:59
 #: application/modules/Linkshare/LinkshareConfig.php:121
+#: application/modules/Ozon/OzonConfig.php:185
+#: application/modules/Shareasale/ShareasaleConfig.php:114
 #: application/modules/VkNews/VkNewsConfig.php:49
 #: application/modules/Youtube/YoutubeConfig.php:85
 #: application/modules/Zanox/ZanoxConfig.php:160
@@ -846,6 +870,7 @@ msgid "Обрезать описание"
 msgstr "Trim description"
 
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:173
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:223
 #: application/modules/CjProducts/CjProductsConfig.php:224
 #: application/modules/Clickbank/ClickbankConfig.php:159
 #: application/modules/Flickr/FlickrConfig.php:112
@@ -855,6 +880,8 @@ msgstr "Trim description"
 #: application/modules/GoogleImages/GoogleImagesConfig.php:150
 #: application/modules/GoogleNews/GoogleNewsConfig.php:60
 #: application/modules/Linkshare/LinkshareConfig.php:122
+#: application/modules/Ozon/OzonConfig.php:186
+#: application/modules/Shareasale/ShareasaleConfig.php:115
 #: application/modules/VkNews/VkNewsConfig.php:50
 #: application/modules/Youtube/YoutubeConfig.php:86
 #: application/modules/Zanox/ZanoxConfig.php:161
@@ -933,6 +960,7 @@ msgstr "Minimal commission (without %). Example, 3"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:138
 #: application/modules/Amazon/AmazonConfig.php:160
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:118
 #: application/modules/CjProducts/CjProductsConfig.php:96
 #: application/modules/Ebay/EbayConfig.php:281
 #: application/modules/Zanox/ZanoxConfig.php:101
@@ -945,6 +973,7 @@ msgstr "Must be set in USD. Example, 12.34"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:148
 #: application/modules/Amazon/AmazonConfig.php:170
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:128
 #: application/modules/CjProducts/CjProductsConfig.php:106
 #: application/modules/Ebay/EbayConfig.php:271
 #: application/modules/Zanox/ZanoxConfig.php:111
@@ -972,6 +1001,7 @@ msgid "Максимальное число партнерских продаж �
 msgstr "Max number of partner sales for last month. Example, 456"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:178
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:178
 #: application/modules/CjProducts/CjProductsConfig.php:156
 #: application/modules/Clickbank/ClickbankConfig.php:100
 #: application/modules/Ebay/EbayConfig.php:119
@@ -979,6 +1009,7 @@ msgstr "Max number of partner sales for last month. Example, 456"
 #: application/modules/GdeSlon/GdeSlonConfig.php:77
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:85
 #: application/modules/Linkshare/LinkshareConfig.php:79
+#: application/modules/Ozon/OzonConfig.php:62
 #: application/modules/Twitter/TwitterConfig.php:112
 #: application/modules/Youtube/YoutubeConfig.php:57
 msgid "Сортировка"
@@ -1111,6 +1142,7 @@ msgstr ""
 "minimal price or sorting) will not working. "
 
 #: application/modules/Amazon/AmazonConfig.php:126
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:197
 #: application/modules/CjProducts/CjProductsConfig.php:175
 #: application/modules/Linkshare/LinkshareConfig.php:93
 msgid "Порядок сортировки"
@@ -1184,6 +1216,7 @@ msgid "Неважно"
 msgstr "Any"
 
 #: application/modules/Amazon/AmazonConfig.php:206
+#: application/modules/Ozon/OzonConfig.php:121
 msgid "Отзывы покупателей"
 msgstr "Customer reviews"
 
@@ -1199,6 +1232,7 @@ msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:222
 #: application/modules/Market/MarketConfig.php:138
+#: application/modules/Ozon/OzonConfig.php:155
 msgid "Обрезать отзывы"
 msgstr "Cut reviews"
 
@@ -1454,6 +1488,171 @@ msgstr "Simple"
 msgid "Source: %s"
 msgstr "Source: %s"
 
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:20
+msgid "Remote_auth"
+msgstr "Remote_auth"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:21
+msgid ""
+"Ваш ключ для доступа к API. Войдите в систему -> \"Личный кабинет\" -> \"API"
+"\"."
+msgstr "You access key API. Go to -> \"Your account\" -> \"API\""
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:29
+msgid "Поле \"Remote_auth\" не может быть пустым."
+msgstr "The field \"Remote_auth\" can not be empty."
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:45
+#: application/modules/Ebay/EbayConfig.php:97
+#: application/modules/GdeSlon/GdeSlonConfig.php:55
+msgid "Поле \"Результатов\" не может быть больше 100."
+msgstr "Field \"Results\" can not be more than 100."
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:61
+#: application/modules/Ebay/EbayConfig.php:113
+#: application/modules/GdeSlon/GdeSlonConfig.php:71
+msgid "Поле \"Результатов для обновления\" не может быть больше 100."
+msgstr "Field \"Results for autoupdating\" can not be more than 100."
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:77
+#: application/modules/GdeSlon/GdeSlonConfig.php:100
+msgid "ID магазина"
+msgstr "Shop ID"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:78
+msgid ""
+"Фильтр по магазинам. Целочисленные идентификаторы магазинов перечисляются "
+"через запятую."
+msgstr "Filter for shops. Integer IDs stores listed separated by commas."
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:91
+#: application/modules/Ozon/OzonConfig.php:95
+#: application/modules/Zanox/ZanoxConfig.php:146
+msgid "Все"
+msgstr "All"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:92
+msgid "Товары для строительства и ремонта"
+msgstr "Goods for construction and repair"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:93
+#: application/modules/Ozon/OzonConfig.php:102
+msgid "Музыка"
+msgstr "Music"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:94
+msgid "Одежда, обувь и аксессуары"
+msgstr "Clothes"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:95
+msgid "Товары для авто- и мототехники "
+msgstr "Auto and moto technic"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:96
+msgid "Подарки, сувениры, цветы"
+msgstr "Gifts and flowers"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:97
+msgid "Путешествия, туризм"
+msgstr "Travel"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:98
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:101
+#: application/modules/Ozon/OzonConfig.php:97
+msgid "Книги"
+msgstr "Books"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:99
+msgid "Животные и растения"
+msgstr "Plants and animals"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:100
+msgid "Товары для здоровья"
+msgstr "Health products"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:101
+msgid "Оборудование"
+msgstr "Equipment"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:102
+msgid "Товары для дома и дачи"
+msgstr "Products for house"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:103
+msgid "Продукты, напитки, табак"
+msgstr "Food, drinks"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:104
+msgid "Интим товары"
+msgstr "Products for sex"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:105
+msgid "Электроника и Фото"
+msgstr "Photo and electronic"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:106
+#: application/modules/Ozon/OzonConfig.php:99
+msgid "Бытовая техника"
+msgstr "household appliances"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:107
+msgid "Спортивные товары "
+msgstr "Sport goods"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:108
+msgid "Компьютеры"
+msgstr "Computes"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:109
+msgid "Товары для детей"
+msgstr "Products for kids"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:110
+msgid "Товары для офиса"
+msgstr "Office products"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:111
+msgid "Телефоны"
+msgstr "Phones"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:112
+msgid "Мебель"
+msgstr "Furniture"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:119
+msgid "Минимальная цена товара. Например, 10."
+msgstr "Minimal price, for example 10"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:129
+msgid "Минимальная цена товара. Например, 100."
+msgstr "Maximum price, for example 100"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:138
+msgid "Валюта"
+msgstr "Currency"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:142
+#: application/modules/CjLinks/CjLinksConfig.php:129
+msgid "Любая"
+msgstr "Any"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:182
+#: application/modules/GdeSlon/GdeSlonConfig.php:81
+msgid "По-умолчанию"
+msgstr "Default"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:208
+msgid "Наличие"
+msgstr "Availability"
+
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:209
+msgid "Только доступные товары"
+msgstr "Only available products"
+
+#: application/modules/CityadsProducts/CityadsProductsModule.php:26
+msgid "Добавляет товары партнерской сети cityads.com"
+msgstr "Adds goods from cityads.com"
+
 #: application/modules/CjLinks/CjLinksConfig.php:21
 #: application/modules/CjProducts/CjProductsConfig.php:21
 msgid ""
@@ -1482,10 +1681,6 @@ msgstr "Advertisers"
 #: application/modules/CjLinks/CjLinksConfig.php:111
 #: application/modules/Clickbank/ClickbankConfig.php:131
 msgid "Любой"
-msgstr "Any"
-
-#: application/modules/CjLinks/CjLinksConfig.php:129
-msgid "Любая"
 msgstr "Any"
 
 #: application/modules/CjLinks/CjLinksModule.php:27
@@ -1622,16 +1817,6 @@ msgid ""
 msgstr ""
 "Local site of Ebay. For each local site you must have separate registration "
 "in affiliate program."
-
-#: application/modules/Ebay/EbayConfig.php:97
-#: application/modules/GdeSlon/GdeSlonConfig.php:55
-msgid "Поле \"Результатов\" не может быть больше 100."
-msgstr "Field \"Results\" can not be more than 100."
-
-#: application/modules/Ebay/EbayConfig.php:113
-#: application/modules/GdeSlon/GdeSlonConfig.php:71
-msgid "Поле \"Результатов для обновления\" не может быть больше 100."
-msgstr "Field \"Results for autoupdating\" can not be more than 100."
 
 #: application/modules/Ebay/EbayConfig.php:127
 msgid "Время завершения"
@@ -1835,6 +2020,7 @@ msgstr "Number of results for a single query"
 #: application/modules/Flickr/FlickrConfig.php:61
 #: application/modules/Flickr/views/search_panel.php:10
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:89
+#: application/modules/Ozon/OzonConfig.php:66
 #: application/modules/Youtube/YoutubeConfig.php:63
 #: application/modules/Youtube/views/search_panel.php:10
 msgid "Релевантность"
@@ -1988,10 +2174,6 @@ msgid ""
 "Буквенный или цифровой идентификатор, чтобы сегментировать данные о трафике."
 msgstr "Numeric or alphabet identificator for segment data about traffic. "
 
-#: application/modules/GdeSlon/GdeSlonConfig.php:81
-msgid "По-умолчанию"
-msgstr "Default"
-
 #: application/modules/GdeSlon/GdeSlonConfig.php:82
 msgid "Цена"
 msgstr "Price"
@@ -2017,10 +2199,6 @@ msgstr ""
 "Limit search by categories. You can find shop ID <a target=\"_blank\" href="
 "\"http://api.gdeslon.ru/merchants\">here</a>. You can set multiple ID with "
 "comma."
-
-#: application/modules/GdeSlon/GdeSlonConfig.php:100
-msgid "ID магазина"
-msgstr "Shop ID"
 
 #: application/modules/GdeSlon/GdeSlonConfig.php:101
 msgid ""
@@ -2060,10 +2238,6 @@ msgstr "Publication type"
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:100
 msgid "Любые"
 msgstr "Any"
-
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:101
-msgid "Книги"
-msgstr "Books"
 
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:102
 msgid "Журналы"
@@ -2180,6 +2354,7 @@ msgid "Огромные"
 msgstr "Huge"
 
 #: application/modules/GoogleImages/GoogleImagesConfig.php:116
+#: application/modules/Ozon/OzonConfig.php:78
 msgid "Тип"
 msgstr "Type"
 
@@ -2215,6 +2390,16 @@ msgstr "Disabled"
 msgid ""
 "Ограничить поиск только этим доменом. Например, задайте: photobucket.com"
 msgstr "Limit search to only that domain. For example ask: photobucket.com"
+
+#: application/modules/GoogleImages/GoogleImagesModule.php:25
+msgid ""
+"<span style=\"color:red;\">Этот модуль больше не работает по причине "
+"закрытия Google Image Search API. Модуль оставлен в целях совместимости с "
+"предыдущими версиями плагина.</span>"
+msgstr ""
+"<span style=\"color:red;\">This module is deprecated because of closing "
+"Google Image Search API. The module is left for compatibility with previous "
+"versions of the plugin</span>"
 
 #: application/modules/Linkshare/LinkshareConfig.php:21
 msgid ""
@@ -2316,6 +2501,7 @@ msgid "Получить отзывы о модели."
 msgstr "Get review about the model."
 
 #: application/modules/Market/MarketConfig.php:110
+#: application/modules/Ozon/OzonConfig.php:144
 msgid "Количество отзывов"
 msgstr "Number of reviews"
 
@@ -2324,6 +2510,7 @@ msgid "Поле \"Количество отзывов\" не может быть
 msgstr "The \"Number of reviews\" can not be more than 30."
 
 #: application/modules/Market/MarketConfig.php:126
+#: application/modules/Ozon/OzonConfig.php:166
 msgid "Сортировка отзывов"
 msgstr "Sorting of reviews"
 
@@ -2346,6 +2533,190 @@ msgstr "Size of reviews in characters (0 - do not cut)"
 #: application/modules/Market/MarketModule.php:28
 msgid "Добавляет товары из русскоязычного каталога Яндекс.Маркет"
 msgstr "Add products from the Russian-speaking catalog of Yandex.Market"
+
+#: application/modules/Ozon/OzonConfig.php:20
+msgid "Партнерский идентификатор"
+msgstr "Partner ID"
+
+#: application/modules/Ozon/OzonConfig.php:21
+msgid ""
+"Укажите, если хотите посылать трафик на \"родную\" партнерскую программу "
+"ozon. Найти идентификатор можно <a href=\"https://www.ozon.ru/?"
+"context=partner_data\">здесь</a>."
+msgstr ""
+"Укажите, если хотите посылать трафик на \"родную\" партнерскую программу "
+"ozon. Найти идентификатор можно <a href=\"https://www.ozon.ru/?"
+"context=partner_data\">здесь</a>."
+
+#: application/modules/Ozon/OzonConfig.php:30
+msgid "Deeplink"
+msgstr "Deeplink"
+
+#: application/modules/Ozon/OzonConfig.php:31
+msgid ""
+"Deeplink одной из CPA-сетей с поддержкой ozon. Укажите, если хотите посылать "
+"трафик через CPA-сеть."
+msgstr ""
+"Deeplink одной из CPA-сетей с поддержкой ozon. Укажите, если хотите посылать "
+"трафик через CPA-сеть."
+
+#: application/modules/Ozon/OzonConfig.php:67
+msgid "Обратная релевантность"
+msgstr "Return relevance"
+
+#: application/modules/Ozon/OzonConfig.php:68
+msgid "Ozon Special По умолчанию"
+msgstr "Ozon Special Default"
+
+#: application/modules/Ozon/OzonConfig.php:69
+msgid "Ozon Special Имя"
+msgstr "Ozon Special Имя"
+
+#: application/modules/Ozon/OzonConfig.php:70
+msgid "Ozon Special Бестселлеры"
+msgstr "Ozon Special Бестселлеры"
+
+#: application/modules/Ozon/OzonConfig.php:71
+msgid "Ozon Special Рейтинг"
+msgstr "Ozon Special Rating"
+
+#: application/modules/Ozon/OzonConfig.php:72
+msgid "Ozon Special Год выхода"
+msgstr "Ozon Special Год выхода"
+
+#: application/modules/Ozon/OzonConfig.php:73
+msgid "Ozon Special Цена"
+msgstr "Ozon Special Цена"
+
+#: application/modules/Ozon/OzonConfig.php:74
+msgid "Доступность"
+msgstr "Availability"
+
+#: application/modules/Ozon/OzonConfig.php:75
+msgid "Обратная доступность"
+msgstr "Revert availability"
+
+#: application/modules/Ozon/OzonConfig.php:76
+msgid "Год"
+msgstr "Year"
+
+#: application/modules/Ozon/OzonConfig.php:77
+msgid "Год в обратном порядке"
+msgstr "Year in backward sorting"
+
+#: application/modules/Ozon/OzonConfig.php:79
+msgid "Тип в обратном порядке"
+msgstr "Type in backward sorting"
+
+#: application/modules/Ozon/OzonConfig.php:80
+msgid "Увеличение цены"
+msgstr "Price ascending"
+
+#: application/modules/Ozon/OzonConfig.php:81
+msgid "Уменьшение цены"
+msgstr "Price descending"
+
+#: application/modules/Ozon/OzonConfig.php:83
+msgid "Название в обратном порядке"
+msgstr "Name in backward sorting"
+
+#: application/modules/Ozon/OzonConfig.php:84
+msgid "Автор"
+msgstr "Author"
+
+#: application/modules/Ozon/OzonConfig.php:85
+msgid "Автор в обратном порядке"
+msgstr "Author in backward sorting"
+
+#: application/modules/Ozon/OzonConfig.php:96
+msgid "Детям и мамам"
+msgstr "For kids"
+
+#: application/modules/Ozon/OzonConfig.php:98
+msgid "Электроника"
+msgstr "Electronic"
+
+#: application/modules/Ozon/OzonConfig.php:100
+msgid "Софт и игры"
+msgstr "Games and soft"
+
+#: application/modules/Ozon/OzonConfig.php:101
+msgid "DVD и Blu-ray"
+msgstr "DVD and Blu-ray"
+
+#: application/modules/Ozon/OzonConfig.php:103
+msgid "Дом, сад, зоотовары"
+msgstr "House, garden, zoo products"
+
+#: application/modules/Ozon/OzonConfig.php:104
+msgid "Спорт и отдых"
+msgstr "Sport"
+
+#: application/modules/Ozon/OzonConfig.php:105
+msgid "Красота и здоровье"
+msgstr "Beauty and health"
+
+#: application/modules/Ozon/OzonConfig.php:106
+msgid "Одежда, обувь, аксессуары"
+msgstr "Clothes"
+
+#: application/modules/Ozon/OzonConfig.php:107
+msgid "Подарки и сувениры"
+msgstr "Gifts"
+
+#: application/modules/Ozon/OzonConfig.php:108
+msgid "Антиквариат, винтаж, искусство"
+msgstr "Antiques, vintage, art"
+
+#: application/modules/Ozon/OzonConfig.php:114
+msgid "Характеристики"
+msgstr "Description"
+
+#: application/modules/Ozon/OzonConfig.php:115
+msgid "Парсить характеристики товаров (максимум для 3-х товаров)."
+msgstr "Parse description of products (maximum for 3 products)"
+
+#: application/modules/Ozon/OzonConfig.php:122
+msgid "Парсить отзывы покупателей."
+msgstr "Parse Customer reviews"
+
+#: application/modules/Ozon/OzonConfig.php:128
+msgid "Количество товаров с отзывами"
+msgstr "Number of products with reviews"
+
+#: application/modules/Ozon/OzonConfig.php:129
+msgid "Парсить отзывы только для заданного количества товаров. Максимум - 3."
+msgstr "Parse reviews only for a certain amount of products. Max - 3."
+
+#: application/modules/Ozon/OzonConfig.php:138
+msgid "Поле \"Количество товаров с отзывами\" не может быть больше 3."
+msgstr "The \"Number of products with reviews\" can not be more than 3."
+
+#: application/modules/Ozon/OzonConfig.php:145
+msgid "Сколько отзывов парсить для одного товара."
+msgstr "Number of reviews for a single product."
+
+#: application/modules/Ozon/OzonConfig.php:156
+msgid "Размер отзыва в символах (0 - не обрезать)"
+msgstr "Size of reviews in characters (0 - do not cut)"
+
+#: application/modules/Ozon/OzonConfig.php:170
+msgid "Полезность"
+msgstr "Useful"
+
+#: application/modules/Ozon/OzonConfig.php:171
+msgid "Дата публикации"
+msgstr "Date of publication"
+
+#: application/modules/Ozon/OzonConfig.php:172
+#: application/modules/Youtube/YoutubeConfig.php:62
+#: application/modules/Youtube/views/search_panel.php:9
+msgid "Рейтинг"
+msgstr "Rating"
+
+#: application/modules/Ozon/OzonModule.php:26
+msgid "Добавляет товары OZON.ru"
+msgstr "Adds goods from OZON.ru."
 
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:45
 msgid "Поле \"Результатов\" не может быть больше 5ы0."
@@ -2384,6 +2755,60 @@ msgstr ""
 "It's important, that you can have keyword in URL. So rss string must have "
 "results by keyword searching."
 
+#: application/modules/Shareasale/ShareasaleConfig.php:21
+msgid "Ваш Affiliate ID."
+msgstr "Your Affiliate ID."
+
+#: application/modules/Shareasale/ShareasaleConfig.php:29
+msgid "Поле \"Affiliate ID\" не может быть пустым."
+msgstr "The field \"Affiliate ID\" can not be empty."
+
+#: application/modules/Shareasale/ShareasaleConfig.php:36
+msgid ""
+"Token в комбинации с IP адресом используется для версификации запросов к "
+"API. Найти можно <a target=\"_blank\" href=\"https://account.shareasale.com/"
+"a-apimanager.cfm\">здесь</a>."
+msgstr ""
+"Token and IP address will be used for verification of API requests. You can "
+"get it <a target=\"_blank\" href=\"https://account.shareasale.com/a-"
+"apimanager.cfm\">here</a>."
+
+#: application/modules/Shareasale/ShareasaleConfig.php:44
+msgid "Поле \"Token\" не может быть пустым."
+msgstr "The \"Token\" can not be empty."
+
+#: application/modules/Shareasale/ShareasaleConfig.php:51
+msgid ""
+"Secret Key для доступа к API. Найти можно <a target=\"_blank\" href="
+"\"https://account.shareasale.com/a-apimanager.cfm\">здесь</a>."
+msgstr ""
+"Special key to access API. You can get it <a target=\"_blank\" href="
+"\"https://account.shareasale.com/a-apimanager.cfm\">here</a>."
+
+#: application/modules/Shareasale/ShareasaleConfig.php:59
+msgid "Поле \"Secret Key\" не может быть пустым."
+msgstr "The \"Secret Access Key\" can not be empty."
+
+#: application/modules/Shareasale/ShareasaleConfig.php:88
+msgid "Вернуть продукты только этого мерчанта."
+msgstr "Return products only from this merchant"
+
+#: application/modules/Shareasale/ShareasaleConfig.php:97
+msgid "Исключить мерчанта"
+msgstr "Exclude merchant"
+
+#: application/modules/Shareasale/ShareasaleConfig.php:98
+msgid "Задайте ID мерчанта, товары которого необходимо исключить из поиска."
+msgstr "Set Merchant ID which you want to exclude from search"
+
+#: application/modules/Shareasale/ShareasaleModule.php:26
+msgid ""
+"Добавляет товары партнерской сети Shareasale.com. Вы должны получить аппрув "
+"от каждой программы отдельно."
+msgstr ""
+"Adds products from Shareasale.com. You must have approval from each program "
+"separately."
+
 #: application/modules/Twitter/TwitterConfig.php:21
 #: application/modules/Twitter/TwitterConfig.php:36
 #: application/modules/Twitter/TwitterConfig.php:51
@@ -2418,11 +2843,6 @@ msgstr "Adds news from Russian-language social network vk.com"
 #: application/modules/Youtube/views/search_panel.php:8
 msgid "Дата"
 msgstr "Date"
-
-#: application/modules/Youtube/YoutubeConfig.php:62
-#: application/modules/Youtube/views/search_panel.php:9
-msgid "Рейтинг"
-msgstr "Rating"
 
 #: application/modules/Youtube/YoutubeConfig.php:65
 #: application/modules/Youtube/views/search_panel.php:12
@@ -2525,10 +2945,6 @@ msgstr ""
 "If you choose \"All \", partner links won't be included in result. Use only "
 "for an assessment of available products."
 
-#: application/modules/Zanox/ZanoxConfig.php:146
-msgid "Все"
-msgstr "All"
-
 #: application/modules/Zanox/ZanoxConfig.php:147
 msgid "Подтвержденные"
 msgstr "Approved"
@@ -2586,9 +3002,6 @@ msgstr "http://www.keywordrush.com/en"
 #~ msgid "Товар с отзывами"
 #~ msgstr "Products with reviews"
 
-#~ msgid "Парсить отзывы только для заданного количества товаров."
-#~ msgstr "Parse reviews only for a certain amount of products."
-
 #~ msgid "All reviews on Yandex.Market"
 #~ msgstr "All reviews on Yandex.Market"
 
@@ -2625,9 +3038,6 @@ msgstr "http://www.keywordrush.com/en"
 #~ msgid "Узнать больше..."
 #~ msgstr "Read more..."
 
-#~ msgid "Товары картинками"
-#~ msgstr "Products with photos"
-
 #~ msgid "Только товары с картинками."
 #~ msgstr "Only products with photos"
 
@@ -2660,9 +3070,6 @@ msgstr "http://www.keywordrush.com/en"
 
 #~ msgid "бесплатно"
 #~ msgstr "free"
-
-#~ msgid "Достоинства:"
-#~ msgstr "Positives:"
 
 #~ msgid "Недостатки:"
 #~ msgstr "Disadvantages:"
