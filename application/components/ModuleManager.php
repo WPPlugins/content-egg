@@ -189,7 +189,7 @@ class ModuleManager {
         }
         return $parsers;
     }
-    
+
     public function getAffiliateParsers($only_active = false)
     {
         $modules = $this->getModules($only_active);
@@ -200,7 +200,7 @@ class ModuleManager {
                 $parsers[$module->getId()] = $module;
         }
         return $parsers;
-    }    
+    }
 
     public function getParserModulesIdList($only_active = false)
     {
@@ -219,12 +219,11 @@ class ModuleManager {
         }
         return $res;
     }
-    
+
     public function getParserModuleIdsByTypes($types, $only_active = true)
     {
         return array_keys($this->getParserModulesByTypes($types, $only_active));
     }
-    
 
     public function getConfigurableModules()
     {
@@ -251,6 +250,19 @@ class ModuleManager {
             return true;
         else
             return false;
+    }
+
+    public function getOptionsList()
+    {
+        $options = array();
+        foreach ($this->getConfigurableModules() as $module)
+        {
+            $config = $module->getConfigInstance();
+            $options[$config->option_name()] = $config->getOptionValues();
+            //$opt_name = $module->getConfigInstance()->option_name();
+            //$options[$opt_name] = \get_option($opt_name);            
+        }
+        return $options;
     }
 
 }

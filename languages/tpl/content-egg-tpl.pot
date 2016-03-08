@@ -1,14 +1,14 @@
-# Copyright (C) 2015 Content Egg
+# Copyright (C) 2016 Content Egg
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 2.1.0\n"
+"Project-Id-Version: Content Egg 2.2.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2015-12-04 11:30:27+00:00\n"
+"POT-Creation-Date: 2016-03-08 08:18:24+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2015-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2016-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
@@ -85,9 +85,9 @@ msgstr ""
 
 #: application/modules/AffilinetProducts/templates/data_item.php:50
 #: application/modules/Aliexpress/templates/data_item.php:50
-#: application/modules/Amazon/templates/data_compare.php:118
-#: application/modules/Amazon/templates/data_compare.php:239
-#: application/modules/Amazon/templates/data_item.php:75
+#: application/modules/Amazon/templates/data_compare.php:120
+#: application/modules/Amazon/templates/data_compare.php:241
+#: application/modules/Amazon/templates/data_item.php:77
 #: application/modules/CityadsProducts/templates/data_item.php:50
 #: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
@@ -160,51 +160,51 @@ msgstr ""
 msgid "new"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:96
-#: application/modules/Amazon/templates/data_compare.php:101
-#: application/modules/Amazon/templates/data_item.php:61
-#: application/modules/Amazon/templates/data_item.php:66
+#: application/modules/Amazon/templates/data_compare.php:98
+#: application/modules/Amazon/templates/data_compare.php:103
+#: application/modules/Amazon/templates/data_item.php:63
+#: application/modules/Amazon/templates/data_item.php:68
 msgid "from"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:101
-#: application/modules/Amazon/templates/data_item.php:66
+#: application/modules/Amazon/templates/data_compare.php:103
+#: application/modules/Amazon/templates/data_item.php:68
 msgid "used"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:106
-#: application/modules/Amazon/templates/data_item.php:71
+#: application/modules/Amazon/templates/data_compare.php:108
+#: application/modules/Amazon/templates/data_item.php:73
 #: application/modules/Ozon/templates/data_compare.php:75
 msgid "as of"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:114
-#: application/modules/Amazon/templates/data_compare.php:235
+#: application/modules/Amazon/templates/data_compare.php:116
+#: application/modules/Amazon/templates/data_compare.php:237
 #: application/modules/Ozon/templates/data_compare.php:83
 #: application/modules/Ozon/templates/data_compare.php:164
 msgid "Shop Now"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:127
-#: application/modules/Amazon/templates/data_item.php:90
+#: application/modules/Amazon/templates/data_compare.php:129
+#: application/modules/Amazon/templates/data_item.php:92
 #: application/modules/Ozon/templates/data_item.php:95
 msgid "Features"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:177
+#: application/modules/Amazon/templates/data_compare.php:179
 #: application/modules/Ozon/templates/data_compare.php:137
 msgid "User Reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:202
+#: application/modules/Amazon/templates/data_compare.php:204
 msgid "Expert Reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:218
+#: application/modules/Amazon/templates/data_compare.php:220
 msgid "Barcodes"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:246
+#: application/modules/Amazon/templates/data_compare.php:248
 msgid "Images"
 msgstr ""
 
@@ -213,18 +213,19 @@ msgstr ""
 msgid "Last updated on"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:102
+#: application/modules/Amazon/templates/data_item.php:104
 #: application/modules/Market/templates/data_item.php:106
 #: application/modules/Ozon/templates/data_item.php:80
 msgid "Customer reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:107
+#: application/modules/Amazon/templates/data_item.php:109
 msgid "customer reviews"
 msgstr ""
 
 #: application/modules/BingImages/templates/data_image.php:5
 #: application/modules/GoogleImages/templates/data_image.php:5
+#: application/modules/Pixabay/templates/data_image.php:5
 msgid "Image"
 msgstr ""
 
@@ -232,6 +233,7 @@ msgstr ""
 #: application/modules/Flickr/templates/data_justified_gallery.php:7
 #: application/modules/GoogleImages/templates/data_justified_gallery.php:7
 #: application/modules/Ozon/templates/data_compare.php:177
+#: application/modules/Pixabay/templates/data_justified_gallery.php:7
 msgid "Gallery"
 msgstr ""
 

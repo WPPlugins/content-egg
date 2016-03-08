@@ -38,6 +38,7 @@ use ContentEgg\application\components\ModuleManager;
                     <option value="86400"<?php if ($item['run_frequency'] == 86400) echo ' selected="selected"'; ?>><?php _e('Один раз в сутки', 'content-egg'); ?></option>
                     <option value="259200"<?php if ($item['run_frequency'] == 259200) echo ' selected="selected"'; ?>><?php _e('Каждые три дня', 'content-egg'); ?></option>
                     <option value="604800"<?php if ($item['run_frequency'] == 604800) echo ' selected="selected"'; ?>><?php _e('Один раз в неделю', 'content-egg'); ?></option>
+                    <option value="1209600"<?php if ($item['run_frequency'] == 1209600) echo ' selected="selected"'; ?>><?php _e('Один раз в две недели', 'content-egg'); ?></option>
                 </select>  
                 <p class="description"><?php _e('Как часто запускать это задание автоблоггинга.', 'content-egg'); ?></p>                
             </td>
@@ -48,13 +49,82 @@ use ContentEgg\application\components\ModuleManager;
                 <label for="keywords"><?php _e('Ключевые слова', 'content-egg'); ?></label>
             </th>
             <td>
-                <textarea rows="10" id="keywords" name="item[keywords]" class="small-text"><?php echo esc_html($item['keywords']) ?></textarea>
-                <p class="description">
+
+                <table width='100%'>
+                    <tr>
+                        <td valign="top" style="vertical-align: top;" width="50%">
+                            <div style="margin-bottom: 10px;">
+                                <button id="tool_capitalise" title="<?php _e('Заглавная Первая Буква Каждого Слова', 'content-egg'); ?>"><?php _e('Заглавная Первая Буква Каждого Слова', 'content-egg'); ?></button>
+                                <button href="#" id="tool_upper_first" title="<?php _e('Заглавная первая буква', 'content-egg'); ?>"><?php _e('Заглавная первая буква', 'content-egg'); ?></button>
+                                <button href="#" id="tool_sort" title="<?php _e('Сортировать в алфавитном порядке', 'content-egg'); ?>"><?php _e('Сортировать в алфавитном порядке', 'content-egg'); ?></button>
+                                <button href="#" id="tool_add_minus" title="<?php _e('Все слова неактивные', 'content-egg'); ?>"><?php _e('Все слова неактивные', 'content-egg'); ?></button>
+                                <button href="#" id="tool_del_minus" title="<?php _e('Все слова активные', 'content-egg'); ?>"><?php _e('Все слова активные', 'content-egg'); ?></button>
+                                <button href="#" id="tool_delete" title="<?php _e('Очистить список', 'content-egg'); ?>"><?php _e('Очистить список', 'content-egg'); ?></button>
+                            </div>    
+                            <textarea rows="28" id="keywords" name="item[keywords]" class="small-text"><?php echo esc_html($item['keywords']) ?></textarea>
+                            <div>
+                                <?php _e('Всего', 'content-egg'); ?>: <b><span id="k_count">0</span></b>
+                            </div>
+                        </td>
+                        <td valign="top" style="vertical-align: top;">
+                            <div id="cegg-parsers-tabs">
+                                <ul>
+                                    <li><a href="#fragment-1"><?php _e('Подсказки', 'content-egg'); ?></a></li>
+                                    <li><a href="#fragment-2"><?php _e('Тренды', 'content-egg'); ?></a></a></li>
+                                    <li><a href="#fragment-3"><?php _e('Товары', 'content-egg'); ?></a></a></li>
+                                </ul>
+                                <div id="fragment-1">
+                                    <div id="sug_btn_group" class="btn-group" style="margin-bottom: 10px;">
+                                        <input id="sug_google" name="sug_radio" value="sug_google" type="radio" checked="checked"><label for="sug_google">Google</label>
+                                        <input id="sug_amazon" name="sug_radio" value="sug_amazon" type="radio"><label for="sug_amazon">Amazon</label>
+                                        <?php if (\ContentEgg\application\admin\GeneralConfig::getInstance()->option('lang') == 'ru'): ?>
+                                            <input id="sug_yandex" name="sug_radio" value="sug_yandex" type="radio"><label for="sug_yandex"><?php _e('Яндекс', 'content-egg'); ?></label>
+                                            <input id="sug_market" name="sug_radio" value="sug_market" type="radio"><label for="sug_market"><?php _e('Я.Маркет', 'content-egg'); ?></label>
+                                        <?php endif; ?>
+                                    </div>    
+                                    <input type="text" id="sug_query" placeholder="<?php _e('Начните вводить ключевое слово', 'content-egg'); ?>" />
+                                    <select multiple="multiple" id="sug_keywords" style="width: 98%" size="23"></select>
+                                </div>
+                                <div id="fragment-2">
+                                    <div style="margin-bottom: 10px;">
+                                        <button id="trend_google" type="button">Hot Trends...</button>
+                                    </div>
+                                    <select multiple="multiple" id="trend_keywords" style="width: 98%" size="24"></select>
+                                </div>
+                                <div id="fragment-3">
+                                    <div style="margin-bottom: 10px;">
+
+                                        <select id='amazon_categ'>
+                                            <?php foreach ($item['amazon_categs'] as $ac_value => $ac_name): ?>
+                                                <option value='<?php echo $ac_value; ?>'><?php echo $ac_name; ?></option>
+                                            <?php endforeach; ?>
+                                        </select>
+                                        <select id='amazon_section'>
+                                            <option value='bestsellers'>Bestsellers</option>
+                                            <option value='new-releases'>New Releases</option>
+                                            <option value='movers-and-shakers'>Movers and Shakers</option>
+                                            <option value='top-rated'>Top Rated</option>
+                                            <option value='most-wished-for'>Most Wished For</option>
+                                            <option value='most-gifted'>Most Gifted</option>
+                                        </select>                                        
+                                        <button id="trend_goods" type="button"><?php _e('Загрузить...', 'content-egg'); ?></button>
+
+                                    </div>
+                                    <select multiple="multiple" id="goods_keywords" style="width: 98%" size="24"></select>
+
+
+                                </div>
+                            </div>
+                        </td>                      
+                    </tr>
+                </table>
+                <p class="">
                     <?php _e('Каждое слово - с новой строки.', 'content-egg'); ?>
                     <?php _e('Одно ключевое слово - это один пост.', 'content-egg'); ?>
                     <?php _e('Обработанные слова отмечены [квадратными скобками].', 'content-egg'); ?>
                     <?php _e('Когда обработка всех слов закончится, задание будет остановлено.', 'content-egg'); ?>
                 </p>
+
             </td>
         </tr>        
 
@@ -77,7 +147,7 @@ use ContentEgg\application\components\ModuleManager;
                 <div class="cegg-checkboxgroup">
                     <?php foreach (ModuleManager::getInstance()->getParserModules(false) as $module): ?>
                         <div class="cegg-checkbox">
-                            <label><input <?php if(in_array($module->getId(), $item['include_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[include_modules][]" /><?php echo $module->getName(); ?></label>
+                            <label><input <?php if (in_array($module->getId(), $item['include_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[include_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -96,7 +166,7 @@ use ContentEgg\application\components\ModuleManager;
                 <div class="cegg-checkboxgroup">
                     <?php foreach (ModuleManager::getInstance()->getParserModules(false) as $module): ?>
                         <div class="cegg-checkbox">
-                            <label><input <?php if(in_array($module->getId(), $item['exclude_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[exclude_modules][]" /><?php echo $module->getName(); ?></label>
+                            <label><input <?php if (in_array($module->getId(), $item['exclude_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[exclude_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -105,7 +175,7 @@ use ContentEgg\application\components\ModuleManager;
                 </p>                
             </td>
         </tr>        
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="template_title"><?php _e('Шаблон заголовка', 'content-egg'); ?></label>
@@ -136,7 +206,7 @@ use ContentEgg\application\components\ModuleManager;
                     <?php _e('Вы можете использовать шорткоды, точно также, как вы делаете это в обычных постах, например: ', 'content-egg'); ?>                    
                     [content-egg module=Amazon template=grid]<br>
                     <?php _e('"Форумлы", а также все теги из шаблона заголовка, также будут работать и здесь.', 'content-egg'); ?><br>
-                    
+
                 </p>                
             </td>
         </tr>         
@@ -179,7 +249,7 @@ use ContentEgg\application\components\ModuleManager;
             </td>
         </tr>      
 
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="min_modules_count"><?php _e('Требуется минимум модулей', 'content-egg'); ?></label>
@@ -190,7 +260,7 @@ use ContentEgg\application\components\ModuleManager;
                 <p class="description"><?php _e('Пост не будет опубликован, если контент не найден для этого количества модулей. ', 'content-egg'); ?></p>                
             </td>
         </tr>        
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="required_modules"><?php _e('Обязательные модули', 'content-egg'); ?></label>
@@ -199,7 +269,7 @@ use ContentEgg\application\components\ModuleManager;
                 <div class="cegg-checkboxgroup">
                     <?php foreach (ModuleManager::getInstance()->getParserModules(false) as $module): ?>
                         <div class="cegg-checkbox">
-                            <label><input <?php if(in_array($module->getId(), $item['required_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[required_modules][]" /><?php echo $module->getName(); ?></label>
+                            <label><input <?php if (in_array($module->getId(), $item['required_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[required_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
                     <?php endforeach; ?>
                 </div>
@@ -208,7 +278,7 @@ use ContentEgg\application\components\ModuleManager;
                 </p>                
             </td>
         </tr>         
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="autoupdate_modules"><?php _e('Автоматическое обновление', 'content-egg'); ?></label>
@@ -217,7 +287,7 @@ use ContentEgg\application\components\ModuleManager;
                 <div class="cegg-checkboxgroup">
                     <?php foreach (ModuleManager::getInstance()->getAffiliateParsers(false) as $module): ?>
                         <div class="cegg-checkbox">
-                            <label><input <?php if(in_array($module->getId(), $item['autoupdate_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[autoupdate_modules][]" /><?php echo $module->getName(); ?></label>
+                            <label><input <?php if (in_array($module->getId(), $item['autoupdate_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[autoupdate_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
                     <?php endforeach; ?>
                 </div>

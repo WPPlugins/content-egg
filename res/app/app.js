@@ -1,3 +1,4 @@
+//var contentEgg = angular.module('contentEgg', ['ui.bootstrap', 'angucomplete-alt']);
 var contentEgg = angular.module('contentEgg', ['ui.bootstrap']);
 
 

@@ -4,46 +4,46 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2015-12-03 09:44:15+00:00\n"
-"PO-Revision-Date: 2015-12-03 21:05+0200\n"
+"POT-Creation-Date: 2016-03-08 08:18:08+00:00\n"
+"PO-Revision-Date: 2016-03-08 21:26+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.6.10\n"
+"X-Generator: Poedit 1.6.5\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: application/Autoupdate.php:83
 msgid "Новая версия"
 msgstr "New version"
 
-#: application/admin/AutoblogController.php:28
+#: application/admin/AutoblogController.php:75
 #: application/admin/views/autoblog_index.php:37
 msgid "Автоблоггинг"
 msgstr "Autoblogging"
 
-#: application/admin/AutoblogController.php:29
+#: application/admin/AutoblogController.php:76
 #: application/admin/views/autoblog_edit.php:9
 #: application/admin/views/autoblog_index.php:38
 msgid "Добавить автоблоггинг"
 msgstr "Add autoblogging"
 
-#: application/admin/AutoblogController.php:103
+#: application/admin/AutoblogController.php:150
 msgid "Задание автоблоггинга сохранено."
 msgstr "Task for autoblogging is saved."
 
-#: application/admin/AutoblogController.php:103
+#: application/admin/AutoblogController.php:150
 #: application/admin/AutoblogTable.php:54
 msgid "Запустить сейчас"
 msgstr "Run now"
 
-#: application/admin/AutoblogController.php:105
+#: application/admin/AutoblogController.php:152
 msgid "При сохранении задания автоблоггинга возникла ошибка."
 msgstr "While saving task error was occurred."
 
-#: application/admin/AutoblogController.php:133
+#: application/admin/AutoblogController.php:180
 msgid "Автоблоггинг не найден"
 msgstr "Autoblogging is not found"
 
@@ -88,7 +88,7 @@ msgstr "total:"
 msgid "Настройте и активируйте модули Content Egg плагин."
 msgstr "Configure and activate modules of Content Egg plugin"
 
-#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:82
+#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:83
 msgid "Настройки"
 msgstr "Settings"
 
@@ -127,6 +127,22 @@ msgstr ""
 "determine by useragent, that page is opened one of known bot, no parsers "
 "will not work in this case."
 
+#: application/admin/ImportExportController.php:26
+msgid "Импорт/Экспорт"
+msgstr "Import/Export"
+
+#: application/admin/ImportExportController.php:59
+msgid "Опции были сохранены."
+msgstr "Options were saved."
+
+#: application/admin/ImportExportController.php:59
+msgid "Страница настроек"
+msgstr "Page of settings"
+
+#: application/admin/ImportExportController.php:61
+msgid "Неверный формат."
+msgstr "Invalid format."
+
 #: application/admin/LicConfig.php:32
 msgid "Лицензия"
 msgstr "License"
@@ -155,15 +171,31 @@ msgstr "The \"License key\" can not be empty"
 msgid "Неверный ключ лицензии."
 msgstr "Invalid license key"
 
-#: application/admin/LicConfig.php:56
+#: application/admin/LicConfig.php:57
 msgid ""
-"Ключ лицензии не принят. Убедитесь, что вы используйте действительный ключ. "
-"Если вы верите, что произошла ошибка, пожалуйста, обратитесь в <a href="
-"\"http://www.keywordrush.com/contact\">поддержку</a> плагина."
+"Ключ лицензии не принят. Убедитесь, что вы используйте действительный ключ."
+msgstr "License key is not accepted. Make sure that you use actual key."
+
+#: application/admin/LicConfig.php:59
+msgid ""
+"Если ключ верный, скорее всего, на вашем сервере заблокированы внешние "
+"соединения или по другой причине блокируется доступ к домену keywordrush.com."
 msgstr ""
-"The license key is not accepted. Make sure you use a valid key. If you "
-"believe this is an error, please contact the <a href=\"http://www."
-"keywordrush.com/contact\">support</a> of plugin."
+"If you have correct key, but it's not accepted, this means that your server "
+"blocks external connections or there is any other reason that your server "
+"doesn't allow to connect to keywordbrush.com site. Contact to our support"
+
+#: application/admin/LicConfig.php:61
+msgid "Пожалуйста, выясните это у своего хостинг-провайдера."
+msgstr "Please, write about this to your hosting provider"
+
+#: application/admin/LicConfig.php:63
+msgid ""
+"Если вам нужна наша помощь, обратитесь в <a href=\"http://www.keywordrush."
+"com/contact\">поддержку</a> плагина."
+msgstr ""
+"If you need our help, write to <a href=\"http://www.keywordrush.com/en/"
+"contact\">our support</a>."
 
 #: application/admin/MyListTable.php:127
 msgid " назад"
@@ -197,41 +229,9 @@ msgstr "Coupon code:"
 msgid "Работай, как профи"
 msgstr "Maximum profit with minimum efforts"
 
-#: application/admin/views/_promo_box.php:13
+#: application/admin/views/_promo_box.php:9
 msgid "Все включено: контент + монетизация."
 msgstr "Many additional modules and extended functions."
-
-#: application/admin/views/_promo_box.php:15
-msgid "Монетизация:"
-msgstr "Monetization"
-
-#: application/admin/views/_promo_box.php:33
-msgid "Контент модули:"
-msgstr "Content modules"
-
-#: application/admin/views/_promo_box.php:35
-msgid "Bing картинки"
-msgstr "Bing images"
-
-#: application/admin/views/_promo_box.php:36
-msgid "Flickr фотографии"
-msgstr "Flickr Photo"
-
-#: application/admin/views/_promo_box.php:37
-msgid "Google книги"
-msgstr "Google Books"
-
-#: application/admin/views/_promo_box.php:38
-msgid "Google новости"
-msgstr "Google news"
-
-#: application/admin/views/_promo_box.php:39
-msgid "Яндекс.Маркет"
-msgstr "Yandex.Market"
-
-#: application/admin/views/_promo_box.php:41
-msgid "ВКонтакте новости"
-msgstr "Vkontakte news"
 
 #: application/admin/views/autoblog_edit.php:7
 msgid "Редактировать автоблоггинг"
@@ -304,36 +304,96 @@ msgstr "Each three days"
 msgid "Один раз в неделю"
 msgstr "Once a week"
 
-#: application/admin/views/autoblog_metabox.php:42
+#: application/admin/views/autoblog_metabox.php:41
+msgid "Один раз в две недели"
+msgstr "Once in 2 weeks"
+
+#: application/admin/views/autoblog_metabox.php:43
 msgid "Как часто запускать это задание автоблоггинга."
 msgstr "How often autoblogging will run this task"
 
-#: application/admin/views/autoblog_metabox.php:48
+#: application/admin/views/autoblog_metabox.php:49
 #: application/models/AutoblogModel.php:71
 msgid "Ключевые слова"
 msgstr "Keywords"
 
-#: application/admin/views/autoblog_metabox.php:53
+#: application/admin/views/autoblog_metabox.php:57
+msgid "Заглавная Первая Буква Каждого Слова"
+msgstr "Uppercase First Letter for Each Word"
+
+#: application/admin/views/autoblog_metabox.php:58
+msgid "Заглавная первая буква"
+msgstr "Uppercase first letter"
+
+#: application/admin/views/autoblog_metabox.php:59
+msgid "Сортировать в алфавитном порядке"
+msgstr "Sort with alpha order"
+
+#: application/admin/views/autoblog_metabox.php:60
+msgid "Все слова неактивные"
+msgstr "All words are inactive"
+
+#: application/admin/views/autoblog_metabox.php:61
+msgid "Все слова активные"
+msgstr "All words are active"
+
+#: application/admin/views/autoblog_metabox.php:62
+msgid "Очистить список"
+msgstr "Clear list"
+
+#: application/admin/views/autoblog_metabox.php:66
+msgid "Всего"
+msgstr "Total"
+
+#: application/admin/views/autoblog_metabox.php:72
+msgid "Подсказки"
+msgstr "Hints"
+
+#: application/admin/views/autoblog_metabox.php:73
+msgid "Тренды"
+msgstr "Trends"
+
+#: application/admin/views/autoblog_metabox.php:74
+msgid "Товары"
+msgstr "Products"
+
+#: application/admin/views/autoblog_metabox.php:81
+msgid "Яндекс"
+msgstr "Yandex"
+
+#: application/admin/views/autoblog_metabox.php:82
+msgid "Я.Маркет"
+msgstr "Yandex.Market"
+
+#: application/admin/views/autoblog_metabox.php:85
+msgid "Начните вводить ключевое слово"
+msgstr "Start enter keyword"
+
+#: application/admin/views/autoblog_metabox.php:110
+msgid "Загрузить..."
+msgstr "Load..."
+
+#: application/admin/views/autoblog_metabox.php:122
 msgid "Каждое слово - с новой строки."
 msgstr "Each keyword from separate line"
 
-#: application/admin/views/autoblog_metabox.php:54
+#: application/admin/views/autoblog_metabox.php:123
 msgid "Одно ключевое слово - это один пост."
 msgstr "One keyword is one post"
 
-#: application/admin/views/autoblog_metabox.php:55
+#: application/admin/views/autoblog_metabox.php:124
 msgid "Обработанные слова отмечены [квадратными скобками]."
 msgstr "Handled keywords are marked by [brackets]"
 
-#: application/admin/views/autoblog_metabox.php:56
+#: application/admin/views/autoblog_metabox.php:125
 msgid "Когда обработка всех слов закончится, задание будет остановлено."
 msgstr "When all keywords will be processed, task will stop."
 
-#: application/admin/views/autoblog_metabox.php:63
+#: application/admin/views/autoblog_metabox.php:133
 msgid "Обрабатывать ключевых слов"
 msgstr "Keywords for handle"
 
-#: application/admin/views/autoblog_metabox.php:68
+#: application/admin/views/autoblog_metabox.php:138
 msgid ""
 "Сколько ключевых слов обрабатывать за однин раз. Не рекомендуется "
 "устанавливать это значение более 5, чтобы излишне не нагружать сервер."
@@ -341,49 +401,49 @@ msgstr ""
 "How many keywords to process at once. We don't recommend to use more than 5 "
 "keywords."
 
-#: application/admin/views/autoblog_metabox.php:74
+#: application/admin/views/autoblog_metabox.php:144
 msgid "Только выбранные модули"
 msgstr "Only choosed modules"
 
-#: application/admin/views/autoblog_metabox.php:85
+#: application/admin/views/autoblog_metabox.php:155
 msgid "Запускать только выбранные модули для этого задания."
 msgstr "Run only definite modules for this task."
 
-#: application/admin/views/autoblog_metabox.php:86
+#: application/admin/views/autoblog_metabox.php:156
 msgid ""
 "Если ничего не выбрано, то подразумевается все активные модули на момент "
 "запуска автоблоггинга."
 msgstr "If you don't choose anything, all active modules will be used."
 
-#: application/admin/views/autoblog_metabox.php:93
+#: application/admin/views/autoblog_metabox.php:163
 msgid "Исключить модули"
 msgstr "Exclude modules"
 
-#: application/admin/views/autoblog_metabox.php:104
+#: application/admin/views/autoblog_metabox.php:174
 msgid "Выбранные модули в этой конфигурации не будут запускаться."
 msgstr "Chosen modules will not run in this configuration. "
 
-#: application/admin/views/autoblog_metabox.php:111
+#: application/admin/views/autoblog_metabox.php:181
 msgid "Шаблон заголовка"
 msgstr "Title template"
 
-#: application/admin/views/autoblog_metabox.php:118
+#: application/admin/views/autoblog_metabox.php:188
 msgid "Шаблон для заголовка поста."
 msgstr "Template for title of post"
 
-#: application/admin/views/autoblog_metabox.php:119
+#: application/admin/views/autoblog_metabox.php:189
 msgid "Используйте теги:"
 msgstr "Use tags:"
 
-#: application/admin/views/autoblog_metabox.php:120
+#: application/admin/views/autoblog_metabox.php:190
 msgid "Для обображения данных плагина используйте специальные теги, например:"
 msgstr "For display data of plugin use special tags, for example:"
 
-#: application/admin/views/autoblog_metabox.php:121
+#: application/admin/views/autoblog_metabox.php:191
 msgid "Вы также можете задать порядковый индекс для доступа к данным плагина:"
 msgstr "You also can set index number for access to data of plugin"
 
-#: application/admin/views/autoblog_metabox.php:122
+#: application/admin/views/autoblog_metabox.php:192
 msgid ""
 "Вы можете использовать \"формулы\" с перечислением синонимов, из которых "
 "будет выбран один случайный вариант, например, {Скидка|Распродажа|Дешево}."
@@ -391,77 +451,78 @@ msgstr ""
 "You can use \"formulas\" with synonyms, of which one will be selected with a "
 "random option, for example, {Discount|Sale|Cheap}."
 
-#: application/admin/views/autoblog_metabox.php:129
+#: application/admin/views/autoblog_metabox.php:199
 msgid "Шаблон поста"
 msgstr "Template for post."
 
-#: application/admin/views/autoblog_metabox.php:135
+#: application/admin/views/autoblog_metabox.php:205
 msgid "Шаблон тела поста."
 msgstr "Template for body of post."
 
-#: application/admin/views/autoblog_metabox.php:136
+#: application/admin/views/autoblog_metabox.php:206
 msgid ""
 "Вы можете использовать шорткоды, точно также, как вы делаете это в обычных "
 "постах, например: "
 msgstr "You can use shortcodes, for example:"
 
-#: application/admin/views/autoblog_metabox.php:138
+#: application/admin/views/autoblog_metabox.php:208
 msgid ""
 "\"Форумлы\", а также все теги из шаблона заголовка, также будут работать и "
 "здесь."
 msgstr ""
 "\"Formulas\", and also all tags from title template, will also work here."
 
-#: application/admin/views/autoblog_metabox.php:146
+#: application/admin/views/autoblog_metabox.php:216
 msgid "Статус поста"
 msgstr "Post status"
 
-#: application/admin/views/autoblog_metabox.php:158
+#: application/admin/views/autoblog_metabox.php:228
 msgid "Пользователь"
 msgstr "User"
 
-#: application/admin/views/autoblog_metabox.php:165
+#: application/admin/views/autoblog_metabox.php:235
 msgid "От имени этого пользователя будут публиковаться посты."
 msgstr "This user will be author of posts."
 
-#: application/admin/views/autoblog_metabox.php:171
+#: application/admin/views/autoblog_metabox.php:241
 #: application/modules/Aliexpress/AliexpressConfig.php:89
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:87
 #: application/modules/CjLinks/CjLinksConfig.php:125
 #: application/modules/Clickbank/ClickbankConfig.php:67
 #: application/modules/Linkshare/LinkshareConfig.php:104
 #: application/modules/Ozon/OzonConfig.php:91
+#: application/modules/Pixabay/PixabayConfig.php:108
 msgid "Категория"
 msgstr "Category "
 
-#: application/admin/views/autoblog_metabox.php:178
+#: application/admin/views/autoblog_metabox.php:248
 msgid "Категория для постов."
 msgstr "Category for posts."
 
-#: application/admin/views/autoblog_metabox.php:185
+#: application/admin/views/autoblog_metabox.php:255
 msgid "Требуется минимум модулей"
 msgstr "Minimum number of modules are required"
 
-#: application/admin/views/autoblog_metabox.php:190
+#: application/admin/views/autoblog_metabox.php:260
 msgid ""
 "Пост не будет опубликован, если контент не найден для этого количества "
 "модулей. "
 msgstr "Post will not be published if no content for such number of modules."
 
-#: application/admin/views/autoblog_metabox.php:196
+#: application/admin/views/autoblog_metabox.php:266
 msgid "Обязательные модули"
 msgstr "Required modules"
 
-#: application/admin/views/autoblog_metabox.php:207
+#: application/admin/views/autoblog_metabox.php:277
 msgid "Пост опубликован не будет, если результаты для этих модулей не найдены."
 msgstr "Post will not be publicized if no results for these modules."
 
-#: application/admin/views/autoblog_metabox.php:214
+#: application/admin/views/autoblog_metabox.php:284
 #: application/components/AffiliateParserModuleConfig.php:18
 msgid "Автоматическое обновление"
 msgstr "Automatic update"
 
-#: application/admin/views/autoblog_metabox.php:225
+#: application/admin/views/autoblog_metabox.php:295
 msgid ""
 "Для выбранных модулей текущее ключевое слово будет задано как ключевое слово "
 "для автообновления. Выдача модуля будет переодически обновляться в "
@@ -471,28 +532,56 @@ msgstr ""
 "autoupdate. Data of the module will be updated periodically In accordance "
 "with the configuration of the lifetime of the cache."
 
+#: application/admin/views/import_export.php:6
+msgid "Экспорт / Импорт настроек"
+msgstr "Export/Import of settings"
+
+#: application/admin/views/import_export.php:21
+msgid "Сохранить настройки"
+msgstr "Save settings"
+
+#: application/admin/views/import_export.php:22
+msgid ""
+"Для переноса настроек плагина и модулей Content Egg скопируйте сожержимое "
+"поля (Ctrl+C) и выполните импорт на новом сайте."
+msgstr ""
+"To import all settings, copy field value (Ctrl + C on Win) and make import "
+"on new site"
+
+#: application/admin/views/import_export.php:26
+msgid "Загрузить настройки"
+msgstr "Load settings"
+
+#: application/admin/views/import_export.php:27
+msgid "Скопируйте настройки с другого сайта и нажмите кнопку \"Импорт\"."
+msgstr "Copy settings from another site and click on  \"Import\"."
+
+#: application/admin/views/import_export.php:31
+msgid "Импорт"
+msgstr "Import"
+
 #: application/admin/views/lic_settings.php:2
 msgid "лицензия"
 msgstr "License"
 
-#: application/admin/views/metabox_general.php:8
+#: application/admin/views/metabox_general.php:7
 msgid "Введите ключевое слово"
 msgstr "Enter a keyword"
 
-#: application/admin/views/metabox_general.php:10
+#: application/admin/views/metabox_general.php:9
 msgid "Найти все"
 msgstr "Find all"
 
-#: application/admin/views/metabox_general.php:40
+#: application/admin/views/metabox_general.php:39
 #: application/admin/views/metabox_module.php:71
 msgid "Добавить все"
 msgstr "Add all"
 
-#: application/admin/views/metabox_general.php:41
+#: application/admin/views/metabox_general.php:40
 msgid "Вы действительно хотите удалить результаты всех модулей?"
 msgstr "Are you sure you want to delete the results of all modules?"
 
-#: application/admin/views/metabox_general.php:41
+#: application/admin/views/metabox_general.php:40
 #: application/admin/views/metabox_module.php:40
 msgid "Удалить все"
 msgstr "Delete all"
@@ -709,7 +798,7 @@ msgstr "The field \"Publisher Webservice Password\" can not be empty."
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
 #: application/modules/Aliexpress/AliexpressConfig.php:57
-#: application/modules/Amazon/AmazonConfig.php:66
+#: application/modules/Amazon/AmazonConfig.php:76
 #: application/modules/BingImages/BingImagesConfig.php:35
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:35
 #: application/modules/CjLinks/CjLinksConfig.php:50
@@ -725,6 +814,7 @@ msgstr "The field \"Publisher Webservice Password\" can not be empty."
 #: application/modules/Linkshare/LinkshareConfig.php:35
 #: application/modules/Market/MarketConfig.php:48
 #: application/modules/Ozon/OzonConfig.php:40
+#: application/modules/Pixabay/PixabayConfig.php:35
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:35
 #: application/modules/RssFetcher/RssFetcherConfig.php:35
 #: application/modules/Shareasale/ShareasaleConfig.php:65
@@ -738,7 +828,7 @@ msgstr "Results"
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
 #: application/modules/Aliexpress/AliexpressConfig.php:58
-#: application/modules/Amazon/AmazonConfig.php:67
+#: application/modules/Amazon/AmazonConfig.php:77
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:36
 #: application/modules/CjLinks/CjLinksConfig.php:51
 #: application/modules/CjProducts/CjProductsConfig.php:51
@@ -755,7 +845,7 @@ msgstr "Number of results for one search query."
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
 #: application/modules/Aliexpress/AliexpressConfig.php:73
-#: application/modules/Amazon/AmazonConfig.php:82
+#: application/modules/Amazon/AmazonConfig.php:92
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:51
 #: application/modules/CjLinks/CjLinksConfig.php:61
 #: application/modules/CjProducts/CjProductsConfig.php:61
@@ -772,7 +862,7 @@ msgstr "Results for updates "
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
 #: application/modules/Aliexpress/AliexpressConfig.php:74
-#: application/modules/Amazon/AmazonConfig.php:83
+#: application/modules/Amazon/AmazonConfig.php:93
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:52
 #: application/modules/CjLinks/CjLinksConfig.php:62
 #: application/modules/CjProducts/CjProductsConfig.php:62
@@ -808,6 +898,7 @@ msgstr "The field \"Product Webservice Password\" can not be empty."
 
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
 #: application/modules/Aliexpress/AliexpressConfig.php:206
+#: application/modules/Amazon/AmazonConfig.php:286
 #: application/modules/BingImages/BingImagesConfig.php:88
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:215
 #: application/modules/CjProducts/CjProductsConfig.php:216
@@ -821,6 +912,7 @@ msgstr "The field \"Product Webservice Password\" can not be empty."
 #: application/modules/Linkshare/LinkshareConfig.php:114
 #: application/modules/Market/MarketConfig.php:170
 #: application/modules/Ozon/OzonConfig.php:178
+#: application/modules/Pixabay/PixabayConfig.php:165
 #: application/modules/Shareasale/ShareasaleConfig.php:107
 #: application/modules/Twitter/TwitterConfig.php:125
 #: application/modules/VkNews/VkNewsConfig.php:42
@@ -959,7 +1051,7 @@ msgid "Минимальная комиссия в процентах. Напри
 msgstr "Minimal commission (without %). Example, 3"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:138
-#: application/modules/Amazon/AmazonConfig.php:160
+#: application/modules/Amazon/AmazonConfig.php:161
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:118
 #: application/modules/CjProducts/CjProductsConfig.php:96
 #: application/modules/Ebay/EbayConfig.php:281
@@ -972,7 +1064,7 @@ msgid "Должна быть указана в USD. Например, 12.34"
 msgstr "Must be set in USD. Example, 12.34"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:148
-#: application/modules/Amazon/AmazonConfig.php:170
+#: application/modules/Amazon/AmazonConfig.php:171
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:128
 #: application/modules/CjProducts/CjProductsConfig.php:106
 #: application/modules/Ebay/EbayConfig.php:271
@@ -1010,6 +1102,7 @@ msgstr "Max number of partner sales for last month. Example, 456"
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:85
 #: application/modules/Linkshare/LinkshareConfig.php:79
 #: application/modules/Ozon/OzonConfig.php:62
+#: application/modules/Pixabay/PixabayConfig.php:153
 #: application/modules/Twitter/TwitterConfig.php:112
 #: application/modules/Youtube/YoutubeConfig.php:57
 msgid "Сортировка"
@@ -1079,18 +1172,42 @@ msgstr "The \"Secret Access Key\" can not be empty."
 
 #: application/modules/Amazon/AmazonConfig.php:52
 msgid ""
-"Связь с Вашим аккаунтом в партнерке. Чтобы получать комиссию от продаж, "
-"правильно укажите этот параметр."
+"Связь с вашим аккаунтом в партнерской программе. Чтобы получать комиссию от "
+"продаж, правильно укажите этот параметр."
 msgstr ""
 "Connection with your account in the affiliate program. In order to receive a "
 "commission from sales, specify this option correctly."
 
-#: application/modules/Amazon/AmazonConfig.php:60
+#: application/modules/Amazon/AmazonConfig.php:53
+msgid "Tracking ID должен соотвествовать установке локали по-умолчанию."
+msgstr "Tracking ID must point to locale settings by default"
+
+#: application/modules/Amazon/AmazonConfig.php:54
+msgid ""
+"Ниже вы можете задать значения Tracking ID для остальных локалей, если "
+"хотите добавить товары более чем с одной локали."
+msgstr ""
+"You can set Tracking ID for other locales if you want to add products more "
+"than one locale."
+
+#: application/modules/Amazon/AmazonConfig.php:62
 msgid "Поле \"Tracking ID\" не может быть пустым."
 msgstr "The \"Tracking ID\" can not be empty."
 
-#: application/modules/Amazon/AmazonConfig.php:76
-#: application/modules/Amazon/AmazonConfig.php:92
+#: application/modules/Amazon/AmazonConfig.php:68
+msgid "Локаль по-умолчанию"
+msgstr "Default locale"
+
+#: application/modules/Amazon/AmazonConfig.php:69
+msgid ""
+"Локаль/сайт amazon. Для каждой локали необходима отдельная регистрация в "
+"соответствующей партнерской программе."
+msgstr ""
+"The branch/locale of Amazon. Each branch requires a separate registration in "
+"certain affiliate program."
+
+#: application/modules/Amazon/AmazonConfig.php:86
+#: application/modules/Amazon/AmazonConfig.php:102
 #: application/modules/Freebase/FreebaseConfig.php:45
 #: application/modules/GoogleNews/GoogleNewsConfig.php:30
 #: application/modules/Market/MarketConfig.php:58
@@ -1098,24 +1215,11 @@ msgstr "The \"Tracking ID\" can not be empty."
 msgid "Поле \"Результатов\" не может быть больше 10."
 msgstr "The \"Results\" can not be more than 10."
 
-#: application/modules/Amazon/AmazonConfig.php:98
-#: application/modules/Ebay/EbayConfig.php:79
-msgid "Locale"
-msgstr "Locale"
-
-#: application/modules/Amazon/AmazonConfig.php:99
-msgid ""
-"Филиал amazon. Для каждого филиала необходима отдельная регистрация в "
-"соответствующей партнерской программе."
-msgstr ""
-"The branch of Amazon. Each branch requires a separate registration in "
-"certain affiliate program."
-
-#: application/modules/Amazon/AmazonConfig.php:106
+#: application/modules/Amazon/AmazonConfig.php:108
 msgid "Вид ссылок"
 msgstr "Link type"
 
-#: application/modules/Amazon/AmazonConfig.php:107
+#: application/modules/Amazon/AmazonConfig.php:109
 msgid ""
 "Вид партнерских ссылок. Узнайте больше про amazon <a target=\"_blank\" href="
 "\"https://affiliate-program.amazon.com/gp/associates/help/t2/a11\">90 day "
@@ -1125,11 +1229,11 @@ msgstr ""
 "\"https://affiliate-program.amazon.com/gp/associates/help/t2/a11\">90 day "
 "cookie</a>."
 
-#: application/modules/Amazon/AmazonConfig.php:118
+#: application/modules/Amazon/AmazonConfig.php:119
 msgid "Категория для поиска"
 msgstr "Categories for search"
 
-#: application/modules/Amazon/AmazonConfig.php:119
+#: application/modules/Amazon/AmazonConfig.php:120
 msgid ""
 "Список категорий для US Amazon. Для локальных филиалов некоторые категории "
 "могут быть недоступны. Если Вы не зададите категорию для поиска, то никакие "
@@ -1141,14 +1245,14 @@ msgstr ""
 "filtering options in addition to searching for the keyword (for example, the "
 "minimal price or sorting) will not working. "
 
-#: application/modules/Amazon/AmazonConfig.php:126
+#: application/modules/Amazon/AmazonConfig.php:127
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:197
 #: application/modules/CjProducts/CjProductsConfig.php:175
 #: application/modules/Linkshare/LinkshareConfig.php:93
 msgid "Порядок сортировки"
 msgstr "Sorting order"
 
-#: application/modules/Amazon/AmazonConfig.php:127
+#: application/modules/Amazon/AmazonConfig.php:128
 msgid ""
 "Варианты сортировки зависят от locale и выбранной категории. Список "
 "доступных значений можно найти <a href=\"http://docs.amazonwebservices.com/"
@@ -1160,30 +1264,30 @@ msgstr ""
 "AWSECommerceService/latest/DG/index.html?APPNDX_SortValuesArticle.html"
 "\">here</a>."
 
-#: application/modules/Amazon/AmazonConfig.php:136
+#: application/modules/Amazon/AmazonConfig.php:137
 msgid "Brouse node"
 msgstr "Brouse node"
 
-#: application/modules/Amazon/AmazonConfig.php:137
+#: application/modules/Amazon/AmazonConfig.php:138
 msgid ""
 "Целочисленное ID \"узла\" на amazon. Поиск будет произведен только в этом "
 "\"узле\"."
 msgstr ""
 "Integer ID \"node\" on Amazon. The search will be made only in this \"node\"."
 
-#: application/modules/Amazon/AmazonConfig.php:146
+#: application/modules/Amazon/AmazonConfig.php:147
 msgid "Поиск в названии"
 msgstr "Search in title"
 
-#: application/modules/Amazon/AmazonConfig.php:147
+#: application/modules/Amazon/AmazonConfig.php:148
 msgid "Поиск будет произведет только по названиям товаров."
 msgstr "The search will produce only by product name."
 
-#: application/modules/Amazon/AmazonConfig.php:153
+#: application/modules/Amazon/AmazonConfig.php:154
 msgid "Только Amazon"
 msgstr "Only Amazon"
 
-#: application/modules/Amazon/AmazonConfig.php:154
+#: application/modules/Amazon/AmazonConfig.php:155
 msgid ""
 "Выбрать товары, которые продает Amazon. Другие продавцы исключаются из "
 "поиска."
@@ -1191,19 +1295,19 @@ msgstr ""
 "Select products that are selling by Amazon. Other sellers are excluded from "
 "the search."
 
-#: application/modules/Amazon/AmazonConfig.php:161
+#: application/modules/Amazon/AmazonConfig.php:162
 msgid "Например, 8.99"
 msgstr "Example, 8.99"
 
-#: application/modules/Amazon/AmazonConfig.php:171
+#: application/modules/Amazon/AmazonConfig.php:172
 msgid "Например, 98.50"
 msgstr "Example, 98.50"
 
-#: application/modules/Amazon/AmazonConfig.php:180
+#: application/modules/Amazon/AmazonConfig.php:181
 msgid "Минимальная скидка"
 msgstr "Minimal discount"
 
-#: application/modules/Amazon/AmazonConfig.php:181
+#: application/modules/Amazon/AmazonConfig.php:182
 msgid ""
 "Выбрать товары со скидкой. Обязательно должна быть задана категория. "
 "Обратите внимание, эта опция работает не для всех категорий."
@@ -1211,16 +1315,16 @@ msgstr ""
 "Choose products with discount. You must set category of product. Note, that "
 "this option works not for all categories."
 
-#: application/modules/Amazon/AmazonConfig.php:184
+#: application/modules/Amazon/AmazonConfig.php:185
 msgid "Неважно"
 msgstr "Any"
 
-#: application/modules/Amazon/AmazonConfig.php:206
+#: application/modules/Amazon/AmazonConfig.php:207
 #: application/modules/Ozon/OzonConfig.php:121
 msgid "Отзывы покупателей"
 msgstr "Customer reviews"
 
-#: application/modules/Amazon/AmazonConfig.php:207
+#: application/modules/Amazon/AmazonConfig.php:208
 msgid ""
 "Получить отзывы покупателей. Отзывы будут показаны в iframe. iframe URL "
 "валидный 24 часа, используйте функцию автообноления, чтобы держать URL в "
@@ -1230,114 +1334,145 @@ msgstr ""
 "hours, please, use autoupdating function with less than 24 hour to keep "
 "actual url."
 
-#: application/modules/Amazon/AmazonConfig.php:222
+#: application/modules/Amazon/AmazonConfig.php:223
 #: application/modules/Market/MarketConfig.php:138
 #: application/modules/Ozon/OzonConfig.php:155
 msgid "Обрезать отзывы"
 msgstr "Cut reviews"
 
-#: application/modules/Amazon/AmazonConfig.php:223
+#: application/modules/Amazon/AmazonConfig.php:224
 msgid ""
 "Количество символов для одного отзыва. 0 - максимально возможная длина "
 "текста."
 msgstr ""
 "Number of characters for one review. 0 - the maximal length of the text."
 
-#: application/modules/Amazon/AmazonConfig.php:247
+#: application/modules/Amazon/AmazonConfig.php:248
 msgid "Парсить отписание"
 msgstr "Parse description"
 
-#: application/modules/Amazon/AmazonConfig.php:248
+#: application/modules/Amazon/AmazonConfig.php:249
 msgid "Парсить описание товаров от продавца."
 msgstr "Parse description of products from seller"
 
-#: application/modules/Amazon/AmazonConfig.php:254
+#: application/modules/Amazon/AmazonConfig.php:255
 msgid "Вид описания"
 msgstr "Type of description"
 
-#: application/modules/Amazon/AmazonConfig.php:258
+#: application/modules/Amazon/AmazonConfig.php:259
 msgid "Как на Amazon"
 msgstr "Like on Amazon"
 
-#: application/modules/Amazon/AmazonConfig.php:259
+#: application/modules/Amazon/AmazonConfig.php:260
 msgid "Безопасный HTML"
 msgstr "Safe HTML"
 
-#: application/modules/Amazon/AmazonConfig.php:260
+#: application/modules/Amazon/AmazonConfig.php:261
 msgid "Только разрешенные теги HTML"
 msgstr "Only allowed HTML tags"
 
-#: application/modules/Amazon/AmazonConfig.php:261
+#: application/modules/Amazon/AmazonConfig.php:262
 msgid "Только текст"
 msgstr "Text only"
 
-#: application/modules/Amazon/AmazonConfig.php:267
+#: application/modules/Amazon/AmazonConfig.php:268
 #: application/modules/Ebay/EbayConfig.php:323
 msgid "Размер описания"
 msgstr "Size of description"
 
-#: application/modules/Amazon/AmazonConfig.php:268
+#: application/modules/Amazon/AmazonConfig.php:269
 #: application/modules/Ebay/EbayConfig.php:324
 msgid "Максимальный размер описания товара. 0 - не обрезать."
 msgstr "The maximum size of the item description. 0 - do not cut."
+
+#: application/modules/Amazon/AmazonConfig.php:279
+msgid "Картинки через https"
+msgstr "Use images with https (use it if you also have https site)"
+
+#: application/modules/Amazon/AmazonConfig.php:280
+msgid ""
+"Перезаписать адреса картинок через https протокол. Включите эту опцию, если "
+"вы используете SSL сертификат на своем домене."
+msgstr ""
+"Rewrite url of images with https. Use it if you have SSL on your domain"
+
+#: application/modules/Amazon/AmazonConfig.php:287
+msgid "Сохранять картинки на сервер."
+msgstr "Save images on server"
+
+#: application/modules/Amazon/AmazonConfig.php:287
+msgid ""
+"Включение этой опции возможно нарушает правила API. Используйте на свой "
+"страх и риск."
+msgstr "Enabling this option violates rules of API."
+
+#: application/modules/Amazon/AmazonConfig.php:297
+msgid "Tracking ID для %s локали"
+msgstr "Tracking ID for %s locale"
+
+#: application/modules/Amazon/AmazonConfig.php:298
+msgid ""
+"Задайте, если хотите добавлять товары с соответствующего amazon сайта "
+"(локали)."
+msgstr "Set. if you want to add products from several amazon locales"
 
 #: application/modules/Amazon/AmazonModule.php:28
 msgid "Добавляет товары amazon."
 msgstr "Adds goods from Amazon."
 
-#: application/modules/Amazon/views/search_panel.php:2
+#: application/modules/Amazon/views/search_panel.php:15
 msgid "Мин. скидка"
 msgstr "Min. discount"
 
-#: application/modules/Amazon/views/search_panel.php:3
+#: application/modules/Amazon/views/search_panel.php:16
 msgid "5%"
 msgstr "5%"
 
-#: application/modules/Amazon/views/search_panel.php:4
+#: application/modules/Amazon/views/search_panel.php:17
 msgid "10%"
 msgstr "10%"
 
-#: application/modules/Amazon/views/search_panel.php:5
+#: application/modules/Amazon/views/search_panel.php:18
 msgid "15%"
 msgstr "15%"
 
-#: application/modules/Amazon/views/search_panel.php:6
+#: application/modules/Amazon/views/search_panel.php:19
 msgid "20%"
 msgstr "20%"
 
-#: application/modules/Amazon/views/search_panel.php:7
+#: application/modules/Amazon/views/search_panel.php:20
 msgid "25%"
 msgstr "25%"
 
-#: application/modules/Amazon/views/search_panel.php:8
+#: application/modules/Amazon/views/search_panel.php:21
 msgid "30%"
 msgstr "30%"
 
-#: application/modules/Amazon/views/search_panel.php:9
+#: application/modules/Amazon/views/search_panel.php:22
 msgid "35%"
 msgstr "35%"
 
-#: application/modules/Amazon/views/search_panel.php:10
+#: application/modules/Amazon/views/search_panel.php:23
 msgid "40%"
 msgstr "40%"
 
-#: application/modules/Amazon/views/search_panel.php:11
+#: application/modules/Amazon/views/search_panel.php:24
 msgid "50%"
 msgstr "50%"
 
-#: application/modules/Amazon/views/search_panel.php:12
+#: application/modules/Amazon/views/search_panel.php:25
 msgid "60%"
 msgstr "60%"
 
-#: application/modules/Amazon/views/search_panel.php:13
+#: application/modules/Amazon/views/search_panel.php:26
 msgid "70%"
 msgstr "70%"
 
-#: application/modules/Amazon/views/search_panel.php:14
+#: application/modules/Amazon/views/search_panel.php:27
 msgid "80%"
 msgstr "80%"
 
-#: application/modules/Amazon/views/search_panel.php:15
+#: application/modules/Amazon/views/search_panel.php:28
 msgid "90%"
 msgstr "90%"
 
@@ -1360,6 +1495,7 @@ msgid "Поле \"Account Key\" не может быть пустым."
 msgstr "The \"Account Key\" can not be empty."
 
 #: application/modules/BingImages/BingImagesConfig.php:36
+#: application/modules/Pixabay/PixabayConfig.php:36
 msgid "Количество результатов для одного запроса."
 msgstr "Number of results for a single query."
 
@@ -1379,6 +1515,7 @@ msgstr "The field \"Results\" can not be more than 50."
 #: application/modules/GoogleImages/GoogleImagesConfig.php:51
 #: application/modules/GoogleNews/GoogleNewsConfig.php:36
 #: application/modules/Market/MarketConfig.php:64
+#: application/modules/Pixabay/PixabayConfig.php:51
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:51
 #: application/modules/RssFetcher/RssFetcherConfig.php:51
 #: application/modules/Twitter/TwitterConfig.php:96
@@ -1394,6 +1531,7 @@ msgstr "Results for autoblogging "
 #: application/modules/GoogleImages/GoogleImagesConfig.php:52
 #: application/modules/GoogleNews/GoogleNewsConfig.php:37
 #: application/modules/Market/MarketConfig.php:65
+#: application/modules/Pixabay/PixabayConfig.php:52
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:52
 #: application/modules/RssFetcher/RssFetcherConfig.php:52
 #: application/modules/Twitter/TwitterConfig.php:97
@@ -1527,6 +1665,9 @@ msgstr "Filter for shops. Integer IDs stores listed separated by commas."
 
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:91
 #: application/modules/Ozon/OzonConfig.php:95
+#: application/modules/Pixabay/PixabayConfig.php:85
+#: application/modules/Pixabay/PixabayConfig.php:99
+#: application/modules/Pixabay/PixabayConfig.php:112
 #: application/modules/Zanox/ZanoxConfig.php:146
 msgid "Все"
 msgstr "All"
@@ -1809,6 +1950,10 @@ msgstr ""
 "Set this if you want to direct traffic over <a href=\"http://www.keywordrush."
 "com/go/viglink\">Viglink</a>. Id for domain you can find <a href=\"http://"
 "www.viglink.com/install\">here</a>. Id is the same for all domains"
+
+#: application/modules/Ebay/EbayConfig.php:79
+msgid "Locale"
+msgstr "Locale"
 
 #: application/modules/Ebay/EbayConfig.php:80
 msgid ""
@@ -2094,6 +2239,7 @@ msgstr "Commercial use and change"
 
 #: application/modules/Flickr/FlickrConfig.php:86
 #: application/modules/GoogleImages/GoogleImagesConfig.php:101
+#: application/modules/Pixabay/PixabayConfig.php:67
 msgid "Размер"
 msgstr "Size"
 
@@ -2371,6 +2517,7 @@ msgid "Ч/б рисунки"
 msgstr "B/w pictures"
 
 #: application/modules/GoogleImages/GoogleImagesConfig.php:130
+#: application/modules/Pixabay/PixabayConfig.php:146
 msgid "Безопасный поиск"
 msgstr "Safe search"
 
@@ -2718,6 +2865,67 @@ msgstr "Rating"
 msgid "Добавляет товары OZON.ru"
 msgstr "Adds goods from OZON.ru."
 
+#: application/modules/Pixabay/PixabayConfig.php:21
+msgid ""
+"Ключ доступа к Pixabay API. Найти можно <a href=\"https://pixabay.com/api/"
+"docs/\">здесь</a> (сначала залогиньтесь в свой аккаунт pixabay)."
+msgstr ""
+"Key access to Pixabay API. You can get <a href=\"https://pixabay.com/api/"
+"docs/\">here</a> (you need to have account)."
+
+#: application/modules/Pixabay/PixabayConfig.php:29
+msgid "Поле \"Key\" не может быть пустым."
+msgstr "The \"Key\" can not be empty"
+
+#: application/modules/Pixabay/PixabayConfig.php:45
+msgid "Поле \"Результатов\" не может быть больше 200."
+msgstr "Field \"Results\" can not be more than 200."
+
+#: application/modules/Pixabay/PixabayConfig.php:61
+msgid "Поле \"Результатов для автоблоггинга\" не может быть больше 200."
+msgstr "Field \"Results for autoblogging\" can not be more than 200."
+
+#: application/modules/Pixabay/PixabayConfig.php:68
+msgid "Размер изображения по высоте."
+msgstr "Height size of image"
+
+#: application/modules/Pixabay/PixabayConfig.php:81
+msgid "Тип изображения"
+msgstr "Type of image"
+
+#: application/modules/Pixabay/PixabayConfig.php:95
+msgid "Ориентация"
+msgstr "Orientation"
+
+#: application/modules/Pixabay/PixabayConfig.php:139
+msgid "Выбор редактора"
+msgstr "Choose editor"
+
+#: application/modules/Pixabay/PixabayConfig.php:140
+msgid "Select images that have received an Editor's Choice award."
+msgstr "Select images that have received an Editor's Choice award."
+
+#: application/modules/Pixabay/PixabayConfig.php:147
+msgid ""
+"A flag indicating that only images suitable for all ages should be returned."
+msgstr ""
+"A flag indicating that only images suitable for all ages should be returned."
+
+#: application/modules/Pixabay/PixabayConfig.php:166
+msgid ""
+"Сохранять картинки на сервер. Hotlinking не разрешен правилами pixabay API. "
+"Ссылки на картинки pixabay будут валидны 24 часа."
+msgstr ""
+"Save images to your server. Hotlinking is prohibited by Pixabay. If you "
+"don't save images to your server, external pixabay links will be valid only "
+"24 hours."
+
+#: application/modules/Pixabay/PixabayModule.php:24
+msgid ""
+"Поиск фотографий и иллюстраций со свободной лицензией CC0 Public Domain на "
+"pixabay.com."
+msgstr "Search photo with free license CC0 Public Domain on pixabay.com"
+
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:45
 msgid "Поле \"Результатов\" не может быть больше 5ы0."
 msgstr "The field \"Results\" can not be more than 50."
@@ -2981,6 +3189,36 @@ msgstr "keywordrush.com"
 msgid "http://www.keywordrush.com"
 msgstr "http://www.keywordrush.com/en"
 
+#~ msgid ""
+#~ "Ключ лицензии не принят. Убедитесь, что вы используйте действительный "
+#~ "ключ. Если вы верите, что произошла ошибка, пожалуйста, обратитесь в <a "
+#~ "href=\"http://www.keywordrush.com/contact\">поддержку</a> плагина."
+#~ msgstr ""
+#~ "The license key is not accepted. Make sure you use a valid key. If you "
+#~ "believe this is an error, please contact the <a href=\"http://www."
+#~ "keywordrush.com/contact\">support</a> of plugin."
+
+#~ msgid "Монетизация:"
+#~ msgstr "Monetization"
+
+#~ msgid "Контент модули:"
+#~ msgstr "Content modules"
+
+#~ msgid "Bing картинки"
+#~ msgstr "Bing images"
+
+#~ msgid "Flickr фотографии"
+#~ msgstr "Flickr Photo"
+
+#~ msgid "Google книги"
+#~ msgstr "Google Books"
+
+#~ msgid "Google новости"
+#~ msgstr "Google news"
+
+#~ msgid "ВКонтакте новости"
+#~ msgstr "Vkontakte news"
+
 #~ msgid "Парсить отзывы"
 #~ msgstr "Parse reviews"
 
@@ -2991,13 +3229,6 @@ msgstr "http://www.keywordrush.com/en"
 
 #~ msgid "Отзывы в iframe."
 #~ msgstr "Reviews in iframe."
-
-#~ msgid ""
-#~ "Показывать отзывы покупателей в iframe с amazon (отключение этой опции, "
-#~ "возможно, нарушает правила партнерской программы amazon)."
-#~ msgstr ""
-#~ "Show customer reviews in iframe with amazon (disabling this option "
-#~ "possibly violates the rules of the affiliate program of amazon)."
 
 #~ msgid "Товар с отзывами"
 #~ msgstr "Products with reviews"
@@ -3076,9 +3307,6 @@ msgstr "http://www.keywordrush.com/en"
 
 #~ msgid "Комментарий:"
 #~ msgstr "Comment:"
-
-#~ msgid "Все отзывы на Яндекс.Маркете"
-#~ msgstr "All reviews on Yandex.Market"
 
 #~ msgid "Широкий"
 #~ msgstr "Wide"

@@ -52,7 +52,7 @@ class AmazonModule extends AffiliateParserModule {
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
         $options = array();
-        
+
         $search_index = $this->config('search_index');
         // Если не задана категория для поиска, то все остальные опции фильтрации работать не будут!
         if ($search_index != 'All' && $search_index != 'Blended')
@@ -102,15 +102,71 @@ class AmazonModule extends AffiliateParserModule {
             $options['ResponseGroup'] .= ',EditorialReview';
         }
 
-        $results = $this->getAmazonClient()->ItemSearch($this->config('search_index'), $options);
+        // locale
+        if (!empty($query_params['locale']) && array_key_exists($query_params['locale'], AmazonConfig::getActiveLocalesList()))
+            $locale = $query_params['locale'];
+        else
+            $locale = $this->config('locale');
+
+        // associate tag
+        $associate_tag = $this->getAssociateTagForLocale($locale);
+
+        // api client
+        $client = $this->getAmazonClient();
+        $client->setLocale($locale);
+        $client->setAssociateTag($associate_tag);
+        $results = $client->ItemSearch($this->config('search_index'), $options);
 
         if (!is_array($results))
             return array();
 
-        return $this->prepareResults($results['Items']['Item'], $is_autoupdate);
+        return $this->prepareResults($results['Items']['Item'], $is_autoupdate, $locale);
     }
 
     public function doRequestItems(array $items)
+    {
+        $locales = array();
+        $default_locale = $this->config('locale');
+
+        // find all locales
+        foreach ($items as $item)
+        {
+            if (!empty($item['extra']['locale']))
+                $locale = $item['extra']['locale'];
+            else
+            {
+                $locale = $default_locale;
+                $item['extra']['locale'] = $locale;
+            }
+
+            if (!in_array($locale, $locales))
+                $locales[] = $locale;
+        }
+        
+        // request by locale
+        $results = array();
+        foreach ($locales as $locale)
+        {
+            $request = array();
+            foreach ($items as $item)
+            {
+                if ($item['extra']['locale'] == $locale)
+                    $request[] = $item;
+            }
+            $results = array_merge($results, $this->requestItems($request, $locale));
+        }
+
+        // assign new data
+        foreach ($items as $key => $item)
+        {
+            if (isset($results[$item['unique_id']]))
+                $items[$key] = $results[$item['unique_id']];
+        }
+
+        return $items;
+    }
+
+    private function requestItems(array $items, $locale)
     {
         $options = array();
 
@@ -131,7 +187,15 @@ class AmazonModule extends AffiliateParserModule {
             $options['IncludeReviewsSummary'] = true;
         }
 
-        $results = $this->getAmazonClient()->ItemLookup($item_ids, $options);
+        // associate tag
+        $associate_tag = $this->getAssociateTagForLocale($locale);
+
+        // api client
+        $client = $this->getAmazonClient();
+        $client->setLocale($locale);
+        $client->setAssociateTag($associate_tag);
+
+        $results = $client->ItemLookup($item_ids, $options);
 
         if (!isset($results['Items']))
             throw new \Exception('ItemLookup request error.');
@@ -139,6 +203,7 @@ class AmazonModule extends AffiliateParserModule {
         $results = $results['Items']['Item'];
 
         $i = 0;
+        $return = array();
         foreach ($items as $key => $item)
         {
             if ($item['unique_id'] != $results[$i]['ASIN'])
@@ -152,12 +217,14 @@ class AmazonModule extends AffiliateParserModule {
                 $items[$key]['extra']['customerReviews'] = ExtraData::fillAttributes($items[$key]['extra']['customerReviews'], $results[$i]['CustomerReviews']);
             }
 
+            $return[$item['unique_id']] = $items[$key];
             $i++;
         }
-        return $items;
+
+        return $return;
     }
 
-    private function prepareResults($results, $is_autoupdate)
+    private function prepareResults($results, $is_autoupdate, $locale)
     {
         // Обрезаем количество результатов (амазон не имеет такого параметра для API).
         if ($is_autoupdate)
@@ -171,6 +238,7 @@ class AmazonModule extends AffiliateParserModule {
             $content = new ContentProduct;
             $extra = new ExtraDataAmazon;
             ExtraData::fillAttributes($extra, $r);
+            $extra->locale = $locale;
 
             if (isset($r['ItemLinks']) && isset($r['ItemLinks']['ItemLink']))
             {
@@ -284,7 +352,7 @@ class AmazonModule extends AffiliateParserModule {
 
             // Заполняем стандартные поля: title, description, url, price
             // все остальные данные в extra
-            
+
             $content->url = urldecode($r['DetailPageURL']); // urldecode???
 
             if (isset($r['ItemAttributes']['Title']))
@@ -308,9 +376,14 @@ class AmazonModule extends AffiliateParserModule {
             elseif ($extra->largeImage)
                 $content->img = $extra->largeImage;
 
-            $extra->addToCartUrl = $this->getAmazonAddToCartUrl() .
+            if ($this->config('https_img') && !$this->config('save_img'))
+            {
+                $content->img = str_replace('http://ecx.images-amazon.com', 'https://images-na.ssl-images-amazon.com', $content->img);
+            }
+
+            $extra->addToCartUrl = $this->getAmazonAddToCartUrl($locale) .
                     '?ASIN.1=' . $extra->ASIN . '&Quantity.1=1' .
-                    '&AssociateTag=' . $this->config('associate_tag');
+                    '&AssociateTag=' . $this->getAssociateTagForLocale($locale);
 
             if ($this->config('link_type') == 'add_to_cart')
             {
@@ -334,7 +407,7 @@ class AmazonModule extends AffiliateParserModule {
             $secret_access_key = $this->config('secret_access_key');
             $associate_tag = $this->config('associate_tag');
             $this->api_client = new AmazonProduct($access_key_id, $secret_access_key, $associate_tag);
-            $this->api_client->setLocale($this->config('locale'));
+            //$this->api_client->setLocale($this->config('locale'));
         }
         return $this->api_client;
     }
@@ -365,7 +438,7 @@ class AmazonModule extends AffiliateParserModule {
             $extra->totalNew = (int) $r['OfferSummary']['TotalNew'];
             $extra->totalUsed = (int) $r['OfferSummary']['TotalUsed'];
             $extra->totalCollectible = (int) $r['OfferSummary']['TotalCollectible'];
-            $extra->totalRefurbished = (int) $r['OfferSummary']['TotalRefurbished'];           
+            $extra->totalRefurbished = (int) $r['OfferSummary']['TotalRefurbished'];
         }
 
         // Offers
@@ -385,7 +458,7 @@ class AmazonModule extends AffiliateParserModule {
                 if (isset($r['Offers']['Offer']['OfferListing']['PercentageSaved']))
                     $content->percentageSaved = $r['Offers']['Offer']['OfferListing']['PercentageSaved'];
             }
-
+            
             //@link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/AvailabilityValues.html
             if (isset($r['Offers']['Offer']['OfferListing']['Availability']))
             {
@@ -468,9 +541,20 @@ class AmazonModule extends AffiliateParserModule {
         }
     }
 
-    private function getCustomerReviewsUri($asin)
+    /*
+    private function getCustomerReviewsUri($asin, $locale)
     {
-        return $this->getLocaleSite($this->config('locale')) . '/product-reviews/' . $asin;
+        return $this->getLocaleSite($locale) . '/product-reviews/' . $asin;
+    }
+     * 
+     */
+
+    private function getAssociateTagForLocale($locale)
+    {
+        if ($locale == $this->config('locale'))
+            return $this->config('associate_tag');
+        else
+            return $this->config('associate_tag_' . $locale);
     }
 
     /**
@@ -480,9 +564,9 @@ class AmazonModule extends AffiliateParserModule {
      * @link: https://affiliate-program.amazon.com/gp/associates/help/operating
      * @link: https://affiliate-program.amazon.com/gp/associates/help/t2/a11
      */
-    private function getAmazonAddToCartUrl()
+    private function getAmazonAddToCartUrl($locale)
     {
-        return $this->getLocaleSite($this->config('locale')) . '/gp/aws/cart/add.html';
+        return $this->getLocaleSite($locale) . '/gp/aws/cart/add.html';
     }
 
     public function renderResults()

@@ -13,6 +13,7 @@ use ContentEgg\application\components\ExtraData;
  */
 class ExtraDataAmazon extends ExtraData {
 
+    public $locale;
     public $itemLinks = array();
     public $imageSet = array();
     public $AmountSaved;

@@ -77,9 +77,14 @@ class AmazonProduct extends RestClient {
     {
         $this->_access_key_id = $access_key_id;
         $this->_secret_access_key = $secret_access_key;
-        $this->_associate_tag = $associate_tag;
+        $this->setAssociateTag($associate_tag);
         $this->setLocale('us');
         $this->setResponseType('xml');
+    }
+    
+    public function setAssociateTag($associate_tag)
+    {
+        $this->_associate_tag = $associate_tag;        
     }
 
     /**
@@ -186,6 +191,7 @@ class AmazonProduct extends RestClient {
 
         $response = $this->signedGet('', $params);
         $decoded = $this->_decodeResponse($response);
+        
         return $this->_parseResult($decoded);
     }
 

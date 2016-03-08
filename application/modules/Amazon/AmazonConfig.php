@@ -16,7 +16,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
 
     public function options()
     {
-        $optiosn = array(
+        $options = array(
             'access_key_id' => array(
                 'title' => 'Access Key ID <span class="cegg_required">*</span>',
                 'description' => __('Специальный ключ для доступа к Amazon API.', 'content-egg'),
@@ -48,8 +48,10 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             'associate_tag' => array(
-                'title' => 'Tracking ID <span class="cegg_required">*</span>',
-                'description' => __('Связь с Вашим аккаунтом в партнерке. Чтобы получать комиссию от продаж, правильно укажите этот параметр.', 'content-egg'),
+                'title' => 'Tracking ID по-умолчанию <span class="cegg_required">*</span>',
+                'description' => __('Связь с вашим аккаунтом в партнерской программе. Чтобы получать комиссию от продаж, правильно укажите этот параметр.', 'content-egg') . ' ' .
+                __('Tracking ID должен соотвествовать установке локали по-умолчанию.', 'content-egg') . ' ' .
+                __('Ниже вы можете задать значения Tracking ID для остальных локалей, если хотите добавить товары более чем с одной локали.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -60,6 +62,14 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                         'message' => __('Поле "Tracking ID" не может быть пустым.', 'content-egg'),
                     ),
                 ),
+                'section' => 'default',
+            ),
+            'locale' => array(
+                'title' => __('Локаль по-умолчанию', 'content-egg'),
+                'description' => __('Локаль/сайт amazon. Для каждой локали необходима отдельная регистрация в соответствующей партнерской программе.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => self::getLocalesList(),
+                'default' => self::getDefaultLocale(),
                 'section' => 'default',
             ),
             'entries_per_page' => array(
@@ -94,14 +104,6 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
-            'locale' => array(
-                'title' => __('Locale', 'content-egg'),
-                'description' => __('Филиал amazon. Для каждого филиала необходима отдельная регистрация в соответствующей партнерской программе.', 'content-egg'),
-                'callback' => array($this, 'render_dropdown'),
-                'dropdown_options' => self::getLocalesList(),
-                'default' => self::getDefaultLocale(),
-                'section' => 'default',
-            ),
             'link_type' => array(
                 'title' => __('Вид ссылок', 'content-egg'),
                 'description' => __('Вид партнерских ссылок. Узнайте больше про amazon <a target="_blank" href="https://affiliate-program.amazon.com/gp/associates/help/t2/a11">90 day cookie</a>.', 'content-egg'),
@@ -113,7 +115,6 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'default' => 'product',
                 'section' => 'default',
             ),
-            
             'search_index' => array(
                 'title' => __('Категория для поиска', 'content-egg'),
                 'description' => __('Список категорий для US Amazon. Для локальных филиалов некоторые категории могут быть недоступны. Если Вы не зададите категорию для поиска, то никакие другие опции фильтрации кроме поиска по ключевому слову (например, минимальная цена или сортировка) работать не будут.', 'content-egg'),
@@ -181,27 +182,27 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'description' => __('Выбрать товары со скидкой. Обязательно должна быть задана категория. Обратите внимание, эта опция работает не для всех категорий.', 'content-egg'),
                 'callback' => array($this, 'render_dropdown'),
                 'dropdown_options' => array(
-                    '' => __('Неважно', 'content-egg'), 
-                    '5%' => '5%', 
-                    '10%' => '10%', 
-                    '15%' => '15%', 
-                    '20%' => '20%', 
-                    '25%' => '25%', 
-                    '30%' => '30%', 
-                    '35%' => '35%', 
-                    '40%' => '40%', 
-                    '45%' => '45%', 
-                    '50%' => '50%', 
-                    '60%' => '60%', 
-                    '70%' => '70%', 
-                    '80%' => '80%', 
-                    '90%' => '90%', 
-                    '95%' => '95%', 
-                    ),
+                    '' => __('Неважно', 'content-egg'),
+                    '5%' => '5%',
+                    '10%' => '10%',
+                    '15%' => '15%',
+                    '20%' => '20%',
+                    '25%' => '25%',
+                    '30%' => '30%',
+                    '35%' => '35%',
+                    '40%' => '40%',
+                    '45%' => '45%',
+                    '50%' => '50%',
+                    '60%' => '60%',
+                    '70%' => '70%',
+                    '80%' => '80%',
+                    '90%' => '90%',
+                    '95%' => '95%',
+                ),
                 'default' => '',
                 'section' => 'default',
-                'metaboxInit' => true,                
-            ),    
+                'metaboxInit' => true,
+            ),
             'customer_reviews' => array(
                 'title' => __('Отзывы покупателей', 'content-egg'),
                 'description' => __('Получить отзывы покупателей. Отзывы будут показаны в iframe. iframe URL валидный 24 часа, используйте функцию автообноления, чтобы держать URL в актуальном состоянии.', 'content-egg'),
@@ -210,14 +211,14 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             /*
-            'customer_reviews_iframe' => array(
-                'title' => __('Отзывы в iframe.', 'content-egg'),
-                'description' => __('Показывать отзывы покупателей в iframe с amazon (отключение этой опции, возможно, нарушает правила партнерской программы amazon).', 'content-egg'),
-                'callback' => array($this, 'render_checkbox'),
-                'default' => true,
-                'section' => 'default',
-            ),
-             */             
+              'customer_reviews_iframe' => array(
+              'title' => __('Отзывы в iframe.', 'content-egg'),
+              'description' => __('Показывать отзывы покупателей в iframe с amazon (отключение этой опции, возможно, нарушает правила партнерской программы amazon).', 'content-egg'),
+              'callback' => array($this, 'render_checkbox'),
+              'default' => true,
+              'section' => 'default',
+              ),
+             */
             'truncate_reviews_at' => array(
                 'title' => __('Обрезать отзывы', 'content-egg'),
                 'description' => __('Количество символов для одного отзыва. 0 - максимально возможная длина текста.', 'content-egg'),
@@ -230,17 +231,17 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             /*
-            'review_products_number' => array(
-                'title' => __('Товар с отзывами', 'content-egg'),
-                'description' => __('Отзывы только для заданного количества товаров.', 'content-egg'),
-                'callback' => array($this, 'render_input'),
-                'default' => 1,
-                'validator' => array(
-                    'trim',
-                    'absint',
-                ),
-                'section' => 'default',
-            ),
+              'review_products_number' => array(
+              'title' => __('Товар с отзывами', 'content-egg'),
+              'description' => __('Отзывы только для заданного количества товаров.', 'content-egg'),
+              'callback' => array($this, 'render_input'),
+              'default' => 1,
+              'validator' => array(
+              'trim',
+              'absint',
+              ),
+              'section' => 'default',
+              ),
              * 
              */
             'editorial_reviews' => array(
@@ -274,11 +275,38 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+            'https_img' => array(
+                'title' => __('Картинки через https', 'content-egg'),
+                'description' => __('Перезаписать адреса картинок через https протокол. Включите эту опцию, если вы используете SSL сертификат на своем домене.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),
+                'default' => false,
+                'section' => 'default',
+            ),
+            'save_img' => array(
+                'title' => __('Сохранять картинки', 'content-egg'),
+                'description' => __('Сохранять картинки на сервер.', 'content-egg') . ' ' . __('Включение этой опции возможно нарушает правила API. Используйте на свой страх и риск.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),
+                'default' => false,
+                'section' => 'default',
+            ),
         );
-        
+
+        foreach (self::getLocalesList() as $locale_id => $locale_name)
+        {
+            $options['associate_tag_' . $locale_id] = array(
+                'title' => sprintf(__('Tracking ID для %s локали', 'content-egg'), $locale_name),
+                'description' => __('Задайте, если хотите добавлять товары с соответствующего amazon сайта (локали).', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
+                ),
+            );
+        }
+
         $parent = parent::options();
         $parent['ttl_items']['default'] = 86400;
-        return array_merge($parent, $optiosn);
+        return array_merge($parent, $options);
     }
 
     public static function getLocalesList()
@@ -293,6 +321,24 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             return $lang;
         else
             return 'us';
+    }
+
+    public static function getActiveLocalesList()
+    {
+        $locales = self::getLocalesList();
+        $active = array();
+
+        $default = self::getInstance()->option('locale');
+        $active[$default] = $locales[$default];
+        
+        foreach ($locales as $locale => $name)
+        {
+            if ($locale == $default)
+                continue;
+            if (self::getInstance()->option('associate_tag_' . $locale))
+                $active[$locale] = $name;
+        }
+        return $active;
     }
 
 }

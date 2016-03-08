@@ -58,8 +58,10 @@ use ContentEgg\application\helpers\TemplateHelper;
                                 <span class="text-muted">
                                     <?php if (!empty($item['extra']['totalNew'])): ?>
                                         <br><?php echo $item['extra']['totalNew']; ?>
-                                        <?php _e('new', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
-                                        <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestNewPrice']); ?>
+                                        <?php _e('new', 'content-egg-tpl'); ?> 
+                                        <?php if($item['extra']['lowestNewPrice']): ?>
+                                            <?php _e('from', 'content-egg-tpl'); ?> <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestNewPrice']); ?>
+                                        <?php endif; ?>
                                     <?php endif; ?>
                                     <?php if (!empty($item['extra']['totalUsed'])): ?>
                                         <br><?php echo $item['extra']['totalUsed']; ?>

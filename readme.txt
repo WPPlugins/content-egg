@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,koleksii,wpsoul
-Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare
+Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay
 Requires at least: 4.2.2
 Tested up to: 4.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,7 +40,7 @@ Easily adding auto updating products from affiliate systems and additional conte
 > <strong>PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
 >
->Modules of free version: Amazon, Google Images, Youtube, Commission Junction Links, Freebase, Affili.net Coupons, Related Keywords, RSS Fetcher.
+>Modules of free version: Amazon, Pixabay, Google Images, Youtube, Commission Junction Links, Freebase, Affili.net Coupons, Related Keywords, RSS Fetcher.
 >
 >Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Affili.net Products, Linkshare, Shareasale, Cityads, Ozon, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
 >
@@ -106,6 +106,15 @@ If you can do any Wordpress page templates – you can do also templates for Con
 
 
 == Changelog ==
+
+= 2.2.0 =
+* New: Pixabay module.
+* New: Import/export settings.
+* New: Keyword parsers for autoblogging.
+* New: Keyword tools.
+* Improvement: Amazon module: Multi-locale support.
+* Improvement: Amazon module: Save images locally.
+* Improvement: Amazon module: Rewrite image urls when using https.
 
 = 2.1.0 =
 * Fix: Amazon decode url.

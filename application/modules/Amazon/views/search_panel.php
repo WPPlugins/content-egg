@@ -1,3 +1,16 @@
+<?php
+$locales = \ContentEgg\application\modules\Amazon\AmazonConfig::getActiveLocalesList();
+$default = \ContentEgg\application\modules\Amazon\AmazonConfig::getInstance()->option('locale');
+?>
+
+<?php if (count($locales) > 1): ?>
+    <select ng-model="query_params.<?php echo $module_id; ?>.locale" ng-init="query_params.<?php echo $module_id; ?>.locale = '<?php echo $default; ?>'">
+        <?php foreach ($locales as $value => $name): ?>
+            <option value="<?php echo $value; ?>"><?php echo $name; ?></option>
+        <?php endforeach; ?>
+    </select>
+<?php endif; ?>
+
 <select ng-model="query_params.<?php echo $module_id; ?>.min_percentage_off">
     <option value=""><?php _e('Мин. скидка', 'content-egg'); ?></option>
     <option value="5%"><?php _e('5%', 'content-egg'); ?></option>

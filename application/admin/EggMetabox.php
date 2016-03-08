@@ -142,6 +142,7 @@ class EggMetabox {
         // ContentEgg angular application
         \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css');
         \wp_enqueue_script('angular-ui-bootstrap', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-ui-bootstrap/ui-bootstrap-tpls-0.13.3.min.js', array('angularjs'), null, false);
+        //\wp_enqueue_script('angucomplete-alt-master', \ContentEgg\PLUGIN_RES . '/app/vendor/angucomplete-alt-master/dist/angucomplete-alt.min.js', array('angularjs'), null, false);	
         \wp_register_script('contentegg-metabox-app', \ContentEgg\PLUGIN_RES . '/app/app.js', array('angularjs'), null, false);
         \wp_enqueue_script('contentegg-metabox-service', \ContentEgg\PLUGIN_RES . '/app/ModuleService.js', array('contentegg-metabox-app'), null, false);
 
@@ -149,7 +150,7 @@ class EggMetabox {
         \wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
         \wp_enqueue_script('bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/js/bootstrap.min.js', array('jquery'), null, false);
 
-        // ContentEgg appliction params
+        // ContentEgg application params
         $this->addAppParam('active_modules', ModuleManager::getInstance()->getModulesIdList(true));
         $this->addAppParam('nonce', \wp_create_nonce('contentegg-metabox'));
 

@@ -44,6 +44,7 @@ class PluginAdmin {
         if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()))
         {
             GeneralConfig::getInstance()->adminInit();
+            new ImportExportController;            
             ModuleManager::getInstance()->adminInit();
             new EggMetabox;
             new ModuleApi;
@@ -63,10 +64,10 @@ class PluginAdmin {
 
         if (count($page_pats) < 2 || $page_pats[0] . '-' . $page_pats[1] != 'content-egg')
             return;
-
         \wp_enqueue_script('content_egg_common', \ContentEgg\PLUGIN_RES . '/js/common.js', array('jquery'));
         \wp_localize_script('content_egg_common', 'contenteggL10n', array(
             'are_you_shure' => __('Вы уверены?', 'content-egg'),
+            'sitelang' => GeneralConfig::getInstance()->option('lang'),            
         ));
 
         //\wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
