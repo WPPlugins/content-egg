@@ -32,9 +32,11 @@ class ModuleUpdater {
 
     public function init()
     {
-        require_once \ContentEgg\PLUGIN_PATH . 'application/vendor/CrawlerDetect.php';
         if (GeneralConfig::getInstance()->option('filter_bots'))
         {
+			if (!class_exists('\Jaybizzle\CrawlerDetect'))
+				require_once \ContentEgg\PLUGIN_PATH . 'application/vendor/CrawlerDetect.php';
+		
             $CrawlerDetect = new \Jaybizzle\CrawlerDetect\CrawlerDetect();
             // Check the user agent of the current 'visitor'
             if ($CrawlerDetect->isCrawler())

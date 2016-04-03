@@ -2,8 +2,8 @@
 Contributors: keywordrush,koleksii,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay
 Requires at least: 4.2.2
-Tested up to: 4.4
-Stable tag: 2.2.0
+Tested up to: 4.5
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,14 +107,19 @@ If you can do any Wordpress page templates – you can do also templates for Con
 
 == Changelog ==
 
+= 2.3.0 =
+* New: Amazon module: Custom associate tag.
+* New: Amazon module: 50 results now available.
+* New: Drag and drop for order of items.
+
 = 2.2.0 =
 * New: Pixabay module.
 * New: Import/export settings.
 * New: Keyword parsers for autoblogging.
 * New: Keyword tools.
-* Improvement: Amazon module: Multi-locale support.
-* Improvement: Amazon module: Save images locally.
-* Improvement: Amazon module: Rewrite image urls when using https.
+* New: Amazon module: Multi-locale support.
+* New: Amazon module: Save images locally.
+* New: Amazon module: Rewrite image urls when using https.
 
 = 2.1.0 =
 * Fix: Amazon decode url.

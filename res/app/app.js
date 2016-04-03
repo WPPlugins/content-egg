@@ -1,6 +1,4 @@
-//var contentEgg = angular.module('contentEgg', ['ui.bootstrap', 'angucomplete-alt']);
-var contentEgg = angular.module('contentEgg', ['ui.bootstrap']);
-
+var contentEgg = angular.module('contentEgg', ['ui.bootstrap', 'ui.sortable']);
 
 contentEgg.controller('ContentEggController', function($scope, ModuleService) {
 
@@ -156,6 +154,20 @@ contentEgg.controller('ContentEggController', function($scope, ModuleService) {
         $scope.blockShortcode = '[content-egg-block template=' + $scope.selectedBlockTemplate + ']';
     };    
     
+    
+
+  var tmpList = [];
+  
+  for (var i = 1; i <= 6; i++){
+    tmpList.push({
+      text: 'Item ' + i,
+      value: i
+    });
+  }
+  
+  $scope.list = tmpList;
+
+
     
 
 });

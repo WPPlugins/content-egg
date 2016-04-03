@@ -142,6 +142,12 @@ class EggMetabox {
         // ContentEgg angular application
         \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css');
         \wp_enqueue_script('angular-ui-bootstrap', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-ui-bootstrap/ui-bootstrap-tpls-0.13.3.min.js', array('angularjs'), null, false);
+
+        \wp_enqueue_script('angular-sortable', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-sortable.js', array('angularjs', 'jquery-ui-core', 'jquery-ui-widget', 'jquery-ui-mouse', 'jquery-ui-sortable'), null, false);
+        
+        
+        
+        //\wp_enqueue_script('angular-drag-and-drop-lists', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-drag-and-drop-lists.min.js', array('angularjs'), null, false);			
         //\wp_enqueue_script('angucomplete-alt-master', \ContentEgg\PLUGIN_RES . '/app/vendor/angucomplete-alt-master/dist/angucomplete-alt.min.js', array('angularjs'), null, false);	
         \wp_register_script('contentegg-metabox-app', \ContentEgg\PLUGIN_RES . '/app/app.js', array('angularjs'), null, false);
         \wp_enqueue_script('contentegg-metabox-service', \ContentEgg\PLUGIN_RES . '/app/ModuleService.js', array('contentegg-metabox-app'), null, false);

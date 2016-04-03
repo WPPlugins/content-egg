@@ -109,18 +109,40 @@ class AmazonModule extends AffiliateParserModule {
             $locale = $this->config('locale');
 
         // associate tag
-        $associate_tag = $this->getAssociateTagForLocale($locale);
+        if (!empty($query_params['associate_tag']) && $query_params['associate_tag'])
+            $associate_tag = $query_params['associate_tag'];
+        else
+            $associate_tag = $this->getAssociateTagForLocale($locale);
 
         // api client
         $client = $this->getAmazonClient();
         $client->setLocale($locale);
         $client->setAssociateTag($associate_tag);
-        $results = $client->ItemSearch($this->config('search_index'), $options);
 
-        if (!is_array($results))
-            return array();
+        // Paging Through Results
+        // @link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/PagingThroughResults.html
+        if ($is_autoupdate)
+            $total = $this->config('entries_per_page_update');
+        else
+            $total = $this->config('entries_per_page');
 
-        return $this->prepareResults($results['Items']['Item'], $is_autoupdate, $locale);
+        $pages_count = ceil($total / 10);
+        $results = array();
+
+        for ($i = 0; $i < $pages_count; $i++)
+        {
+            $options['ItemPage'] = $i + 1;
+            $data = $client->ItemSearch($this->config('search_index'), $options);
+            if (!is_array($data))
+                break;
+
+            $totalPages = (int) $data['Items']['TotalPages'];
+            $data = array_slice($data['Items']['Item'], 0, $total - count($results));
+            $results = array_merge($results, $this->prepareResults($data, $is_autoupdate, $locale, $associate_tag));
+            if ($totalPages <= $i + 1)
+                break;
+        }
+        return $results;
     }
 
     public function doRequestItems(array $items)
@@ -142,7 +164,7 @@ class AmazonModule extends AffiliateParserModule {
             if (!in_array($locale, $locales))
                 $locales[] = $locale;
         }
-        
+
         // request by locale
         $results = array();
         foreach ($locales as $locale)
@@ -224,13 +246,16 @@ class AmazonModule extends AffiliateParserModule {
         return $return;
     }
 
-    private function prepareResults($results, $is_autoupdate, $locale)
+    private function prepareResults($results, $is_autoupdate, $locale, $associate_tag)
     {
         // Обрезаем количество результатов (амазон не имеет такого параметра для API).
-        if ($is_autoupdate)
-            $results = array_slice($results, 0, $this->config('entries_per_page_update'));
-        else
-            $results = array_slice($results, 0, $this->config('entries_per_page'));
+        /*
+          if ($is_autoupdate)
+          $results = array_slice($results, 0, $this->config('entries_per_page_update'));
+          else
+          $results = array_slice($results, 0, $this->config('entries_per_page'));
+         * 
+         */
 
         $data = array();
         foreach ($results as $key => $r)
@@ -239,6 +264,7 @@ class AmazonModule extends AffiliateParserModule {
             $extra = new ExtraDataAmazon;
             ExtraData::fillAttributes($extra, $r);
             $extra->locale = $locale;
+            $extra->associate_tag = $associate_tag;
 
             if (isset($r['ItemLinks']) && isset($r['ItemLinks']['ItemLink']))
             {
@@ -458,7 +484,7 @@ class AmazonModule extends AffiliateParserModule {
                 if (isset($r['Offers']['Offer']['OfferListing']['PercentageSaved']))
                     $content->percentageSaved = $r['Offers']['Offer']['OfferListing']['PercentageSaved'];
             }
-            
+
             //@link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/AvailabilityValues.html
             if (isset($r['Offers']['Offer']['OfferListing']['Availability']))
             {
@@ -542,10 +568,10 @@ class AmazonModule extends AffiliateParserModule {
     }
 
     /*
-    private function getCustomerReviewsUri($asin, $locale)
-    {
-        return $this->getLocaleSite($locale) . '/product-reviews/' . $asin;
-    }
+      private function getCustomerReviewsUri($asin, $locale)
+      {
+      return $this->getLocaleSite($locale) . '/product-reviews/' . $asin;
+      }
      * 
      */
 

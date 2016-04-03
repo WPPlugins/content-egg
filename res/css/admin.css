@@ -42,6 +42,7 @@
     max-height: 600px;
     overflow-y:scroll;
     padding-right: 20px;
+    cursor: pointer;    
 }
 
 .egg-container .search_results a {
@@ -152,3 +153,7 @@
     padding: 3px;
     margin: 0px;
 }  
+
+.egg-container .ui-sortable-helper {
+  cursor: move;
+}

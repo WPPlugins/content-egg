@@ -63,6 +63,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                     ),
                 ),
                 'section' => 'default',
+                'metaboxInit' => true,
             ),
             'locale' => array(
                 'title' => __('Локаль по-умолчанию', 'content-egg'),
@@ -74,7 +75,8 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             ),
             'entries_per_page' => array(
                 'title' => __('Результатов', 'content-egg'),
-                'description' => __('Количество результатов для одного поискового запроса.', 'content-egg'),
+                'description' => __('Количество результатов для одного поискового запроса.', 'content-egg') . ' ' .
+                __('Получение более 10 результатов потребует дополнительное время на запрос данных.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 10,
                 'validator' => array(
@@ -82,15 +84,16 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                     'absint',
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
-                        'arg' => 10,
-                        'message' => __('Поле "Результатов" не может быть больше 10.', 'content-egg'),
+                        'arg' => 50, // The value you specified for ItemPage is invalid. Valid values must be between 1 and 5.
+                        'message' => __('Поле "Результатов" не может быть больше 50.', 'content-egg'),
                     ),
                 ),
                 'section' => 'default',
             ),
             'entries_per_page_update' => array(
                 'title' => __('Результатов для обновления', 'content-egg'),
-                'description' => __('Количество результатов для автоматического обновления и автоблоггинга.', 'content-egg'),
+                'description' => __('Количество результатов для автоматического обновления и автоблоггинга.', 'content-egg') . ' ' .
+                __('Получение более 10 результатов потребует дополнительное время на запрос данных.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 3,
                 'validator' => array(
@@ -98,8 +101,8 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                     'absint',
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
-                        'arg' => 10,
-                        'message' => __('Поле "Результатов" не может быть больше 10.', 'content-egg'),
+                        'arg' => 50,
+                        'message' => __('Поле "Результатов" не может быть больше 50.', 'content-egg'),
                     ),
                 ),
                 'section' => 'default',
@@ -301,6 +304,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                 ),
+                'metaboxInit' => true,
             );
         }
 
@@ -330,7 +334,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
 
         $default = self::getInstance()->option('locale');
         $active[$default] = $locales[$default];
-        
+
         foreach ($locales as $locale => $name)
         {
             if ($locale == $default)
