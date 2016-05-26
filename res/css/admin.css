@@ -157,3 +157,8 @@
 .egg-container .ui-sortable-helper {
   cursor: move;
 }
+
+.egg-prefill-log{
+    overflow: auto;
+    padding: 10px 0px;
+}

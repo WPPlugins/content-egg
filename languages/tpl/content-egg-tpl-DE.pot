@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2016-03-10 22:34+0200\n"
+"PO-Revision-Date: 2016-04-08 00:14+0200\n"
 "Language-Team: \n"
 "X-Generator: Poedit 1.6.10\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
@@ -168,7 +168,7 @@ msgstr "neu"
 #: application/modules/Amazon/templates/data_item.php:61
 #: application/modules/Amazon/templates/data_item.php:66
 msgid "from"
-msgstr "von"
+msgstr "ab"
 
 #: application/modules/Amazon/templates/data_compare.php:101
 #: application/modules/Amazon/templates/data_item.php:66

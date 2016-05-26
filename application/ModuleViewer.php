@@ -93,6 +93,16 @@ class ModuleViewer {
         $data = \get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module->getId(), true);
         if (!$data)
             return '';
+        
+        // locale fix...
+        if (!empty($params['locale']))
+        {
+            foreach ($data as $key => $d)
+            {
+                if(isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                    unset($data[$key]);
+            }
+        }        
 
         if (!isset($this->module_data_pointer[$post_id]))
             $this->module_data_pointer[$post_id] = array();

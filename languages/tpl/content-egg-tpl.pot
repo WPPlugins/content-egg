@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 2.2.0\n"
+"Project-Id-Version: Content Egg 2.4.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2016-03-08 08:18:24+00:00\n"
+"POT-Creation-Date: 2016-05-26 12:47:55+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -35,25 +35,39 @@ msgstr ""
 msgid "m"
 msgstr ""
 
+#: application/modules/AdmitadCoupons/templates/data_coupons.php:6
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:6
+#: application/modules/TradedoublerCoupons/templates/data_coupons.php:6
 msgid "Coupons"
 msgstr ""
 
+#: application/modules/AdmitadCoupons/templates/data_coupons.php:36
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:35
 #: application/modules/CjLinks/templates/data_universal.php:36
+#: application/modules/TradedoublerCoupons/templates/data_coupons.php:37
 msgid "Coupon code:"
 msgstr ""
 
+#: application/modules/AdmitadCoupons/templates/data_coupons.php:42
+#: application/modules/TradedoublerCoupons/templates/data_coupons.php:44
+msgid "OFF"
+msgstr ""
+
+#: application/modules/AdmitadCoupons/templates/data_coupons.php:47
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:37
 #: application/modules/CjLinks/templates/data_universal.php:38
+#: application/modules/TradedoublerCoupons/templates/data_coupons.php:49
 msgid "Ends:"
 msgstr ""
 
+#: application/modules/AdmitadCoupons/templates/data_coupons.php:57
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:46
 #: application/modules/CjLinks/templates/data_universal.php:49
+#: application/modules/TradedoublerCoupons/templates/data_coupons.php:59
 msgid "Shop Sale"
 msgstr ""
 
+#: application/modules/Affiliatewindow/templates/data_grid.php:6
 #: application/modules/AffilinetProducts/templates/data_grid.php:6
 #: application/modules/Aliexpress/templates/data_grid.php:6
 #: application/modules/Amazon/templates/data_grid.php:6
@@ -62,12 +76,15 @@ msgstr ""
 #: application/modules/Ebay/templates/data_grid.php:6
 #: application/modules/GdeSlon/templates/data_grid.php:6
 #: application/modules/Linkshare/templates/data_grid.php:6
+#: application/modules/Optimisemedia/templates/data_grid.php:6
 #: application/modules/Ozon/templates/data_grid.php:6
 #: application/modules/Shareasale/templates/data_grid.php:6
+#: application/modules/TradedoublerProducts/templates/data_grid.php:6
 #: application/modules/Zanox/templates/data_grid.php:6
 msgid "Grid"
 msgstr ""
 
+#: application/modules/Affiliatewindow/templates/data_item.php:6
 #: application/modules/AffilinetProducts/templates/data_item.php:6
 #: application/modules/Aliexpress/templates/data_item.php:6
 #: application/modules/Amazon/templates/data_item.php:6
@@ -77,12 +94,15 @@ msgstr ""
 #: application/modules/GdeSlon/templates/data_item.php:6
 #: application/modules/Linkshare/templates/data_item.php:6
 #: application/modules/Market/templates/data_item.php:5
+#: application/modules/Optimisemedia/templates/data_item.php:6
 #: application/modules/Ozon/templates/data_item.php:6
 #: application/modules/Shareasale/templates/data_item.php:6
+#: application/modules/TradedoublerProducts/templates/data_item.php:6
 #: application/modules/Zanox/templates/data_item.php:6
 msgid "Product card"
 msgstr ""
 
+#: application/modules/Affiliatewindow/templates/data_item.php:46
 #: application/modules/AffilinetProducts/templates/data_item.php:50
 #: application/modules/Aliexpress/templates/data_item.php:50
 #: application/modules/Amazon/templates/data_compare.php:120
@@ -93,14 +113,17 @@ msgstr ""
 #: application/modules/Ebay/templates/data_item.php:68
 #: application/modules/GdeSlon/templates/data_item.php:46
 #: application/modules/Linkshare/templates/data_item.php:46
+#: application/modules/Optimisemedia/templates/data_item.php:46
 #: application/modules/Ozon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:168
 #: application/modules/Ozon/templates/data_item.php:59
 #: application/modules/Shareasale/templates/data_item.php:50
+#: application/modules/TradedoublerProducts/templates/data_item.php:46
 #: application/modules/Zanox/templates/data_item.php:46
 msgid "BUY THIS ITEM"
 msgstr ""
 
+#: application/modules/Affiliatewindow/templates/data_list.php:6
 #: application/modules/AffilinetProducts/templates/data_list.php:6
 #: application/modules/Aliexpress/templates/data_list.php:6
 #: application/modules/Amazon/templates/data_list.php:6
@@ -109,8 +132,10 @@ msgstr ""
 #: application/modules/Ebay/templates/data_list.php:6
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Linkshare/templates/data_list.php:6
+#: application/modules/Optimisemedia/templates/data_list.php:6
 #: application/modules/Ozon/templates/data_list.php:6
 #: application/modules/Shareasale/templates/data_list.php:6
+#: application/modules/TradedoublerProducts/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
 msgstr ""

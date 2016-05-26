@@ -25,7 +25,8 @@ class FreebaseModule extends ParserModule {
     {
         return array(
             'name' => 'Freebase',
-            'api_agreement' => 'https://developers.google.com/freebase/terms',
+            'description' => '<span style="color:red;">' . __('Этот модуль больше не работает по причине закрытия Freebase API. Модуль оставлен в целях совместимости с предыдущими версиями плагина.', 'content-egg') . '</span>',          
+            //'api_agreement' => 'https://developers.google.com/freebase/terms',
         );
     }
     
@@ -41,6 +42,9 @@ class FreebaseModule extends ParserModule {
     
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
+        // The Freebase API will be completely shut-down on Aug 31 2016. 
+        throw new \Exception('The Freebse API has been officially closed.');
+        
         $params = array();
         /**
          * For a list of all currently supported language codes, visit the following:

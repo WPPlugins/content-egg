@@ -14,6 +14,7 @@ class ExtraData {
     public $date;
     public $author;
     public $source;
+    public $domain;
 
     public static function fillAttributes($object_or_array, array $data)
     {

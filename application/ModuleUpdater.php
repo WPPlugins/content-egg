@@ -34,9 +34,9 @@ class ModuleUpdater {
     {
         if (GeneralConfig::getInstance()->option('filter_bots'))
         {
-			if (!class_exists('\Jaybizzle\CrawlerDetect'))
-				require_once \ContentEgg\PLUGIN_PATH . 'application/vendor/CrawlerDetect.php';
-		
+            if (!class_exists('\Jaybizzle\CrawlerDetect'))
+                require_once \ContentEgg\PLUGIN_PATH . 'application/vendor/CrawlerDetect.php';
+
             $CrawlerDetect = new \Jaybizzle\CrawlerDetect\CrawlerDetect();
             // Check the user agent of the current 'visitor'
             if ($CrawlerDetect->isCrawler())
@@ -45,7 +45,7 @@ class ModuleUpdater {
                 return;
             }
         }
-        
+
         // priority = 10 because ModuleViewer added with a priority of 12 
         // & do_shortcode() is registered as a default filter on 'the_content' with a priority of 11.
         \add_filter('the_content', array($this, 'update'), 10);
@@ -83,19 +83,22 @@ class ModuleUpdater {
             if ($last_update && time() - $last_update < $ttl)
                 continue;
 
+            // update time in any case...
+            ContentManager::touchUpdateTime($post->ID, $module->getId());
+
             try
             {
                 $data = $module->doRequest($keyword, array(), true);
                 // nodata!
                 if (!$data)
                 {
-                    ContentManager::touchUpdateTime($post->ID, $module->getId());
+                    //ContentManager::touchUpdateTime($post->ID, $module->getId());
                     continue;
                 }
             } catch (\Exception $e)
             {
                 // error
-                ContentManager::touchUpdateTime($post->ID, $module->getId());
+                //ContentManager::touchUpdateTime($post->ID, $module->getId());
                 continue;
             }
 

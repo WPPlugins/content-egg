@@ -152,7 +152,10 @@ class AutoblogModel extends Model {
             }
 
             if ($post_id)
-                $autoblog['post_count'] ++;
+            {
+                $autoblog['post_count'] ++;                
+                \do_action('cegg_autoblog_post_create', $post_id);                
+            }
             $autoblog['keywords'][$keyword_id] = self::markKeywordInactive($keyword);
             $keyword_id = self::getNextKeywordId($autoblog['keywords']);
             if ($keyword_id === false)

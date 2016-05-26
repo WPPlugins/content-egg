@@ -14,7 +14,7 @@ use ContentEgg\application\components\FeaturedImage;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2016 keywordrush.com
  */
 class PluginAdmin {
 
@@ -49,6 +49,7 @@ class PluginAdmin {
             new EggMetabox;
             new ModuleApi;
             new FeaturedImage;
+            new PrefillController;            
             new AutoblogController;
         }
         if (Plugin::isPro())

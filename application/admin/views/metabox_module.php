@@ -5,7 +5,7 @@
     <tabset>
         <tab active="activeResultTabs.<?php echo $module_id; ?>">
             <tab-heading>
-                <strong><?php echo $module_id; ?></strong> 
+                <strong><?php echo $module->getName(); ?></strong> 
                 <span ng-show="models.<?php echo $module_id; ?>.added.length" class="label" ng-class="{'label-danger':models.<?php echo $module_id; ?>.added_changed, 'label-default':!models.<?php echo $module_id; ?>.added_changed}">{{models.<?php echo $module_id; ?>.added.length}}</span>
             </tab-heading>
 

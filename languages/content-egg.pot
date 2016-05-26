@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 2.3.0\n"
+"Project-Id-Version: Content Egg 2.4.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2016-04-02 11:26:37+00:00\n"
+"POT-Creation-Date: 2016-05-20 12:26:17+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -84,7 +84,7 @@ msgstr ""
 msgid "Настройте и активируйте модули Content Egg плагин."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:83
+#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:84
 msgid "Настройки"
 msgstr ""
 
@@ -168,8 +168,41 @@ msgstr ""
 msgid " назад"
 msgstr ""
 
-#: application/admin/PluginAdmin.php:69
+#: application/admin/PluginAdmin.php:70
 msgid "Вы уверены?"
+msgstr ""
+
+#: application/admin/PrefillController.php:49
+#: application/admin/views/prefill.php:11
+msgid "Заполнить"
+msgstr ""
+
+#: application/admin/PrefillController.php:95
+msgid "Данные уже существуют."
+msgstr ""
+
+#: application/admin/PrefillController.php:102
+msgid "Невозможно определить ключевое слово."
+msgstr ""
+
+#: application/admin/PrefillController.php:111
+msgid "Ключевое слово для автоапдейта уже существует."
+msgstr ""
+
+#: application/admin/PrefillController.php:115
+msgid "Ключевое слово для автоапдейта сохранено."
+msgstr ""
+
+#: application/admin/PrefillController.php:124
+msgid "Ошибка:"
+msgstr ""
+
+#: application/admin/PrefillController.php:131
+msgid "Данные не найдены."
+msgstr ""
+
+#: application/admin/PrefillController.php:137
+msgid "Данные сохранены:"
 msgstr ""
 
 #: application/admin/views/_metabox_results.php:9
@@ -451,6 +484,7 @@ msgstr ""
 #: application/modules/Linkshare/LinkshareConfig.php:104
 #: application/modules/Ozon/OzonConfig.php:91
 #: application/modules/Pixabay/PixabayConfig.php:108
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:57
 msgid "Категория"
 msgstr ""
 
@@ -567,6 +601,66 @@ msgstr ""
 
 #: application/admin/views/metabox_module.php:80
 msgid "Ошибка: "
+msgstr ""
+
+#: application/admin/views/prefill.php:15
+msgid "Эта утилита заполняет данные модулей для всех существующих постов."
+msgstr ""
+
+#: application/admin/views/prefill.php:16
+msgid "Существующие данные и ключевые слова для автообновления не перезатираются!"
+msgstr ""
+
+#: application/admin/views/prefill.php:23
+msgid "Добавить данные для модуля"
+msgstr ""
+
+#: application/admin/views/prefill.php:35
+msgid "Источник ключевого слова"
+msgstr ""
+
+#: application/admin/views/prefill.php:38
+msgid "Вычислить на основании плотности ключевых слов поста"
+msgstr ""
+
+#: application/admin/views/prefill.php:39
+msgid "Заголовк поста"
+msgstr ""
+
+#: application/admin/views/prefill.php:41
+msgid "Копировать с"
+msgstr ""
+
+#: application/admin/views/prefill.php:48
+msgid "Автообновление"
+msgstr ""
+
+#: application/admin/views/prefill.php:50
+msgid "Добавить ключевое слово для автообновления"
+msgstr ""
+
+#: application/admin/views/prefill.php:51
+msgid "Только для модулей, которые имеют функцию автообновления."
+msgstr ""
+
+#: application/admin/views/prefill.php:56
+msgid "Количество слов"
+msgstr ""
+
+#: application/admin/views/prefill.php:63
+msgid "Максимум слов в поисковом запросе."
+msgstr ""
+
+#: application/admin/views/prefill.php:74
+msgid "Старт"
+msgstr ""
+
+#: application/admin/views/prefill.php:75
+msgid "Начать сначала"
+msgstr ""
+
+#: application/admin/views/prefill.php:76
+msgid "Стоп"
 msgstr ""
 
 #: application/admin/views/settings.php:13
@@ -691,35 +785,40 @@ msgstr ""
 msgid "Последняя ошибка"
 msgstr ""
 
-#: application/models/AutoblogModel.php:188
+#: application/models/AutoblogModel.php:191
 msgid "Обязательный модуль %s не будет запущен. Модуль не настроен или исключен."
 msgstr ""
 
-#: application/models/AutoblogModel.php:216
+#: application/models/AutoblogModel.php:219
 msgid "Не найдены данные для обязательного модуля %s."
 msgstr ""
 
-#: application/models/AutoblogModel.php:223
+#: application/models/AutoblogModel.php:226
 msgid "Не достигнуто требуемое количество данных. Минимум требуется модулей: %d."
 msgstr ""
 
-#: application/models/AutoblogModel.php:250
+#: application/models/AutoblogModel.php:253
 msgid "Пост не может быть создан. Неизвестная ошибка."
 msgstr ""
 
-#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:29
-#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:29
-msgid "Поле \"Publisher ID\" не может быть пустым."
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:20
+msgid "URL для получения XML-файла"
 msgstr ""
 
-#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:36
-msgid "Ключ для доступа к Publisher Webservice. Найти можно <a href=\"https://publisher.affili.net/Account/techSettingsPublisherWS.aspx\">здесь</a>."
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:21
+msgid "Перейдите в Admitad: Инструменты -> Скидки и купоны -> Экспорт -> Получить ссылку."
 msgstr ""
 
-#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:44
-msgid "Поле \"Publisher Webservice Password\" не может быть пустым."
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:22
+msgid "Не забудьте установить галочку \"Только мои программы\" и другие фильтры."
 msgstr ""
 
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:30
+msgid "Поле \"URL для получения XML-файла\" не может быть пустым."
+msgstr ""
+
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:36
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:35
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
 #: application/modules/Aliexpress/AliexpressConfig.php:57
@@ -738,11 +837,14 @@ msgstr ""
 #: application/modules/GoogleNews/GoogleNewsConfig.php:20
 #: application/modules/Linkshare/LinkshareConfig.php:35
 #: application/modules/Market/MarketConfig.php:48
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:94
 #: application/modules/Ozon/OzonConfig.php:40
 #: application/modules/Pixabay/PixabayConfig.php:35
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:35
 #: application/modules/RssFetcher/RssFetcherConfig.php:35
 #: application/modules/Shareasale/ShareasaleConfig.php:65
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:35
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:35
 #: application/modules/Twitter/TwitterConfig.php:80
 #: application/modules/VkNews/VkNewsConfig.php:20
 #: application/modules/Youtube/YoutubeConfig.php:35
@@ -750,6 +852,8 @@ msgstr ""
 msgid "Результатов"
 msgstr ""
 
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:37
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:36
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
 #: application/modules/Aliexpress/AliexpressConfig.php:58
@@ -761,12 +865,17 @@ msgstr ""
 #: application/modules/Ebay/EbayConfig.php:88
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Linkshare/LinkshareConfig.php:36
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:95
 #: application/modules/Ozon/OzonConfig.php:41
 #: application/modules/Shareasale/ShareasaleConfig.php:66
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:36
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:36
 #: application/modules/Zanox/ZanoxConfig.php:47
 msgid "Количество результатов для одного поискового запроса."
 msgstr ""
 
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:47
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:46
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
 #: application/modules/Aliexpress/AliexpressConfig.php:73
@@ -778,12 +887,17 @@ msgstr ""
 #: application/modules/Ebay/EbayConfig.php:103
 #: application/modules/GdeSlon/GdeSlonConfig.php:61
 #: application/modules/Linkshare/LinkshareConfig.php:46
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:110
 #: application/modules/Ozon/OzonConfig.php:51
 #: application/modules/Shareasale/ShareasaleConfig.php:76
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:46
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:46
 #: application/modules/Zanox/ZanoxConfig.php:62
 msgid "Результатов для обновления"
 msgstr ""
 
+#: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:48
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:47
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
 #: application/modules/Aliexpress/AliexpressConfig.php:74
@@ -795,24 +909,78 @@ msgstr ""
 #: application/modules/Ebay/EbayConfig.php:104
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Linkshare/LinkshareConfig.php:47
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:111
 #: application/modules/Ozon/OzonConfig.php:52
 #: application/modules/Shareasale/ShareasaleConfig.php:77
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:47
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:47
 #: application/modules/Zanox/ZanoxConfig.php:63
 msgid "Количество результатов для автоматического обновления и автоблоггинга."
 msgstr ""
 
-#: application/modules/AffilinetCoupons/AffilinetCouponsModule.php:26
-msgid "Добавляет купоны партнерской сети Affili.net. Вы должны получить аппрув в каждой программе отдельно."
+#: application/modules/AdmitadCoupons/AdmitadCouponsModule.php:25
+msgid "Добавляет купоны партнерской сети <a href=\"https://www.admitad.com/ru/promo/?ref=770f943d83\">Admitad</a>."
 msgstr ""
 
-#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:36
-msgid "Ключ для доступа к Product Webservice. Найти можно <a href=\"https://publisher.affili.net/Account/techSettingsPublisherWS.aspx\">здесь</a>."
+#: application/modules/AdmitadCoupons/AdmitadCouponsModule.php:25
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsModule.php:25
+msgid "Вы должны получить аппрув в каждой программе отдельно."
 msgstr ""
 
-#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:44
-msgid "Поле \"Product Webservice Password\" не может быть пустым."
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:21
+msgid "Ключ для доступа к Productserve API. Найти можно <a href=\"https://www.affiliatewindow.com/affiliates/shopwindow/productserve-info.php\">здесь</a>."
 msgstr ""
 
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:29
+#: application/modules/Aliexpress/AliexpressConfig.php:30
+#: application/modules/Flickr/FlickrConfig.php:29
+#: application/modules/Freebase/FreebaseConfig.php:29
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:29
+#: application/modules/Market/MarketConfig.php:29
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:29
+#: application/modules/Youtube/YoutubeConfig.php:29
+msgid "Поле \"API Key\" не может быть пустым."
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:57
+#: application/modules/Aliexpress/AliexpressConfig.php:178
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:178
+#: application/modules/CjProducts/CjProductsConfig.php:156
+#: application/modules/Clickbank/ClickbankConfig.php:100
+#: application/modules/Ebay/EbayConfig.php:119
+#: application/modules/Flickr/FlickrConfig.php:57
+#: application/modules/GdeSlon/GdeSlonConfig.php:77
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:85
+#: application/modules/Linkshare/LinkshareConfig.php:79
+#: application/modules/Ozon/OzonConfig.php:62
+#: application/modules/Pixabay/PixabayConfig.php:153
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:143
+#: application/modules/Twitter/TwitterConfig.php:112
+#: application/modules/Youtube/YoutubeConfig.php:57
+msgid "Сортировка"
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:61
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:101
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:182
+#: application/modules/GdeSlon/GdeSlonConfig.php:81
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:147
+msgid "По-умолчанию"
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:75
+msgid "Вы можете задать несколько Merchant IDs через запятую."
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:97
+msgid "Режим поиска"
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:98
+msgid "Подробнее про различные режимы поиска <a href=\"http://wiki.affiliatewindow.com/index.php/GetProductList\">здесь</a>."
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:126
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
 #: application/modules/Aliexpress/AliexpressConfig.php:206
 #: application/modules/Amazon/AmazonConfig.php:289
@@ -828,15 +996,18 @@ msgstr ""
 #: application/modules/GoogleNews/GoogleNewsConfig.php:52
 #: application/modules/Linkshare/LinkshareConfig.php:114
 #: application/modules/Market/MarketConfig.php:170
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:164
 #: application/modules/Ozon/OzonConfig.php:178
 #: application/modules/Pixabay/PixabayConfig.php:165
 #: application/modules/Shareasale/ShareasaleConfig.php:107
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:157
 #: application/modules/Twitter/TwitterConfig.php:125
 #: application/modules/VkNews/VkNewsConfig.php:42
 #: application/modules/Zanox/ZanoxConfig.php:153
 msgid "Сохранять картинки"
 msgstr ""
 
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:127
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
 #: application/modules/Aliexpress/AliexpressConfig.php:207
 #: application/modules/BingImages/BingImagesConfig.php:89
@@ -851,14 +1022,17 @@ msgstr ""
 #: application/modules/GoogleNews/GoogleNewsConfig.php:53
 #: application/modules/Linkshare/LinkshareConfig.php:115
 #: application/modules/Market/MarketConfig.php:171
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:165
 #: application/modules/Ozon/OzonConfig.php:179
 #: application/modules/Shareasale/ShareasaleConfig.php:108
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:158
 #: application/modules/Twitter/TwitterConfig.php:126
 #: application/modules/VkNews/VkNewsConfig.php:43
 #: application/modules/Zanox/ZanoxConfig.php:154
 msgid "Сохранять картинки на сервер"
 msgstr ""
 
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:133
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:172
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:222
 #: application/modules/CjProducts/CjProductsConfig.php:223
@@ -870,14 +1044,17 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:149
 #: application/modules/GoogleNews/GoogleNewsConfig.php:59
 #: application/modules/Linkshare/LinkshareConfig.php:121
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:171
 #: application/modules/Ozon/OzonConfig.php:185
 #: application/modules/Shareasale/ShareasaleConfig.php:114
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:164
 #: application/modules/VkNews/VkNewsConfig.php:49
 #: application/modules/Youtube/YoutubeConfig.php:85
 #: application/modules/Zanox/ZanoxConfig.php:160
 msgid "Обрезать описание"
 msgstr ""
 
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:134
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:173
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:223
 #: application/modules/CjProducts/CjProductsConfig.php:224
@@ -889,12 +1066,43 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:150
 #: application/modules/GoogleNews/GoogleNewsConfig.php:60
 #: application/modules/Linkshare/LinkshareConfig.php:122
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:172
 #: application/modules/Ozon/OzonConfig.php:186
 #: application/modules/Shareasale/ShareasaleConfig.php:115
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:165
 #: application/modules/VkNews/VkNewsConfig.php:50
 #: application/modules/Youtube/YoutubeConfig.php:86
 #: application/modules/Zanox/ZanoxConfig.php:161
 msgid "Размер описания в символах (0 - не обрезать)"
+msgstr ""
+
+#: application/modules/Affiliatewindow/AffiliatewindowModule.php:26
+msgid "Добавляет товары партнерской сети Affiliatewindow."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:29
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:29
+msgid "Поле \"Publisher ID\" не может быть пустым."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:36
+msgid "Ключ для доступа к Publisher Webservice. Найти можно <a href=\"https://publisher.affili.net/Account/techSettingsPublisherWS.aspx\">здесь</a>."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:44
+msgid "Поле \"Publisher Webservice Password\" не может быть пустым."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsModule.php:25
+msgid "Добавляет купоны партнерской сети Affili.net. Вы должны получить аппрув в каждой программе отдельно."
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:36
+msgid "Ключ для доступа к Product Webservice. Найти можно <a href=\"https://publisher.affili.net/Account/techSettingsPublisherWS.aspx\">здесь</a>."
+msgstr ""
+
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:44
+msgid "Поле \"Product Webservice Password\" не может быть пустым."
 msgstr ""
 
 #: application/modules/AffilinetProducts/AffilinetProductsModule.php:26
@@ -903,15 +1111,6 @@ msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:22
 msgid "Специальный ключ для доступа к Aliexpress API. Получить можно <a target=\"_blank\" href=\"http://portals.aliexpress.com/adcenter/api_setting.htm\">здесь</a>."
-msgstr ""
-
-#: application/modules/Aliexpress/AliexpressConfig.php:30
-#: application/modules/Flickr/FlickrConfig.php:29
-#: application/modules/Freebase/FreebaseConfig.php:29
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:29
-#: application/modules/Market/MarketConfig.php:29
-#: application/modules/Youtube/YoutubeConfig.php:29
-msgid "Поле \"API Key\" не может быть пустым."
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:37
@@ -933,6 +1132,7 @@ msgid "Ограничить поиск товаров этой категори�
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:93
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:61
 msgid "Все категории"
 msgstr ""
 
@@ -949,6 +1149,8 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:118
 #: application/modules/CjProducts/CjProductsConfig.php:96
 #: application/modules/Ebay/EbayConfig.php:281
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:136
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:103
 #: application/modules/Zanox/ZanoxConfig.php:101
 msgid "Минимальная цена"
 msgstr ""
@@ -962,6 +1164,8 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:128
 #: application/modules/CjProducts/CjProductsConfig.php:106
 #: application/modules/Ebay/EbayConfig.php:271
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:146
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:113
 #: application/modules/Zanox/ZanoxConfig.php:111
 msgid "Максимальная цена"
 msgstr ""
@@ -984,22 +1188,6 @@ msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:169
 msgid "Максимальное число партнерских продаж за последний месяц. Например, 456"
-msgstr ""
-
-#: application/modules/Aliexpress/AliexpressConfig.php:178
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:178
-#: application/modules/CjProducts/CjProductsConfig.php:156
-#: application/modules/Clickbank/ClickbankConfig.php:100
-#: application/modules/Ebay/EbayConfig.php:119
-#: application/modules/Flickr/FlickrConfig.php:57
-#: application/modules/GdeSlon/GdeSlonConfig.php:77
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:85
-#: application/modules/Linkshare/LinkshareConfig.php:79
-#: application/modules/Ozon/OzonConfig.php:62
-#: application/modules/Pixabay/PixabayConfig.php:153
-#: application/modules/Twitter/TwitterConfig.php:112
-#: application/modules/Youtube/YoutubeConfig.php:57
-msgid "Сортировка"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:182
@@ -1600,11 +1788,6 @@ msgstr ""
 msgid "Любая"
 msgstr ""
 
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:182
-#: application/modules/GdeSlon/GdeSlonConfig.php:81
-msgid "По-умолчанию"
-msgstr ""
-
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:208
 msgid "Наличие"
 msgstr ""
@@ -1640,6 +1823,7 @@ msgstr ""
 #: application/modules/CjLinks/CjLinksConfig.php:86
 #: application/modules/CjLinks/CjLinksConfig.php:111
 #: application/modules/Clickbank/ClickbankConfig.php:131
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:71
 msgid "Любой"
 msgstr ""
 
@@ -2035,6 +2219,10 @@ msgstr ""
 msgid "Поле \"Результатов для автоблоггинга\" не может быть больше 10."
 msgstr ""
 
+#: application/modules/Freebase/FreebaseModule.php:28
+msgid "Этот модуль больше не работает по причине закрытия Freebase API. Модуль оставлен в целях совместимости с предыдущими версиями плагина."
+msgstr ""
+
 #: application/modules/GdeSlon/GdeSlonConfig.php:20
 msgid "API ключ"
 msgstr ""
@@ -2367,6 +2555,37 @@ msgstr ""
 msgid "Добавляет товары из русскоязычного каталога Яндекс.Маркет"
 msgstr ""
 
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:21
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:36
+msgid "Следуйте: My Details -> Accout Details -> API Key"
+msgstr ""
+
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:44
+msgid "Поле Private Key\" не может быть пустым."
+msgstr ""
+
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:59
+#: application/modules/Shareasale/ShareasaleConfig.php:29
+msgid "Поле \"Affiliate ID\" не может быть пустым."
+msgstr ""
+
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:65
+msgid "Agency"
+msgstr ""
+
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:88
+msgid "Поле \"Currency\" не может быть пустым."
+msgstr ""
+
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:104
+#: application/modules/Otimisemedia/OtimisemediaConfig.php:120
+msgid "Поле \"Результатов\" не может быть больше 500."
+msgstr ""
+
+#: application/modules/Otimisemedia/OtimisemediaModule.php:27
+msgid "Добавляет товары партнерской сети Optimise Network."
+msgstr ""
+
 #: application/modules/Ozon/OzonConfig.php:20
 msgid "Партнерский идентификатор"
 msgstr ""
@@ -2625,15 +2844,13 @@ msgstr ""
 msgid "Ваш Affiliate ID."
 msgstr ""
 
-#: application/modules/Shareasale/ShareasaleConfig.php:29
-msgid "Поле \"Affiliate ID\" не может быть пустым."
-msgstr ""
-
 #: application/modules/Shareasale/ShareasaleConfig.php:36
 msgid "Token в комбинации с IP адресом используется для версификации запросов к API. Найти можно <a target=\"_blank\" href=\"https://account.shareasale.com/a-apimanager.cfm\">здесь</a>."
 msgstr ""
 
 #: application/modules/Shareasale/ShareasaleConfig.php:44
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:29
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:29
 msgid "Поле \"Token\" не может быть пустым."
 msgstr ""
 
@@ -2659,6 +2876,30 @@ msgstr ""
 
 #: application/modules/Shareasale/ShareasaleModule.php:26
 msgid "Добавляет товары партнерской сети Shareasale.com. Вы должны получить аппрув от каждой программы отдельно."
+msgstr ""
+
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:21
+msgid "Ключ для доступа к Tradedoubler Coupons API. Найти можно <a href=\"https://login.tradedoubler.com/publisher/aManageTokens.action\">здесь</a>."
+msgstr ""
+
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:21
+msgid "Ключ для доступа к Tradedoubler Products API. Найти можно <a href=\"https://login.tradedoubler.com/publisher/aManageTokens.action\">здесь</a>."
+msgstr ""
+
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:92
+msgid "Feed ID"
+msgstr ""
+
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:93
+msgid "Вы можете задать несколько Feed IDs через запятую."
+msgstr ""
+
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:94
+msgid "Список ваших фидов можно найти <a href=\"http://api.tradedoubler.com/1.0/productFeeds;pretty=true?token={token}\">здесь</a> (замените в URL {token} на ваш Token)."
+msgstr ""
+
+#: application/modules/TradedoublerProducts/TradedoublerProductsModule.php:26
+msgid "Добавляет товары партнерской сети Tradedoubler. Вы должны получить аппрув в каждой программы отдельно."
 msgstr ""
 
 #: application/modules/Twitter/TwitterConfig.php:21

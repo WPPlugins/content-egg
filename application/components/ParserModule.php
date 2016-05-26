@@ -69,6 +69,15 @@ abstract class ParserModule extends Module {
                     $data[$key] = $item;
                 }
             }
+            
+            // fill extra domain
+            if (!empty($item['orig_url']))
+                $url = $item['orig_url'];
+            else
+                $url = $item['url'];
+            if ($url)
+                $data[$key]['extra']['domain'] = str_ireplace('www.', '', parse_url($url, PHP_URL_HOST));
+                
         }
         return $data;
     }

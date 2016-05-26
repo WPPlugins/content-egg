@@ -15,6 +15,7 @@ class Content {
     public $title;
     public $description;
     public $img;
+    public $url;
     public $last_update;
     public $extra;
 

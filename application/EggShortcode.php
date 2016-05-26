@@ -45,6 +45,7 @@ class EggShortcode {
             'offset' => 0,
             'next' => 0,
             'template' => '',
+            'locale' => '',
                 //'order' => 'asc',
                 ), $atts);
         //$order_allowed = array('rand', 'title', 'price', 'manufacturer', 'in_stock', 'create_date', 'last_update', 'last_in_stock', 'shop_id');
@@ -53,6 +54,7 @@ class EggShortcode {
         $a['limit'] = (int) $a['limit'];
         $a['offset'] = (int) $a['offset'];
         $a['module'] = TextHelper::clear($a['module']);
+        $a['locale'] = TextHelper::clear($a['locale']);
 
         if ($a['template'] && $a['module'])
         {

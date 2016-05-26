@@ -9,11 +9,11 @@ use ContentEgg\application\admin\GeneralConfig;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2016 keywordrush.com
  */
 class Plugin {
 
-    const version = '2.3.0';
+    const version = '2.4.0';
     const db_version = 9;    
     const wp_requires = '4.2.2';
     const slug = 'content-egg';

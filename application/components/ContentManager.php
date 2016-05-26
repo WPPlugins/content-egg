@@ -150,4 +150,9 @@ class ContentManager {
             $data = \strip_tags($data);
     }
 
+    public static function isDataExists($post_id, $module_id)
+    {
+        return (bool) \get_post_meta($post_id, self::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module_id, true);
+    }
+
 }

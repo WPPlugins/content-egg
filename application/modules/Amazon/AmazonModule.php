@@ -288,12 +288,12 @@ class AmazonModule extends AffiliateParserModule {
                 {
                     $image = new ExtraAmazonImageSet;
                     $image->attributes = $image_r['@attributes'];
-                    $image->SwatchImage = $image_r['SwatchImage']['URL'];
-                    $image->SmallImage = $image_r['SmallImage']['URL'];
-                    $image->ThumbnailImage = $image_r['ThumbnailImage']['URL'];
-                    $image->TinyImage = $image_r['TinyImage']['URL'];
-                    $image->MediumImage = $image_r['MediumImage']['URL'];
-                    $image->LargeImage = $image_r['LargeImage']['URL'];
+                    $image->SwatchImage = $this->rewriteSslImageUrl($image_r['SwatchImage']['URL']);
+                    $image->SmallImage = $this->rewriteSslImageUrl($image_r['SmallImage']['URL']);
+                    $image->ThumbnailImage = $this->rewriteSslImageUrl($image_r['ThumbnailImage']['URL']);
+                    $image->TinyImage = $this->rewriteSslImageUrl($image_r['TinyImage']['URL']);
+                    $image->MediumImage = $this->rewriteSslImageUrl($image_r['MediumImage']['URL']);
+                    $image->LargeImage = $this->rewriteSslImageUrl($image_r['LargeImage']['URL']);
                     $extra->imageSet[] = $image;
                 }
             }
@@ -402,9 +402,9 @@ class AmazonModule extends AffiliateParserModule {
             elseif ($extra->largeImage)
                 $content->img = $extra->largeImage;
 
-            if ($this->config('https_img') && !$this->config('save_img'))
+            if (!$this->config('save_img'))
             {
-                $content->img = str_replace('http://ecx.images-amazon.com', 'https://images-na.ssl-images-amazon.com', $content->img);
+                $content->img = $this->rewriteSslImageUrl($content->img);
             }
 
             $extra->addToCartUrl = $this->getAmazonAddToCartUrl($locale) .
@@ -581,6 +581,14 @@ class AmazonModule extends AffiliateParserModule {
             return $this->config('associate_tag');
         else
             return $this->config('associate_tag_' . $locale);
+    }
+
+    private function rewriteSslImageUrl($img)
+    {
+        if ($this->config('https_img'))
+        {
+            return str_replace('http://ecx.images-amazon.com', 'https://images-na.ssl-images-amazon.com', $img);
+        }
     }
 
     /**

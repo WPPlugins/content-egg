@@ -6,7 +6,6 @@ use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\affilinet\AffilinetCoupons;
 use ContentEgg\application\components\ContentCoupon;
 use ContentEgg\application\admin\PluginAdmin;
-use ContentEgg\application\helpers\TextHelper;
 
 /**
  * AffilinetCouponsModule class file
