@@ -586,9 +586,9 @@ class AmazonModule extends AffiliateParserModule {
     private function rewriteSslImageUrl($img)
     {
         if ($this->config('https_img'))
-        {
             return str_replace('http://ecx.images-amazon.com', 'https://images-na.ssl-images-amazon.com', $img);
-        }
+        else
+			return $img;
     }
 
     /**
