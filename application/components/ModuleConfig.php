@@ -16,10 +16,16 @@ abstract class ModuleConfig extends Config {
 
     protected $module_id;
 
-    protected function __construct()
+    protected function __construct($module_id = null)
     {
-        $parts = explode('\\', get_class($this));
-        $this->module_id = $parts[count($parts) - 2];
+        if ($module_id)
+        {
+            $this->module_id = $module_id;
+        } else
+        {
+            $parts = explode('\\', get_class($this));
+            $this->module_id = $parts[count($parts) - 2];
+        }
         parent::__construct();
     }
 
@@ -27,16 +33,16 @@ abstract class ModuleConfig extends Config {
     {
         return $this->module_id;
     }
-    
+
     public function getModuleName()
     {
         return $this->getModuleInstance()->getName();
-    }    
-    
+    }
+
     public function getModuleInstance()
     {
         return ModuleManager::factory($this->getModuleId());
-    }    
+    }
 
     public function page_slug()
     {
@@ -61,8 +67,9 @@ abstract class ModuleConfig extends Config {
             'description' => $this->getModuleInstance()->getDescription(),
         ));
     }
-    
-    public function options(){
+
+    public function options()
+    {
         return array();
     }
 

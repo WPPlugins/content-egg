@@ -17,7 +17,6 @@
         </h2>
 
         <?php $modules = \ContentEgg\application\components\ModuleManager::getInstance()->getConfigurableModules(); ?>
-
         <h2 class="nav-tab-wrapper">
             <a href="?page=content-egg" 
                class="nav-tab<?php if (!empty($_GET['page']) && $_GET['page'] == 'content-egg') echo ' nav-tab-active'; ?>">

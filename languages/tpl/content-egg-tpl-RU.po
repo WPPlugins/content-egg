@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2016-05-26 12:47:55+00:00\n"
-"PO-Revision-Date: 2016-05-26 15:48+0200\n"
+"POT-Creation-Date: 2016-08-11 16:50:08+00:00\n"
+"PO-Revision-Date: 2016-08-11 19:54+0200\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
@@ -39,6 +39,98 @@ msgstr "ч"
 msgid "m"
 msgstr "м"
 
+#: application/modules/AE/templates/data_grid.php:6
+#: application/modules/Affiliatewindow/templates/data_grid.php:6
+#: application/modules/AffilinetProducts/templates/data_grid.php:6
+#: application/modules/Aliexpress/templates/data_grid.php:6
+#: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/CityadsProducts/templates/data_grid.php:6
+#: application/modules/CjProducts/templates/data_grid.php:6
+#: application/modules/Ebay/templates/data_grid.php:6
+#: application/modules/GdeSlon/templates/data_grid.php:6
+#: application/modules/Linkshare/templates/data_grid.php:6
+#: application/modules/Optimisemedia/templates/data_grid.php:6
+#: application/modules/Ozon/templates/data_grid.php:6
+#: application/modules/Shareasale/templates/data_grid.php:6
+#: application/modules/TradedoublerProducts/templates/data_grid.php:6
+#: application/modules/Zanox/templates/data_grid.php:6
+msgid "Grid"
+msgstr "Сетка"
+
+#: application/modules/AE/templates/data_item.php:6
+#: application/modules/Affiliatewindow/templates/data_item.php:6
+#: application/modules/AffilinetProducts/templates/data_item.php:6
+#: application/modules/Aliexpress/templates/data_item.php:6
+#: application/modules/Amazon/templates/data_item.php:6
+#: application/modules/CityadsProducts/templates/data_item.php:6
+#: application/modules/CjProducts/templates/data_item.php:6
+#: application/modules/Ebay/templates/data_item.php:6
+#: application/modules/GdeSlon/templates/data_item.php:6
+#: application/modules/Linkshare/templates/data_item.php:6
+#: application/modules/Market/templates/data_item.php:5
+#: application/modules/Optimisemedia/templates/data_item.php:6
+#: application/modules/Ozon/templates/data_item.php:6
+#: application/modules/Shareasale/templates/data_item.php:6
+#: application/modules/TradedoublerProducts/templates/data_item.php:6
+#: application/modules/Zanox/templates/data_item.php:6
+msgid "Product card"
+msgstr "Карточка товара"
+
+#: application/modules/AE/templates/data_item.php:55
+#: application/modules/Affiliatewindow/templates/data_item.php:46
+#: application/modules/AffilinetProducts/templates/data_item.php:50
+#: application/modules/Aliexpress/templates/data_item.php:50
+#: application/modules/Amazon/templates/data_compare.php:120
+#: application/modules/Amazon/templates/data_compare.php:241
+#: application/modules/Amazon/templates/data_item.php:77
+#: application/modules/CityadsProducts/templates/data_item.php:50
+#: application/modules/CjProducts/templates/data_item.php:46
+#: application/modules/Ebay/templates/data_item.php:68
+#: application/modules/GdeSlon/templates/data_item.php:46
+#: application/modules/Linkshare/templates/data_item.php:46
+#: application/modules/Optimisemedia/templates/data_item.php:46
+#: application/modules/Ozon/templates/data_compare.php:87
+#: application/modules/Ozon/templates/data_compare.php:168
+#: application/modules/Ozon/templates/data_item.php:59
+#: application/modules/Shareasale/templates/data_item.php:50
+#: application/modules/TradedoublerProducts/templates/data_item.php:46
+#: application/modules/Zanox/templates/data_item.php:46
+msgid "BUY THIS ITEM"
+msgstr "КУПИТЬ СЕЙЧАС"
+
+#: application/modules/AE/templates/data_item.php:76
+#: application/modules/Amazon/templates/data_compare.php:129
+#: application/modules/Amazon/templates/data_item.php:92
+#: application/modules/Ozon/templates/data_item.php:95
+msgid "Features"
+msgstr "Характеристики"
+
+#: application/modules/AE/templates/data_item.php:85
+msgid "User reviews"
+msgstr "Отзывы покупателей"
+
+#: application/modules/AE/templates/data_item.php:90
+msgid "View all reviews"
+msgstr "Все отзывы"
+
+#: application/modules/AE/templates/data_list.php:6
+#: application/modules/Affiliatewindow/templates/data_list.php:6
+#: application/modules/AffilinetProducts/templates/data_list.php:6
+#: application/modules/Aliexpress/templates/data_list.php:6
+#: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/CityadsProducts/templates/data_list.php:6
+#: application/modules/CjProducts/templates/data_list.php:6
+#: application/modules/Ebay/templates/data_list.php:6
+#: application/modules/GdeSlon/templates/data_list.php:6
+#: application/modules/Linkshare/templates/data_list.php:6
+#: application/modules/Optimisemedia/templates/data_list.php:6
+#: application/modules/Ozon/templates/data_list.php:6
+#: application/modules/Shareasale/templates/data_list.php:6
+#: application/modules/TradedoublerProducts/templates/data_list.php:6
+#: application/modules/Zanox/templates/data_list.php:6
+msgid "List"
+msgstr "Список"
+
 #: application/modules/AdmitadCoupons/templates/data_coupons.php:6
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:6
 #: application/modules/TradedoublerCoupons/templates/data_coupons.php:6
@@ -70,79 +162,6 @@ msgstr "Окончание:"
 #: application/modules/TradedoublerCoupons/templates/data_coupons.php:59
 msgid "Shop Sale"
 msgstr "Купить со скидкой"
-
-#: application/modules/Affiliatewindow/templates/data_grid.php:6
-#: application/modules/AffilinetProducts/templates/data_grid.php:6
-#: application/modules/Aliexpress/templates/data_grid.php:6
-#: application/modules/Amazon/templates/data_grid.php:6
-#: application/modules/CityadsProducts/templates/data_grid.php:6
-#: application/modules/CjProducts/templates/data_grid.php:6
-#: application/modules/Ebay/templates/data_grid.php:6
-#: application/modules/GdeSlon/templates/data_grid.php:6
-#: application/modules/Linkshare/templates/data_grid.php:6
-#: application/modules/Optimisemedia/templates/data_grid.php:6
-#: application/modules/Ozon/templates/data_grid.php:6
-#: application/modules/Shareasale/templates/data_grid.php:6
-#: application/modules/TradedoublerProducts/templates/data_grid.php:6
-#: application/modules/Zanox/templates/data_grid.php:6
-msgid "Grid"
-msgstr "Сетка"
-
-#: application/modules/Affiliatewindow/templates/data_item.php:6
-#: application/modules/AffilinetProducts/templates/data_item.php:6
-#: application/modules/Aliexpress/templates/data_item.php:6
-#: application/modules/Amazon/templates/data_item.php:6
-#: application/modules/CityadsProducts/templates/data_item.php:6
-#: application/modules/CjProducts/templates/data_item.php:6
-#: application/modules/Ebay/templates/data_item.php:6
-#: application/modules/GdeSlon/templates/data_item.php:6
-#: application/modules/Linkshare/templates/data_item.php:6
-#: application/modules/Market/templates/data_item.php:5
-#: application/modules/Optimisemedia/templates/data_item.php:6
-#: application/modules/Ozon/templates/data_item.php:6
-#: application/modules/Shareasale/templates/data_item.php:6
-#: application/modules/TradedoublerProducts/templates/data_item.php:6
-#: application/modules/Zanox/templates/data_item.php:6
-msgid "Product card"
-msgstr "Карточка товара"
-
-#: application/modules/Affiliatewindow/templates/data_item.php:46
-#: application/modules/AffilinetProducts/templates/data_item.php:50
-#: application/modules/Aliexpress/templates/data_item.php:50
-#: application/modules/Amazon/templates/data_compare.php:120
-#: application/modules/Amazon/templates/data_compare.php:241
-#: application/modules/Amazon/templates/data_item.php:77
-#: application/modules/CityadsProducts/templates/data_item.php:50
-#: application/modules/CjProducts/templates/data_item.php:46
-#: application/modules/Ebay/templates/data_item.php:68
-#: application/modules/GdeSlon/templates/data_item.php:46
-#: application/modules/Linkshare/templates/data_item.php:46
-#: application/modules/Optimisemedia/templates/data_item.php:46
-#: application/modules/Ozon/templates/data_compare.php:87
-#: application/modules/Ozon/templates/data_compare.php:168
-#: application/modules/Ozon/templates/data_item.php:59
-#: application/modules/Shareasale/templates/data_item.php:50
-#: application/modules/TradedoublerProducts/templates/data_item.php:46
-#: application/modules/Zanox/templates/data_item.php:46
-msgid "BUY THIS ITEM"
-msgstr "КУПИТЬ СЕЙЧАС"
-
-#: application/modules/Affiliatewindow/templates/data_list.php:6
-#: application/modules/AffilinetProducts/templates/data_list.php:6
-#: application/modules/Aliexpress/templates/data_list.php:6
-#: application/modules/Amazon/templates/data_list.php:6
-#: application/modules/CityadsProducts/templates/data_list.php:6
-#: application/modules/CjProducts/templates/data_list.php:6
-#: application/modules/Ebay/templates/data_list.php:6
-#: application/modules/GdeSlon/templates/data_list.php:6
-#: application/modules/Linkshare/templates/data_list.php:6
-#: application/modules/Optimisemedia/templates/data_list.php:6
-#: application/modules/Ozon/templates/data_list.php:6
-#: application/modules/Shareasale/templates/data_list.php:6
-#: application/modules/TradedoublerProducts/templates/data_list.php:6
-#: application/modules/Zanox/templates/data_list.php:6
-msgid "List"
-msgstr "Список"
 
 #: application/modules/Amazon/templates/data_compare.php:6
 #: application/modules/Amazon/templates/data_compare.php:40
@@ -213,12 +232,6 @@ msgstr ""
 #: application/modules/Ozon/templates/data_compare.php:164
 msgid "Shop Now"
 msgstr "Купить"
-
-#: application/modules/Amazon/templates/data_compare.php:129
-#: application/modules/Amazon/templates/data_item.php:92
-#: application/modules/Ozon/templates/data_item.php:95
-msgid "Features"
-msgstr "Характеристики"
 
 #: application/modules/Amazon/templates/data_compare.php:179
 #: application/modules/Ozon/templates/data_compare.php:137

@@ -23,10 +23,16 @@ abstract class Module {
     private $is_custom;
     private $is_configurable;
 
-    public function __construct()
+    public function __construct($module_id = null)
     {
-        $parts = explode('\\', get_class($this));
-        $this->id = $parts[count($parts) - 2];
+        if ($module_id)
+        {
+            $this->id = $module_id;
+        } else
+        {
+            $parts = explode('\\', get_class($this));
+            $this->id = $parts[count($parts) - 2];
+        }
 
         $info = $this->info();
         if (!empty($info['name']))
@@ -88,14 +94,14 @@ abstract class Module {
     {
         if ($this->is_configurable === null)
         {
-            if (is_file($this->getDir() . $this->getId() . 'Config.php'))
+            if (is_file($this->getDir() . $this->getMyPathId() . 'Config.php'))
                 $this->is_configurable = true;
             else
                 $this->is_configurable = false;
         }
         return $this->is_configurable;
     }
-    
+
     public function isFree()
     {
         return false;
@@ -146,12 +152,12 @@ abstract class Module {
         else
             $data = $_data;
 
-        include \ContentEgg\PLUGIN_PATH . 'application/modules/' . $this->getId() . '/views/' . TextHelper::clear($view_name) . '.php';
+        include \ContentEgg\PLUGIN_PATH . 'application/modules/' . $this->getMyPathId() . '/views/' . TextHelper::clear($view_name) . '.php';
     }
 
     public function getJsUri()
     {
-        return \plugins_url('\application\modules\\' . $this->getId() . '\js', \ContentEgg\PLUGIN_FILE);
+        return \plugins_url('\application\modules\\' . $this->getMyPathId() . '\js', \ContentEgg\PLUGIN_FILE);
     }
 
     public function getApiAgreement()
@@ -167,10 +173,39 @@ abstract class Module {
     public function isAffiliateParser()
     {
         return false;
-    }    
-    
+    }
+
     public function isParser()
     {
         return false;
+    }
+
+    public function getMyPathId()
+    {
+        return self::getPathId($this->getId());
+    }
+    
+    public function getMyShortId()
+    {
+        return self::getShortId($this->getId());
     }    
+    
+    public static function getPathId($module_id)
+    {
+        // AE module?
+        $parts = explode('__', $module_id);
+        return $parts[0];
+    }
+    
+    public function getShortId($module_id)
+    {
+        // AE module?
+        $parts = explode('__', $module_id);
+        if (count($parts) == 2)
+            return $parts[1];
+        else
+            return $module_id;
+    }    
+    
+
 }

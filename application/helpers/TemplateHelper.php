@@ -182,7 +182,7 @@ class TemplateHelper {
         if (in_array($currencyCode, array('RUB', 'UAH')))
             return $price . ' ' . $currency;
         else
-            return $currency . ' ' . $price;
+            return $currency . '' . $price;
     }
 
 }

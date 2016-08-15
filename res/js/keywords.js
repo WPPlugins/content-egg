@@ -136,7 +136,7 @@ function suggest(query, sug_parser) {
 }
 
 function sug_yandex(query) {
-    var url = 'http://suggest.yandex.ru/suggest-ya.cgi?callback=?&v=4&part=' + encodeURIComponent(query);
+    var url = 'https://suggest.yandex.ru/suggest-ya.cgi?callback=?&v=4&part=' + encodeURIComponent(query);
     jQuery.getJSON(url, function() {
     })
             .done(function(data) {
@@ -164,7 +164,7 @@ function sug_market(query) {
 
 function sug_amazon(query) {
     request = jQuery.ajax({
-        url: 'http://completion.amazon.com/search/complete?method=completion&q=' + encodeURI(query) + '&search-alias=aps&client=amazon-search-ui&mkt=1',
+        url: 'https://completion.amazon.com/search/complete?method=completion&q=' + encodeURI(query) + '&search-alias=aps&client=amazon-search-ui&mkt=1',
         dataType: 'jsonp',
         cache: true
     });
@@ -182,7 +182,7 @@ function sug_google(query) {
 
     var sitelang = contenteggL10n.sitelang;
     request = jQuery.ajax({
-        url: 'http://www.google.com/complete/search?hl=' + sitelang + '&client=serp&js=true&q=' + encodeURIComponent(query),
+        url: 'https://www.google.com/complete/search?hl=' + sitelang + '&client=serp&js=true&q=' + encodeURIComponent(query),
         dataType: "jsonp",
         cache: true
     });
@@ -218,7 +218,7 @@ vjoObj._do = function(data) {
 
 function sug_ebay(query) {
     request = jQuery.ajax({
-        url: 'http://autosug.ebay.com/autosug?kwd=' + encodeURIComponent(query),
+        url: 'https://autosug.ebay.com/autosug?kwd=' + encodeURIComponent(query),
         dataType: "jsonp",
         cache: true
     });
@@ -320,7 +320,7 @@ function trend_google() {
     else
         zone = 'com';
 
-    var url = 'http://ajax.googleapis.com/ajax/services/feed/load?callback=?&v=1.0&scoring=h&num=100&q=http%3A%2F%2Fwww.google.' + zone + '%2Ftrends%2Fhottrends%2Fatom%2Fhourly';
+    var url = 'https://ajax.googleapis.com/ajax/services/feed/load?callback=?&v=1.0&scoring=h&num=100&q=http%3A%2F%2Fwww.google.' + zone + '%2Ftrends%2Fhottrends%2Fatom%2Fhourly';
     jQuery.getJSON(url, function() {
     })
             .done(function(data) {
@@ -346,7 +346,7 @@ function amazon_trends() {
     var category_id = jQuery('#amazon_categ').val();
     var amazon_section = jQuery('#amazon_section').val();
     var url = 'http://www.amazon.com/gp/rss/' + amazon_section + '/' + category_id + '/';
-    var gurl = 'http://ajax.googleapis.com/ajax/services/feed/load?callback=?&v=1.0&num=50&q=';
+    var gurl = 'https://ajax.googleapis.com/ajax/services/feed/load?callback=?&v=1.0&num=50&q=';
     gurl += encodeURI(url);
     jQuery('#goods_keywords').empty();
     jQuery.getJSON(gurl, function() {

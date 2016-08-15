@@ -51,6 +51,7 @@ class PluginAdmin {
             new FeaturedImage;
             new PrefillController;            
             new AutoblogController;
+            AeIntegrationConfig::getInstance()->adminInit();
         }
         if (Plugin::isPro())
             LicConfig::getInstance()->adminInit();

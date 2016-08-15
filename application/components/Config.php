@@ -17,14 +17,19 @@ abstract class Config {
     protected $options = array();
     private static $_instances = array();
 
-    public static function getInstance()
+    public static function getInstance($id = null)
     {
         $class = get_called_class();
-        if (!isset(self::$_instances[$class]))
+        if ($id)
+            $instance_id = $id;
+        else
+            $instance_id = $class;
+
+        if (!isset(self::$_instances[$instance_id]))
         {
-            self::$_instances[$class] = new $class();
+            self::$_instances[$instance_id] = new $class($id);
         }
-        return self::$_instances[$class];
+        return self::$_instances[$instance_id];
     }
 
     protected function __construct()

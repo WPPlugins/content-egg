@@ -4,22 +4,26 @@ namespace ContentEgg\application\components;
 
 use \ContentEgg\application\Plugin;
 use \ContentEgg\application\helpers\TextHelper;
+use \ContentEgg\application\admin\AeIntegrationConfig;
 
 /**
  * ModuleManager class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2016 keywordrush.com
  */
 class ModuleManager {
 
     const MODULES_DIR = 'application/modules';
-
+    const AE_MODULES_PREFIX = 'AE';
+    
     private static $modules = array();
     private static $active_modules = array();
     private static $configs = array();
     private static $instance = null;
+    // hidden system modules
+    private static $hidden_modules = array('AE');
 
     public static function getInstance()
     {
@@ -31,8 +35,7 @@ class ModuleManager {
 
     private function __construct()
     {
-        $this->scanForModules();
-        $this->fillActiveModules();
+        $this->initModules();
     }
 
     public function adminInit()
@@ -56,6 +59,34 @@ class ModuleManager {
         return $parent_file;
     }
 
+    private function initModules()
+    {
+        // 1. Scan standart modules
+        $modules_ids = $this->scanForModules();
+        sort($modules_ids);
+
+        // 2. Aff Egg modules
+        $ae_modules_ids = $this->getAffEggModules();
+        sort($ae_modules_ids);
+
+        $modules_ids = array_merge($modules_ids, $ae_modules_ids);
+        $modules_ids = \apply_filters('content_egg_modules', $modules_ids);
+
+        // create modules
+        foreach ($modules_ids as $module_id)
+        {
+            // create module
+            self::factory($module_id);
+        }
+
+        // fill active modules
+        foreach (self::$modules as $module)
+        {
+            if ($module->isActive())
+                self::$active_modules[$module->getId()] = $module;
+        }
+    }
+
     private function scanForModules($path = null)
     {
         if (!$path)
@@ -66,6 +97,7 @@ class ModuleManager {
             return;
 
         $founded_modules = array();
+
         while (($m_dir = readdir($folder_handle)) !== false)
         {
             if ($m_dir == '.' || $m_dir == '..')
@@ -75,39 +107,44 @@ class ModuleManager {
                 continue;
 
             $module_id = $m_dir;
+            if (in_array($module_id, self::$hidden_modules))
+                continue;
+
             $founded_modules[] = TextHelper::clear($module_id);
         }
         closedir($folder_handle);
-        $founded_modules = \apply_filters('content_egg_modules', $founded_modules);
-
-        foreach ($founded_modules as $module_id)
-        {
-            // create module
-            self::factory($module_id);
-        }
-        ksort(self::$modules);
+        return $founded_modules;
     }
 
-    private function fillActiveModules()
+    private function getAffEggModules()
     {
-        foreach (self::$modules as $module)
+        if (!AeIntegrationConfig::isAEIntegrationPosible())
+            return array();
+
+        $module_ids = AeIntegrationConfig::getInstance()->option('modules');
+        if (!$module_ids)
+            return array();
+        $result = array();
+        foreach ($module_ids as $module_id)
         {
-            if ($module->isActive())
-                self::$active_modules[$module->getId()] = $module;
+            $result[] = self::AE_MODULES_PREFIX . '__' . $module_id;
         }
+        return $result;
     }
 
     public static function factory($module_id)
     {
         if (!isset(self::$modules[$module_id]))
         {
-            $module_class = "\\ContentEgg\\application\\modules\\" . $module_id . "\\" . $module_id . 'Module';
+            $path_prefix = Module::getPathId($module_id);
+            $module_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Module';
+
             if (class_exists($module_class, true) === false)
             {
                 throw new \Exception("Unable to load module class: '{$module_class}'.");
             }
 
-            $module = new $module_class;
+            $module = new $module_class($module_id);
 
             if (!($module instanceof \ContentEgg\application\components\Module))
             {
@@ -136,14 +173,15 @@ class ModuleManager {
     {
         if (!isset(self::$configs[$module_id]))
         {
+            $path_prefix = Module::getPathId($module_id);
+            $config_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Config';
 
-            $config_class = "\\ContentEgg\\application\\modules\\" . $module_id . "\\" . $module_id . 'Config';
             if (class_exists($config_class, true) === false)
             {
                 throw new \Exception("Unable to load module config class: '{$config_class}'.");
             }
 
-            $config = $config_class::getInstance();
+            $config = $config_class::getInstance($module_id);
 
             if (self::factory($module_id)->isParser())
             {

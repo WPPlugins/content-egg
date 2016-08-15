@@ -39,15 +39,15 @@ class ModuleTemplateManager extends TemplateManager {
 
     public function getTempateDir()
     {
-        return \ContentEgg\PLUGIN_PATH . 'application/modules/' . $this->module_id . '/' . self::TEMPLATE_DIR;
+        return \ContentEgg\PLUGIN_PATH . 'application/modules/' . Module::getPathId($this->module_id) . '/' . self::TEMPLATE_DIR;
     }
 
     public function getCustomTempateDirs()
     {
         return array(
-            \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . $this->module_id, //child theme		
-            \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . $this->module_id, // theme
-            \ABSPATH . 'wp-content/' . self::CUSTOM_TEMPLATE_DIR . '/' . $this->module_id,
+            \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id), //child theme		
+            \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id), // theme
+            \ABSPATH . 'wp-content/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id),
         );
     }
 

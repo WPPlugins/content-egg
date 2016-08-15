@@ -24,7 +24,6 @@ abstract class TemplateManager {
     public function getTemplatesList($short_mode = false)
     {
         $prefix = $this->getTempatePrefix();
-
         if ($this->templates === null)
         {
             $templates = array();
