@@ -48,7 +48,7 @@ class AutoblogScheduler {
 
     public static function runAutoblog()
     {
-        @set_time_limit(600);
+        @set_time_limit(900);
         $params = array(
             'select' => 'id',
             'where' => 'status = 1 AND (last_run IS NULL OR TIMESTAMPDIFF(SECOND, last_run, "' . current_time('mysql') . '") > run_frequency)',

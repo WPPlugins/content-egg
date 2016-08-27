@@ -278,7 +278,7 @@ class AutoblogModel extends Model {
             return $template;
 
         $template = TextHelper::spin($template);
-        if (!preg_match_all('/%[a-zA-Z0-9\.]+%/', $template, $matches))
+        if (!preg_match_all('/%[a-zA-Z0-9_\.]+%/', $template, $matches))
             return $template;
 
         $replace = array();

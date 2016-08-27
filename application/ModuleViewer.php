@@ -93,6 +93,8 @@ class ModuleViewer {
         $data = \get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module->getId(), true);
         if (!$data)
             return '';
+			
+		$keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);			
         
         // locale fix...
         if (!empty($params['locale']))
@@ -135,7 +137,7 @@ class ModuleViewer {
         else
             $template = $module->config('template');
 
-        return $tpl_manager->render($template, array('items' => $data, 'title' => $module->config('tpl_title')));
+        return $tpl_manager->render($template, array('items' => $data, 'title' => $module->config('tpl_title'), 'keyword' => $keyword));
     }
 
 }

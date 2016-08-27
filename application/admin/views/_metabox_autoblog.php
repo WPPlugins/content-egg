@@ -45,7 +45,7 @@ use ContentEgg\application\components\ModuleManager;
                 <p class="description"><?php _e('Как часто запускать это задание автоблоггинга.', 'content-egg'); ?></p>                
             </td>
         </tr> 
-
+        <?php if(!$batch): ?>
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="keywords"><?php _e('Ключевые слова', 'content-egg'); ?></label>
@@ -129,7 +129,45 @@ use ContentEgg\application\components\ModuleManager;
 
             </td>
         </tr>        
+        <?php endif; ?>
+        <?php if($batch): ?>
 
+        
+        
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="keywords_file"><?php _e('Ключевые слова', 'content-egg'); ?></label>
+            </th>
+            
+            <td>
+                <input id="keywords_file" type="file" name="item[keywords_file]" value="" />               
+                
+                <p class="description">
+                    
+                    <?php _e('Поддерживаются два вида файлов:', 'content-egg'); ?>
+                    <br>
+                    <br>
+                    <b>1. <?php _e('CSV файлы в формате:', 'content-egg'); ?></b>                    
+                    <br>
+                    category 1;keyword 1<br>
+                    category 1;keyword 2<br>
+                    category 2;keyword 1<br>
+                    category 2;keyword 2<br>
+                    ...
+                    <br>
+                    <?php _e('Разделитель - ";" - точка с запятой.', 'content-egg'); ?><br>
+                    <?php _e('Для каждой категории будет создано отдельное задание автоблоггинга.', 'content-egg'); ?>
+                    <br><br>
+                    <b>2. <?php _e('TXT файлы:', 'content-egg'); ?></b><br>
+                    - <?php _e('обычный текстовый файл со списком ключевых слов (каждое слово - с новой строки).', 'content-egg'); ?>
+                    <br> 
+                    <?php _e('Кодировка файлов должна быть UTF-8.', 'content-egg'); ?>
+                </p>                
+            </td>
+        </tr>        
+        
+        <?php endif; ?>
+        
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="keywords_per_run"><?php _e('Обрабатывать ключевых слов', 'content-egg'); ?></label>
@@ -244,13 +282,23 @@ use ContentEgg\application\components\ModuleManager;
             </th>
             <td>
                 <?php
-                wp_dropdown_categories(array('name' => 'item[category]',
-                    'id' => 'category', 'selected' => $item['category'], 'hide_empty' => false));
+                $opt = array('name' => 'item[category]', 'id' => 'category', 'selected' => $item['category'], 'hide_empty' => false);
+                if($batch) 
+                {
+                    $opt['show_option_none'] = __('Создать автоматически', 'content-egg'); // -1
+                    $opt['selected'] = -1;
+                }
+                \wp_dropdown_categories($opt);
                 ?>
-                <p class="description"><?php _e('Категория для постов.', 'content-egg'); ?></p>                
+                <p class="description">
+                    <?php _e('Категория для постов.', 'content-egg'); ?>
+                    <?php if($batch): ?>
+                        <?php _e('"Создать автоматически" - означает, что категории будут созданы на основании данных CSV файла с ключевыми словами и категориями.', 'content-egg'); ?>                    
+                    <?php endif; ?>
+                </p>
             </td>
         </tr>      
-
+        
 
         <tr class="form-field">
             <th valign="top" scope="row">

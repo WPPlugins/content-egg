@@ -13,7 +13,7 @@ use ContentEgg\application\admin\GeneralConfig;
  */
 class Plugin {
 
-    const version = '2.5.1';
+    const version = '2.6.0';
     const db_version = 9;    
     const wp_requires = '4.2.2';
     const slug = 'content-egg';

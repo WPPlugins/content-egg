@@ -22,7 +22,6 @@ class PrefillController {
 
     public function __construct()
     {
-        
         \add_action('admin_menu', array($this, 'add_admin_menu'));
         \add_action('wp_ajax_' . self::slug, array($this, 'addApiEntry'));
 
@@ -34,9 +33,10 @@ class PrefillController {
 
             \wp_localize_script('contentegg-prefill', 'content_egg_prefill', array(
                 'post_ids' =>
-                get_posts(array(
-                    'post_type' => 'post',
+                \get_posts(array(
+                    'post_type' => GeneralConfig::getInstance()->option('post_types'),
                     'numberposts' => -1,
+                    'post_status' => array('publish', 'future'),
                     'fields' => 'ids',
                 )),
                 'nonce' => \wp_create_nonce('contentegg-prefill')

@@ -46,6 +46,7 @@ class PluginAdmin {
             GeneralConfig::getInstance()->adminInit();
             new ImportExportController;            
             ModuleManager::getInstance()->adminInit();
+            AdminNotice::getInstance()->adminInit();
             new EggMetabox;
             new ModuleApi;
             new FeaturedImage;

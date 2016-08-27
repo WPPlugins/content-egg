@@ -74,6 +74,7 @@ class AutoblogController {
     {
         \add_submenu_page(Plugin::slug, __('Автоблоггинг', 'content-egg') . ' &lsaquo; Content Egg', __('Автоблоггинг', 'content-egg'), 'manage_options', self::slug, array($this, 'actionIndex'));
         \add_submenu_page(Plugin::slug, __('Добавить автоблоггинг', 'content-egg') . ' &lsaquo; Content Egg', __('Добавить автоблоггинг', 'content-egg'), 'manage_options', 'content-egg-autoblog-edit', array($this, 'actionUpdate'));
+        \add_submenu_page(null, __('Добавить автоблоггинг - пакетный режим', 'content-egg') . ' &lsaquo; Content Egg', __('Добавить автоблоггинг - пакетный режим', 'content-egg'), 'manage_options', 'content-egg-autoblog-batch-create', array($this, 'actionUpdate'));
     }
 
     public function actionIndex()
@@ -89,6 +90,11 @@ class AutoblogController {
 
     public function actionUpdate()
     {
+        if ($GLOBALS['pagenow'] == 'admin.php' && !empty($_GET['page']) && $_GET['page'] == 'content-egg-autoblog-batch-create')
+            $batch = true;
+        else
+            $batch = false;
+
         $_POST = array_map('stripslashes_deep', $_POST);
 
         $default = array(
@@ -125,31 +131,38 @@ class AutoblogController {
             $item['user_id'] = absint($_POST['item']['user_id']);
             $item['template_body'] = trim(\wp_kses_post($_POST['item']['template_body']));
             $item['template_title'] = trim(\wp_strip_all_tags($_POST['item']['template_title']));
-            $item['category'] = absint($_POST['item']['category']);
+            $item['category'] = (isset($_POST['item']['category'])) ? (int) $_POST['item']['category'] : null;
             $item['include_modules'] = (isset($_POST['item']['include_modules'])) ? $_POST['item']['include_modules'] : array();
             $item['exclude_modules'] = (isset($_POST['item']['exclude_modules'])) ? $_POST['item']['exclude_modules'] : array();
             $item['required_modules'] = (isset($_POST['item']['required_modules'])) ? $_POST['item']['required_modules'] : array();
             $item['autoupdate_modules'] = (isset($_POST['item']['autoupdate_modules'])) ? $_POST['item']['autoupdate_modules'] : array();
             $item['min_modules_count'] = absint($_POST['item']['min_modules_count']);
+            $item['keywords'] = (isset($_POST['item']['keywords'])) ? explode("\r\n", $_POST['item']['keywords']) : null;
 
-            $keywords = explode("\r\n", $_POST['item']['keywords']);
-            $keywords = TextHelper::prepareKeywords($keywords);
-            $item['keywords'] = $keywords;
-
-            // save
-            $item['id'] = AutoblogModel::model()->save($item);
-
-            // add sheduler
-            if ($item['status'])
+            $redirect_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-autoblog');
+            if ($batch)
             {
-                AutoblogScheduler::addScheduleEvent();
+                $created_count = $this->createBatchAutoblog($item);
+                if ($created_count === false)
+                    $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_csv_file_error', 'error');
+                elseif (!$created_count)
+                    $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_create_error', 'error');
+                else
+                    $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_batch_created', 'success', $created_count);
+            } else
+            {
+                // single create mode
+                $item['id'] = $this->createAutoblog($item);
+
+                if ($item['id'])
+                    $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_saved', 'success', $item['id']);
+                else
+                    $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_create_error', 'error');
             }
 
-            if ($item['id'])
-            {
-                $message = __('Задание автоблоггинга сохранено.', 'content-egg') . ' <a href="?page=content-egg-autoblog&action=run&id=' . $item['id'] . '">' . __('Запустить сейчас', 'content-egg') . '</a>';
-            } else
-                $notice = __('При сохранении задания автоблоггинга возникла ошибка.', 'content-egg');
+            // redirect to table list
+            \wp_redirect($redirect_url);
+            exit;
         } else
         {
             // view page
@@ -191,7 +204,7 @@ class AutoblogController {
 
         $item['keywords'] = join("\n", $item['keywords']);
 
-        \add_meta_box('autoblog_metabox', 'Autoblog data', array($this, 'egg_form_meta_box_handler'), 'person', 'normal', 'default');
+        \add_meta_box('autoblog_metabox', 'Autoblog data', array($this, 'metaboxAutoblogCreateHandler'), 'autoblog_create', 'normal', 'default');
 
         $item['amazon_categs'] = $this->amazon_categs;
 
@@ -200,18 +213,140 @@ class AutoblogController {
             'notice' => $notice,
             'message' => $message,
             'nonce' => \wp_create_nonce(basename(__FILE__)),
+            'batch' => $batch
         ));
+    }
+
+    private function createAutoblog($item)
+    {
+        $item['keywords'] = TextHelper::prepareKeywords($item['keywords']);
+
+        // save
+        $item['id'] = AutoblogModel::model()->save($item);
+
+        // add sheduler
+        if ($item['status'])
+        {
+            AutoblogScheduler::addScheduleEvent();
+        }
+
+        return $item['id'];
+    }
+
+    private function createBatchAutoblog($item)
+    {
+        @set_time_limit(180);
+
+        if (empty($_FILES['item']['name']) || empty($_FILES['item']['name']['keywords_file']))
+            return false;
+
+        $file_name = $_FILES['item']['name']['keywords_file'];
+        $file_path = $_FILES['item']['tmp_name']['keywords_file'];
+
+        // Get the file type of the upload        
+        $supported_types = array('text/csv', 'text/plain');
+        $arr_file_type = \wp_check_filetype(basename($file_name));
+        $uploaded_type = $arr_file_type['type'];
+
+        // Check if the type is supported. If not, throw an error.
+        if (!in_array($uploaded_type, $supported_types))
+            return false;
+
+        $handle = fopen($file_path, "r");
+        if (!$handle)
+            return false;
+
+        $separator = ';';
+
+        $i = 0;
+        $keywords = array();
+        $category_keywords = array();
+        while (($data = fgetcsv($handle, 1000, $separator)) !== false)
+        {
+            $num = count($data);
+
+            // first line
+            if ($i == 0)
+            {
+                // remove UTF-8 BOM
+                if (substr($data[0], 0, 3) == pack("CCC", 0xef, 0xbb, 0xbf))
+                    $data[0] = substr($data[0], 3);
+
+                // only keywords list
+                if ($num == 1 && $item['category'] == -1)
+                {
+                    $item['category'] = \get_option('default_category');
+                }
+            }
+
+            $data[0] = trim($data[0]);
+            if (!$data[0])
+                continue;
+
+            if ($num == 1)
+                $keywords[] = trim($data[0]);
+            elseif ($num >= 2)
+                $category_keywords[trim($data[0])][] = trim($data[1]);
+            $i++;
+        }
+        fclose($handle);
+
+        // create
+        if ($keywords)
+        {
+            $item['keywords'] = $keywords;
+            $id = $this->createAutoblog($item);
+            if ($id)
+                return 1; //1 count
+            else
+                return false;
+        }
+
+        // create by categ
+        $created_count = 0;
+        if ($category_keywords)
+        {
+            foreach ($category_keywords as $c_name => $keywords)
+            {
+                $c_name = \sanitize_text_field($c_name);
+                $new_item = $item;
+
+                // need create category
+                if ($item['category'] == -1)
+                {
+                    // If the category already exists, it is not duplicated.The ID of the original existing category is returned without error. 
+                    $c_id = \wp_create_category($c_name);
+                    if (!$c_id)
+                        continue;
+
+                    $new_item['category'] = $c_id;
+                }
+                if ($new_item['name'])
+                    $new_item['name'] .= ' - ';
+                $new_item['name'] .= $c_name;
+
+                $new_item['keywords'] = $keywords;
+                $a_id = $this->createAutoblog($new_item);
+                if ($a_id)
+                    $created_count++;
+            }
+        }
+        return $created_count;
     }
 
     /**
      * This function renders our custom meta box
-     * $item is row
-     *
-     * @param $item
      */
-    function egg_form_meta_box_handler($item)
+    public function metaboxAutoblogCreateHandler($item)
     {
-        PluginAdmin::getInstance()->render('autoblog_metabox', array('item' => $item, 'modules' => array()));
+        if (!isset($item['batch']))
+            $batch = false;
+        else
+        {
+            $batch = (bool) $item['batch'];
+            unset($item['batch']);
+        }
+        PluginAdmin::getInstance()->render('_metabox_autoblog', array('item' => $item, 'batch' => $batch));
     }
 
 }

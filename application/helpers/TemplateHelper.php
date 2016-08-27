@@ -16,7 +16,7 @@ class TemplateHelper {
 
     static public function currencyTyping($c)
     {
-        $types = array("RUB" => "руб.", "UAH" => "грн.", "USD" => "$", "CAD" => "C$", "GBP" => "&pound;", "EUR" => "&euro;", "JPY" => "&yen;", "CNY" => "&yen;", "INR" => "Rs.", "AUD" => "AU $", "RUR" => 'руб.');
+        $types = array("RUB" => "руб.", "UAH" => "грн.", "USD" => "$", "CAD" => "C$", "GBP" => "&pound;", "EUR" => "&euro;", "JPY" => "&yen;", "CNY" => "&yen;", "INR" => "&#8377;", "AUD" => "AU $", "RUR" => 'руб.');
         if (key_exists($c, $types))
             return $types[$c];
         else

@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2016-08-11 16:50:04+00:00\n"
-"PO-Revision-Date: 2016-08-13 02:26+0200\n"
+"POT-Creation-Date: 2016-08-23 09:28:31+00:00\n"
+"PO-Revision-Date: 2016-08-26 22:56+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
@@ -18,6 +18,26 @@ msgstr ""
 #: application/Autoupdate.php:83
 msgid "Новая версия"
 msgstr "New version"
+
+#: application/admin/AdminNotice.php:23
+msgid "Задание автоблоггинга сохранено."
+msgstr "Task for autoblogging is saved."
+
+#: application/admin/AdminNotice.php:23 application/admin/AutoblogTable.php:54
+msgid "Запустить сейчас"
+msgstr "Run now"
+
+#: application/admin/AdminNotice.php:24
+msgid "При сохранении задания автоблоггинга возникла ошибка."
+msgstr "While saving task error was occurred."
+
+#: application/admin/AdminNotice.php:25
+msgid "Ошибка при обработке файла с ключевыми словами."
+msgstr "Error while handling file with keywords."
+
+#: application/admin/AdminNotice.php:26
+msgid "Заданий автоблоггинга сохранено:"
+msgstr "Tasks for autoblogging are saved."
 
 #: application/admin/AeIntegrationConfig.php:31
 msgid "AE интеграция"
@@ -38,20 +58,11 @@ msgstr "Autoblogging"
 msgid "Добавить автоблоггинг"
 msgstr "Add autoblogging"
 
-#: application/admin/AutoblogController.php:150
-msgid "Задание автоблоггинга сохранено."
-msgstr "Task for autoblogging is saved."
+#: application/admin/AutoblogController.php:77
+msgid "Добавить автоблоггинг - пакетный режим"
+msgstr "Add autoblogging - bulk mode"
 
-#: application/admin/AutoblogController.php:150
-#: application/admin/AutoblogTable.php:54
-msgid "Запустить сейчас"
-msgstr "Run now"
-
-#: application/admin/AutoblogController.php:152
-msgid "При сохранении задания автоблоггинга возникла ошибка."
-msgstr "While saving task error was occurred."
-
-#: application/admin/AutoblogController.php:180
+#: application/admin/AutoblogController.php:193
 msgid "Автоблоггинг не найден"
 msgstr "Autoblogging is not found"
 
@@ -75,12 +86,12 @@ msgid "Удалить"
 msgstr "Delete"
 
 #: application/admin/AutoblogTable.php:65
-#: application/admin/views/autoblog_metabox.php:24
+#: application/admin/views/_metabox_autoblog.php:24
 msgid "Работает"
 msgstr "Works"
 
 #: application/admin/AutoblogTable.php:67
-#: application/admin/views/autoblog_metabox.php:25
+#: application/admin/views/_metabox_autoblog.php:25
 msgid "Остановлен"
 msgstr "Stoped"
 
@@ -96,7 +107,7 @@ msgstr "total:"
 msgid "Настройте и активируйте модули Content Egg плагин."
 msgstr "Configure and activate modules of Content Egg plugin"
 
-#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:85
+#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:86
 msgid "Настройки"
 msgstr "Settings"
 
@@ -117,15 +128,21 @@ msgstr ""
 msgid "К каким типам постов добавить Content Egg metabox?"
 msgstr "What post types do you want to use for Content Egg?"
 
-#: application/admin/GeneralConfig.php:105
+#: application/admin/GeneralConfig.php:99
+msgid ""
+"Эта настройка также показывает к каким типам постов применять автозаполнение "
+"на странице \"Заполнить\"."
+msgstr "This setting also shows post types for Autofill extension"
+
+#: application/admin/GeneralConfig.php:106
 msgid "Фильтровать ботов"
 msgstr "Filter bots"
 
-#: application/admin/GeneralConfig.php:106
+#: application/admin/GeneralConfig.php:107
 msgid "Боты не могут запускать парсеры."
 msgstr "Bots can't activate parsers."
 
-#: application/admin/GeneralConfig.php:107
+#: application/admin/GeneralConfig.php:108
 msgid ""
 "Обновление цены, а также обновление выдачи по ключевому слову происходит при "
 "открытии страницы поста. Если мы определим по useragent, что на страницу "
@@ -209,7 +226,7 @@ msgstr ""
 msgid " назад"
 msgstr " back"
 
-#: application/admin/PluginAdmin.php:71
+#: application/admin/PluginAdmin.php:72
 msgid "Вы уверены?"
 msgstr "Are you sure?"
 
@@ -245,6 +262,324 @@ msgstr "No data found..."
 #: application/admin/PrefillController.php:137
 msgid "Данные сохранены:"
 msgstr "Options were saved."
+
+#: application/admin/views/_metabox_autoblog.php:10
+#: application/models/AutoblogModel.php:65
+#: application/modules/Ozon/OzonConfig.php:82
+msgid "Название"
+msgstr "Name"
+
+#: application/admin/views/_metabox_autoblog.php:14
+msgid "Название для автоблоггинга (необязательно)"
+msgstr "Name for autoblogging (optional)"
+
+#: application/admin/views/_metabox_autoblog.php:20
+msgid "Статус задания"
+msgstr "Task status"
+
+#: application/admin/views/_metabox_autoblog.php:27
+msgid "Aвтоблоггинг можно приостановить."
+msgstr "You can stop autoblogging."
+
+#: application/admin/views/_metabox_autoblog.php:33
+msgid "Периодичность запуска"
+msgstr "Work frequency"
+
+#: application/admin/views/_metabox_autoblog.php:37
+msgid "Каждый час"
+msgstr "Every hour"
+
+#: application/admin/views/_metabox_autoblog.php:38
+msgid "Пять раз в сутки"
+msgstr "5 times in a day"
+
+#: application/admin/views/_metabox_autoblog.php:39
+msgid "Два раза в сутки"
+msgstr "Twice daily"
+
+#: application/admin/views/_metabox_autoblog.php:40
+msgid "Один раз в сутки"
+msgstr "Once a day"
+
+#: application/admin/views/_metabox_autoblog.php:41
+msgid "Каждые три дня"
+msgstr "Each three days"
+
+#: application/admin/views/_metabox_autoblog.php:42
+msgid "Один раз в неделю"
+msgstr "Once a week"
+
+#: application/admin/views/_metabox_autoblog.php:43
+msgid "Один раз в две недели"
+msgstr "Once in 2 weeks"
+
+#: application/admin/views/_metabox_autoblog.php:45
+msgid "Как часто запускать это задание автоблоггинга."
+msgstr "How often autoblogging will run this task"
+
+#: application/admin/views/_metabox_autoblog.php:51
+#: application/admin/views/_metabox_autoblog.php:139
+#: application/models/AutoblogModel.php:71
+msgid "Ключевые слова"
+msgstr "Keywords"
+
+#: application/admin/views/_metabox_autoblog.php:59
+msgid "Заглавная Первая Буква Каждого Слова"
+msgstr "Uppercase First Letter for Each Word"
+
+#: application/admin/views/_metabox_autoblog.php:60
+msgid "Заглавная первая буква"
+msgstr "Uppercase first letter"
+
+#: application/admin/views/_metabox_autoblog.php:61
+msgid "Сортировать в алфавитном порядке"
+msgstr "Sort with alpha order"
+
+#: application/admin/views/_metabox_autoblog.php:62
+msgid "Все слова неактивные"
+msgstr "All words are inactive"
+
+#: application/admin/views/_metabox_autoblog.php:63
+msgid "Все слова активные"
+msgstr "All words are active"
+
+#: application/admin/views/_metabox_autoblog.php:64
+msgid "Очистить список"
+msgstr "Clear list"
+
+#: application/admin/views/_metabox_autoblog.php:68
+msgid "Всего"
+msgstr "Total"
+
+#: application/admin/views/_metabox_autoblog.php:74
+msgid "Подсказки"
+msgstr "Hints"
+
+#: application/admin/views/_metabox_autoblog.php:75
+msgid "Тренды"
+msgstr "Trends"
+
+#: application/admin/views/_metabox_autoblog.php:76
+msgid "Товары"
+msgstr "Products"
+
+#: application/admin/views/_metabox_autoblog.php:83
+msgid "Яндекс"
+msgstr "Yandex"
+
+#: application/admin/views/_metabox_autoblog.php:84
+msgid "Я.Маркет"
+msgstr "Yandex.Market"
+
+#: application/admin/views/_metabox_autoblog.php:87
+msgid "Начните вводить ключевое слово"
+msgstr "Start enter keyword"
+
+#: application/admin/views/_metabox_autoblog.php:112
+msgid "Загрузить..."
+msgstr "Load..."
+
+#: application/admin/views/_metabox_autoblog.php:124
+msgid "Каждое слово - с новой строки."
+msgstr "Each keyword from separate line"
+
+#: application/admin/views/_metabox_autoblog.php:125
+msgid "Одно ключевое слово - это один пост."
+msgstr "One keyword is one post"
+
+#: application/admin/views/_metabox_autoblog.php:126
+msgid "Обработанные слова отмечены [квадратными скобками]."
+msgstr "Handled keywords are marked by [brackets]"
+
+#: application/admin/views/_metabox_autoblog.php:127
+msgid "Когда обработка всех слов закончится, задание будет остановлено."
+msgstr "When all keywords will be processed, task will stop."
+
+#: application/admin/views/_metabox_autoblog.php:147
+msgid "Поддерживаются два вида файлов:"
+msgstr "Two format are supported: "
+
+#: application/admin/views/_metabox_autoblog.php:150
+msgid "CSV файлы в формате:"
+msgstr "CSV files in format:"
+
+#: application/admin/views/_metabox_autoblog.php:158
+msgid "Разделитель - \";\" - точка с запятой."
+msgstr "Divider -  \";\""
+
+#: application/admin/views/_metabox_autoblog.php:159
+msgid "Для каждой категории будет создано отдельное задание автоблоггинга."
+msgstr "For each category will be created separate task for autoblog."
+
+#: application/admin/views/_metabox_autoblog.php:161
+msgid "TXT файлы:"
+msgstr "TXT files:"
+
+#: application/admin/views/_metabox_autoblog.php:162
+msgid ""
+"обычный текстовый файл со списком ключевых слов (каждое слово - с новой "
+"строки)."
+msgstr "simple text file with list of keywords (each word from separate line)"
+
+#: application/admin/views/_metabox_autoblog.php:164
+msgid "Кодировка файлов должна быть UTF-8."
+msgstr "File must be in UTF-8"
+
+#: application/admin/views/_metabox_autoblog.php:173
+msgid "Обрабатывать ключевых слов"
+msgstr "Keywords for handle"
+
+#: application/admin/views/_metabox_autoblog.php:178
+msgid ""
+"Сколько ключевых слов обрабатывать за однин раз. Не рекомендуется "
+"устанавливать это значение более 5, чтобы излишне не нагружать сервер."
+msgstr ""
+"How many keywords to process at once. We don't recommend to use more than 5 "
+"keywords."
+
+#: application/admin/views/_metabox_autoblog.php:184
+msgid "Только выбранные модули"
+msgstr "Only choosed modules"
+
+#: application/admin/views/_metabox_autoblog.php:195
+msgid "Запускать только выбранные модули для этого задания."
+msgstr "Run only definite modules for this task."
+
+#: application/admin/views/_metabox_autoblog.php:196
+msgid ""
+"Если ничего не выбрано, то подразумевается все активные модули на момент "
+"запуска автоблоггинга."
+msgstr "If you don't choose anything, all active modules will be used."
+
+#: application/admin/views/_metabox_autoblog.php:203
+msgid "Исключить модули"
+msgstr "Exclude modules"
+
+#: application/admin/views/_metabox_autoblog.php:214
+msgid "Выбранные модули в этой конфигурации не будут запускаться."
+msgstr "Chosen modules will not run in this configuration. "
+
+#: application/admin/views/_metabox_autoblog.php:221
+msgid "Шаблон заголовка"
+msgstr "Title template"
+
+#: application/admin/views/_metabox_autoblog.php:228
+msgid "Шаблон для заголовка поста."
+msgstr "Template for title of post"
+
+#: application/admin/views/_metabox_autoblog.php:229
+msgid "Используйте теги:"
+msgstr "Use tags:"
+
+#: application/admin/views/_metabox_autoblog.php:230
+msgid "Для обображения данных плагина используйте специальные теги, например:"
+msgstr "For display data of plugin use special tags, for example:"
+
+#: application/admin/views/_metabox_autoblog.php:231
+msgid "Вы также можете задать порядковый индекс для доступа к данным плагина:"
+msgstr "You also can set index number for access to data of plugin"
+
+#: application/admin/views/_metabox_autoblog.php:232
+msgid ""
+"Вы можете использовать \"формулы\" с перечислением синонимов, из которых "
+"будет выбран один случайный вариант, например, {Скидка|Распродажа|Дешево}."
+msgstr ""
+"You can use \"formulas\" with synonyms, of which one will be selected with a "
+"random option, for example, {Discount|Sale|Cheap}."
+
+#: application/admin/views/_metabox_autoblog.php:239
+msgid "Шаблон поста"
+msgstr "Template for post."
+
+#: application/admin/views/_metabox_autoblog.php:245
+msgid "Шаблон тела поста."
+msgstr "Template for body of post."
+
+#: application/admin/views/_metabox_autoblog.php:246
+msgid ""
+"Вы можете использовать шорткоды, точно также, как вы делаете это в обычных "
+"постах, например: "
+msgstr "You can use shortcodes, for example:"
+
+#: application/admin/views/_metabox_autoblog.php:248
+msgid ""
+"\"Форумлы\", а также все теги из шаблона заголовка, также будут работать и "
+"здесь."
+msgstr ""
+"\"Formulas\", and also all tags from title template, will also work here."
+
+#: application/admin/views/_metabox_autoblog.php:256
+msgid "Статус поста"
+msgstr "Post status"
+
+#: application/admin/views/_metabox_autoblog.php:268
+msgid "Пользователь"
+msgstr "User"
+
+#: application/admin/views/_metabox_autoblog.php:275
+msgid "От имени этого пользователя будут публиковаться посты."
+msgstr "This user will be author of posts."
+
+#: application/admin/views/_metabox_autoblog.php:281
+#: application/modules/Aliexpress/AliexpressConfig.php:89
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:87
+#: application/modules/CjLinks/CjLinksConfig.php:125
+#: application/modules/Clickbank/ClickbankConfig.php:67
+#: application/modules/Linkshare/LinkshareConfig.php:104
+#: application/modules/Ozon/OzonConfig.php:91
+#: application/modules/Pixabay/PixabayConfig.php:108
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:57
+msgid "Категория"
+msgstr "Category "
+
+#: application/admin/views/_metabox_autoblog.php:288
+msgid "Создать автоматически"
+msgstr "Create Automatically"
+
+#: application/admin/views/_metabox_autoblog.php:294
+msgid "Категория для постов."
+msgstr "Category for posts."
+
+#: application/admin/views/_metabox_autoblog.php:296
+msgid ""
+"\"Создать автоматически\" - означает, что категории будут созданы на "
+"основании данных CSV файла с ключевыми словами и категориями."
+msgstr ""
+"\"Create Automatically\" means, that categories will be created based on "
+"data of CSV file with keywords and categories."
+
+#: application/admin/views/_metabox_autoblog.php:305
+msgid "Требуется минимум модулей"
+msgstr "Minimum number of modules are required"
+
+#: application/admin/views/_metabox_autoblog.php:310
+msgid ""
+"Пост не будет опубликован, если контент не найден для этого количества "
+"модулей. "
+msgstr "Post will not be published if no content for such number of modules."
+
+#: application/admin/views/_metabox_autoblog.php:316
+msgid "Обязательные модули"
+msgstr "Required modules"
+
+#: application/admin/views/_metabox_autoblog.php:327
+msgid "Пост опубликован не будет, если результаты для этих модулей не найдены."
+msgstr "Post will not be publicized if no results for these modules."
+
+#: application/admin/views/_metabox_autoblog.php:334
+#: application/components/AffiliateParserModuleConfig.php:18
+msgid "Автоматическое обновление"
+msgstr "Automatic update"
+
+#: application/admin/views/_metabox_autoblog.php:345
+msgid ""
+"Для выбранных модулей текущее ключевое слово будет задано как ключевое слово "
+"для автообновления. Выдача модуля будет переодически обновляться в "
+"соотвествии с настройкой времени жизни кэша."
+msgstr ""
+"For selected modules, the current keyword will be used as a keyword for "
+"autoupdate. Data of the module will be updated periodically In accordance "
+"with the configuration of the lifetime of the cache."
 
 #: application/admin/views/_metabox_results.php:9
 #: application/components/ParserModuleConfig.php:57
@@ -313,12 +648,27 @@ msgid "Редактировать автоблоггинг"
 msgstr "Edit autoblogging"
 
 #: application/admin/views/autoblog_edit.php:11
+msgid "пакетное добавление"
+msgstr "bulk adding"
+
+#: application/admin/views/autoblog_edit.php:15
+msgid "Пакетное добавление"
+msgstr "Bulk adding"
+
+#: application/admin/views/autoblog_edit.php:17
 msgid "Назад к списку"
 msgstr "Back to list"
 
-#: application/admin/views/autoblog_edit.php:33
+#: application/admin/views/autoblog_edit.php:40
 msgid "Сохранить"
 msgstr "Save"
+
+#: application/admin/views/autoblog_edit.php:42
+msgid ""
+"Будьте терпеливы, если файл с ключевыми словами имеет большой размер. Не "
+"закрывайте страницу до завершения процесса."
+msgstr ""
+"Don't close page until process finishes. Be patient, can have some time."
 
 #: application/admin/views/autoblog_index.php:2
 msgid "Работа автоблоггинга"
@@ -340,281 +690,6 @@ msgstr "Autoblogging finished tasks"
 msgid ""
 "С помощью автоблоггинга вы можете настроить автоматическое создание постов."
 msgstr "You can create automatic creating of posts with autoblogging"
-
-#: application/admin/views/autoblog_metabox.php:10
-#: application/models/AutoblogModel.php:65
-#: application/modules/Ozon/OzonConfig.php:82
-msgid "Название"
-msgstr "Name"
-
-#: application/admin/views/autoblog_metabox.php:14
-msgid "Название для автоблоггинга (необязательно)"
-msgstr "Name for autoblogging (optional)"
-
-#: application/admin/views/autoblog_metabox.php:20
-msgid "Статус задания"
-msgstr "Task status"
-
-#: application/admin/views/autoblog_metabox.php:27
-msgid "Aвтоблоггинг можно приостановить."
-msgstr "You can stop autoblogging."
-
-#: application/admin/views/autoblog_metabox.php:33
-msgid "Периодичность запуска"
-msgstr "Work frequency"
-
-#: application/admin/views/autoblog_metabox.php:37
-msgid "Каждый час"
-msgstr "Every hour"
-
-#: application/admin/views/autoblog_metabox.php:38
-msgid "Пять раз в сутки"
-msgstr "5 times in a day"
-
-#: application/admin/views/autoblog_metabox.php:39
-msgid "Два раза в сутки"
-msgstr "Twice daily"
-
-#: application/admin/views/autoblog_metabox.php:40
-msgid "Один раз в сутки"
-msgstr "Once a day"
-
-#: application/admin/views/autoblog_metabox.php:41
-msgid "Каждые три дня"
-msgstr "Each three days"
-
-#: application/admin/views/autoblog_metabox.php:42
-msgid "Один раз в неделю"
-msgstr "Once a week"
-
-#: application/admin/views/autoblog_metabox.php:43
-msgid "Один раз в две недели"
-msgstr "Once in 2 weeks"
-
-#: application/admin/views/autoblog_metabox.php:45
-msgid "Как часто запускать это задание автоблоггинга."
-msgstr "How often autoblogging will run this task"
-
-#: application/admin/views/autoblog_metabox.php:51
-#: application/models/AutoblogModel.php:71
-msgid "Ключевые слова"
-msgstr "Keywords"
-
-#: application/admin/views/autoblog_metabox.php:59
-msgid "Заглавная Первая Буква Каждого Слова"
-msgstr "Uppercase First Letter for Each Word"
-
-#: application/admin/views/autoblog_metabox.php:60
-msgid "Заглавная первая буква"
-msgstr "Uppercase first letter"
-
-#: application/admin/views/autoblog_metabox.php:61
-msgid "Сортировать в алфавитном порядке"
-msgstr "Sort with alpha order"
-
-#: application/admin/views/autoblog_metabox.php:62
-msgid "Все слова неактивные"
-msgstr "All words are inactive"
-
-#: application/admin/views/autoblog_metabox.php:63
-msgid "Все слова активные"
-msgstr "All words are active"
-
-#: application/admin/views/autoblog_metabox.php:64
-msgid "Очистить список"
-msgstr "Clear list"
-
-#: application/admin/views/autoblog_metabox.php:68
-msgid "Всего"
-msgstr "Total"
-
-#: application/admin/views/autoblog_metabox.php:74
-msgid "Подсказки"
-msgstr "Hints"
-
-#: application/admin/views/autoblog_metabox.php:75
-msgid "Тренды"
-msgstr "Trends"
-
-#: application/admin/views/autoblog_metabox.php:76
-msgid "Товары"
-msgstr "Products"
-
-#: application/admin/views/autoblog_metabox.php:83
-msgid "Яндекс"
-msgstr "Yandex"
-
-#: application/admin/views/autoblog_metabox.php:84
-msgid "Я.Маркет"
-msgstr "Yandex.Market"
-
-#: application/admin/views/autoblog_metabox.php:87
-msgid "Начните вводить ключевое слово"
-msgstr "Start enter keyword"
-
-#: application/admin/views/autoblog_metabox.php:112
-msgid "Загрузить..."
-msgstr "Load..."
-
-#: application/admin/views/autoblog_metabox.php:124
-msgid "Каждое слово - с новой строки."
-msgstr "Each keyword from separate line"
-
-#: application/admin/views/autoblog_metabox.php:125
-msgid "Одно ключевое слово - это один пост."
-msgstr "One keyword is one post"
-
-#: application/admin/views/autoblog_metabox.php:126
-msgid "Обработанные слова отмечены [квадратными скобками]."
-msgstr "Handled keywords are marked by [brackets]"
-
-#: application/admin/views/autoblog_metabox.php:127
-msgid "Когда обработка всех слов закончится, задание будет остановлено."
-msgstr "When all keywords will be processed, task will stop."
-
-#: application/admin/views/autoblog_metabox.php:135
-msgid "Обрабатывать ключевых слов"
-msgstr "Keywords for handle"
-
-#: application/admin/views/autoblog_metabox.php:140
-msgid ""
-"Сколько ключевых слов обрабатывать за однин раз. Не рекомендуется "
-"устанавливать это значение более 5, чтобы излишне не нагружать сервер."
-msgstr ""
-"How many keywords to process at once. We don't recommend to use more than 5 "
-"keywords."
-
-#: application/admin/views/autoblog_metabox.php:146
-msgid "Только выбранные модули"
-msgstr "Only choosed modules"
-
-#: application/admin/views/autoblog_metabox.php:157
-msgid "Запускать только выбранные модули для этого задания."
-msgstr "Run only definite modules for this task."
-
-#: application/admin/views/autoblog_metabox.php:158
-msgid ""
-"Если ничего не выбрано, то подразумевается все активные модули на момент "
-"запуска автоблоггинга."
-msgstr "If you don't choose anything, all active modules will be used."
-
-#: application/admin/views/autoblog_metabox.php:165
-msgid "Исключить модули"
-msgstr "Exclude modules"
-
-#: application/admin/views/autoblog_metabox.php:176
-msgid "Выбранные модули в этой конфигурации не будут запускаться."
-msgstr "Chosen modules will not run in this configuration. "
-
-#: application/admin/views/autoblog_metabox.php:183
-msgid "Шаблон заголовка"
-msgstr "Title template"
-
-#: application/admin/views/autoblog_metabox.php:190
-msgid "Шаблон для заголовка поста."
-msgstr "Template for title of post"
-
-#: application/admin/views/autoblog_metabox.php:191
-msgid "Используйте теги:"
-msgstr "Use tags:"
-
-#: application/admin/views/autoblog_metabox.php:192
-msgid "Для обображения данных плагина используйте специальные теги, например:"
-msgstr "For display data of plugin use special tags, for example:"
-
-#: application/admin/views/autoblog_metabox.php:193
-msgid "Вы также можете задать порядковый индекс для доступа к данным плагина:"
-msgstr "You also can set index number for access to data of plugin"
-
-#: application/admin/views/autoblog_metabox.php:194
-msgid ""
-"Вы можете использовать \"формулы\" с перечислением синонимов, из которых "
-"будет выбран один случайный вариант, например, {Скидка|Распродажа|Дешево}."
-msgstr ""
-"You can use \"formulas\" with synonyms, of which one will be selected with a "
-"random option, for example, {Discount|Sale|Cheap}."
-
-#: application/admin/views/autoblog_metabox.php:201
-msgid "Шаблон поста"
-msgstr "Template for post."
-
-#: application/admin/views/autoblog_metabox.php:207
-msgid "Шаблон тела поста."
-msgstr "Template for body of post."
-
-#: application/admin/views/autoblog_metabox.php:208
-msgid ""
-"Вы можете использовать шорткоды, точно также, как вы делаете это в обычных "
-"постах, например: "
-msgstr "You can use shortcodes, for example:"
-
-#: application/admin/views/autoblog_metabox.php:210
-msgid ""
-"\"Форумлы\", а также все теги из шаблона заголовка, также будут работать и "
-"здесь."
-msgstr ""
-"\"Formulas\", and also all tags from title template, will also work here."
-
-#: application/admin/views/autoblog_metabox.php:218
-msgid "Статус поста"
-msgstr "Post status"
-
-#: application/admin/views/autoblog_metabox.php:230
-msgid "Пользователь"
-msgstr "User"
-
-#: application/admin/views/autoblog_metabox.php:237
-msgid "От имени этого пользователя будут публиковаться посты."
-msgstr "This user will be author of posts."
-
-#: application/admin/views/autoblog_metabox.php:243
-#: application/modules/Aliexpress/AliexpressConfig.php:89
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:87
-#: application/modules/CjLinks/CjLinksConfig.php:125
-#: application/modules/Clickbank/ClickbankConfig.php:67
-#: application/modules/Linkshare/LinkshareConfig.php:104
-#: application/modules/Ozon/OzonConfig.php:91
-#: application/modules/Pixabay/PixabayConfig.php:108
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:57
-msgid "Категория"
-msgstr "Category "
-
-#: application/admin/views/autoblog_metabox.php:250
-msgid "Категория для постов."
-msgstr "Category for posts."
-
-#: application/admin/views/autoblog_metabox.php:257
-msgid "Требуется минимум модулей"
-msgstr "Minimum number of modules are required"
-
-#: application/admin/views/autoblog_metabox.php:262
-msgid ""
-"Пост не будет опубликован, если контент не найден для этого количества "
-"модулей. "
-msgstr "Post will not be published if no content for such number of modules."
-
-#: application/admin/views/autoblog_metabox.php:268
-msgid "Обязательные модули"
-msgstr "Required modules"
-
-#: application/admin/views/autoblog_metabox.php:279
-msgid "Пост опубликован не будет, если результаты для этих модулей не найдены."
-msgstr "Post will not be publicized if no results for these modules."
-
-#: application/admin/views/autoblog_metabox.php:286
-#: application/components/AffiliateParserModuleConfig.php:18
-msgid "Автоматическое обновление"
-msgstr "Automatic update"
-
-#: application/admin/views/autoblog_metabox.php:297
-msgid ""
-"Для выбранных модулей текущее ключевое слово будет задано как ключевое слово "
-"для автообновления. Выдача модуля будет переодически обновляться в "
-"соотвествии с настройкой времени жизни кэша."
-msgstr ""
-"For selected modules, the current keyword will be used as a keyword for "
-"autoupdate. Data of the module will be updated periodically In accordance "
-"with the configuration of the lifetime of the cache."
 
 #: application/admin/views/import_export.php:6
 msgid "Экспорт / Импорт настроек"
@@ -953,6 +1028,7 @@ msgstr ""
 #: application/modules/Clickbank/ClickbankConfig.php:35
 #: application/modules/Ebay/EbayConfig.php:87
 #: application/modules/Flickr/FlickrConfig.php:35
+#: application/modules/Flipkart/FlipkartConfig.php:50
 #: application/modules/Freebase/FreebaseConfig.php:35
 #: application/modules/GdeSlon/GdeSlonConfig.php:45
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:35
@@ -987,6 +1063,7 @@ msgstr "Results"
 #: application/modules/CjProducts/CjProductsConfig.php:51
 #: application/modules/Clickbank/ClickbankConfig.php:36
 #: application/modules/Ebay/EbayConfig.php:88
+#: application/modules/Flipkart/FlipkartConfig.php:51
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Linkshare/LinkshareConfig.php:36
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:95
@@ -1023,6 +1100,7 @@ msgstr "The field \"Results\" can not be more than 50."
 #: application/modules/CjProducts/CjProductsConfig.php:61
 #: application/modules/Clickbank/ClickbankConfig.php:51
 #: application/modules/Ebay/EbayConfig.php:103
+#: application/modules/Flipkart/FlipkartConfig.php:66
 #: application/modules/GdeSlon/GdeSlonConfig.php:61
 #: application/modules/Linkshare/LinkshareConfig.php:46
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:110
@@ -1046,6 +1124,7 @@ msgstr "Results for updates "
 #: application/modules/CjProducts/CjProductsConfig.php:62
 #: application/modules/Clickbank/ClickbankConfig.php:52
 #: application/modules/Ebay/EbayConfig.php:104
+#: application/modules/Flipkart/FlipkartConfig.php:67
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Linkshare/LinkshareConfig.php:47
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:111
@@ -1067,6 +1146,7 @@ msgstr "Number of results for automatic updates and autoblogging."
 #: application/modules/CjProducts/CjProductsConfig.php:216
 #: application/modules/Ebay/EbayConfig.php:334
 #: application/modules/Flickr/FlickrConfig.php:104
+#: application/modules/Flipkart/FlipkartConfig.php:82
 #: application/modules/Freebase/FreebaseConfig.php:67
 #: application/modules/GdeSlon/GdeSlonConfig.php:110
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:67
@@ -1193,6 +1273,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:217
 #: application/modules/Ebay/EbayConfig.php:335
 #: application/modules/Flickr/FlickrConfig.php:105
+#: application/modules/Flipkart/FlipkartConfig.php:83
 #: application/modules/Freebase/FreebaseConfig.php:68
 #: application/modules/GdeSlon/GdeSlonConfig.php:111
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:68
@@ -1216,6 +1297,7 @@ msgstr "Save images on server"
 #: application/modules/CjProducts/CjProductsConfig.php:223
 #: application/modules/Clickbank/ClickbankConfig.php:158
 #: application/modules/Flickr/FlickrConfig.php:111
+#: application/modules/Flipkart/FlipkartConfig.php:89
 #: application/modules/Freebase/FreebaseConfig.php:74
 #: application/modules/GdeSlon/GdeSlonConfig.php:117
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:74
@@ -1238,6 +1320,7 @@ msgstr "Trim description"
 #: application/modules/CjProducts/CjProductsConfig.php:224
 #: application/modules/Clickbank/ClickbankConfig.php:159
 #: application/modules/Flickr/FlickrConfig.php:112
+#: application/modules/Flipkart/FlipkartConfig.php:90
 #: application/modules/Freebase/FreebaseConfig.php:75
 #: application/modules/GdeSlon/GdeSlonConfig.php:118
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:75
@@ -2565,6 +2648,50 @@ msgstr "Limit search to only those user Flickr"
 msgid "Фото: %s на Flickr"
 msgstr "Photo: %s on Flickr"
 
+#: application/modules/Flipkart/FlipkartConfig.php:20
+msgid "Affiliate Tracking ID"
+msgstr "Affiliate Tracking ID"
+
+#: application/modules/Flipkart/FlipkartConfig.php:21
+msgid "Войдите в систему -> \"API\" -> \"API Token\""
+msgstr "Go to account  -> \"API\" -> \"API Token\""
+
+#: application/modules/Flipkart/FlipkartConfig.php:29
+msgid "Поле \"Affiliate Tracking ID\" не может быть пустым."
+msgstr "The field \"Affiliate Tracking ID\" can not be empty."
+
+#: application/modules/Flipkart/FlipkartConfig.php:35
+msgid "Token"
+msgstr "Token"
+
+#: application/modules/Flipkart/FlipkartConfig.php:36
+msgid ""
+"Ваш ключ для доступа к API. Войдите в систему -> \"API\" -> \"API Token\""
+msgstr "You access key API. Go to flipkart account -> \"API\" -> \"API Token\""
+
+#: application/modules/Flipkart/FlipkartConfig.php:44
+#: application/modules/Shareasale/ShareasaleConfig.php:44
+#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:29
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:29
+msgid "Поле \"Token\" не может быть пустым."
+msgstr "The \"Token\" can not be empty."
+
+#: application/modules/Flipkart/FlipkartConfig.php:60
+#: application/modules/Freebase/FreebaseConfig.php:45
+#: application/modules/GoogleNews/GoogleNewsConfig.php:30
+#: application/modules/Market/MarketConfig.php:58
+#: application/modules/Twitter/TwitterConfig.php:90
+msgid "Поле \"Результатов\" не может быть больше 10."
+msgstr "The \"Results\" can not be more than 10."
+
+#: application/modules/Flipkart/FlipkartConfig.php:76
+msgid "Поле \"Результатов для обновления\" не может быть больше 10."
+msgstr "Field \"Results for autoupdating\" can not be more than 10."
+
+#: application/modules/Flipkart/FlipkartModule.php:24
+msgid "Добавляет товары flipkart.com"
+msgstr "Adds items from flipkart.com"
+
 #: application/modules/Freebase/FreebaseConfig.php:21
 msgid ""
 "Ключ для доступа к API. Получить можно в Google <a href=\"http://code.google."
@@ -2572,13 +2699,6 @@ msgid ""
 msgstr ""
 "API access key. You can get it in Google <a href=\"http://code.google.com/"
 "apis/console\">API console</a>."
-
-#: application/modules/Freebase/FreebaseConfig.php:45
-#: application/modules/GoogleNews/GoogleNewsConfig.php:30
-#: application/modules/Market/MarketConfig.php:58
-#: application/modules/Twitter/TwitterConfig.php:90
-msgid "Поле \"Результатов\" не может быть больше 10."
-msgstr "The \"Results\" can not be more than 10."
 
 #: application/modules/Freebase/FreebaseConfig.php:61
 #: application/modules/GoogleNews/GoogleNewsConfig.php:46
@@ -3302,12 +3422,6 @@ msgstr ""
 "get it <a target=\"_blank\" href=\"https://account.shareasale.com/a-"
 "apimanager.cfm\">here</a>."
 
-#: application/modules/Shareasale/ShareasaleConfig.php:44
-#: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:29
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:29
-msgid "Поле \"Token\" не может быть пустым."
-msgstr "The \"Token\" can not be empty."
-
 #: application/modules/Shareasale/ShareasaleConfig.php:51
 msgid ""
 "Secret Key для доступа к API. Найти можно <a target=\"_blank\" href="
@@ -3642,9 +3756,6 @@ msgstr "http://www.keywordrush.com/en"
 
 #~ msgid "Список"
 #~ msgstr "List"
-
-#~ msgid "Tracking ID"
-#~ msgstr "Tracking ID"
 
 #~ msgid "Галерея"
 #~ msgstr "Gallery"

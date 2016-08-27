@@ -72,7 +72,7 @@ class ContentManager {
             self::touchUpdateTime($post_id, $module_id);
         }
 
-        \do_action('content_egg_save_data', $data, $module_id);
+        \do_action('content_egg_save_data', $data, $module_id, $post_id);
     }
 
     public static function deleteData($module_id, $post_id)
@@ -87,7 +87,7 @@ class ContentManager {
 
         self::clearData($data);
 
-        \do_action('content_egg_save_data', array(), $module_id);
+        \do_action('content_egg_save_data', array(), $module_id, $post_id);
     }
 
     private static function clearData($data)

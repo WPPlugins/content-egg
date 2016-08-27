@@ -95,7 +95,8 @@ class GeneralConfig extends Config {
             ),
             'post_types' => array(
                 'title' => 'Post Types',
-                'description' => __('К каким типам постов добавить Content Egg metabox?', 'content-egg'),
+                'description' => __('К каким типам постов добавить Content Egg metabox?', 'content-egg') . ' ' .
+                    __('Эта настройка также показывает к каким типам постов применять автозаполнение на странице "Заполнить".', 'content-egg'),
                 'checkbox_options' => $post_types,
                 'callback' => array($this, 'render_checkbox_list'),
                 'default' => array('post', 'page'),
