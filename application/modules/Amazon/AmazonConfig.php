@@ -48,7 +48,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             'associate_tag' => array(
-                'title' => 'Tracking ID по-умолчанию <span class="cegg_required">*</span>',
+                'title' => __('Tracking ID по-умолчанию', 'content-egg') . ' <span class="cegg_required">*</span>',
                 'description' => __('Связь с вашим аккаунтом в партнерской программе. Чтобы получать комиссию от продаж, правильно укажите этот параметр.', 'content-egg') . ' ' .
                 __('Tracking ID должен соотвествовать установке локали по-умолчанию.', 'content-egg') . ' ' .
                 __('Ниже вы можете задать значения Tracking ID для остальных локалей, если хотите добавить товары более чем с одной локали.', 'content-egg'),

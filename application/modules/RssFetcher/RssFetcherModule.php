@@ -31,11 +31,11 @@ class RssFetcherModule extends ParserModule {
     {
         return self::PARSER_TYPE_CONTENT;
     }
-    
+
     public function isFree()
     {
         return true;
-    }    
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
@@ -54,8 +54,10 @@ class RssFetcherModule extends ParserModule {
         {
             throw new \Exception(strip_tags($e->getMessage()));
         }
+
         
-        $results = $this->normaliseResults($results);
+        $results = $this->normaliseResults($results, $entries_per_page);
+
         $data = array();
         foreach ($results as $r)
         {
@@ -81,7 +83,7 @@ class RssFetcherModule extends ParserModule {
         return $data;
     }
 
-    private function normaliseResults($feed)
+    private function normaliseResults($feed, $entries_per_page = 10)
     {
         $results = array();
         if (isset($feed['items']))
@@ -100,6 +102,8 @@ class RssFetcherModule extends ParserModule {
                 $results[] = $feed['entry'];
         }
 
+        $results = array_slice($results, 0, $entries_per_page);
+        
         foreach ($results as $key => $res)
         {
             //получаем title

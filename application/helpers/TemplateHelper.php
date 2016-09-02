@@ -37,9 +37,13 @@ class TemplateHelper {
         return number_format($number, absint($decimals), $decimal_point, $thousands_sep);
     }
 
-    public static function price_format_i18n($number)
+    public static function price_format_i18n($number, $currency = null)
     {
-        return self::number_format_i18n($number, 2);
+        if ($currency  && in_array($currency, array('RUB', 'UAH')))
+			$decimal = 0;
+        else
+			$decimal = 2;	
+        return self::number_format_i18n($number, $decimal);
     }
 
     public static function truncate($string, $length = 80, $etc = '...', $charset = 'UTF-8', $break_words = false, $middle = false)
@@ -177,7 +181,7 @@ class TemplateHelper {
     {
         $return = '';
         $currency = self::currencyTyping($currencyCode);
-        $price = self::price_format_i18n($price);
+        $price = self::price_format_i18n($price, $currencyCode);
 
         if (in_array($currencyCode, array('RUB', 'UAH')))
             return $price . ' ' . $currency;
