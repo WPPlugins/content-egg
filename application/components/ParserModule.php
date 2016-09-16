@@ -3,6 +3,7 @@
 namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\ImageHelper;
+use ContentEgg\application\LocalRedirect;
 
 /**
  * ParserModule abstract class file
@@ -69,7 +70,7 @@ abstract class ParserModule extends Module {
                     $data[$key] = $item;
                 }
             }
-            
+
             // fill extra domain
             if (!empty($item['orig_url']))
                 $url = $item['orig_url'];
@@ -77,7 +78,9 @@ abstract class ParserModule extends Module {
                 $url = $item['url'];
             if ($url)
                 $data[$key]['extra']['domain'] = str_ireplace('www.', '', parse_url($url, PHP_URL_HOST));
-                
+
+            //if (empty($item['redirect']))
+            //   $data[$key]['redirect'] = LocalRedirect::createRedirectUrl($item['url'], $item['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
         }
         return $data;
     }

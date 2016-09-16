@@ -16,6 +16,7 @@ class Content {
     public $description;
     public $img;
     public $url;
+    //public $redirect;
     public $last_update;
     public $extra;
 

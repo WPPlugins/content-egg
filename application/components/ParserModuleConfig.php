@@ -77,6 +77,13 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 'default' => '',
                 'section' => 'default',
             ),
+            'set_local_redirect' => array(
+                'title' => __('Редирект', 'content-egg'),
+                'description' => __('Ссылки через локальный 301 редирект.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),
+                'default' => 0,
+                'section' => 'default',
+            ),
         );
 
         return

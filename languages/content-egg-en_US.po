@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2016-08-23 09:28:31+00:00\n"
-"PO-Revision-Date: 2016-08-26 22:56+0200\n"
+"POT-Creation-Date: 2016-09-13 19:30:38+00:00\n"
+"PO-Revision-Date: 2016-09-16 18:11+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
@@ -659,11 +659,11 @@ msgstr "Bulk adding"
 msgid "Назад к списку"
 msgstr "Back to list"
 
-#: application/admin/views/autoblog_edit.php:40
+#: application/admin/views/autoblog_edit.php:39
 msgid "Сохранить"
 msgstr "Save"
 
-#: application/admin/views/autoblog_edit.php:42
+#: application/admin/views/autoblog_edit.php:41
 msgid ""
 "Будьте терпеливы, если файл с ключевыми словами имеет большой размер. Не "
 "закрывайте страницу до завершения процесса."
@@ -954,6 +954,14 @@ msgstr "Random image"
 msgid "Последний элемент"
 msgstr "Last image"
 
+#: application/components/ParserModuleConfig.php:81
+msgid "Редирект"
+msgstr "Redirect"
+
+#: application/components/ParserModuleConfig.php:82
+msgid "Ссылки через локальный 301 редирект."
+msgstr "Make links with local 301 redirect"
+
 #: application/components/TemplateManager.php:82
 msgid "[пользовательский]"
 msgstr "[user]"
@@ -1016,6 +1024,7 @@ msgstr ""
 
 #: application/modules/AE/AEConfig.php:30
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:36
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:56
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:35
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
@@ -1038,6 +1047,7 @@ msgstr ""
 #: application/modules/Market/MarketConfig.php:48
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:94
 #: application/modules/Ozon/OzonConfig.php:40
+#: application/modules/PayTM/PayTMConfig.php:30
 #: application/modules/Pixabay/PixabayConfig.php:35
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:35
 #: application/modules/RssFetcher/RssFetcherConfig.php:35
@@ -1053,6 +1063,7 @@ msgstr "Results"
 
 #: application/modules/AE/AEConfig.php:31
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:37
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:57
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:36
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
@@ -1068,6 +1079,7 @@ msgstr "Results"
 #: application/modules/Linkshare/LinkshareConfig.php:36
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:95
 #: application/modules/Ozon/OzonConfig.php:41
+#: application/modules/PayTM/PayTMConfig.php:31
 #: application/modules/Shareasale/ShareasaleConfig.php:66
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:36
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:36
@@ -1090,6 +1102,7 @@ msgstr "The field \"Results\" can not be more than 50."
 
 #: application/modules/AE/AEConfig.php:46
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:47
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:72
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:46
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
@@ -1105,6 +1118,7 @@ msgstr "The field \"Results\" can not be more than 50."
 #: application/modules/Linkshare/LinkshareConfig.php:46
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:110
 #: application/modules/Ozon/OzonConfig.php:51
+#: application/modules/PayTM/PayTMConfig.php:41
 #: application/modules/Shareasale/ShareasaleConfig.php:76
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:46
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:46
@@ -1114,6 +1128,7 @@ msgstr "Results for updates "
 
 #: application/modules/AE/AEConfig.php:47
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:48
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:73
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:47
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
@@ -1129,6 +1144,7 @@ msgstr "Results for updates "
 #: application/modules/Linkshare/LinkshareConfig.php:47
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:111
 #: application/modules/Ozon/OzonConfig.php:52
+#: application/modules/PayTM/PayTMConfig.php:42
 #: application/modules/Shareasale/ShareasaleConfig.php:77
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:47
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:47
@@ -1137,6 +1153,7 @@ msgid "Количество результатов для автоматичес
 msgstr "Number of results for automatic updates and autoblogging."
 
 #: application/modules/AE/AEConfig.php:62
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:115
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:126
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
 #: application/modules/Aliexpress/AliexpressConfig.php:206
@@ -1156,6 +1173,7 @@ msgstr "Number of results for automatic updates and autoblogging."
 #: application/modules/Market/MarketConfig.php:170
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:164
 #: application/modules/Ozon/OzonConfig.php:178
+#: application/modules/PayTM/PayTMConfig.php:103
 #: application/modules/Pixabay/PixabayConfig.php:165
 #: application/modules/Shareasale/ShareasaleConfig.php:107
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:157
@@ -1200,9 +1218,174 @@ msgstr ""
 "promo/?ref=770f943d83\">Admitad</a>."
 
 #: application/modules/AdmitadCoupons/AdmitadCouponsModule.php:25
+#: application/modules/AdmitadProducts/AdmitadProductsModule.php:24
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsModule.php:25
 msgid "Вы должны получить аппрув в каждой программе отдельно."
 msgstr "You must get approve for each program separately."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:20
+msgid "ID оффера"
+msgstr "Offer ID"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:21
+msgid ""
+"Вы можете работать только с офферами, представленными на <a target=\"_blank"
+"\" href=\"https://www.admitadgoods.ru/offers.php\">этой странице</a>."
+msgstr ""
+"You can work only with offers, which are available on <a target=\"_blank\" "
+"href=\"https://www.admitadgoods.ru/offers.php\">this page</a>."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:22
+msgid "ID оффера можно найти в URL, если кликнуть по логотипу оффера."
+msgstr "You can find offer ID in URL, when you click on offer logo."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:30
+msgid "Поле \"ID оффера\" не может быть пустым."
+msgstr "The \"Offer ID\" can not be empty"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:37
+msgid "Deeplink соотвествующего оффера."
+msgstr "Deeplink of offer."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:38
+msgid ""
+"<a target=\"_blank\" href=\"http://keywordrush.com/manuals/affegg_manual.pdf"
+"\">Мануал</a> по настройке Deeplink для различных CPA-сетей."
+msgstr ""
+"<a target=\"_blank\" href=\"http://www.keywordrush.com/manuals/affegg_manual."
+"en.pdf\">Manual</a> for deeplink settings for different CPA-networks."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:50
+msgid "Поле \"Deeplink\" не может быть пустым."
+msgstr "The \"Deeplink\" can not be empty."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:66
+msgid "Поле \"Результатов\" не может быть больше 20."
+msgstr "Field \"Results\" can not be more than 20."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:82
+msgid "Поле \"Результатов для обновления\" не может быть больше 20."
+msgstr "Field \"Results for autoupdating\" can not be more than 20."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:88
+msgid "Скидка"
+msgstr "Discount"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:89
+msgid "Только товары со скидкой."
+msgstr "Only products with discount."
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:95
+#: application/modules/Aliexpress/AliexpressConfig.php:138
+#: application/modules/Amazon/AmazonConfig.php:164
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:118
+#: application/modules/CjProducts/CjProductsConfig.php:96
+#: application/modules/Ebay/EbayConfig.php:281
+#: application/modules/Optimisemedia/OptimisemediaConfig.php:136
+#: application/modules/PayTM/PayTMConfig.php:69
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:103
+#: application/modules/Zanox/ZanoxConfig.php:101
+msgid "Минимальная цена"
+msgstr "Minimal price"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:105
+#: application/modules/Aliexpress/AliexpressConfig.php:148
+#: application/modules/Amazon/AmazonConfig.php:174
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:128
+#: application/modules/CjProducts/CjProductsConfig.php:106
+#: application/modules/Ebay/EbayConfig.php:271
+#: application/modules/Optimisemedia/OptimisemediaConfig.php:146
+#: application/modules/PayTM/PayTMConfig.php:79
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:113
+#: application/modules/Zanox/ZanoxConfig.php:111
+msgid "Максимальная цена"
+msgstr "Maximal price"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:116
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:127
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
+#: application/modules/Aliexpress/AliexpressConfig.php:207
+#: application/modules/BingImages/BingImagesConfig.php:89
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:216
+#: application/modules/CjProducts/CjProductsConfig.php:217
+#: application/modules/Ebay/EbayConfig.php:335
+#: application/modules/Flickr/FlickrConfig.php:105
+#: application/modules/Flipkart/FlipkartConfig.php:83
+#: application/modules/Freebase/FreebaseConfig.php:68
+#: application/modules/GdeSlon/GdeSlonConfig.php:111
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:68
+#: application/modules/GoogleImages/GoogleImagesConfig.php:143
+#: application/modules/GoogleNews/GoogleNewsConfig.php:53
+#: application/modules/Linkshare/LinkshareConfig.php:115
+#: application/modules/Market/MarketConfig.php:171
+#: application/modules/Optimisemedia/OptimisemediaConfig.php:165
+#: application/modules/Ozon/OzonConfig.php:179
+#: application/modules/PayTM/PayTMConfig.php:104
+#: application/modules/Shareasale/ShareasaleConfig.php:108
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:158
+#: application/modules/Twitter/TwitterConfig.php:126
+#: application/modules/VkNews/VkNewsConfig.php:43
+#: application/modules/Zanox/ZanoxConfig.php:154
+msgid "Сохранять картинки на сервер"
+msgstr "Save images on server"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:122
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:133
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:172
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:222
+#: application/modules/CjProducts/CjProductsConfig.php:223
+#: application/modules/Clickbank/ClickbankConfig.php:158
+#: application/modules/Flickr/FlickrConfig.php:111
+#: application/modules/Flipkart/FlipkartConfig.php:89
+#: application/modules/Freebase/FreebaseConfig.php:74
+#: application/modules/GdeSlon/GdeSlonConfig.php:117
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:74
+#: application/modules/GoogleImages/GoogleImagesConfig.php:149
+#: application/modules/GoogleNews/GoogleNewsConfig.php:59
+#: application/modules/Linkshare/LinkshareConfig.php:121
+#: application/modules/Optimisemedia/OptimisemediaConfig.php:171
+#: application/modules/Ozon/OzonConfig.php:185
+#: application/modules/PayTM/PayTMConfig.php:110
+#: application/modules/Shareasale/ShareasaleConfig.php:114
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:164
+#: application/modules/VkNews/VkNewsConfig.php:49
+#: application/modules/Youtube/YoutubeConfig.php:85
+#: application/modules/Zanox/ZanoxConfig.php:160
+msgid "Обрезать описание"
+msgstr "Trim description"
+
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:123
+#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:134
+#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:173
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:223
+#: application/modules/CjProducts/CjProductsConfig.php:224
+#: application/modules/Clickbank/ClickbankConfig.php:159
+#: application/modules/Flickr/FlickrConfig.php:112
+#: application/modules/Flipkart/FlipkartConfig.php:90
+#: application/modules/Freebase/FreebaseConfig.php:75
+#: application/modules/GdeSlon/GdeSlonConfig.php:118
+#: application/modules/GoogleBooks/GoogleBooksConfig.php:75
+#: application/modules/GoogleImages/GoogleImagesConfig.php:150
+#: application/modules/GoogleNews/GoogleNewsConfig.php:60
+#: application/modules/Linkshare/LinkshareConfig.php:122
+#: application/modules/Optimisemedia/OptimisemediaConfig.php:172
+#: application/modules/Ozon/OzonConfig.php:186
+#: application/modules/PayTM/PayTMConfig.php:111
+#: application/modules/Shareasale/ShareasaleConfig.php:115
+#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:165
+#: application/modules/VkNews/VkNewsConfig.php:50
+#: application/modules/Youtube/YoutubeConfig.php:86
+#: application/modules/Zanox/ZanoxConfig.php:161
+msgid "Размер описания в символах (0 - не обрезать)"
+msgstr "Description size in characters (0 - do not cut)"
+
+#: application/modules/AdmitadProducts/AdmitadProductsModule.php:24
+msgid ""
+"Добавляет товары партнерской сети <a href=\"https://www.admitad.com/ru/"
+"promo/?ref=770f943d83\">Admitad</a>."
+msgstr ""
+"Add products from <a href=\"https://www.admitad.com/ru/promo/?"
+"ref=770f943d83\">Admitad</a>."
 
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:21
 msgid ""
@@ -1234,6 +1417,7 @@ msgstr "The \"API Key\" can not be empty"
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:85
 #: application/modules/Linkshare/LinkshareConfig.php:79
 #: application/modules/Ozon/OzonConfig.php:62
+#: application/modules/PayTM/PayTMConfig.php:89
 #: application/modules/Pixabay/PixabayConfig.php:153
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:143
 #: application/modules/Twitter/TwitterConfig.php:112
@@ -1245,6 +1429,7 @@ msgstr "Sorting"
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:101
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:182
 #: application/modules/GdeSlon/GdeSlonConfig.php:81
+#: application/modules/PayTM/PayTMConfig.php:93
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:147
 msgid "По-умолчанию"
 msgstr "Default"
@@ -1264,78 +1449,6 @@ msgid ""
 msgstr ""
 "Details about different search modes <a href=\"http://wiki.affiliatewindow."
 "com/index.php/GetProductList\">here</a>."
-
-#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:127
-#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
-#: application/modules/Aliexpress/AliexpressConfig.php:207
-#: application/modules/BingImages/BingImagesConfig.php:89
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:216
-#: application/modules/CjProducts/CjProductsConfig.php:217
-#: application/modules/Ebay/EbayConfig.php:335
-#: application/modules/Flickr/FlickrConfig.php:105
-#: application/modules/Flipkart/FlipkartConfig.php:83
-#: application/modules/Freebase/FreebaseConfig.php:68
-#: application/modules/GdeSlon/GdeSlonConfig.php:111
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:68
-#: application/modules/GoogleImages/GoogleImagesConfig.php:143
-#: application/modules/GoogleNews/GoogleNewsConfig.php:53
-#: application/modules/Linkshare/LinkshareConfig.php:115
-#: application/modules/Market/MarketConfig.php:171
-#: application/modules/Optimisemedia/OptimisemediaConfig.php:165
-#: application/modules/Ozon/OzonConfig.php:179
-#: application/modules/Shareasale/ShareasaleConfig.php:108
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:158
-#: application/modules/Twitter/TwitterConfig.php:126
-#: application/modules/VkNews/VkNewsConfig.php:43
-#: application/modules/Zanox/ZanoxConfig.php:154
-msgid "Сохранять картинки на сервер"
-msgstr "Save images on server"
-
-#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:133
-#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:172
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:222
-#: application/modules/CjProducts/CjProductsConfig.php:223
-#: application/modules/Clickbank/ClickbankConfig.php:158
-#: application/modules/Flickr/FlickrConfig.php:111
-#: application/modules/Flipkart/FlipkartConfig.php:89
-#: application/modules/Freebase/FreebaseConfig.php:74
-#: application/modules/GdeSlon/GdeSlonConfig.php:117
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:74
-#: application/modules/GoogleImages/GoogleImagesConfig.php:149
-#: application/modules/GoogleNews/GoogleNewsConfig.php:59
-#: application/modules/Linkshare/LinkshareConfig.php:121
-#: application/modules/Optimisemedia/OptimisemediaConfig.php:171
-#: application/modules/Ozon/OzonConfig.php:185
-#: application/modules/Shareasale/ShareasaleConfig.php:114
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:164
-#: application/modules/VkNews/VkNewsConfig.php:49
-#: application/modules/Youtube/YoutubeConfig.php:85
-#: application/modules/Zanox/ZanoxConfig.php:160
-msgid "Обрезать описание"
-msgstr "Trim description"
-
-#: application/modules/Affiliatewindow/AffiliatewindowConfig.php:134
-#: application/modules/AffilinetProducts/AffilinetProductsConfig.php:173
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:223
-#: application/modules/CjProducts/CjProductsConfig.php:224
-#: application/modules/Clickbank/ClickbankConfig.php:159
-#: application/modules/Flickr/FlickrConfig.php:112
-#: application/modules/Flipkart/FlipkartConfig.php:90
-#: application/modules/Freebase/FreebaseConfig.php:75
-#: application/modules/GdeSlon/GdeSlonConfig.php:118
-#: application/modules/GoogleBooks/GoogleBooksConfig.php:75
-#: application/modules/GoogleImages/GoogleImagesConfig.php:150
-#: application/modules/GoogleNews/GoogleNewsConfig.php:60
-#: application/modules/Linkshare/LinkshareConfig.php:122
-#: application/modules/Optimisemedia/OptimisemediaConfig.php:172
-#: application/modules/Ozon/OzonConfig.php:186
-#: application/modules/Shareasale/ShareasaleConfig.php:115
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:165
-#: application/modules/VkNews/VkNewsConfig.php:50
-#: application/modules/Youtube/YoutubeConfig.php:86
-#: application/modules/Zanox/ZanoxConfig.php:161
-msgid "Размер описания в символах (0 - не обрезать)"
-msgstr "Description size in characters (0 - do not cut)"
 
 #: application/modules/Affiliatewindow/AffiliatewindowModule.php:26
 msgid "Добавляет товары партнерской сети Affiliatewindow."
@@ -1440,31 +1553,9 @@ msgstr "Minimal commission"
 msgid "Минимальная комиссия в процентах. Например, 3"
 msgstr "Minimal commission (without %). Example, 3"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:138
-#: application/modules/Amazon/AmazonConfig.php:164
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:118
-#: application/modules/CjProducts/CjProductsConfig.php:96
-#: application/modules/Ebay/EbayConfig.php:281
-#: application/modules/Optimisemedia/OptimisemediaConfig.php:136
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:103
-#: application/modules/Zanox/ZanoxConfig.php:101
-msgid "Минимальная цена"
-msgstr "Minimal price"
-
 #: application/modules/Aliexpress/AliexpressConfig.php:139
 msgid "Должна быть указана в USD. Например, 12.34"
 msgstr "Must be set in USD. Example, 12.34"
-
-#: application/modules/Aliexpress/AliexpressConfig.php:148
-#: application/modules/Amazon/AmazonConfig.php:174
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:128
-#: application/modules/CjProducts/CjProductsConfig.php:106
-#: application/modules/Ebay/EbayConfig.php:271
-#: application/modules/Optimisemedia/OptimisemediaConfig.php:146
-#: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:113
-#: application/modules/Zanox/ZanoxConfig.php:111
-msgid "Максимальная цена"
-msgstr "Maximal price"
 
 #: application/modules/Aliexpress/AliexpressConfig.php:149
 msgid "Должна быть указана в USD. Например, 56.78"
@@ -1547,6 +1638,10 @@ msgstr "Another special key to access the Amazon API."
 #: application/modules/Amazon/AmazonConfig.php:45
 msgid "Поле \"Secret Access Key\" не может быть пустым."
 msgstr "The \"Secret Access Key\" can not be empty."
+
+#: application/modules/Amazon/AmazonConfig.php:51
+msgid "Tracking ID по-умолчанию"
+msgstr "Default Tracking ID"
 
 #: application/modules/Amazon/AmazonConfig.php:52
 msgid ""
@@ -2143,6 +2238,7 @@ msgid "Любая"
 msgstr "Any"
 
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:208
+#: application/modules/PayTM/PayTMConfig.php:62
 msgid "Наличие"
 msgstr "Availability"
 
@@ -3310,6 +3406,30 @@ msgstr "Rating"
 msgid "Добавляет товары OZON.ru"
 msgstr "Adds goods from OZON.ru."
 
+#: application/modules/PayTM/PayTMConfig.php:21
+msgid ""
+"Deeplink одной из CPA-сетей с поддержкой PayTM. Обязательно указывайте этот "
+"параметр, чтобы получать партнерское вознаграждение."
+msgstr ""
+"Deeplink from any of CPA-network with support of PayTM. Set this parameter "
+"if you want to have commissions."
+
+#: application/modules/PayTM/PayTMConfig.php:53
+msgid ""
+"Искать только в указаной категории. Параметр category можно найти в URL на "
+"сайте paytm при использовании поиска по категории."
+msgstr ""
+"Limit search by category. You can find category parameter in url on paytm."
+"com when you use search by category"
+
+#: application/modules/PayTM/PayTMConfig.php:63
+msgid "Только товары в наличии."
+msgstr "Only products which are in stock"
+
+#: application/modules/PayTM/PayTMModule.php:24
+msgid "Добавляет товары paytm.com"
+msgstr "Adds items from paytm.com"
+
 #: application/modules/Pixabay/PixabayConfig.php:21
 msgid ""
 "Ключ доступа к Pixabay API. Найти можно <a href=\"https://pixabay.com/api/"
@@ -3747,9 +3867,6 @@ msgstr "http://www.keywordrush.com/en"
 
 #~ msgid "Узнать больше..."
 #~ msgstr "Read more..."
-
-#~ msgid "Только товары с картинками."
-#~ msgstr "Only products with photos"
 
 #~ msgid "Сетка"
 #~ msgstr "Grid"

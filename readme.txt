@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,koleksii,wpsoul
-Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, otimisemedia, tradedoubler, flipkart
+Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, otimisemedia, tradedoubler, flipkart, paytm
 Requires at least: 4.2.2
 Tested up to: 4.7
-Stable tag: 2.6.1
+Stable tag: 2.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,9 +40,9 @@ Easily adding auto updating products from affiliate systems and additional conte
 > <strong>PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
 >
->Modules of free version: Amazon, Pixabay, Google Images, Youtube, Commission Junction Links, Freebase, Affili.net Coupons, Related Keywords, RSS Fetcher.
+>Modules of free version: Amazon, Pixabay, Google Images, Youtube, Commission Junction Links, Freebase, Affili.net Coupons, Related Keywords, RSS Fetcher, Admitad Products.
 >
->Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad, Affilitewindow, Flipkart, Otimisemedia, Tradedoubler, Affili.net Products, Linkshare, Shareasale, Cityads, Ozon, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
+>Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Affilitewindow, Flipkart, Otimisemedia, Tradedoubler, Affili.net Products, Linkshare, Shareasale, Cityads, Ozon, Paytm, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
@@ -106,6 +106,10 @@ If you can do any Wordpress page templates – you can do also templates for Con
 
 
 == Changelog ==
+
+= 2.7.0 = 
+* New: Admitad Products module.
+* New: 301 local redirect for outbound affiliate links.
 
 = 2.6.0 = 
 * New: Autoblogging batch creation.

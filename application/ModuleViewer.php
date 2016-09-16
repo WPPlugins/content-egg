@@ -7,6 +7,7 @@ use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleTemplateManager;
 use ContentEgg\application\components\Shortcoded;
 use ContentEgg\application\helpers\ArrayHelper;
+use ContentEgg\application\LocalRedirect;
 
 /**
  * ModuleViewer class file
@@ -67,7 +68,7 @@ class ModuleViewer {
         // sort by priority, keep module_id order
         $top_modules_priorities = ArrayHelper::asortStable($top_modules_priorities);
         $bottom_modules_priorities = ArrayHelper::asortStable($bottom_modules_priorities);
-        
+
         // reverse for corret gluing order
         $top_modules_priorities = array_reverse($top_modules_priorities, true);
         foreach ($top_modules_priorities as $module_id => $p)
@@ -93,18 +94,18 @@ class ModuleViewer {
         $data = \get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module->getId(), true);
         if (!$data)
             return '';
-			
-		$keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);			
-        
+
+        $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
+
         // locale fix...
         if (!empty($params['locale']))
         {
             foreach ($data as $key => $d)
             {
-                if(isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
                     unset($data[$key]);
             }
-        }        
+        }
 
         if (!isset($this->module_data_pointer[$post_id]))
             $this->module_data_pointer[$post_id] = array();
@@ -130,6 +131,14 @@ class ModuleViewer {
         if (!$data)
             return;
 
+        // local redirect
+        if ($module->isParser() && $module->config('set_local_redirect'))
+        {
+            foreach ($data as $key => $d)
+            {
+                $data[$key]['url'] = LocalRedirect::createRedirectUrl($d['url'], $d['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
+            }
+        }
         // template
         $tpl_manager = ModuleTemplateManager::getInstance($module->getId());
         if (!empty($params['template']) && $tpl_manager->isTemplateExists($params['template']))

@@ -265,23 +265,31 @@ abstract class Config {
                             if (!$when_value)
                                 continue;
                         }
-                        // validator
-                        if (empty($v['arg']))
-                            $res = call_user_func($v['call'], $value);
-                        else
-                            $res = call_user_func($v['call'], $value, $v['arg']);
-                        if (!$res)
+
+                        if (!empty($v['type']) && $v['type'] == 'filter')
                         {
-                            add_settings_error($option, $option, $v['message']);
-                            $value = $this->get_current($option);
-
-                            if (!empty($v['when']))
+                            // filter                            
+                            $value = call_user_func($v['call'], $value);
+                        } else
+                        {
+                            // validator
+                            if (empty($v['arg']))
+                                $res = call_user_func($v['call'], $value);
+                            else
+                                $res = call_user_func($v['call'], $value, $v['arg']);
+                            if (!$res)
                             {
-                                $out[$v['when']] = $this->get_current($v['when']);
-                            }
+                                \add_settings_error($option, $option, $v['message']);
+                                $value = $this->get_current($option);
 
-                            break;
-                        }
+                                if (!empty($v['when']))
+                                {
+                                    $out[$v['when']] = $this->get_current($v['when']);
+                                }
+
+                                break;
+                            }
+                        } // .validator
                     }
                 }
             }

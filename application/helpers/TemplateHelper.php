@@ -39,10 +39,10 @@ class TemplateHelper {
 
     public static function price_format_i18n($number, $currency = null)
     {
-        if ($currency  && in_array($currency, array('RUB', 'UAH')))
-			$decimal = 0;
+        if ($currency && in_array($currency, array('RUB', 'UAH', 'INR', 'RUR')))
+            $decimal = 0;
         else
-			$decimal = 2;	
+            $decimal = 2;
         return self::number_format_i18n($number, $decimal);
     }
 
@@ -183,10 +183,36 @@ class TemplateHelper {
         $currency = self::currencyTyping($currencyCode);
         $price = self::price_format_i18n($price, $currencyCode);
 
-        if (in_array($currencyCode, array('RUB', 'UAH')))
+        if (in_array($currencyCode, array('RUB', 'UAH', 'RUR')))
             return $price . ' ' . $currency;
         else
             return $currency . '' . $price;
+    }
+
+    public static function filterDataByType($data, $type)
+    {
+        $results = array();
+        foreach ($data as $module_id => $items)
+        {
+            $module = \ContentEgg\application\components\ModuleManager::getInstance()->factory($module_id);
+            if ($module->getParserType() == $type)
+                $results[$module_id] = $items;
+        }
+        return $results;
+    }
+
+    public static function filterDataByModule($data, $module_ids)
+    {
+        if (!is_array($module_ids))
+            $module_ids = array($module_ids);
+        $results = array();
+
+        foreach ($data as $module_id => $items)
+        {
+            if (in_array($module_id, $module_ids))
+                $results[$module_id] = $items;
+        }
+        return $results;
     }
 
 }

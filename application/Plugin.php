@@ -13,7 +13,7 @@ use ContentEgg\application\admin\GeneralConfig;
  */
 class Plugin {
 
-    const version = '2.6.1';
+    const version = '2.7.0';
     const db_version = 9;    
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
@@ -42,7 +42,7 @@ class Plugin {
             ModuleViewer::getInstance()->init();
             ModuleUpdater::getInstance()->init();
             AutoblogScheduler::initAction();
-            
+            LocalRedirect::initAction();            
         }
         if (Plugin::isPro() && Plugin::isActivated())
         {
