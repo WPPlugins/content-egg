@@ -105,7 +105,7 @@ $barcodes = array(
                     <?php endif; ?>
                     </span>
                     <span class="text-muted">
-                        <br><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon'); ?>
+                        <br><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon', true, $post_id); ?>
                     </span>
                 </div>
             <?php endforeach; ?>

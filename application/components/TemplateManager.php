@@ -4,6 +4,7 @@ namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\TextHelper;
 
+
 /**
  * TemplateManager class file
  *
@@ -14,6 +15,7 @@ use ContentEgg\application\helpers\TextHelper;
 abstract class TemplateManager {
 
     private $templates = null;
+    private $last_render_data;
 
     abstract public function getTempatePrefix();
 
@@ -84,22 +86,41 @@ abstract class TemplateManager {
         return $templates;
     }
 
-    public function render($view_name, $_data = null)
+    public function render($view_name, array $_data = array())
     {
-        if (is_array($_data))
-            extract($_data, EXTR_PREFIX_SAME, 'data');
-        else
-            $data = $_data;
-
         $file = $this->getViewPath($view_name);
         if (!$file)
             return '';
 
+        $this->last_render_data = $_data;
+        extract($_data, EXTR_PREFIX_SAME, 'data');
+        
         ob_start();
         ob_implicit_flush(false);
         include $file;
         $res = ob_get_clean();
         return $res;
+    }
+    
+    public function renderPartial($view_name, array $_data = array(), $block = false)
+    {
+        $file = \ContentEgg\PLUGIN_PATH . 'application/templates/';
+        if ($block)
+            $file .= 'blocks/';
+        else
+            $file .= $this->getTempatePrefix();
+        $file .= $view_name . '.php';
+        
+        if (!$file)
+            return '';
+        $_data = array_merge($this->last_render_data, $_data);
+        extract($_data, EXTR_PREFIX_SAME, 'data');        
+        include $file;
+    }
+    
+    public function renderBlock($view_name, array $data = array())
+    {
+        $this->renderPartial($view_name, $data, true);
     }
 
     public function getViewPath($view_name)
@@ -178,5 +199,6 @@ abstract class TemplateManager {
 
         return $template;
     }
+    
 
 }

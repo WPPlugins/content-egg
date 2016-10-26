@@ -3,6 +3,7 @@
 namespace ContentEgg\application\helpers;
 
 use ContentEgg\application\components\ContentManager;
+use ContentEgg\application\models\PriceHistoryModel;
 
 /**
  * TemplateHelper class file
@@ -14,36 +15,45 @@ use ContentEgg\application\components\ContentManager;
  */
 class TemplateHelper {
 
-    static public function currencyTyping($c)
+    public static function formatPriceCurrency($price, $currencyCode)
     {
-        $types = array("RUB" => "руб.", "UAH" => "грн.", "USD" => "$", "CAD" => "C$", "GBP" => "&pound;", "EUR" => "&euro;", "JPY" => "&yen;", "CNY" => "&yen;", "INR" => "&#8377;", "AUD" => "AU $", "RUR" => 'руб.');
-        if (key_exists($c, $types))
-            return $types[$c];
-        else
-            return $c;
+        $decimal_sep = __('number_format_decimal_point', 'content-egg-tpl');
+        $thousand_sep = __('number_format_thousands_sep', 'content-egg-tpl');
+        if ($decimal_sep == 'number_format_decimal_point')
+            $decimal_sep = null;
+        if ($thousand_sep == 'number_format_thousands_sep')
+            $thousand_sep = null;
+
+        return CurrencyHelper::getInstance()->currencyFormat($price, $currencyCode, $thousand_sep, $decimal_sep);
     }
 
-    public static function number_format_i18n($number, $decimals = 0)
+    public static function currencyTyping($c)
     {
-        $decimal_point = __('number_format_decimal_point', 'content-egg-tpl');
-        $thousands_sep = __('number_format_thousands_sep', 'content-egg-tpl');
-
-        if ($decimal_point == 'number_format_decimal_point')
-            $decimal_point = '.';
-
-        if ($thousands_sep == 'number_format_thousands_sep')
-            $thousands_sep = ',';
-
-        return number_format($number, absint($decimals), $decimal_point, $thousands_sep);
+        return CurrencyHelper::getInstance()->getSymbol($c);
     }
+
+    /*
+     * @deprecated
+     */
+
+    public static function number_format_i18n($number, $decimals = 0, $currency = null)
+    {
+        $decimal_sep = __('number_format_decimal_point', 'content-egg-tpl');
+        $thousand_sep = __('number_format_thousands_sep', 'content-egg-tpl');
+        if ($decimal_sep == 'number_format_decimal_point')
+            $decimal_sep = null;
+        if ($thousand_sep == 'number_format_thousands_sep')
+            $thousand_sep = null;
+        return CurrencyHelper::getInstance()->numberFormat($number, $currency, $thousand_sep, $decimal_sep, $decimals);
+    }
+
+    /*
+     * @deprecated
+     */
 
     public static function price_format_i18n($number, $currency = null)
     {
-        if ($currency && in_array($currency, array('RUB', 'UAH', 'INR', 'RUR')))
-            $decimal = 0;
-        else
-            $decimal = 2;
-        return self::number_format_i18n($number, $decimal);
+        return self::number_format_i18n($number, $decimal = null, $currency);
     }
 
     public static function truncate($string, $length = 80, $etc = '...', $charset = 'UTF-8', $break_words = false, $middle = false)
@@ -162,31 +172,31 @@ class TemplateHelper {
         return false;
     }
 
-    public static function getLastUpdate($module_id)
+    public static function getLastUpdate($module_id, $post_id = null)
     {
-        global $post;
-        return \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module_id, true);
+        if (!$post_id)
+        {
+            global $post;
+            $post_id = $post->ID;
+        }
+        return \get_post_meta($post_id, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module_id, true);
     }
 
-    public static function getLastUpdateFormatted($module_id, $timezone = true)
+    public static function getLastUpdateFormatted($module_id, $timezone = true, $post_id = null, $time = true)
     {
-        $format = get_option('date_format') . ' ' . get_option('time_format');
+        if (!$post_id)
+        {
+            global $post;
+            $post_id = $post->ID;
+        }
+
+        $format = \get_option('date_format');
+        if ($time)
+            $format .= ' ' . \get_option('time_format');
         if ($timezone)
             $format .= ' T';
         // local time
-        return get_date_from_gmt(date('Y-m-d H:i:s', self::getLastUpdate($module_id)), $format);
-    }
-
-    public static function formatPriceCurrency($price, $currencyCode)
-    {
-        $return = '';
-        $currency = self::currencyTyping($currencyCode);
-        $price = self::price_format_i18n($price, $currencyCode);
-
-        if (in_array($currencyCode, array('RUB', 'UAH', 'RUR')))
-            return $price . ' ' . $currency;
-        else
-            return $currency . '' . $price;
+        return get_date_from_gmt(date('Y-m-d H:i:s', self::getLastUpdate($module_id, $post_id)), $format);
     }
 
     public static function filterDataByType($data, $type)
@@ -214,5 +224,128 @@ class TemplateHelper {
         }
         return $results;
     }
+
+    public static function priceHistoryPrices($unique_id, $plugin_id, $limit = 5)
+    {
+        $prices = PriceHistoryModel::model()->getLastPrices($unique_id, $plugin_id, $limit);
+        $results = array();
+        foreach ($prices as $price)
+        {
+            $results[] = array(
+                'date' => strtotime($price['create_date']),
+                'price' => $price['price'],
+            );
+        }
+        return $results;
+    }
+
+    public static function priceHistoryMax($unique_id, $module_id)
+    {
+        if (!$price = PriceHistoryModel::model()->getMaxPrice($unique_id, $module_id))
+            return null;
+        return array('price' => $price['price'], 'date' => strtotime($price['create_date']));
+    }
+
+    public static function priceHistoryMin($unique_id, $module_id)
+    {
+        if (!$price = PriceHistoryModel::model()->getMinPrice($unique_id, $module_id))
+            return null;
+        return array('price' => $price['price'], 'date' => strtotime($price['create_date']));
+    }
+
+    public static function priceHistorySinceDate($unique_id, $module_id)
+    {
+        if (!$date = PriceHistoryModel::model()->getFirstDateValue($unique_id, $module_id))
+            return null;
+        return strtotime($date);
+    }
+
+    public static function priceChangesProducts($limit = 5)
+    {
+        $params = array(
+            //'select' => 'DISTINCT unique_id',
+            'order' => 'create_date DESC',
+            'where' => 'post_id IS NOT NULL',
+            'group' => 'unique_id',
+            'limit' => $limit,
+        );
+        $prices = PriceHistoryModel::model()->findAll($params);
+        $products = array();
+        // find products
+        foreach ($prices as $price)
+        {
+            if ($prod = ContentManager::getProductbyUniqueId($price['unique_id'], $price['module_id'], $price['post_id']))
+                $products[] = $prod;
+        }
+        return $products;
+    }
+
+    public static function priceHistoryMorrisChart($unique_id, $module_id, $days = 180, array $options = array(), $htmlOptions = array())
+    {
+        $where = PriceHistoryModel::model()->prepareWhere(
+                (array('unique_id = %s AND module_id = %s', array($unique_id, $module_id))), false);
+        $params = array(
+            'select' => 'date(create_date) as date, price as price',
+            'where' => $where . ' AND TIMESTAMPDIFF( DAY, create_date, "' . current_time('mysql') . '") <= ' . $days,
+            'group' => 'date',
+            'order' => 'date DESC'
+        );
+        $prices = PriceHistoryModel::model()->findAll($params);
+
+        $data = array(
+            'chartType' => 'Area',
+            'data' => $prices,
+            'xkey' => 'date',
+            'ykeys' => array('price'),
+            'labels' => array(__('Price', 'content-egg-tpl')),
+        );
+        $options = array_merge($data, $options);
+        $id = $module_id . '-' . $unique_id . '-chart';
+        self::viewMorrisChart($id, $options, $htmlOptions);
+    }
+
+    public static function viewMorrisChart($id, array $options, $htmlOptions = array('style' => 'height: 250px;'))
+    {
+        // morris.js
+        \wp_enqueue_style('morrisjs');
+        \wp_enqueue_script('morrisjs');
+
+        if (!empty($options['chartType']) && in_array($options['chartType'], array('Line', 'Area', 'Donut', 'Bar')))
+        {
+            $chartType = $options['chartType'];
+            unset($options['chartType']);
+        } else
+            $chartType = 'Line';
+        $options['element'] = $id;
+
+        $html_attr = '';
+        foreach ($htmlOptions as $name => $value)
+        {
+            $html_attr .= ' ' . esc_attr($name) . '="' . esc_attr($value) . '"';
+        }
+
+        echo '<div id="' . esc_attr($id) . '"' . $html_attr . '></div>
+        <script>
+        jQuery(document).ready(function($) {
+            new Morris.' . $chartType . '(' . json_encode($options) . ');
+                });
+        </script>';
+    }
+
+    public static function isPriceAlertAllowed($unique_id = null, $module_id = null)
+    {
+        return \ContentEgg\application\PriceAlert::isPriceAlertAllowed($unique_id, $module_id);
+    }
+    
+    public static function getCurrencyPos($currency)
+    {
+        return CurrencyHelper::getInstance()->getCurrencyPos($currency);
+    }
+    
+    public static function getCurrencySymbol($currency)
+    {
+        return CurrencyHelper::getInstance()->getSymbol($currency);
+    }
+    
 
 }

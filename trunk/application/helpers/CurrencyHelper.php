@@ -1,0 +1,238 @@
+<?php
+
+namespace ContentEgg\application\helpers;
+
+/**
+ * Currency class file
+ * 
+ * @author keywordrush.com <support@keywordrush.com>
+ * @link http://www.keywordrush.com/
+ * @copyright Copyright &copy; 2016 keywordrush.com
+ * 
+ */
+class CurrencyHelper {
+
+    private $locale;
+    protected $currencies = array();
+    protected $locales = array();
+    private static $instance = null;
+
+    public static function getInstance($locale = null)
+    {
+        if (self::$instance === null)
+        {
+            self::$instance = new CurrencyHelper($locale);
+        }
+        return self::$instance;
+    }
+
+    private function __construct($locale)
+    {
+        $this->setLocale($locale);
+        $this->currencies = self::currencies();
+        $this->locales = self::locales();
+    }
+
+    public static function locales()
+    {
+        return array(
+            'en' => array(
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+            ),
+            'nl' => array(
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+            ),
+            'be' => array(
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+            ),
+            'de' => array(
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+            ),
+            'es' => array(
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+            ),
+            'fr' => array(
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+            ),
+            'it' => array(
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+            ),
+            'ru' => array(
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+            ),
+            'uk' => array(
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+            ),
+        );
+    }
+
+    public static function currencies()
+    {
+        return array(
+            'USD' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+            ),
+            'EUR' => array(
+                'currency_symbol' => '&euro;',
+                'currency_pos' => array(
+                    'nl' => 'left',
+                    'be' => 'left',
+                    'de' => 'left',
+                    'es' => 'right',
+                    'fr' => 'right',
+                    'it' => 'right',
+                ),
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+            ),
+            'CAD' => array(
+                'currency_symbol' => 'C $',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+            ),
+            'GBP' => array(
+                'currency_symbol' => '&pound;',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+            ),
+            'JPY' => array(
+                'currency_symbol' => '&yen;',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+            ),
+            'CNY' => array(
+                'currency_symbol' => '&yen;',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+            ),
+            'RUB' => array(
+                'currency_symbol' => 'руб.',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+            ),
+            'RUR' => array(
+                'currency_symbol' => 'руб.',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+            ),
+            'UAH' => array(
+                'currency_symbol' => 'грн.',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+            ),
+            'INR' => array(
+                'currency_symbol' => 'Rs.',
+                'currency_pos' => 'left_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 0,
+            ),
+            'AUD' => array(
+                'currency_symbol' => 'AU $',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+            ),
+        );
+    }
+
+    public function setLocale($locale)
+    {
+        $this->locale = $locale;
+    }
+
+    public function getLocale()
+    {
+        return $this->locale;
+    }
+
+    private function getValue($currency, $key, $default = null)
+    {
+        if (isset($this->currencies[$currency]) && isset($this->currencies[$currency][$key]))
+            $value = $this->currencies[$currency][$key];
+        else
+            $value = null;
+        
+        if (is_array($value) && isset($value[$this->locale]))
+            return $value[$this->locale];
+        elseif (isset($this->locales[$this->locale]) && isset($this->locales[$this->locale][$key]))
+            return $this->locales[$this->locale][$key];
+        elseif (is_array($value))
+            return reset($value); // first value
+        elseif (is_scalar($value) && !is_null($value))
+            return $value;
+        else
+            return $default;
+    }
+
+    public function currencyFormat($amount, $currency, $thousand_sep = null, $decimal_sep = null)
+    {
+        $amount = $this->numberFormat($amount, $currency, $thousand_sep, $decimal_sep);
+        $symbol = $this->getSymbol($currency);
+        $currency_pos = $this->getCurrencyPos($currency);
+        switch ($currency_pos)
+        {
+            case 'left_space':
+                return $symbol . ' ' . $amount;
+            case 'left':
+                return $symbol . $amount;
+            case 'right_space':
+                return $amount . ' ' . $symbol;
+            case 'right':
+                return $amount . $symbol;
+            default:
+                return $symbol . ' ' . $amount;
+        }
+    }
+
+    public function getCurrencyPos($currency, $default = 'left_space')
+    {
+        return $this->getValue($currency, 'currency_pos', $default);
+    }
+
+    public function getSymbol($currency)
+    {
+        return $this->getValue($currency, 'currency_symbol', $currency);
+    }
+
+    public function numberFormat($number, $currency, $thousand_sep = null, $decimal_sep = null, $num_decimals = null)
+    {
+        if (!$thousand_sep)
+            $thousand_sep = $this->getValue($currency, 'thousand_sep', ',');
+        if (!$decimal_sep)
+            $decimal_sep = $this->getValue($currency, 'decimal_sep', '.');
+        if (!$num_decimals)
+            $num_decimals = $this->getValue($currency, 'num_decimals', 2);
+        return number_format($number, absint($num_decimals), $decimal_sep, $thousand_sep);
+    }
+
+}

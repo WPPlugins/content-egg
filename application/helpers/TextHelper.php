@@ -219,9 +219,14 @@ class TextHelper {
         return strtr($str, $iso);
     }
 
-    static public function clear($str)
+    public static function clear($str)
     {
         return preg_replace('/[^a-zA-Z0-9_]/', '', $str);
+    }
+
+    public static function clearId($str)
+    {
+        return preg_replace('/[^a-zA-Z0-9_\-~\.@]/', '', $str);
     }
 
     public static function clear_utf8($str)
@@ -315,6 +320,24 @@ class TextHelper {
 
     public static function safeHtml($html, $type)
     {
+        $allowed = array(
+            'p' => array(),
+            'h1' => array(),
+            'h2' => array(),
+            'h3' => array(),
+            'h4' => array(),
+            'h5' => array(),
+            'b' => array(),
+            'i' => array(),
+            'strong' => array(),
+            'em' => array(),
+            'ul' => array(),
+            'ol' => array(),
+            'li' => array(),
+            'br' => array(),
+            'hr' => array(),
+            'em' => array(),
+        );
         switch ($type)
         {
             case 'allow_all':
@@ -324,7 +347,7 @@ class TextHelper {
                 return \wp_kses_post($html);
             // Разрешенные HTML теги
             case 'allowed_tags':
-                return \wp_kses($html, array('p', 'h1', 'h2', 'h3', 'h4', 'h5', 'b', 'i', 'strong', 'em', 'ul', 'ol', 'li', 'br', 'hr'));
+                return \wp_kses($html, $allowed);
             default:
                 // @todo: add safe strip_tags
                 return strip_tags($html);
@@ -337,7 +360,7 @@ class TextHelper {
         $parts = array_map('trim', $parts);
         return join($return_delimer, $parts);
     }
-    
+
     public static function prepareKeywords(array $keywords)
     {
         $result = array();
@@ -350,6 +373,34 @@ class TextHelper {
             $result[] = $keyword;
         }
         return $result;
-    }    
+    }
+
+    public static function parsePriceAmount($money)
+    {
+        if (is_float($money) || is_int($money))
+            return $money;
+        $cleanString = preg_replace('/([^0-9\.,])/i', '', $money);
+        $onlyNumbersString = preg_replace('/([^0-9])/i', '', $money);
+
+        $separatorsCountToBeErased = strlen($cleanString) - strlen($onlyNumbersString) - 1;
+
+        $stringWithCommaOrDot = preg_replace('/([,\.])/', '', $cleanString, $separatorsCountToBeErased);
+        $removedThousendSeparator = preg_replace('/(\.|,)(?=[0-9]{3,}$)/', '', $stringWithCommaOrDot);
+
+        return (float) str_replace(',', '.', $removedThousendSeparator);
+    }
+
+    public static function randomPassword($len = 8)
+    {
+        $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';
+        $pass = array();
+        $alphaLength = strlen($alphabet) - 1;
+        for ($i = 0; $i < $len; $i++)
+        {
+            $n = rand(0, $alphaLength);
+            $pass[] = $alphabet[$n];
+        }
+        return implode($pass);
+    }
 
 }

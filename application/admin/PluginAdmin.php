@@ -40,22 +40,27 @@ class PluginAdmin {
         {
             \add_filter('plugin_row_meta', array($this, 'add_plugin_row_meta'), 10, 2);
         }
-
-        if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()))
+        if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()) || Plugin::isEnvato())
         {
             GeneralConfig::getInstance()->adminInit();
-            new ImportExportController;            
+            new ImportExportController;
             ModuleManager::getInstance()->adminInit();
             AdminNotice::getInstance()->adminInit();
             new EggMetabox;
             new ModuleApi;
             new FeaturedImage;
-            new PrefillController;            
+            new PrefillController;
             new AutoblogController;
             AeIntegrationConfig::getInstance()->adminInit();
+        }        
+        if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))
+            EnvatoConfig::getInstance()->adminInit();
+        elseif (Plugin::isPro())
+            LicConfig::getInstance()->adminInit();        
+        if (Plugin::isPro() && Plugin::isActivated())
+        {
+            new \ContentEgg\application\Autoupdate(Plugin::version(), plugin_basename(\ContentEgg\PLUGIN_FILE), Plugin::getApiBase(), Plugin::slug);
         }
-        if (Plugin::isPro())
-            LicConfig::getInstance()->adminInit();
     }
 
     function admin_load_scripts()
@@ -70,7 +75,7 @@ class PluginAdmin {
         \wp_enqueue_script('content_egg_common', \ContentEgg\PLUGIN_RES . '/js/common.js', array('jquery'));
         \wp_localize_script('content_egg_common', 'contenteggL10n', array(
             'are_you_shure' => __('Вы уверены?', 'content-egg'),
-            'sitelang' => GeneralConfig::getInstance()->option('lang'),            
+            'sitelang' => GeneralConfig::getInstance()->option('lang'),
         ));
 
         //\wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');

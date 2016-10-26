@@ -37,7 +37,7 @@ abstract class AffiliateParserModule extends ParserModule {
                 $item['percentageSaved'] = 0;
             if (!isset($item['priceOld']))
                 $item['priceOld'] = 0;
-            if (!$item['percentageSaved'] && $item['priceOld'] && $item['price'] != $item['priceOld'])
+            if (!$item['percentageSaved'] && $item['priceOld'] && $item['price'] && $item['price'] != $item['priceOld'])
             {
                 $data[$key]['percentageSaved'] = floor(((float) $item['priceOld'] - (float) $item['price']) / (float) $item['priceOld'] * 100);
             }

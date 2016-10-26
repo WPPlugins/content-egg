@@ -150,6 +150,8 @@ class AmazonModule extends AffiliateParserModule {
         $locales = array();
         $default_locale = $this->config('locale');
 
+        $items = self::fixUniqueIds($items);
+
         // find all locales
         foreach ($items as $item)
         {
@@ -195,7 +197,7 @@ class AmazonModule extends AffiliateParserModule {
         $item_ids = array();
         foreach ($items as $item)
         {
-            $item_ids[] = $item['unique_id'];
+            $item_ids[] = $item['extra']['ASIN'];
         }
 
         $options['ResponseGroup'] = 'Offers';
@@ -228,7 +230,7 @@ class AmazonModule extends AffiliateParserModule {
         $return = array();
         foreach ($items as $key => $item)
         {
-            if ($item['unique_id'] != $results[$i]['ASIN'])
+            if ($item['extra']['ASIN'] != $results[$i]['ASIN'])
                 continue;
 
             // offer
@@ -248,15 +250,6 @@ class AmazonModule extends AffiliateParserModule {
 
     private function prepareResults($results, $is_autoupdate, $locale, $associate_tag)
     {
-        // Обрезаем количество результатов (амазон не имеет такого параметра для API).
-        /*
-          if ($is_autoupdate)
-          $results = array_slice($results, 0, $this->config('entries_per_page_update'));
-          else
-          $results = array_slice($results, 0, $this->config('entries_per_page'));
-         * 
-         */
-
         $data = array();
         foreach ($results as $key => $r)
         {
@@ -319,39 +312,6 @@ class AmazonModule extends AffiliateParserModule {
                 $extra->customerReviews = new ExtraAmazonCustomerReviews;
                 ExtraData::fillAttributes($extra->customerReviews, $r['CustomerReviews']);
             }
-
-            // Customer Reviews
-            /*
-              if (isset($r['CustomerReviews']) && $key < $this->config('review_products_number'))
-              {
-              $extra->customerReviews = new ExtraAmazonCustomerReviews;
-              ExtraData::fillAttributes($extra->customerReviews, $r['CustomerReviews']);
-              if ($this->config('customer_reviews') &&
-              !$this->config('customer_reviews_iframe') &&
-              $key < $this->config('review_products_number'))
-              {
-              //$ruri = $r['CustomerReviews']['IFrameURL'];
-              $ruri = $this->getCustomerReviewsUri($extra->ASIN);
-              $customer_reviews = $this->getAmazonClient()->parseCustomerReviews($ruri, $this->config('locale'));
-              ExtraData::fillAttributes($extra->customerReviews, $customer_reviews);
-
-              if (isset($customer_reviews['Reviews']) && $customer_reviews['Reviews'])
-              {
-              foreach ($customer_reviews['Reviews'] as $review)
-              {
-              $customer_review = new ExtraAmazonCustomerReview;
-              ExtraData::fillAttributes($customer_review, $review);
-              $extra->customerReviews->reviews[] = $customer_review;
-              }
-              }
-              }
-
-              if ($extra->customerReviews->AverageRating)
-              $content->rating = round($extra->customerReviews->AverageRating);
-              }
-             * 
-             */
-
 
             // Editorial Reviews
             if (isset($r['EditorialReviews']['EditorialReview']))
@@ -418,7 +378,8 @@ class AmazonModule extends AffiliateParserModule {
             }
 
             $content->extra = $extra;
-            $content->unique_id = $extra->ASIN;
+
+            $content->unique_id = $locale . '-' . $extra->ASIN;
 
             $data[] = $content;
         }
@@ -517,8 +478,9 @@ class AmazonModule extends AffiliateParserModule {
             $content->price = TextHelper::pricePenniesDenomination($r['Price']['Amount'], false);
             $content->currencyCode = $r['Price']['CurrencyCode'];
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
-        }
-
+        } else
+            $content->price = 0;
+        
         if ($return_array)
         {
             $content = json_decode(json_encode($content), true);
@@ -567,14 +529,6 @@ class AmazonModule extends AffiliateParserModule {
         }
     }
 
-    /*
-      private function getCustomerReviewsUri($asin, $locale)
-      {
-      return $this->getLocaleSite($locale) . '/product-reviews/' . $asin;
-      }
-     * 
-     */
-
     private function getAssociateTagForLocale($locale)
     {
         if ($locale == $this->config('locale'))
@@ -588,7 +542,7 @@ class AmazonModule extends AffiliateParserModule {
         if ($this->config('https_img'))
             return str_replace('http://ecx.images-amazon.com', 'https://images-na.ssl-images-amazon.com', $img);
         else
-			return $img;
+            return $img;
     }
 
     /**
@@ -616,6 +570,29 @@ class AmazonModule extends AffiliateParserModule {
     public function renderSearchPanel()
     {
         $this->render('search_panel', array('module_id' => $this->getId()));
+    }
+
+    public static function fixUniqueIds(array $items)
+    {
+        // fix for old items
+        $fixed = array();
+        foreach ($items as $key => $item)
+        {
+            if (empty($item['extra']['locale']))
+            {
+                $fixed[$key] = $item;
+                continue;
+            }
+
+            if (!strstr($item['unique_id'], '-'))
+            {
+                $new_unique_id = $item['extra']['locale'] . '-' . $item['unique_id'];
+                $item['unique_id'] = $new_unique_id;
+                $fixed[$new_unique_id] = $item;
+            } else
+                $fixed[$key] = $item;
+        }
+        return $fixed;
     }
 
 }

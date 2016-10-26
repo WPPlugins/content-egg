@@ -24,6 +24,9 @@ class AdminNotice {
             'autoblog_create_error' => __('При сохранении задания автоблоггинга возникла ошибка.', 'content-egg'),
             'autoblog_csv_file_error' => __('Ошибка при обработке файла с ключевыми словами.', 'content-egg'),
             'autoblog_batch_created' => __('Заданий автоблоггинга сохранено:', 'content-egg') . ' %%ID%%.',
+            'license_reset_error' => __('Лицензия не может быть откреплена. Обратитесь в поддержку плагина.', 'content-egg'),
+            'license_reset_success' => __('Лицензия была откреплена. Вы должны деактивировать и удалить плагин с текущего домена.', 'content-egg'),
+            // 'license_reset_error_info' => __('Лицензия не может быть откреплена.', 'content-egg') . ' %%ID%%.',
         );
     }
 
@@ -79,9 +82,6 @@ class AdminNotice {
             if (!in_array($level, array('error', 'warning', 'info', 'success')))
                 $level = 'info';
         }
-
-        $message = __('Irks! An error has occurred.', 'sample-text-domain');
-
         echo '<div class="notice notice-' . $level . ' is-dismissible"><p>' . $this->getMessage() . '</p></div>';
     }
 

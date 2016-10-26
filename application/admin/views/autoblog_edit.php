@@ -1,4 +1,4 @@
-<?php if (\ContentEgg\application\Plugin::isFree()): ?>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     <div class="cegg-maincol">
     <?php endif; ?>
     <div class="wrap">
@@ -55,7 +55,7 @@
         });
     </script>        
 
-    <?php if (\ContentEgg\application\Plugin::isFree()): ?>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     </div>    
     <?php include('_promo_box.php'); ?>
 <?php endif; ?>  

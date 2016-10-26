@@ -46,6 +46,8 @@ class EggShortcode {
             'next' => 0,
             'template' => '',
             'locale' => '',
+            'title' => '',
+            'post_id' => 0,
                 //'order' => 'asc',
                 ), $atts);
         //$order_allowed = array('rand', 'title', 'price', 'manufacturer', 'in_stock', 'create_date', 'last_update', 'last_in_stock', 'shop_id');
@@ -55,6 +57,8 @@ class EggShortcode {
         $a['offset'] = (int) $a['offset'];
         $a['module'] = TextHelper::clear($a['module']);
         $a['locale'] = TextHelper::clear($a['locale']);
+        $a['title'] = sanitize_text_field($a['title']);
+        $a['post_id'] = (int) $a['post_id'];
 
         if ($a['template'] && $a['module'])
         {
@@ -66,18 +70,24 @@ class EggShortcode {
 
     public function viewData($atts, $content = "")
     {
-        global $post;
-
         $a = $this->prepareAttr($atts);
-
+        
         if (empty($a['module']))
             return;
+        
+        if (empty($a['post_id']))
+        {
+            global $post;
+            $post_id = $post->ID;
+        } else
+            $post_id = $a['post_id'];
+        
         $module_id = $a['module'];
         if (!ModuleManager::getInstance()->isModuleActive($module_id))
             return;
 
-        Shortcoded::getInstance($post->ID)->setShortcodedModule($module_id);
-        return ModuleViewer::getInstance()->viewModuleData($module_id, null, $a);
+        Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
+        return ModuleViewer::getInstance()->viewModuleData($module_id, $post_id, $a);
     }
 
     public static function arraySortByColumn(&$arr, $col, $dir = SORT_ASC)

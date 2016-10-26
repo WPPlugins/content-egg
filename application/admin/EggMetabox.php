@@ -86,7 +86,7 @@ class EggMetabox {
         $init_data = array();
         foreach ($modules as $module)
         {
-            $post_meta = \get_post_meta($post->ID, ContentManager::META_PREFIX_DATA . $module->getId(), true);
+            $post_meta = ContentManager::getData($post->ID, $module->getId());
             if (!$post_meta)
                 continue;
             foreach ($post_meta as $key => $meta)

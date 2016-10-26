@@ -24,7 +24,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
             <a rel="nofollow" target="_blank" href="<?php echo esc_url($item['url']) ?>">
                 <div class="col-md-4 productbox"> 
-                    <?php if ($item['percentageSaved']): ?>
+                    <?php if ($item['percentageSaved'] && $item['percentageSaved'] < 100): ?>
                         <div class="cegg-promotion">
                             <span class="cegg-discount">- <?php echo round($item['percentageSaved']); ?>%</span>
                         </div>				
@@ -62,7 +62,7 @@ use ContentEgg\application\helpers\TemplateHelper;
         <?php endforeach; ?>                
         <div class="row">
             <div class="col-md-12 text-right text-muted">
-                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon'); ?></small>
+                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon', true, $post_id); ?></small>
             </div>
         </div>        
     </div>        

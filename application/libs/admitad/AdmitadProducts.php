@@ -46,9 +46,15 @@ class AdmitadProducts extends RestClient {
 
     public function update(array $items)
     {
-        //\ContentEgg\prnx($items);
         $response = $this->restGet('/up.php', array("items" => $items));
         return $this->_decodeResponse($response);
+    }
+
+    public function restGet($path, array $query = null)
+    {
+        $query['plugin'] = \ContentEgg\application\Plugin::slug();
+        $this->setCustomHeaders(array('Referer' => parse_url(\site_url(), PHP_URL_HOST)));
+        return parent::restGet($path, $query);
     }
 
 }

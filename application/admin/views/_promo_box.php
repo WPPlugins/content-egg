@@ -1,11 +1,16 @@
 <div class="cegg-rightcol">
+    <?php if (\ContentEgg\application\Plugin::isFree()): ?>
     <div class="cegg-box" style="margin-top: 95px;">
         <h2><?php _e('Работай, как профи', 'content-egg'); ?></h2>
 
         <img src="<?php echo ContentEgg\PLUGIN_RES; ?>/img/ce_pro_header.png" class="cegg-imgcenter" />        
+        <?php
+        /*
         <a href="http://www.keywordrush.com/<?php if (!in_array(\get_locale(), array('ru_RU', 'uk'))) echo 'en/' ?>contentegg">
             <img src="<?php echo ContentEgg\PLUGIN_RES; ?>/img/ce_pro_coupon.png" class="cegg-imgcenter" />
         </a> 
+         */
+        ?>
         <h4><?php _e('Все включено: контент + монетизация.', 'content-egg'); ?></h4>
 
         <?php /*
@@ -45,4 +50,17 @@
             <a target="_blank" class="button-cegg-banner" href="http://www.keywordrush.com/<?php if (!in_array(\get_locale(), array('ru_RU', 'uk'))) echo 'en/' ?>contentegg">Get it now!</a>
         </p>
     </div>
+    <?php endif; ?>
+    <?php if (\ContentEgg\application\Plugin::isEnvato()): ?>
+        <div class="cegg-box" style="margin-top: 95px;">
+        <h2><?php _e('Активируйте плагин', 'content-egg'); ?></h2>
+        <p><?php _e('Активируйте плагин, чтобы получить срочные автоматические апдейты в админ-панели Wordpress и официальную поддержку от авторов плагина.', 'content-egg'); ?></p>
+
+        <p>
+            <a class="button-cegg-banner" href="<?php echo get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-lic'); ?>"><?php _e('Перейти', 'content-egg');?></a>
+        </p>
+        
+        
+        </div>
+    <?php endif; ?>
 </div>

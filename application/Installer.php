@@ -99,21 +99,23 @@ class Installer {
             return;
 
         \delete_option(Plugin::slug . '_db_version');
+        if (Plugin::isEnvato())
+            \delete_option(Plugin::slug . '_env_install');
         if (Plugin::isPro())
             \delete_option(LicConfig::getInstance()->option_name());
     }
 
     public static function upgrade()
     {
-        $db_version = get_option(Plugin::slug . '_db_version');
-        if ($db_version >= self::dbVesrion())
+        $db_version = \get_option(Plugin::slug . '_db_version');
+        if ((int) $db_version >= (int) self::dbVesrion())
             return;
         self::upgradeTables();
     }
 
     private static function upgradeTables()
     {
-        $models = array('AutoblogModel');
+        $models = array('AutoblogModel', 'PriceHistoryModel', 'PriceAlertModel');
         $sql = '';
         foreach ($models as $model)
         {

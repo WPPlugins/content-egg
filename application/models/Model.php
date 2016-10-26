@@ -69,7 +69,17 @@ abstract class Model {
         return ucwords(trim(strtolower(str_replace(array('-', '_', '.'), ' ', preg_replace('/(?<![A-Z])[A-Z]/', ' \0', $name)))));
     }
 
+    public function find(array $params)
+    {
+        return $this->getDb()->get_row($this->prepareFindSql($params), \ARRAY_A);
+    }
+
     public function findAll(array $params)
+    {
+        return $this->getDb()->get_results($this->prepareFindSql($params), \ARRAY_A);
+    }
+
+    private function prepareFindSql(array $params)
     {
         $values = array();
         $sql = 'SELECT ';
@@ -90,6 +100,10 @@ abstract class Model {
                 } elseif (!is_array($params['where']))
                     $sql .= ' WHERE ' . $params['where'];
             }
+            if (!empty($params['group']))
+            {
+                $sql .= ' GROUP BY ' . $params['group'];
+            }
             if (!empty($params['order']))
             {
                 $sql .= ' ORDER BY ' . $params['order'];
@@ -108,8 +122,7 @@ abstract class Model {
             if ($values)
                 $sql = $this->getDb()->prepare($sql, $values);
         }
-
-        return $this->getDb()->get_results($sql, \ARRAY_A);
+        return $sql;
     }
 
     public function findByPk($id)
@@ -126,16 +139,7 @@ abstract class Model {
     {
         $values = array();
         $sql = 'DELETE FROM ' . $this->tableName();
-        if (is_array($where) && isset($where[0]) && isset($where[1]))
-        {
-            $sql .= ' WHERE ' . $where[0];
-            $values += $where[1];
-        } elseif (is_string($where))
-            $sql .= ' WHERE ' . $where;
-        else
-            throw new \Exception('Wrong deleteAll params.');
-        if ($values)
-            $sql = $this->getDb()->prepare($sql, $values);
+        $sql .= $this->prepareWhere($where);
         return $this->getDb()->query($sql);
     }
 
@@ -143,9 +147,52 @@ abstract class Model {
     {
         $sql = "SELECT COUNT(*) FROM " . $this->tableName();
         if ($where)
-            $sql .= ' WHERE ' . $where;
-
+            $sql .= $this->prepareWhere($where);
         return $this->getDb()->get_var($sql);
+    }
+
+    public function max($colum, $where = null)
+    {
+        $sql = "SELECT MAX(" . $colum . ") FROM " . $this->tableName();
+        if ($where)
+            $sql .= $this->prepareWhere($where);
+        return $this->getDb()->get_var($sql);
+    }
+
+    public function min($colum, $where = null)
+    {
+        $sql = "SELECT MIN(" . $colum . ") FROM " . $this->tableName();
+        if ($where)
+            $sql .= $this->prepareWhere($where);
+        return $this->getDb()->get_var($sql);
+    }
+
+    public function avg($colum, $where = null)
+    {
+        $sql = "SELECT AVG(" . $colum . ") FROM " . $this->tableName();
+        if ($where)
+            $sql .= $this->prepareWhere($where);
+        return $this->getDb()->get_var($sql);
+    }
+
+    public function prepareWhere($where, $winclude = true)
+    {
+        if ($winclude)
+            $sql = ' WHERE ';
+        else
+            $sql = '';
+        $values = array();
+        if (is_array($where) && isset($where[0]) && isset($where[1]))
+        {
+            $sql .= $where[0];
+            $values += $where[1];
+        } elseif (is_string($where))
+            $sql .= $where;
+        else
+            throw new \Exception('Wrong WHERE params.');
+        if ($values)
+            $sql = $this->getDb()->prepare($sql, $values);
+        return $sql;
     }
 
     public function save(array $item)
@@ -161,6 +208,18 @@ abstract class Model {
             $this->getDb()->update($this->tableName(), $item, array('id' => $item['id']));
             return $item['id'];
         }
+    }
+
+    public function cleanOld($days, $optimize = true, $date_field = 'create_date')
+    {
+        $this->deleteAll('TIMESTAMPDIFF( DAY, ' . $date_field . ', "' . \current_time('mysql') . '") > ' . $days);
+        if ($optimize)
+            $this->optimizeTable();
+    }
+
+    public function optimizeTable()
+    {
+        $this->getDb()->query('OPTIMIZE TABLE ' . $this->tableName());
     }
 
 }

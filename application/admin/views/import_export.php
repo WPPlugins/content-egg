@@ -1,4 +1,4 @@
-<?php if (\ContentEgg\application\Plugin::isFree()): ?>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     <div class="cegg-maincol">
     <?php endif; ?>
     <div class="wrap">
@@ -31,7 +31,7 @@
             <p><input type="submit" value="<?php _e('Импорт', 'content-egg'); ?>" id="config_submit" class="button-primary" name="submit"></p>
         </form>
     </div>
-    <?php if (\ContentEgg\application\Plugin::isFree()): ?>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     </div>    
     <?php include('_promo_box.php'); ?>
 <?php endif; ?>  

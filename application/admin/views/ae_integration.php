@@ -1,3 +1,6 @@
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
+    <div class="cegg-maincol">
+    <?php endif; ?>
 <div class="wrap">
     <h2><?php _e('Интеграция с Affiliate Egg плагин', 'content-egg') ?></h2>
     <?php settings_errors(); ?>
@@ -26,3 +29,7 @@
         </form>   
     <?php endif; ?>
 </div>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
+    </div>    
+    <?php include('_promo_box.php'); ?>
+<?php endif; ?>          

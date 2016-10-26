@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,koleksii,wpsoul
-Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, otimisemedia, tradedoubler, flipkart, paytm
+Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, otimisemedia, tradedoubler, flipkart, paytm, price alert, tracker
 Requires at least: 4.2.2
 Tested up to: 4.7
-Stable tag: 2.7.0
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,7 @@ Easily adding auto updating products from affiliate systems and additional conte
 * Option to generate auto updating price comparison lists of actual offers by keyword.
 * Options to set search filters for modules (price range, discount, categories, best offers, CC license, etc).
 * Automatically adds your partner ID to links.
+* Price tracker and price alert.
 * Easy interface: add all content from post admin page.
 * Custom output templates.
 * Works with any theme.
@@ -103,9 +104,18 @@ If you can do any Wordpress page templates – you can do also templates for Con
 4. Amazon grid output template
 5. CJ Links output template
 6. Output template
+7. Price Tracker/Alert
 
 
 == Changelog ==
+
+= 2.8.0 = 
+* New: Price tracker.
+* New: Price alert.
+* New: Title shortcode param [content-egg module=Amazon title="My Title"].
+* New: Post_id shortcode param [content-egg module=Amazon post_id=123].
+* Fix: Admitad Products search.
+* Fix: Same Amazon ASIN in different locales.
 
 = 2.7.0 = 
 * New: Admitad Products module.

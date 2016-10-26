@@ -4,6 +4,10 @@ namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\ArrayHelper;
+use ContentEgg\application\LocalRedirect;
+use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\models\PriceHistoryModel;
+use ContentEgg\application\PriceAlert;
 
 /**
  * ContentManager class file
@@ -26,7 +30,6 @@ class ContentManager {
             self::deleteData($module_id, $post_id);
             return;
         }
-
         foreach ($data as $i => $d)
         {
             if (is_object($d))
@@ -34,8 +37,8 @@ class ContentManager {
         }
 
         $data = self::setIds($data);
-
-        $old_data = \get_post_meta($post_id, self::META_PREFIX_DATA . $module_id, true);
+        $old_data = ContentManager::getData($post_id, $module_id);
+        
         if (!$old_data)
             $old_data = array();
         $outdated = array();
@@ -63,7 +66,6 @@ class ContentManager {
 
         // save data
         \update_post_meta($post_id, self::META_PREFIX_DATA . $module_id, $data);
-
         self::clearData($outdated);
 
         // touch last update time only if data changed?
@@ -72,12 +74,21 @@ class ContentManager {
             self::touchUpdateTime($post_id, $module_id);
         }
 
+        // save price history
+        if (GeneralConfig::getInstance()->option('price_history_days'))
+        {
+            PriceHistoryModel::model()->saveData($data, $module_id, $post_id);
+            // ...and send price alerts
+            if (GeneralConfig::getInstance()->option('price_alert_enabled'))
+                PriceAlert::getInstance()->sendAlerts($data, $module_id, $post_id);
+        }
+
         \do_action('content_egg_save_data', $data, $module_id, $post_id);
     }
 
     public static function deleteData($module_id, $post_id)
     {
-        $data = \get_post_meta($post_id, self::META_PREFIX_DATA . $module_id, true);
+        $data = ContentManager::getData($post_id, $module_id);
         if (!$data)
             return;
 
@@ -153,6 +164,60 @@ class ContentManager {
     public static function isDataExists($post_id, $module_id)
     {
         return (bool) \get_post_meta($post_id, self::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module_id, true);
+    }
+
+    public static function getData($post_id, $module_id)
+    {
+        return self::fixData(\get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module_id, true), $module_id);
+    }
+
+    public static function fixData($data, $module_id)
+    {
+        if (!$data || !is_array($data))
+            return $data;
+
+        if ($module_id == 'Amazon')
+        {
+            $data = \ContentEgg\application\modules\Amazon\AmazonModule::fixUniqueIds($data);
+        }
+        return $data;
+    }
+
+    public static function getViewData($module_id, $post_id, $params = array())
+    {
+        $data = self::getData($post_id, $module_id);
+        if (!$data)
+            return array();
+
+        // locale fix...
+        if (!empty($params['locale']))
+        {
+            foreach ($data as $key => $d)
+            {
+                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                    unset($data[$key]);
+            }
+        }
+
+        // local redirect
+        $module = ModuleManager::getInstance()->factory($module_id);
+        if ($module->isParser() && $module->config('set_local_redirect'))
+        {
+            foreach ($data as $key => $d)
+            {
+                $data[$key]['url'] = LocalRedirect::createRedirectUrl($d['url'], $d['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
+            }
+        }
+        return $data;
+    }
+
+    public static function getProductbyUniqueId($unique_id, $module_id, $post_id)
+    {
+        $data = self::getViewData($module_id, $post_id);
+        if ($data && isset($data[$unique_id]))
+            return $data[$unique_id];
+        else
+            return null;
     }
 
 }

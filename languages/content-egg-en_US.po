@@ -4,15 +4,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2016-09-13 19:30:38+00:00\n"
-"PO-Revision-Date: 2016-09-16 18:11+0200\n"
+"POT-Creation-Date: 2016-10-25 15:02:06+00:00\n"
+"PO-Revision-Date: 2016-10-25 18:07+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.6.10\n"
+"X-Generator: Poedit 1.6.5\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: application/Autoupdate.php:83
@@ -38,6 +38,18 @@ msgstr "Error while handling file with keywords."
 #: application/admin/AdminNotice.php:26
 msgid "Заданий автоблоггинга сохранено:"
 msgstr "Tasks for autoblogging are saved."
+
+#: application/admin/AdminNotice.php:27
+msgid "Лицензия не может быть откреплена. Обратитесь в поддержку плагина."
+msgstr "License can't be deactivated. Write to support of plugin."
+
+#: application/admin/AdminNotice.php:28
+msgid ""
+"Лицензия была откреплена. Вы должны деактивировать и удалить плагин с "
+"текущего домена."
+msgstr ""
+"License was deactivated. You must deactivate and delete plugin from current "
+"domain to enable it on another one."
 
 #: application/admin/AeIntegrationConfig.php:31
 msgid "AE интеграция"
@@ -107,15 +119,65 @@ msgstr "total:"
 msgid "Настройте и активируйте модули Content Egg плагин."
 msgstr "Configure and activate modules of Content Egg plugin"
 
-#: application/admin/GeneralConfig.php:30 application/admin/PluginAdmin.php:86
+#: application/admin/EnvatoConfig.php:27
+msgid ""
+"На этот Email будет закреплена ваша лицензия на плагин. После активации, вы "
+"получите письмо с данными для входа в <a target=\"_blank\" href=\"http://www."
+"keywordrush.com/panel\">панель пользователя</a>, где сможете управлять "
+"своими лицензиями."
+msgstr ""
+"This Email will be used for license on your plugin. After activation, you "
+"will get email with login data for <a target=\"_blank\" href=\"http://www."
+"keywordrush.com/en/panel\">user panel</a>, where you can control your "
+"licenses."
+
+#: application/admin/EnvatoConfig.php:34 application/admin/EnvatoConfig.php:52
+msgid "Поле \"%s\" не может быть пустым."
+msgstr "The field  \"%s\" can not be empty"
+
+#: application/admin/EnvatoConfig.php:38 application/admin/EnvatoConfig.php:56
+msgid "Поле \"%s\" введено неверно."
+msgstr "Field \"%s\" filled with wrong data."
+
+#: application/admin/EnvatoConfig.php:45
+msgid ""
+"Введите ваш Purchase code для плагина. Если вы приобрели плагин в комплекте "
+"с темой, введите Purchase code темы. <a target=\"_blank\" href=\"https://"
+"help.market.envato.com/hc/en-us/articles/202822600-Where-Is-My-Purchase-Code-"
+"\">Где найти?</a>"
+msgstr ""
+"Set your purchase code for plugin. If you get plugin in bundle with theme, "
+"set Purchase code of theme. <a target=\"_blank\" href=\"https://help.market."
+"envato.com/hc/en-us/articles/202822600-Where-Is-My-Purchase-Code-\">Where to "
+"find?</a>"
+
+#: application/admin/EnvatoConfig.php:60
+msgid "Плагин не может быть активирован."
+msgstr "Plugin cannot be activated!"
+
+#: application/admin/EnvatoConfig.php:65
+msgid "Новости проекта на email"
+msgstr "News on email"
+
+#: application/admin/EnvatoConfig.php:66
+msgid ""
+"Очень редко мы можем отослать вам письмо с важными изменениями в работе "
+"плагина или новости проекта."
+msgstr "We can send you emails with very urgent updates about plugin."
+
+#: application/admin/EnvatoConfig.php:72
+msgid "Error."
+msgstr "Error."
+
+#: application/admin/GeneralConfig.php:31 application/admin/PluginAdmin.php:91
 msgid "Настройки"
 msgstr "Settings"
 
-#: application/admin/GeneralConfig.php:89
+#: application/admin/GeneralConfig.php:96
 msgid "Язык сайта"
 msgstr "Website language"
 
-#: application/admin/GeneralConfig.php:90
+#: application/admin/GeneralConfig.php:97
 msgid ""
 "Модули, которые имеют поддержку мультиязычности, будут отдавать предпочтение "
 "контенту на этом языке. Также эта настройка указывает на язык для "
@@ -124,25 +186,25 @@ msgstr ""
 "Modules, which have Multilanguage support, will have priority for this "
 "language. Also, this setting will point on language of output templates"
 
-#: application/admin/GeneralConfig.php:98
+#: application/admin/GeneralConfig.php:105
 msgid "К каким типам постов добавить Content Egg metabox?"
 msgstr "What post types do you want to use for Content Egg?"
 
-#: application/admin/GeneralConfig.php:99
+#: application/admin/GeneralConfig.php:106
 msgid ""
 "Эта настройка также показывает к каким типам постов применять автозаполнение "
 "на странице \"Заполнить\"."
 msgstr "This setting also shows post types for Autofill extension"
 
-#: application/admin/GeneralConfig.php:106
+#: application/admin/GeneralConfig.php:113
 msgid "Фильтровать ботов"
 msgstr "Filter bots"
 
-#: application/admin/GeneralConfig.php:107
+#: application/admin/GeneralConfig.php:114
 msgid "Боты не могут запускать парсеры."
 msgstr "Bots can't activate parsers."
 
-#: application/admin/GeneralConfig.php:108
+#: application/admin/GeneralConfig.php:115
 msgid ""
 "Обновление цены, а также обновление выдачи по ключевому слову происходит при "
 "открытии страницы поста. Если мы определим по useragent, что на страницу "
@@ -151,6 +213,40 @@ msgstr ""
 "Updating price and keyword updating is made with page opening. If we "
 "determine by useragent, that page is opened one of known bot, no parsers "
 "will not work in this case."
+
+#: application/admin/GeneralConfig.php:122
+#: application/admin/GeneralConfig.php:132
+msgid "История изменения цены"
+msgstr "Price history"
+
+#: application/admin/GeneralConfig.php:123
+msgid ""
+"Сколько дней хранить историю изменения цены для товаров. 0 - не сохранять "
+"историю."
+msgstr "How long save price history. 0 - deactivate price history."
+
+#: application/admin/GeneralConfig.php:132
+msgid "Поле \"%s\" не может быть больше %d."
+msgstr "The field \"%s\" can't be more than %d."
+
+#: application/admin/GeneralConfig.php:138
+msgid ""
+"Разрешить посетителям подписываться на уведомления по email о снижении цены."
+msgstr "Allow members to subscribe for price drop alert on email."
+
+#: application/admin/GeneralConfig.php:139
+msgid "Активных подписок сейчас: <b>%d</b>"
+msgstr "Active subscriptions now: <b>%d</b>"
+
+#: application/admin/GeneralConfig.php:140
+msgid "Отправлено уведомлений за последнии %d дней: <b>%d</b>"
+msgstr "Messages are sent for last %d days: <b>%d</b>"
+
+#: application/admin/GeneralConfig.php:141
+msgid ""
+"Для работы этой опции \"История изменения цены\" также должна быть включена."
+msgstr ""
+"This option requires \"Price history\" option (must be enabled) to work."
 
 #: application/admin/ImportExportController.php:26
 msgid "Импорт/Экспорт"
@@ -168,7 +264,7 @@ msgstr "Page of settings"
 msgid "Неверный формат."
 msgstr "Invalid format."
 
-#: application/admin/LicConfig.php:32
+#: application/admin/LicConfig.php:33
 msgid "Лицензия"
 msgstr "License"
 
@@ -226,7 +322,7 @@ msgstr ""
 msgid " назад"
 msgstr " back"
 
-#: application/admin/PluginAdmin.php:72
+#: application/admin/PluginAdmin.php:77
 msgid "Вы уверены?"
 msgstr "Are you sure?"
 
@@ -568,6 +664,7 @@ msgstr "Post will not be publicized if no results for these modules."
 
 #: application/admin/views/_metabox_autoblog.php:334
 #: application/components/AffiliateParserModuleConfig.php:18
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:150
 msgid "Автоматическое обновление"
 msgstr "Automatic update"
 
@@ -593,6 +690,7 @@ msgid "Описание"
 msgstr "Description"
 
 #: application/admin/views/_metabox_results.php:13
+#: application/admin/views/_promo_box.php:56
 msgid "Перейти"
 msgstr "Go to "
 
@@ -601,19 +699,32 @@ msgstr "Go to "
 msgid "Код купона:"
 msgstr "Coupon code:"
 
-#: application/admin/views/_promo_box.php:3
+#: application/admin/views/_promo_box.php:4
 msgid "Работай, как профи"
 msgstr "Maximum profit with minimum efforts"
 
-#: application/admin/views/_promo_box.php:9
+#: application/admin/views/_promo_box.php:10
 msgid "Все включено: контент + монетизация."
 msgstr "Many additional modules and extended functions."
 
-#: application/admin/views/ae_integration.php:2
+#: application/admin/views/_promo_box.php:52
+msgid "Активируйте плагин"
+msgstr "Activate plugin"
+
+#: application/admin/views/_promo_box.php:53
+#: application/admin/views/envato_activation.php:5
+msgid ""
+"Активируйте плагин, чтобы получить срочные автоматические апдейты в админ-"
+"панели Wordpress и официальную поддержку от авторов плагина."
+msgstr ""
+"Activate plugin, to get urgent important updates of plugin inside admin "
+"panel and official support. "
+
+#: application/admin/views/ae_integration.php:5
 msgid "Интеграция с Affiliate Egg плагин"
 msgstr "Integration with Affiliate Egg"
 
-#: application/admin/views/ae_integration.php:6
+#: application/admin/views/ae_integration.php:9
 msgid ""
 "Вы можете подключить веб-парсеры <a href=\"http://www.keywordrush.com/"
 "affiliateegg\">Affiliate Egg плагина</a> в качестве модулей Content Egg."
@@ -621,17 +732,17 @@ msgstr ""
 "You can activate parsers of <a href=\"http://www.keywordrush.com/en/"
 "affiliateegg\">Affiliate Egg</a> as modules of Content Egg."
 
-#: application/admin/views/ae_integration.php:7
+#: application/admin/views/ae_integration.php:10
 msgid ""
 "Для поиска по ключевому слову будет использоваться \"родной\" поиск на сайте "
 "магазина."
 msgstr "For search by keyword, plugin will use search of original site."
 
-#: application/admin/views/ae_integration.php:12
+#: application/admin/views/ae_integration.php:15
 msgid "Для начала работы выполните следующие действия:"
 msgstr "For first step make next actions:"
 
-#: application/admin/views/ae_integration.php:14
+#: application/admin/views/ae_integration.php:17
 msgid ""
 "Установите и активируйте <a href=\"http://www.keywordrush.com/affiliateegg"
 "\">Affiliate Egg плагин</a>"
@@ -639,7 +750,7 @@ msgstr ""
 "Set and activate <a href=\"www.keywordrush.com/en/affiliateegg\">Affiliate "
 "Egg</a>"
 
-#: application/admin/views/ae_integration.php:15
+#: application/admin/views/ae_integration.php:18
 msgid "Версия Affiliate Egg должна быть не ниже"
 msgstr "Version of Affiliate Egg must be great than"
 
@@ -691,6 +802,10 @@ msgid ""
 "С помощью автоблоггинга вы можете настроить автоматическое создание постов."
 msgstr "You can create automatic creating of posts with autoblogging"
 
+#: application/admin/views/envato_activation.php:1
+msgid "активация"
+msgstr "activation"
+
 #: application/admin/views/import_export.php:6
 msgid "Экспорт / Импорт настроек"
 msgstr "Export/Import of settings"
@@ -719,9 +834,30 @@ msgstr "Copy settings from another site and click on  \"Import\"."
 msgid "Импорт"
 msgstr "Import"
 
-#: application/admin/views/lic_settings.php:2
+#: application/admin/views/lic_settings.php:3
 msgid "лицензия"
 msgstr "License"
+
+#: application/admin/views/lic_settings.php:7
+msgid "Плагин активирован."
+msgstr "Plugin is activated"
+
+#: application/admin/views/lic_settings.php:21
+#: application/admin/views/lic_settings.php:29
+msgid "Открепить лицензию"
+msgstr "Deactivate license"
+
+#: application/admin/views/lic_settings.php:22
+msgid "Вы можете перенести лицензию плагина на другой свой домен."
+msgstr "You can move your license on another domain."
+
+#: application/admin/views/lic_settings.php:23
+msgid ""
+"После открепления лицензии вы должны деактивировать и удалить Content Egg "
+"плагин с текущего домена."
+msgstr ""
+"After deactivating license, you must deactivate and delete Content Egg from "
+"current domain to use plugin on other domain."
 
 #: application/admin/views/metabox_general.php:7
 msgid "Введите ключевое слово"
@@ -864,6 +1000,7 @@ msgstr ""
 "you set keyword for updating. 0 - never update"
 
 #: application/components/AffiliateParserModuleConfig.php:33
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:141
 msgid "Обновить товары"
 msgstr "Update products"
 
@@ -962,7 +1099,7 @@ msgstr "Redirect"
 msgid "Ссылки через локальный 301 редирект."
 msgstr "Make links with local 301 redirect"
 
-#: application/components/TemplateManager.php:82
+#: application/components/TemplateManager.php:84
 msgid "[пользовательский]"
 msgstr "[user]"
 
@@ -1014,13 +1151,17 @@ msgstr "Affiliate link"
 msgid ""
 "Укажите Deeplink одной из CPA-сетей. Для прямых партнерских программ вы "
 "можете использовать параметр вида <em>partner_id=12345</em>, или сформируйте "
-"партнерскую ссылку по шаблону, например: <em>{{url}}/partner_id-12345/</em> "
-"({{url}}/{{url_encoded}} - будут заменены на URL текущего товара)."
+"партнерскую ссылку по шаблону, например: <em>{{url}}/partner_id-12345/</em>. "
+"Пример ссылки с deeplink: https://ad.admitad.com/g/g8f0qmlavfa/?"
+"ulp={{url_encoded}}. {{url}} и {{url_encoded}} - будут заменены на URL "
+"текущего товара)."
 msgstr ""
 "Set Deeplink for one of CPA-networks. For direct affiliate programs you can "
-"use <em>partner_id=12345</em>, or make link as template, for example, "
-"<em>{{url}}/partner_id-12345/</em> ({{url}}/{{url_encoded}} - will be "
-"replaced by product url"
+"use parameter as <em>partner_id=12345</em>, or make link as template, for "
+"example, <em>{{url}}/partner_id-12345/</em>. Another example is   https://ad."
+"admitad.com/g/g8f0qmlavfa/?ulp={{url_encoded}}. {{url}} and {{url_encoded}} "
+"- will be replaced by product url. If product url is after affiliate url - "
+"use {{url_encoded}}"
 
 #: application/modules/AE/AEConfig.php:30
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:36
@@ -1194,11 +1335,9 @@ msgstr "URL for getting XML-file"
 
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:21
 msgid ""
-"Перейдите в Admitad: Инструменты -> Скидки и купоны -> Экспорт -> Получить "
+"Перейдите в Admitad: Инструменты - Скидки и купоны - Экспорт - Получить "
 "ссылку."
-msgstr ""
-"Перейдите в Admitad: Инструменты -> Скидки и купоны -> Экспорт -> Получить "
-"ссылку."
+msgstr "Go to Admitad: Tools -> Coupons -> Export -> Get link."
 
 #: application/modules/AdmitadCoupons/AdmitadCouponsConfig.php:22
 msgid ""
@@ -1379,6 +1518,11 @@ msgstr "Trim description"
 msgid "Размер описания в символах (0 - не обрезать)"
 msgstr "Description size in characters (0 - do not cut)"
 
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:141
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:150
+msgid "Поле \"%s\" не может быть меньше %d."
+msgstr "The field \"%s\" can not be less than  %d."
+
 #: application/modules/AdmitadProducts/AdmitadProductsModule.php:24
 msgid ""
 "Добавляет товары партнерской сети <a href=\"https://www.admitad.com/ru/"
@@ -1386,6 +1530,14 @@ msgid ""
 msgstr ""
 "Add products from <a href=\"https://www.admitad.com/ru/promo/?"
 "ref=770f943d83\">Admitad</a>."
+
+#: application/modules/AdmitadProducts/AdmitadProductsModule.php:25
+msgid ""
+"Используется API <a href=\"https://www.admitadgoods.ru\" target=\"_blank"
+"\">Admitad Goods</a> WP плагин."
+msgstr ""
+"Used API the <a href=\"https://www.admitadgoods.ru/en.html\" target=\"_blank"
+"\">Admitad Goods</a> WP plugin."
 
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:21
 msgid ""
@@ -2740,10 +2892,6 @@ msgstr "1024 pixels on the long side"
 msgid "Ограничить поиск только этим пользователем Flickr"
 msgstr "Limit search to only those user Flickr"
 
-#: application/modules/Flickr/templates/data_justified_gallery.php:62
-msgid "Фото: %s на Flickr"
-msgstr "Photo: %s on Flickr"
-
 #: application/modules/Flipkart/FlipkartConfig.php:20
 msgid "Affiliate Tracking ID"
 msgstr "Affiliate Tracking ID"
@@ -3764,6 +3912,10 @@ msgstr ""
 "Adds products from zanox.com. You must have approval from each program "
 "separately."
 
+#: application/templates/blocks/price_history.php:41
+msgid "Since"
+msgstr "Since"
+
 #. Plugin Name of the plugin/theme
 msgid "Content Egg"
 msgstr "Content Egg"
@@ -3787,6 +3939,9 @@ msgstr "keywordrush.com"
 #. Author URI of the plugin/theme
 msgid "http://www.keywordrush.com"
 msgstr "http://www.keywordrush.com/en"
+
+#~ msgid "Фото: %s на Flickr"
+#~ msgstr "Photo: %s on Flickr"
 
 #~ msgid ""
 #~ "Ключ лицензии не принят. Убедитесь, что вы используйте действительный "
@@ -3858,9 +4013,6 @@ msgstr "http://www.keywordrush.com/en"
 
 #~ msgid "Требуется расширение <strong>%s</strong>."
 #~ msgstr "Requires extension <strong>%s</strong>."
-
-#~ msgid "не может быть установлен!"
-#~ msgstr "cannot be installed!"
 
 #~ msgid "Множество дополнительных модулей и расширенный функционал."
 #~ msgstr "Many additional modules and extended functions."

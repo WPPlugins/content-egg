@@ -110,7 +110,6 @@ class ModuleUpdater {
     private function updateItems()
     {
         global $post;
-
         foreach (ModuleManager::getInstance()->getModules(true) as $module)
         {
             if (!$module->isAffiliateParser() || !$module->isItemsUpdateAvailable())
@@ -125,7 +124,7 @@ class ModuleUpdater {
             if (!$last_items_update || time() - $last_items_update < $ttl_items)
                 continue;
 
-            $items = \get_post_meta($post->ID, ContentManager::META_PREFIX_DATA . $module->getId(), true);
+            $items = ContentManager::getData($post->ID, $module->getId());
             if (!$items)
                 continue;
 

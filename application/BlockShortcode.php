@@ -37,6 +37,7 @@ class BlockShortcode {
         $a = shortcode_atts(array(
             'modules' => null,
             'template' => '',
+            'post_id' => 0,
                 ), $atts);
 
         if ($a['modules'])
@@ -57,15 +58,22 @@ class BlockShortcode {
         {
             $a['template'] = BlockTemplateManager::getInstance()->prepareShortcodeTempate($a['template']);
         }
+        $a['post_id'] = (int) $a['post_id'];
 
         return $a;
     }
 
     public function viewData($atts, $content = "")
     {
-        global $post;
-
         $a = $this->prepareAttr($atts);
+
+        if (empty($a['post_id']))
+        {
+            global $post;
+            $post_id = $post->ID;
+        } else
+            $post_id = $a['post_id'];
+
         $tpl_manager = BlockTemplateManager::getInstance();
         if (empty($a['template']) || !$tpl_manager->isTemplateExists($a['template']))
             return;
@@ -103,17 +111,17 @@ class BlockShortcode {
         $data = array();
         foreach ($module_ids as $module_id)
         {
-            $module_data = \get_post_meta($post->ID, ContentManager::META_PREFIX_DATA . $module_id, true);
+            $module_data = ContentManager::getViewData($module_id, $post_id);
             if ($module_data)
                 $data[$module_id] = $module_data;
 
             // shortcoded!
-            Shortcoded::getInstance($post->ID)->setShortcodedModule($module_id);
+            Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
         }
         if (!$data)
             return;
-        
-        return $tpl_manager->render($a['template'], array('data' => $data));
+
+        return $tpl_manager->render($a['template'], array('data' => $data, 'post_id' => $post_id));
     }
 
 }

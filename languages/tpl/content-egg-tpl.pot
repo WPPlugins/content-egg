@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 2.5.0\n"
+"Project-Id-Version: Content Egg 2.8.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2016-08-11 16:50:08+00:00\n"
+"POT-Creation-Date: 2016-10-25 15:44:37+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,30 +12,159 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: application/helpers/TemplateHelper.php:28
+#: application/PriceAlert.php:88
+msgid "All fields are required."
+msgstr ""
+
+#: application/PriceAlert.php:91
+msgid "Your email address is invalid."
+msgstr ""
+
+#: application/PriceAlert.php:94
+msgid "The price has already been reached."
+msgstr ""
+
+#: application/PriceAlert.php:102
+msgid "You already tracking this product."
+msgstr ""
+
+#: application/PriceAlert.php:120
+msgid "We are now tracking this product for you. Please verify your email address to be notified of price drops."
+msgstr ""
+
+#: application/PriceAlert.php:122
+msgid "Internal Error. Please notify the administrator."
+msgstr ""
+
+#: application/PriceAlert.php:128
+msgid "Welcome to %s"
+msgstr ""
+
+#: application/PriceAlert.php:138
+msgid "Hello,"
+msgstr ""
+
+#: application/PriceAlert.php:139
+msgid "You have successfully set a price drop alert for %s."
+msgstr ""
+
+#: application/PriceAlert.php:140
+msgid "We will not send you any price alerts until you verified your email address."
+msgstr ""
+
+#: application/PriceAlert.php:141
+msgid "Please open this link to validate your email address:<br> <a href=\"%s\">%s</a>"
+msgstr ""
+
+#: application/PriceAlert.php:149
+msgid ""
+"<br><pre class=\"moz-signature\" cols=\"72\">--\n"
+"Thank You,\n"
+" Team %s</pre>"
+msgstr ""
+
+#: application/PriceAlert.php:202
+msgid "Your email has been verified. We will let you know by email when the Price Drops."
+msgstr ""
+
+#: application/PriceAlert.php:202
+msgid "Success!"
+msgstr ""
+
+#: application/PriceAlert.php:219
+msgid "You are now unsubscribed from our Price Alerts via email."
+msgstr ""
+
+#: application/PriceAlert.php:219
+msgid "Unsubscribed!"
+msgstr ""
+
+#: application/PriceAlert.php:235
+msgid "  Ok  "
+msgstr ""
+
+#: application/PriceAlert.php:289
+msgid "Price alert: \"%s\""
+msgstr ""
+
+#: application/PriceAlert.php:305
+msgid "Good news!"
+msgstr ""
+
+#: application/PriceAlert.php:306
+msgid "The price target you set for the item has been reached."
+msgstr ""
+
+#: application/PriceAlert.php:307
+msgid "<a href=\"%s\">Save %s (%s%%) on %s</a>"
+msgstr ""
+
+#: application/PriceAlert.php:309
+msgid "Desired Price: %s"
+msgstr ""
+
+#: application/PriceAlert.php:310
+msgid "Current Price: <strong>%s</strong>"
+msgstr ""
+
+#: application/PriceAlert.php:311
+#: application/modules/Amazon/templates/data_compare.php:108
+#: application/modules/Amazon/templates/data_item.php:75
+#: application/modules/Ozon/templates/data_compare.php:75
+#: application/templates/data_price_tracker_alert.php:43
+msgid "as of"
+msgstr ""
+
+#: application/PriceAlert.php:312
+msgid "Price dropped from %s to %s"
+msgstr ""
+
+#: application/PriceAlert.php:314
+msgid "<a href=\"%s\">More info...</a>"
+msgstr ""
+
+#: application/PriceAlert.php:317
+msgid "This present alert has now expired. You may <a href=\"%s\">create a new alert</a> for this item."
+msgstr ""
+
+#: application/PriceAlert.php:318
+msgid "If you don't want to receive any price alerts from us in the future, <a href=\"%s\">please click here</a>."
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:20
+#: application/helpers/TemplateHelper.php:41
 msgid "number_format_decimal_point"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:29
+#: application/helpers/TemplateHelper.php:21
+#: application/helpers/TemplateHelper.php:42
 msgid "number_format_thousands_sep"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:99
+#: application/helpers/TemplateHelper.php:113
 msgid "d"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:101
+#: application/helpers/TemplateHelper.php:115
 msgid "h"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:103
-#: application/helpers/TemplateHelper.php:105
+#: application/helpers/TemplateHelper.php:117
+#: application/helpers/TemplateHelper.php:119
 #: application/modules/Ebay/templates/data_item.php:90
 #: application/modules/Ebay/templates/data_list.php:42
 msgid "m"
 msgstr ""
 
+#: application/helpers/TemplateHelper.php:300
+#: application/modules/Amazon/templates/data_compare.php:79
+#: application/modules/Ozon/templates/data_compare.php:65
+#: application/templates/data_price_tracker_alert.php:41
+msgid "Price"
+msgstr ""
+
 #: application/modules/AE/templates/data_grid.php:6
+#: application/modules/AdmitadProducts/templates/data_grid.php:6
 #: application/modules/Affiliatewindow/templates/data_grid.php:6
 #: application/modules/AffilinetProducts/templates/data_grid.php:6
 #: application/modules/Aliexpress/templates/data_grid.php:6
@@ -43,10 +172,12 @@ msgstr ""
 #: application/modules/CityadsProducts/templates/data_grid.php:6
 #: application/modules/CjProducts/templates/data_grid.php:6
 #: application/modules/Ebay/templates/data_grid.php:6
+#: application/modules/Flipkart/templates/data_grid.php:6
 #: application/modules/GdeSlon/templates/data_grid.php:6
 #: application/modules/Linkshare/templates/data_grid.php:6
 #: application/modules/Optimisemedia/templates/data_grid.php:6
 #: application/modules/Ozon/templates/data_grid.php:6
+#: application/modules/PayTM/templates/data_grid.php:6
 #: application/modules/Shareasale/templates/data_grid.php:6
 #: application/modules/TradedoublerProducts/templates/data_grid.php:6
 #: application/modules/Zanox/templates/data_grid.php:6
@@ -54,6 +185,7 @@ msgid "Grid"
 msgstr ""
 
 #: application/modules/AE/templates/data_item.php:6
+#: application/modules/AdmitadProducts/templates/data_item.php:6
 #: application/modules/Affiliatewindow/templates/data_item.php:6
 #: application/modules/AffilinetProducts/templates/data_item.php:6
 #: application/modules/Aliexpress/templates/data_item.php:6
@@ -61,55 +193,64 @@ msgstr ""
 #: application/modules/CityadsProducts/templates/data_item.php:6
 #: application/modules/CjProducts/templates/data_item.php:6
 #: application/modules/Ebay/templates/data_item.php:6
+#: application/modules/Flipkart/templates/data_item.php:6
 #: application/modules/GdeSlon/templates/data_item.php:6
 #: application/modules/Linkshare/templates/data_item.php:6
 #: application/modules/Market/templates/data_item.php:5
 #: application/modules/Optimisemedia/templates/data_item.php:6
 #: application/modules/Ozon/templates/data_item.php:6
+#: application/modules/PayTM/templates/data_item.php:6
 #: application/modules/Shareasale/templates/data_item.php:6
 #: application/modules/TradedoublerProducts/templates/data_item.php:6
 #: application/modules/Zanox/templates/data_item.php:6
 msgid "Product card"
 msgstr ""
 
-#: application/modules/AE/templates/data_item.php:55
+#: application/modules/AE/templates/data_item.php:61
+#: application/modules/AdmitadProducts/templates/data_item.php:52
 #: application/modules/Affiliatewindow/templates/data_item.php:46
 #: application/modules/AffilinetProducts/templates/data_item.php:50
 #: application/modules/Aliexpress/templates/data_item.php:50
 #: application/modules/Amazon/templates/data_compare.php:120
 #: application/modules/Amazon/templates/data_compare.php:241
-#: application/modules/Amazon/templates/data_item.php:77
+#: application/modules/Amazon/templates/data_item.php:79
 #: application/modules/CityadsProducts/templates/data_item.php:50
 #: application/modules/CjProducts/templates/data_item.php:46
 #: application/modules/Ebay/templates/data_item.php:68
+#: application/modules/Flipkart/templates/data_item.php:55
 #: application/modules/GdeSlon/templates/data_item.php:46
 #: application/modules/Linkshare/templates/data_item.php:46
 #: application/modules/Optimisemedia/templates/data_item.php:46
 #: application/modules/Ozon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:168
 #: application/modules/Ozon/templates/data_item.php:59
+#: application/modules/PayTM/templates/data_item.php:55
 #: application/modules/Shareasale/templates/data_item.php:50
 #: application/modules/TradedoublerProducts/templates/data_item.php:46
 #: application/modules/Zanox/templates/data_item.php:46
+#: application/templates/data_price_tracker_alert.php:49
 msgid "BUY THIS ITEM"
 msgstr ""
 
-#: application/modules/AE/templates/data_item.php:76
+#: application/modules/AE/templates/data_item.php:82
+#: application/modules/AdmitadProducts/templates/data_item.php:65
 #: application/modules/Amazon/templates/data_compare.php:129
-#: application/modules/Amazon/templates/data_item.php:92
+#: application/modules/Amazon/templates/data_item.php:94
+#: application/modules/Flipkart/templates/data_item.php:81
 #: application/modules/Ozon/templates/data_item.php:95
 msgid "Features"
 msgstr ""
 
-#: application/modules/AE/templates/data_item.php:85
+#: application/modules/AE/templates/data_item.php:91
 msgid "User reviews"
 msgstr ""
 
-#: application/modules/AE/templates/data_item.php:90
+#: application/modules/AE/templates/data_item.php:103
 msgid "View all reviews"
 msgstr ""
 
 #: application/modules/AE/templates/data_list.php:6
+#: application/modules/AdmitadProducts/templates/data_list.php:6
 #: application/modules/Affiliatewindow/templates/data_list.php:6
 #: application/modules/AffilinetProducts/templates/data_list.php:6
 #: application/modules/Aliexpress/templates/data_list.php:6
@@ -117,14 +258,35 @@ msgstr ""
 #: application/modules/CityadsProducts/templates/data_list.php:6
 #: application/modules/CjProducts/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
+#: application/modules/Flipkart/templates/data_list.php:6
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Linkshare/templates/data_list.php:6
 #: application/modules/Optimisemedia/templates/data_list.php:6
 #: application/modules/Ozon/templates/data_list.php:6
+#: application/modules/PayTM/templates/data_list.php:6
 #: application/modules/Shareasale/templates/data_list.php:6
 #: application/modules/TradedoublerProducts/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
+msgstr ""
+
+#: application/modules/AE/templates/data_price_tracker_alert.php:6
+#: application/modules/AdmitadProducts/templates/data_price_tracker_alert.php:6
+#: application/modules/Affiliatewindow/templates/data_price_tracker_alert.php:6
+#: application/modules/AffilinetProducts/templates/data_price_tracker_alert.php:6
+#: application/modules/Aliexpress/templates/data_price_tracker_alert.php:6
+#: application/modules/Amazon/templates/data_price_tracker_alert.php:6
+#: application/modules/CjProducts/templates/data_price_tracker_alert.php:6
+#: application/modules/GdeSlon/templates/data_price_tracker_alert.php:6
+#: application/modules/Linkshare/templates/data_price_tracker_alert.php:6
+#: application/modules/Optimisemedia/templates/data_price_tracker_alert.php:6
+#: application/modules/Ozon/templates/data_price_tracker_alert.php:6
+#: application/modules/PayTM/templates/data_price_tracker_alert.php:6
+#: application/modules/Shareasale/templates/data_price_tracker_alert.php:6
+#: application/modules/TradedoublerProducts/templates/data_price_tracker_alert.php:6
+#: application/modules/Zanox/templates/data_price_tracker_alert.php:6
+#: application/templates/data_price_tracker_alert.php:5
+msgid "Price tracker & alert"
 msgstr ""
 
 #: application/modules/AdmitadCoupons/templates/data_coupons.php:6
@@ -180,19 +342,14 @@ msgstr ""
 msgid "See all reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:79
-#: application/modules/Ozon/templates/data_compare.php:65
-msgid "Price"
-msgstr ""
-
 #: application/modules/Amazon/templates/data_compare.php:87
-#: application/modules/Amazon/templates/data_item.php:51
+#: application/modules/Amazon/templates/data_item.php:53
 #: application/modules/Amazon/templates/data_list.php:45
 msgid "Too low to display"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:90
-#: application/modules/Amazon/templates/data_item.php:55
+#: application/modules/Amazon/templates/data_item.php:57
 #: application/modules/Amazon/templates/data_list.php:49
 #: application/modules/Ebay/templates/data_item.php:99
 #: application/modules/Ebay/templates/data_list.php:69
@@ -200,26 +357,20 @@ msgid "Free shipping"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:96
-#: application/modules/Amazon/templates/data_item.php:61
+#: application/modules/Amazon/templates/data_item.php:63
 msgid "new"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:98
 #: application/modules/Amazon/templates/data_compare.php:103
-#: application/modules/Amazon/templates/data_item.php:63
-#: application/modules/Amazon/templates/data_item.php:68
+#: application/modules/Amazon/templates/data_item.php:65
+#: application/modules/Amazon/templates/data_item.php:70
 msgid "from"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:103
-#: application/modules/Amazon/templates/data_item.php:68
+#: application/modules/Amazon/templates/data_item.php:70
 msgid "used"
-msgstr ""
-
-#: application/modules/Amazon/templates/data_compare.php:108
-#: application/modules/Amazon/templates/data_item.php:73
-#: application/modules/Ozon/templates/data_compare.php:75
-msgid "as of"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:116
@@ -251,13 +402,13 @@ msgstr ""
 msgid "Last updated on"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:104
+#: application/modules/Amazon/templates/data_item.php:106
 #: application/modules/Market/templates/data_item.php:106
 #: application/modules/Ozon/templates/data_item.php:80
 msgid "Customer reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_item.php:109
+#: application/modules/Amazon/templates/data_item.php:111
 msgid "customer reviews"
 msgstr ""
 
@@ -304,6 +455,7 @@ msgid "Bids:"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:54
+#: application/templates/blocks/price_history.php:17
 msgid "Current Price"
 msgstr ""
 
@@ -327,6 +479,10 @@ msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:103
 msgid "EEK:"
+msgstr ""
+
+#: application/modules/Flickr/templates/data_justified_gallery.php:62
+msgid "Photo: %s on Flickr"
 msgstr ""
 
 #: application/modules/Flickr/templates/data_simple.php:20
@@ -400,6 +556,52 @@ msgstr ""
 
 #: application/modules/Youtube/templates/data_tile.php:5
 msgid "Tile"
+msgstr ""
+
+#: application/templates/blocks/price_alert_inline.php:8
+msgid "Wait For A Price Drop"
+msgstr ""
+
+#: application/templates/blocks/price_alert_inline.php:14
+#: application/templates/blocks/price_alert_inline.php:15
+msgid "Your Email"
+msgstr ""
+
+#: application/templates/blocks/price_alert_inline.php:18
+#: application/templates/blocks/price_alert_inline.php:24
+msgid "Desired Price"
+msgstr ""
+
+#: application/templates/blocks/price_alert_inline.php:30
+msgid "SET ALERT"
+msgstr ""
+
+#: application/templates/blocks/price_alert_inline.php:35
+msgid "You will receive a notification when the price drops."
+msgstr ""
+
+#: application/templates/blocks/price_history.php:5
+msgid "Price History"
+msgstr ""
+
+#: application/templates/blocks/price_history.php:14
+msgid "Statistics"
+msgstr ""
+
+#: application/templates/blocks/price_history.php:29
+msgid "Highest Price"
+msgstr ""
+
+#: application/templates/blocks/price_history.php:35
+msgid "Lowest Price"
+msgstr ""
+
+#: application/templates/blocks/price_history.php:41
+msgid "Since"
+msgstr ""
+
+#: application/templates/blocks/price_history.php:44
+msgid "Last price changes"
 msgstr ""
 
 #: templates/block_offers_list.php:9

@@ -7,7 +7,6 @@ use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleTemplateManager;
 use ContentEgg\application\components\Shortcoded;
 use ContentEgg\application\helpers\ArrayHelper;
-use ContentEgg\application\LocalRedirect;
 
 /**
  * ModuleViewer class file
@@ -91,21 +90,12 @@ class ModuleViewer {
             $post_id = $post->ID;
         }
         $module = ModuleManager::factory($module_id);
-        $data = \get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module->getId(), true);
+
+        $data = ContentManager::getViewData($module_id, $post_id, $params);
         if (!$data)
             return '';
 
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
-
-        // locale fix...
-        if (!empty($params['locale']))
-        {
-            foreach ($data as $key => $d)
-            {
-                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
-                    unset($data[$key]);
-            }
-        }
 
         if (!isset($this->module_data_pointer[$post_id]))
             $this->module_data_pointer[$post_id] = array();
@@ -131,22 +121,18 @@ class ModuleViewer {
         if (!$data)
             return;
 
-        // local redirect
-        if ($module->isParser() && $module->config('set_local_redirect'))
-        {
-            foreach ($data as $key => $d)
-            {
-                $data[$key]['url'] = LocalRedirect::createRedirectUrl($d['url'], $d['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
-            }
-        }
         // template
-        $tpl_manager = ModuleTemplateManager::getInstance($module->getId());
+        $tpl_manager = ModuleTemplateManager::getInstance($module_id);
         if (!empty($params['template']) && $tpl_manager->isTemplateExists($params['template']))
             $template = $params['template'];
         else
             $template = $module->config('template');
 
-        return $tpl_manager->render($template, array('items' => $data, 'title' => $module->config('tpl_title'), 'keyword' => $keyword));
+        if (!empty($params['title']))
+            $title = $params['title'];
+        else
+            $title = $module->config('tpl_title');
+        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id));
     }
 
 }

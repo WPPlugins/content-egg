@@ -15,6 +15,8 @@ abstract class Config {
     protected $option_name;
     protected $option_values = array();
     protected $options = array();
+    protected $input = array();
+    protected $out = array();
     private static $_instances = array();
 
     public static function getInstance($id = null)
@@ -34,9 +36,14 @@ abstract class Config {
 
     protected function __construct()
     {
+        $values = \get_option($this->option_name());
+        // prevent call validators twice for first time. Settings API bug?
+        if ($values === false)
+            \add_option($this->option_name(), '');
+
         $this->option_name = $this->option_name();
         $this->options = $this->options();
-        $this->option_values = get_option($this->option_name);
+        $this->option_values = $values;
         $this->page_slug = $this->page_slug();
     }
 
@@ -109,6 +116,10 @@ abstract class Config {
 
         foreach ($this->options as $id => $field)
         {
+            if (empty($field['title']))
+                $field['title'] = '';
+            if (empty($field['description']))
+                $field['description'] = '';
             $params = array(
                 'name' => $id, // value for 'name' attribute
                 'title' => $field['title'],
@@ -217,6 +228,13 @@ abstract class Config {
         }
     }
 
+    public function render_hidden($args)
+    {
+        echo '<input type="hidden" name="' . esc_attr($args['option_name']) . '['
+        . esc_attr($args['name']) . '] value="'
+        . esc_attr($args['value']) . '" />';
+    }
+
     public function option_exists($option)
     {
         if (array_key_exists($option, $this->options))
@@ -227,17 +245,18 @@ abstract class Config {
 
     public function validate($input)
     {
-        if (!is_array($input))
+        $this->input = $input;
+
+        if (!is_array($this->input))
             return;
-        $out = array();
-        foreach ($input as $option => $value)
+        //$out = array();
+        foreach ($this->input as $option => $value)
         {
             if (!$this->option_exists($option))
                 continue;
 
             if (!is_array($value))
                 $value = trim($value);
-
             if ($validator = $this->get_validator($option))
             {
                 if (!is_array($validator))
@@ -261,7 +280,7 @@ abstract class Config {
                         // check 'when' condition
                         if (!empty($v['when']))
                         {
-                            $when_value = $this->get_submitted_value($v['when'], $input, $out);
+                            $when_value = $this->get_submitted_value($v['when']);
                             if (!$when_value)
                                 continue;
                         }
@@ -293,9 +312,9 @@ abstract class Config {
                     }
                 }
             }
-            $out[$option] = $value;
+            $this->out[$option] = $value;
         }
-        return $out;
+        return $this->out;
     }
 
     public function is_checkbox($option)
@@ -309,8 +328,13 @@ abstract class Config {
     /**
      * Current submitted value
      */
-    private function get_submitted_value($option, $input, $out)
+    public function get_submitted_value($option, $input = array(), $out = array())
     {
+        if (!$input)
+            $input = $this->input;
+        if (!$out)
+            $out = $this->out;
+
         if (!$this->option_exists($option))
             throw new \Exception('Options "' . $option . '" does not exists.');
 

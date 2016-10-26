@@ -130,7 +130,28 @@ class AdmitadProductsConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
         );
-        return array_merge(parent::options(), $optiosn);
+
+        $parent = parent::options();
+        $parent['ttl_items']['validator'] = array(
+            'trim',
+            'absint',
+            array(
+                'call' => array('\ContentEgg\application\helpers\FormValidator', 'greater_than'),
+                'arg' => 86400,
+                'message' => sprintf(__('Поле "%s" не может быть меньше %d.', 'content-egg'), __('Обновить товары', 'content-egg'), 86400),
+            ),
+        );
+        $parent['ttl']['validator'] = array(
+            'trim',
+            'absint',
+            array(
+                'call' => array('\ContentEgg\application\helpers\FormValidator', 'greater_than'),
+                'arg' => 259200,
+                'message' => sprintf(__('Поле "%s" не может быть меньше %d.', 'content-egg'), __('Автоматическое обновление', 'content-egg'), 259200),
+            ),
+        );
+
+        return array_merge($parent, $optiosn);
     }
 
     public function deeplinkPrepare($deeplink)

@@ -26,7 +26,7 @@ if ($table->current_action() == 'run')
     $message = '<div class="updated below-h2" id="message"><p>' . __('Автоблоггинг закончил работу', 'content-egg') . '</p></div>';
 ?>
 
-<?php if (\ContentEgg\application\Plugin::isFree()): ?>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     <div class="cegg-maincol">
 <?php endif; ?>
 
@@ -51,7 +51,7 @@ if ($table->current_action() == 'run')
     </form>
 </div>
         
-<?php if (\ContentEgg\application\Plugin::isFree()): ?>
+<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     </div>    
     <?php include('_promo_box.php');?>
 <?php endif; ?>        
