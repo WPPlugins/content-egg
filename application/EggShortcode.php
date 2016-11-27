@@ -57,7 +57,7 @@ class EggShortcode {
         $a['offset'] = (int) $a['offset'];
         $a['module'] = TextHelper::clear($a['module']);
         $a['locale'] = TextHelper::clear($a['locale']);
-        $a['title'] = sanitize_text_field($a['title']);
+        $a['title'] = \sanitize_text_field($a['title']);
         $a['post_id'] = (int) $a['post_id'];
 
         if ($a['template'] && $a['module'])

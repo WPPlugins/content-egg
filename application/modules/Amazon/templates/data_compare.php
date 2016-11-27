@@ -81,8 +81,12 @@ $barcodes = array(
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center products">
                     <?php if ($item['price']): ?>
-                        <span class="cegg-price"><small><?php echo $item['currency']; ?></small><?php echo TemplateHelper::price_format_i18n($item['price']); ?></span>
-                        <?php if ($item['priceOld']): ?><br><strike class="text-muted"><?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['priceOld']); ?></strike><?php endif; ?>
+                        <span class="cegg-price">
+                                <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<small>', '</small>'); ?>
+                            </span>
+                        <?php if ($item['priceOld']): ?>
+                            <br><strike class="text-muted"><?php echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode']); ?></strike>
+                        <?php endif; ?>
                     <?php elseif ($item['extra']['toLowToDisplay']): ?>
                         <span class="text-muted"><?php _e('Too low to display', 'content-egg-tpl'); ?></span>
                     <?php endif; ?>
@@ -95,13 +99,13 @@ $barcodes = array(
                         <?php echo $item['extra']['totalNew']; ?>
                         <?php _e('new', 'content-egg-tpl'); ?> 
                         <?php if($item['extra']['lowestNewPrice']): ?>
-                            <?php _e('from', 'content-egg-tpl'); ?> <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestNewPrice']); ?>
+                            <?php _e('from', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currency']); ?>
                         <?php endif; ?>
                     <?php endif; ?>
                     <?php if (!empty($item['extra']['totalUsed'])): ?>
                         <br><?php echo $item['extra']['totalUsed']; ?>
                         <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
-                        <?php echo $item['currency']; ?><?php echo TemplateHelper::price_format_i18n($item['extra']['lowestUsedPrice']); ?>
+                        <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currency']); ?>
                     <?php endif; ?>
                     </span>
                     <span class="text-muted">
@@ -119,7 +123,7 @@ $barcodes = array(
                 <div class="col-sm-6 col-md-5 text-center">
                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
                     <br>
-                    <small>Amazon</small>                    
+                    <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small><?php echo esc_html($item['domain']); ?></small>
                 </div>
             <?php endforeach; ?>
         </div>

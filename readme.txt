@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
-Contributors: keywordrush,koleksii,wpsoul
+Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, otimisemedia, tradedoubler, flipkart, paytm, price alert, tracker
 Requires at least: 4.2.2
 Tested up to: 4.7
-Stable tag: 2.8.1
+Stable tag: 2.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,8 +106,16 @@ If you can do any Wordpress page templates – you can do also templates for Con
 6. Output template
 7. Price Tracker/Alert
 
-
 == Changelog ==
+
+= 2.9.0 =
+* New: Products update via cron job.
+* New: Next, offset, limit params for block shortcode [content-egg-block template=offers_list next=3].
+* New: Merchant visible url.
+* New: Merchant logo.
+* New: Fill from post tags.
+* New: Block template: All offers list with logos.
+* Improvement: Module templates.
 
 = 2.8.0 = 
 * New: Price tracker.

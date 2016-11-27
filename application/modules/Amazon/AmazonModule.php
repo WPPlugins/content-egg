@@ -378,8 +378,9 @@ class AmazonModule extends AffiliateParserModule {
             }
 
             $content->extra = $extra;
-
             $content->unique_id = $locale . '-' . $extra->ASIN;
+            $content->merchant = 'Amazon';
+            $content->domain = AmazonConfig::getDomainByLocale($locale);
 
             $data[] = $content;
         }
@@ -480,7 +481,7 @@ class AmazonModule extends AffiliateParserModule {
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
         } else
             $content->price = 0;
-        
+
         if ($return_array)
         {
             $content = json_decode(json_encode($content), true);

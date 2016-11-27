@@ -19,6 +19,8 @@ class ContentProduct extends Content {
     public $manufacturer;
     public $category;
     public $merchant;
+    public $logo;
+    public $domain;    
     public $rating;
     public $reviewsCount;
     public $availability;

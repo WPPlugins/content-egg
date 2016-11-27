@@ -227,7 +227,7 @@ class AutoblogController {
         // add sheduler
         if ($item['status'])
         {
-            AutoblogScheduler::addScheduleEvent();
+            AutoblogScheduler::addScheduleEvent('hourly', time() + 900);
         }
 
         return $item['id'];

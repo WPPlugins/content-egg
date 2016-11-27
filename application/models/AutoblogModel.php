@@ -153,8 +153,8 @@ class AutoblogModel extends Model {
 
             if ($post_id)
             {
-                $autoblog['post_count'] ++;                
-                \do_action('cegg_autoblog_post_create', $post_id);                
+                $autoblog['post_count'] ++;
+                \do_action('cegg_autoblog_post_create', $post_id);
             }
             $autoblog['keywords'][$keyword_id] = self::markKeywordInactive($keyword);
             $keyword_id = self::getNextKeywordId($autoblog['keywords']);
@@ -246,15 +246,15 @@ class AutoblogModel extends Model {
             'post_author' => $autoblog['user_id'],
             'post_category' => array($autoblog['category']),
         );
-        
+
         $post_id = \wp_insert_post($post);
-        
+
         if (!$post_id)
             throw new \Exception(sprintf(__('Пост не может быть создан. Неизвестная ошибка.', 'content-egg'), $autoblog['min_modules_count']));
 
         // save modules data & keyword for autoupdate
         $autoupdate_keyword = \sanitize_text_field($keyword);
-        
+
         foreach ($modules_data as $module_id => $data)
         {
             ContentManager::saveData($data, $module_id, $post_id);
@@ -264,7 +264,6 @@ class AutoblogModel extends Model {
             }
         }
         //\do_action('content_egg_autoblog_create_post', $post_id);
-
         // set featured image
         $fi = new FeaturedImage();
         $fi->setImage($post_id);
@@ -341,6 +340,15 @@ class AutoblogModel extends Model {
     public static function markKeywordInactive($keyword)
     {
         return '[' . $keyword . ']';
+    }
+
+    public static function isActiveAutoblogs()
+    {
+        $total_autoblogs = AutoblogModel::model()->count('status = 1');
+        if ($total_autoblogs)
+            return true;
+        else
+            return false;
     }
 
 }

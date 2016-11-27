@@ -25,7 +25,6 @@ class PriceAlertModel extends Model {
 
     public function getDump()
     {
-
         return "CREATE TABLE " . $this->tableName() . " (
                     id bigint(20) unsigned NOT NULL auto_increment,
                     unique_id varchar(255) NOT NULL,

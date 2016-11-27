@@ -38,7 +38,7 @@ class ContentManager {
 
         $data = self::setIds($data);
         $old_data = ContentManager::getData($post_id, $module_id);
-        
+
         if (!$old_data)
             $old_data = array();
         $outdated = array();
@@ -189,10 +189,20 @@ class ContentManager {
         if (!$data)
             return array();
 
-        // locale fix...
-        if (!empty($params['locale']))
+        foreach ($data as $key => $d)
         {
-            foreach ($data as $key => $d)
+            // domain fix && logo
+            if (empty($d['extra']['domain']) && isset($d['domain']))
+                $data[$key]['extra']['domain'] = $d['domain'];
+            elseif (empty($d['domain']) && isset($d['extra']['domain']))
+                $data[$key]['domain'] = $d['extra']['domain'];
+            if (empty($d['extra']['logo']) && isset($d['logo']))
+                $data[$key]['extra']['logo'] = $d['logo'];
+            elseif (empty($d['logo']) && isset($d['extra']['logo']))
+                $data[$key]['logo'] = $d['extra']['logo'];
+
+            // locale fix...
+            if (!empty($params['locale']))
             {
                 if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
                     unset($data[$key]);
@@ -218,6 +228,69 @@ class ContentManager {
             return $data[$unique_id];
         else
             return null;
+    }
+
+    public static function updateByKeyword($post_id, $module_id)
+    {
+        $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, true);
+        if (!$keyword)
+            return;
+
+        $module = ModuleManager::getInstance()->factory($module_id);
+
+        // update time in any case...
+        ContentManager::touchUpdateTime($post_id, $module_id);
+        try
+        {
+            $data = $module->doRequest($keyword, array(), true);
+            // nodata!
+            if (!$data)
+            {
+                return;
+            }
+        } catch (\Exception $e)
+        {
+            // error
+            return;
+        }
+
+        $data = array_map(array('self', 'object2Array'), $data);
+        ContentManager::saveData($data, $module_id, $post_id);
+    }
+
+    public static function updateItems($post_id, $module_id)
+    {
+        $module = ModuleManager::getInstance()->factory($module_id);
+        if (!$module->isItemsUpdateAvailable())
+            return;
+
+        $items = ContentManager::getData($post_id, $module_id);
+        if (!$items)
+            return;
+
+        try
+        {
+            $updated_data = $module->doRequestItems($items);
+        } catch (\Exception $e)
+        {
+            // error
+            ContentManager::touchUpdateItemsTime($post_id, $module_id);
+            return;
+        }
+
+        // save & update time
+        ContentManager::saveData($updated_data, $module_id, $post_id);
+        ContentManager::touchUpdateItemsTime($post_id, $module_id);
+    }
+
+    /**
+     *  Full depth recursive conversion to array
+     * @param type $object
+     * @return array
+     */
+    public static function object2Array($object)
+    {
+        return json_decode(json_encode($object), true);
     }
 
 }

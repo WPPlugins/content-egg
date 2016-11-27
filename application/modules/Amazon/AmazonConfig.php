@@ -344,5 +344,26 @@ class AmazonConfig extends AffiliateParserModuleConfig {
         }
         return $active;
     }
+    
+    public static function getDomainByLocale($locale)
+    {
+        $domains = array(
+            'us' => 'amazon.com',
+            'uk' => 'amazon.co.uk',
+            'de' => 'amazon.de',
+            'jp' => 'amazon.jp',
+            'cn' => 'amazon.cn',
+            'fr' => 'amazon.fr',
+            'it' => 'amazon.it',
+            'es' => 'amazon.es',
+            'ca' => 'amazon.ca',
+            'br' => 'amazon.br',
+            'in' => 'amazon.in',
+        );
+        if (isset($domains[$locale]))
+            return $domains[$locale];
+        else
+            return 'amazon.com';
+    }    
 
 }

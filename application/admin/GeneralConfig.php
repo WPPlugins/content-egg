@@ -82,15 +82,15 @@ class GeneralConfig extends Config {
 
     protected function options()
     {
-        
+
         $post_types = get_post_types(array('public' => true), 'names');
         if (isset($post_types['attachment']))
             unset($post_types['attachment']);
-        
+
         $total_price_alerts = PriceAlertModel::model()->count('status = ' . PriceAlertModel::STATUS_ACTIVE);
-        $sent_price_alerts = PriceAlertModel::model()->count('status = ' . PriceAlertModel::STATUS_DELETED 
+        $sent_price_alerts = PriceAlertModel::model()->count('status = ' . PriceAlertModel::STATUS_DELETED
                 . ' AND TIMESTAMPDIFF( DAY, complet_date, "' . \current_time('mysql') . '") <= ' . PriceAlertModel::CLEAN_DELETED_DAYS);
-                
+
         return array(
             'lang' => array(
                 'title' => __('Язык сайта', 'content-egg'),
@@ -112,7 +112,7 @@ class GeneralConfig extends Config {
             'filter_bots' => array(
                 'title' => __('Фильтровать ботов', 'content-egg'),
                 'description' => __('Боты не могут запускать парсеры.', 'content-egg') .
-                '<p class="description">' . __('Обновление цены, а также обновление выдачи по ключевому слову происходит при открытии страницы поста. Если мы определим по useragent, что на страницу зашел один из известных ботов, никакие парсеры запускаться не будут.', 'content-egg') . '</p>',
+                '<p class="description">' . __('Актуально, если обновление цены или обновление выдачи по ключевому слову происходит при открытии страницы поста. Если мы определим по useragent, что на страницу зашел один из известных ботов, никакие парсеры запускаться не будут.', 'content-egg') . '</p>',
                 'checkbox_options' => $post_types,
                 'callback' => array($this, 'render_checkbox'),
                 'default' => true,
@@ -136,14 +136,14 @@ class GeneralConfig extends Config {
             'price_alert_enabled' => array(
                 'title' => 'Price alert',
                 'description' => __('Разрешить посетителям подписываться на уведомления по email о снижении цены.', 'content-egg') .
-                '<p class="description">' .sprintf(__('Активных подписок сейчас: <b>%d</b>', 'content-egg'), $total_price_alerts) . 
+                '<p class="description">' . sprintf(__('Активных подписок сейчас: <b>%d</b>', 'content-egg'), $total_price_alerts) .
                 '. ' . sprintf(__('Отправлено уведомлений за последнии %d дней: <b>%d</b>', 'content-egg'), PriceAlertModel::CLEAN_DELETED_DAYS, $sent_price_alerts) . '.</p>' .
                 '<p class="description">' . __('Для работы этой опции "История изменения цены" также должна быть включена.', 'content-egg') . '</p>',
                 'checkbox_options' => $post_types,
                 'callback' => array($this, 'render_checkbox'),
                 'default' => true,
                 'section' => 'default',
-            ),   
+            ),
         );
     }
 

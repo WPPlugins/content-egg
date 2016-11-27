@@ -17,7 +17,7 @@ class ModuleManager {
 
     const MODULES_DIR = 'application/modules';
     const AE_MODULES_PREFIX = 'AE';
-    
+
     private static $modules = array();
     private static $active_modules = array();
     private static $configs = array();
@@ -78,7 +78,6 @@ class ModuleManager {
             // create module
             self::factory($module_id);
         }
-
         // fill active modules
         foreach (self::$modules as $module)
         {
@@ -249,7 +248,7 @@ class ModuleManager {
     {
         if ($types == 'ALL')
             $types = null;
-        
+
         if ($types && !is_array($types))
             $types = array($types);
         $res = array();
@@ -306,4 +305,33 @@ class ModuleManager {
         }
         return $options;
     }
+
+    public function getItemsUpdateModuleIds()
+    {
+        $result = array();
+        foreach ($this->getAffiliateParsers(true) as $module)
+        {
+            if (!$module->isItemsUpdateAvailable() || !$module->config('ttl_items'))
+                continue;
+
+            if ($module->config('update_mode') == 'cron' || $module->config('update_mode') == 'visit_cron')
+                $result[] = $module->getId();
+        }
+        return $result;
+    }
+
+    public function getByKeywordUpdateModuleIds()
+    {
+        $result = array();
+        foreach ($this->getAffiliateParsers(true) as $module)
+        {
+            if (!$module->config('ttl'))
+                continue;
+
+            if ($module->config('update_mode') == 'cron' || $module->config('update_mode') == 'visit_cron')
+                $result[] = $module->getId();
+        }
+        return $result;
+    }
+
 }

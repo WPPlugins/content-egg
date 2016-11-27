@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 \wp_enqueue_style('content-egg-products');
 ?>
 
-<div class="egg-container">
+<div class="egg-container egg-list egg-list-coupons">
     <?php if ($title): ?>
         <h3><?php echo esc_html($title); ?></h3>
     <?php endif; ?>
@@ -22,32 +22,41 @@ use ContentEgg\application\helpers\TemplateHelper;
         <div class="egg-listcontainer">
             <?php foreach ($data as $item): ?>
                 <div class="row-products">
-                    <div class="col-md-10 col-sm-10 col-xs-12">
+                    <div class="col-md-9 col-sm-9 col-xs-12 cegg-desc-cell">
 
-                        <strong><?php echo esc_html($item['title']); ?></strong><br>
+                        <h4 class="cegg-no-top-margin">
+                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">
+                                <?php echo esc_html($item['title']); ?>
+                            </a>
+                        </h4>   
 
                         <?php if ($item['description']): ?>
-                            <div class="small"><?php echo $item['description']; ?></div>
+                            <div class="small text-muted cegg-lineh-20"><?php echo esc_html($item['description']); ?></div>
                         <?php endif; ?>
 
-                        <div class="row<?php if ($item['extra']['couponCode']) echo ' egg-padding-top15'; ?>">
-                            <div class="col-md-6 col-sm-6 col-xs-12">
-                                <?php if ($item['extra']['couponCode']): ?>
-                                    <?php _e('Coupon code:', 'content-egg-tpl'); ?>
-                                    <span class="label label-info"><?php echo esc_html($item['extra']['couponCode']); ?></span><br>
-                                    <span class="text-muted"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $item['extra']['promotionEndDate']); ?></em></span>
-                                <?php endif; ?>
+                        <?php if ($item['endDate']): ?>
+                            <span class="text-muted small"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $item['endDate']); ?></em></span>
+                        <?php endif; ?>    
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-12 offer_price cegg-price-cell">
+                        <?php if ($item['extra']['couponCode']): ?>
+                            <div class="cegg-coupon-row cegg-mb10">
+                                <span class="cegg-couponcode"><?php echo esc_html($item['extra']['couponCode']); ?></span>       
                             </div>
-                            <div class="col-md-6 col-sm-6 col-xs-12 text-right text-muted">
-                                <img title="<?php echo esc_attr($item['extra']['advertiserSite']); ?>" src="http://www.google.com/s2/favicons?domain=http://<?php echo esc_attr($item['extra']['advertiserSite']); ?>" alt="<?php echo esc_attr($item['extra']['advertiserName']); ?>" /> 
-                                <small><?php echo esc_html($item['extra']['advertiserSite']); ?></small>
+                        <?php endif; ?>         
 
+                        <div class="cegg-btn-row cegg-mb10">
+                            <a title="<?php echo esc_attr($item['extra']['advertiserSite']); ?>" rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Shop Sale', 'content-egg-tpl'); ?></a>
+                        </div> 
+                        <?php if ($item['extra']['advertiserSite']): ?>
+                            <div>
+                                <img title="<?php echo esc_attr($item['extra']['advertiserSite']); ?>" src="https://www.google.com/s2/favicons?domain=http://<?php echo esc_attr($item['extra']['advertiserSite']); ?>" alt="<?php echo esc_attr($item['extra']['advertiserName']); ?>" /> 
+                                <small><?php echo esc_html($item['extra']['advertiserSite']); ?></small>                            
                             </div>
-                        </div>
+                        <?php endif; ?>    
+
                     </div>
-                    <div class="col-md-2 col-sm-2 col-xs-12 text-center">
-                        <a title="<?php echo esc_attr($item['extra']['advertiserSite']); ?>" rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Shop Sale', 'content-egg-tpl'); ?></a>
-                    </div>
+
                 </div>
             <?php endforeach; ?>
         </div>
@@ -63,25 +72,27 @@ use ContentEgg\application\helpers\TemplateHelper;
                             <img src="<?php echo esc_attr($item['img']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="img-responsive" />
                         </a>
                     </div>
-                    <?php $i++;
-                    if ($i % 2 == 0): ?>
+                    <?php
+                    $i++;
+                    if ($i % 2 == 0):
+                        ?>
                         <div class="clearfix"></div>
                     <?php endif; ?>
-    <?php endforeach; ?>
+                <?php endforeach; ?>
             </div>        
         </div>        
     <?php endif; ?>
 
-        <?php if ($data = TemplateHelper::filterData($items, 'linkType', array('Text Link', 'Banner'), true, true)): ?>
+    <?php if ($data = TemplateHelper::filterData($items, 'linkType', array('Text Link', 'Banner'), true, true)): ?>
         <div class="container-fluid">
-    <?php foreach ($data as $item): ?>
+            <?php foreach ($data as $item): ?>
                 <div class="row">
                     <div class="col-md-12">
-        <?php echo $item['extra']['linkHtml']; ?>
+                        <?php echo $item['extra']['linkHtml']; ?>
                     </div>        
                 </div>            
-        <?php endforeach; ?>
+            <?php endforeach; ?>
         </div>
-<?php endif; ?>
+    <?php endif; ?>
 
 </div>

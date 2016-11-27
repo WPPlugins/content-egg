@@ -111,7 +111,8 @@ class AEModule extends AffiliateParserModule {
             $content->currencyCode = $r['currency'];
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
             $content->manufacturer = $r['manufacturer'];
-            $content->availability = $r['in_stock'];
+            $content->availability = $r['in_stock'];            
+            $content->rating = $r['rating'];
 
             $content->extra = new ExtraDataAE;
             if (isset($r['extra']['features']))

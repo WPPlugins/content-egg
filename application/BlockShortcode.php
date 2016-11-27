@@ -34,12 +34,22 @@ class BlockShortcode {
 
     private function prepareAttr($atts)
     {
-        $a = shortcode_atts(array(
+        $a = \shortcode_atts(array(
             'modules' => null,
             'template' => '',
             'post_id' => 0,
+            'limit' => 0,
+            'offset' => 0,
+            'next' => 0,
+            'title' => '',
+            
                 ), $atts);
 
+        $a['next'] = (int) $a['next'];
+        $a['limit'] = (int) $a['limit'];
+        $a['offset'] = (int) $a['offset'];
+        $a['title'] = \sanitize_text_field($a['title']);
+        
         if ($a['modules'])
         {
             $modules = explode(',', $a['modules']);
@@ -77,7 +87,7 @@ class BlockShortcode {
         $tpl_manager = BlockTemplateManager::getInstance();
         if (empty($a['template']) || !$tpl_manager->isTemplateExists($a['template']))
             return;
-        else
+        
         if (!$template_file = $tpl_manager->getViewPath($a['template']))
             return '';
 
@@ -101,27 +111,11 @@ class BlockShortcode {
         else
             $module_ids = ModuleManager::getInstance()->getParserModulesIdList(true);
 
-        // Пересечение
         if ($supported_module_ids)
         {
             $module_ids = array_intersect($module_ids, $supported_module_ids);
         }
-
-        // Get modules data
-        $data = array();
-        foreach ($module_ids as $module_id)
-        {
-            $module_data = ContentManager::getViewData($module_id, $post_id);
-            if ($module_data)
-                $data[$module_id] = $module_data;
-
-            // shortcoded!
-            Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
-        }
-        if (!$data)
-            return;
-
-        return $tpl_manager->render($a['template'], array('data' => $data, 'post_id' => $post_id));
+        
+        return ModuleViewer::getInstance()->viewBlockData($module_ids, $post_id, $a);
     }
-
 }

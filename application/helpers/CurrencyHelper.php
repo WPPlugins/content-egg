@@ -162,6 +162,13 @@ class CurrencyHelper {
                 'decimal_sep' => '.',
                 'num_decimals' => 2,
             ),
+            'VND' => array(
+                'currency_symbol' => '&#8363;',
+                'currency_pos' => 'right',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+            ),            
         );
     }
 
@@ -194,11 +201,12 @@ class CurrencyHelper {
             return $default;
     }
 
-    public function currencyFormat($amount, $currency, $thousand_sep = null, $decimal_sep = null)
+    public function currencyFormat($amount, $currency, $thousand_sep = null, $decimal_sep = null, $before_symbol = '', $after_symbol = '')
     {
         $amount = $this->numberFormat($amount, $currency, $thousand_sep, $decimal_sep);
         $symbol = $this->getSymbol($currency);
-        $currency_pos = $this->getCurrencyPos($currency);
+        $currency_pos = $this->getCurrencyPos($currency);        
+        $symbol = $before_symbol . $symbol . $after_symbol;
         switch ($currency_pos)
         {
             case 'left_space':
@@ -232,7 +240,7 @@ class CurrencyHelper {
             $decimal_sep = $this->getValue($currency, 'decimal_sep', '.');
         if (!$num_decimals)
             $num_decimals = $this->getValue($currency, 'num_decimals', 2);
-        return number_format($number, absint($num_decimals), $decimal_sep, $thousand_sep);
+        return number_format((float) $number, absint($num_decimals), $decimal_sep, $thousand_sep);
     }
 
 }

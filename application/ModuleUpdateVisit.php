@@ -7,13 +7,13 @@ use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\admin\GeneralConfig;
 
 /**
- * ModuleUpdater class file
+ * ModuleUpdateVisit class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2016 keywordrush.com
  */
-class ModuleUpdater {
+class ModuleUpdateVisit {
 
     private static $instance = null;
 
@@ -65,13 +65,17 @@ class ModuleUpdater {
     {
         global $post;
 
-        foreach (ModuleManager::getInstance()->getModules(true) as $module)
+        foreach (ModuleManager::getInstance()->getAffiliateParsers(true) as $module)
         {
-            if (!$module->isAffiliateParser())
+            $is_visit_update = in_array($module->config('update_mode'), array('visit', 'visit_cron'));
+            $is_data_exists = ContentManager::isDataExists($post->ID, $module->getId());
+
+            // parse data if not exists in any case
+            if (!$is_visit_update && $is_data_exists)
                 continue;
 
             $ttl = $module->config('ttl');
-            if (!$ttl)
+            if (!$ttl && $is_data_exists)
                 continue;
 
             $keyword = \get_post_meta($post->ID, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
@@ -79,79 +83,31 @@ class ModuleUpdater {
                 continue;
 
             $last_update = (int) \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module->getId(), true);
-
             if ($last_update && time() - $last_update < $ttl)
                 continue;
-
-            // update time in any case...
-            ContentManager::touchUpdateTime($post->ID, $module->getId());
-
-            try
-            {
-                $data = $module->doRequest($keyword, array(), true);
-                // nodata!
-                if (!$data)
-                {
-                    //ContentManager::touchUpdateTime($post->ID, $module->getId());
-                    continue;
-                }
-            } catch (\Exception $e)
-            {
-                // error
-                //ContentManager::touchUpdateTime($post->ID, $module->getId());
-                continue;
-            }
-
-            $data = array_map(array('self', 'object2Array'), $data);
-            ContentManager::saveData($data, $module->getId(), $post->ID);
+            ContentManager::updateByKeyword($post->ID, $module->getId());
         }
     }
 
     private function updateItems()
     {
         global $post;
-        foreach (ModuleManager::getInstance()->getModules(true) as $module)
+        foreach (ModuleManager::getInstance()->getAffiliateParsers(true) as $module)
         {
-            if (!$module->isAffiliateParser() || !$module->isItemsUpdateAvailable())
+            if (!in_array($module->config('update_mode'), array('visit', 'visit_cron')))
+                continue;
+            
+            if (!$module->isItemsUpdateAvailable())
                 continue;
 
-            $ttl_items = $module->config('ttl_items');
-            if (!$ttl_items)
+            if (!$ttl_items = $module->config('ttl_items'))
                 continue;
 
             $last_items_update = (int) \get_post_meta($post->ID, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module->getId(), true);
-
             if (!$last_items_update || time() - $last_items_update < $ttl_items)
                 continue;
-
-            $items = ContentManager::getData($post->ID, $module->getId());
-            if (!$items)
-                continue;
-
-            try
-            {
-                $updated_data = $module->doRequestItems($items);
-            } catch (\Exception $e)
-            {
-                // error
-                ContentManager::touchUpdateItemsTime($post->ID, $module->getId());
-                continue;
-            }
-
-            // save & update time
-            ContentManager::saveData($updated_data, $module->getId(), $post->ID);
-            ContentManager::touchUpdateItemsTime($post->ID, $module->getId());
+            ContentManager::updateItems($post->ID, $module->getId());
         }
-    }
-
-    /**
-     *  Full depth recursive conversion to array
-     * @param type $object
-     * @return array
-     */
-    public static function object2Array($object)
-    {
-        return json_decode(json_encode($object), true);
     }
 
 }

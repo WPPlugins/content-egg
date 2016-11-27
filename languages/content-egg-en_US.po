@@ -4,15 +4,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2016-10-25 15:02:06+00:00\n"
-"PO-Revision-Date: 2016-10-25 18:07+0200\n"
+"POT-Creation-Date: 2016-11-20 09:37:04+00:00\n"
+"PO-Revision-Date: 2016-11-25 16:38+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 1.6.5\n"
+"X-Generator: Poedit 1.6.10\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: application/Autoupdate.php:83
@@ -206,13 +206,14 @@ msgstr "Bots can't activate parsers."
 
 #: application/admin/GeneralConfig.php:115
 msgid ""
-"Обновление цены, а также обновление выдачи по ключевому слову происходит при "
-"открытии страницы поста. Если мы определим по useragent, что на страницу "
-"зашел один из известных ботов, никакие парсеры запускаться не будут."
+"Актуально, если обновление цены или обновление выдачи по ключевому слову "
+"происходит при открытии страницы поста. Если мы определим по useragent, что "
+"на страницу зашел один из известных ботов, никакие парсеры запускаться не "
+"будут."
 msgstr ""
 "Updating price and keyword updating is made with page opening. If we "
-"determine by useragent, that page is opened one of known bot, no parsers "
-"will not work in this case."
+"determine update by useragent, and page is opened by one of known bots, no "
+"parsers will work in this case."
 
 #: application/admin/GeneralConfig.php:122
 #: application/admin/GeneralConfig.php:132
@@ -341,7 +342,7 @@ msgstr "Impossible to determine a keyword"
 
 #: application/admin/PrefillController.php:111
 msgid "Ключевое слово для автоапдейта уже существует."
-msgstr "Keyword for autoupdate is not existing."
+msgstr "Keyword for autoupdate already exists."
 
 #: application/admin/PrefillController.php:115
 msgid "Ключевое слово для автоапдейта сохранено."
@@ -357,7 +358,7 @@ msgstr "No data found..."
 
 #: application/admin/PrefillController.php:137
 msgid "Данные сохранены:"
-msgstr "Options were saved."
+msgstr "Data saved:"
 
 #: application/admin/views/_metabox_autoblog.php:10
 #: application/models/AutoblogModel.php:65
@@ -617,7 +618,7 @@ msgid "От имени этого пользователя будут публи
 msgstr "This user will be author of posts."
 
 #: application/admin/views/_metabox_autoblog.php:281
-#: application/modules/Aliexpress/AliexpressConfig.php:89
+#: application/modules/Aliexpress/AliexpressConfig.php:88
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:87
 #: application/modules/CjLinks/CjLinksConfig.php:125
 #: application/modules/Clickbank/ClickbankConfig.php:67
@@ -663,7 +664,6 @@ msgid "Пост опубликован не будет, если результ�
 msgstr "Post will not be publicized if no results for these modules."
 
 #: application/admin/views/_metabox_autoblog.php:334
-#: application/components/AffiliateParserModuleConfig.php:18
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:150
 msgid "Автоматическое обновление"
 msgstr "Automatic update"
@@ -690,7 +690,7 @@ msgid "Описание"
 msgstr "Description"
 
 #: application/admin/views/_metabox_results.php:13
-#: application/admin/views/_promo_box.php:56
+#: application/admin/views/_promo_box.php:60
 msgid "Перейти"
 msgstr "Go to "
 
@@ -703,15 +703,15 @@ msgstr "Coupon code:"
 msgid "Работай, как профи"
 msgstr "Maximum profit with minimum efforts"
 
-#: application/admin/views/_promo_box.php:10
+#: application/admin/views/_promo_box.php:14
 msgid "Все включено: контент + монетизация."
 msgstr "Many additional modules and extended functions."
 
-#: application/admin/views/_promo_box.php:52
+#: application/admin/views/_promo_box.php:56
 msgid "Активируйте плагин"
 msgstr "Activate plugin"
 
-#: application/admin/views/_promo_box.php:53
+#: application/admin/views/_promo_box.php:57
 #: application/admin/views/envato_activation.php:5
 msgid ""
 "Активируйте плагин, чтобы получить срочные автоматические апдейты в админ-"
@@ -930,51 +930,55 @@ msgstr "All existing data and keywords will not be erased or overwritten."
 msgid "Добавить данные для модуля"
 msgstr "Add data for module"
 
-#: application/admin/views/prefill.php:35
+#: application/admin/views/prefill.php:33
 msgid "Источник ключевого слова"
 msgstr "Keyword source"
 
-#: application/admin/views/prefill.php:38
+#: application/admin/views/prefill.php:36
 msgid "Вычислить на основании плотности ключевых слов поста"
 msgstr "Calculate as base of the density of keywords inside post"
 
-#: application/admin/views/prefill.php:39
+#: application/admin/views/prefill.php:37
 msgid "Заголовк поста"
 msgstr "Title for post"
 
-#: application/admin/views/prefill.php:41
+#: application/admin/views/prefill.php:38
+msgid "Тэги поста"
+msgstr "Post tags"
+
+#: application/admin/views/prefill.php:40
 msgid "Копировать с"
 msgstr "Copy from"
 
-#: application/admin/views/prefill.php:48
+#: application/admin/views/prefill.php:47
 msgid "Автообновление"
 msgstr "Autoupdate"
 
-#: application/admin/views/prefill.php:50
+#: application/admin/views/prefill.php:49
 msgid "Добавить ключевое слово для автообновления"
 msgstr "Add Keyword for the automatic update"
 
-#: application/admin/views/prefill.php:51
+#: application/admin/views/prefill.php:50
 msgid "Только для модулей, которые имеют функцию автообновления."
 msgstr "Only for those modules, which have autoupdate function."
 
-#: application/admin/views/prefill.php:56
+#: application/admin/views/prefill.php:55
 msgid "Количество слов"
 msgstr "Number of words"
 
-#: application/admin/views/prefill.php:63
+#: application/admin/views/prefill.php:62
 msgid "Максимум слов в поисковом запросе."
 msgstr "Maximum words for one search query."
 
-#: application/admin/views/prefill.php:74
+#: application/admin/views/prefill.php:73
 msgid "Старт"
 msgstr "Start"
 
-#: application/admin/views/prefill.php:75
+#: application/admin/views/prefill.php:74
 msgid "Начать сначала"
 msgstr "Run again"
 
-#: application/admin/views/prefill.php:76
+#: application/admin/views/prefill.php:75
 msgid "Стоп"
 msgstr "Stop"
 
@@ -991,6 +995,10 @@ msgstr "General settings"
 msgid "Условия"
 msgstr "Conditions"
 
+#: application/components/AffiliateParserModuleConfig.php:18
+msgid "Обновление по ключевому слову"
+msgstr "Update by keyword"
+
 #: application/components/AffiliateParserModuleConfig.php:19
 msgid ""
 "Время жини кэша в секундах, через которое необходимо обновить товары, если "
@@ -1000,9 +1008,8 @@ msgstr ""
 "you set keyword for updating. 0 - never update"
 
 #: application/components/AffiliateParserModuleConfig.php:33
-#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:141
-msgid "Обновить товары"
-msgstr "Update products"
+msgid "Обновление цены"
+msgstr "Price update"
 
 #: application/components/AffiliateParserModuleConfig.php:34
 msgid ""
@@ -1010,6 +1017,34 @@ msgid ""
 "некоторую другую информацию по товарам. 0 - никогда не обновлять."
 msgstr ""
 "Time in seconds for updating prices, availability, etc. 0 - never update"
+
+#: application/components/AffiliateParserModuleConfig.php:45
+msgid "Режим обновления"
+msgstr "Update mode"
+
+#: application/components/AffiliateParserModuleConfig.php:46
+msgid ""
+"Если вы используете обновление по расписанию, для более надежной работы "
+"замените WordPress cron на реальный cron."
+msgstr ""
+"If you use update by schedule, for more better results change Wordpress cron "
+"on real cron"
+
+#: application/components/AffiliateParserModuleConfig.php:49
+msgid "При открытии страницы"
+msgstr "By page view"
+
+#: application/components/AffiliateParserModuleConfig.php:50
+msgid "По расписанию (по крону)"
+msgstr "By schedule (cron)"
+
+#: application/components/AffiliateParserModuleConfig.php:51
+msgid "При открытии страницы и по расписанию"
+msgstr "By page view and by schedule"
+
+#: application/components/AffiliateParserModuleConfig.php:56
+msgid "Ошибка установки cron."
+msgstr "Cron setup error."
 
 #: application/components/ModuleConfig.php:59
 #: application/components/ModuleConfig.php:65
@@ -1169,7 +1204,7 @@ msgstr ""
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:35
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
-#: application/modules/Aliexpress/AliexpressConfig.php:57
+#: application/modules/Aliexpress/AliexpressConfig.php:56
 #: application/modules/Amazon/AmazonConfig.php:77
 #: application/modules/BingImages/BingImagesConfig.php:35
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:35
@@ -1208,7 +1243,7 @@ msgstr "Results"
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:36
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
-#: application/modules/Aliexpress/AliexpressConfig.php:58
+#: application/modules/Aliexpress/AliexpressConfig.php:57
 #: application/modules/Amazon/AmazonConfig.php:78
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:36
 #: application/modules/CjLinks/CjLinksConfig.php:51
@@ -1247,7 +1282,7 @@ msgstr "The field \"Results\" can not be more than 50."
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:46
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
-#: application/modules/Aliexpress/AliexpressConfig.php:73
+#: application/modules/Aliexpress/AliexpressConfig.php:72
 #: application/modules/Amazon/AmazonConfig.php:94
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:51
 #: application/modules/CjLinks/CjLinksConfig.php:61
@@ -1273,7 +1308,7 @@ msgstr "Results for updates "
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:47
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
-#: application/modules/Aliexpress/AliexpressConfig.php:74
+#: application/modules/Aliexpress/AliexpressConfig.php:73
 #: application/modules/Amazon/AmazonConfig.php:95
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:52
 #: application/modules/CjLinks/CjLinksConfig.php:62
@@ -1297,7 +1332,7 @@ msgstr "Number of results for automatic updates and autoblogging."
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:115
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:126
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
-#: application/modules/Aliexpress/AliexpressConfig.php:206
+#: application/modules/Aliexpress/AliexpressConfig.php:259
 #: application/modules/Amazon/AmazonConfig.php:289
 #: application/modules/BingImages/BingImagesConfig.php:88
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:215
@@ -1415,7 +1450,7 @@ msgid "Только товары со скидкой."
 msgstr "Only products with discount."
 
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:95
-#: application/modules/Aliexpress/AliexpressConfig.php:138
+#: application/modules/Aliexpress/AliexpressConfig.php:191
 #: application/modules/Amazon/AmazonConfig.php:164
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:118
 #: application/modules/CjProducts/CjProductsConfig.php:96
@@ -1428,7 +1463,7 @@ msgid "Минимальная цена"
 msgstr "Minimal price"
 
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:105
-#: application/modules/Aliexpress/AliexpressConfig.php:148
+#: application/modules/Aliexpress/AliexpressConfig.php:201
 #: application/modules/Amazon/AmazonConfig.php:174
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:128
 #: application/modules/CjProducts/CjProductsConfig.php:106
@@ -1443,7 +1478,7 @@ msgstr "Maximal price"
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:116
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:127
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
-#: application/modules/Aliexpress/AliexpressConfig.php:207
+#: application/modules/Aliexpress/AliexpressConfig.php:260
 #: application/modules/BingImages/BingImagesConfig.php:89
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:216
 #: application/modules/CjProducts/CjProductsConfig.php:217
@@ -1523,6 +1558,10 @@ msgstr "Description size in characters (0 - do not cut)"
 msgid "Поле \"%s\" не может быть меньше %d."
 msgstr "The field \"%s\" can not be less than  %d."
 
+#: application/modules/AdmitadProducts/AdmitadProductsConfig.php:141
+msgid "Обновить товары"
+msgstr "Update products"
+
 #: application/modules/AdmitadProducts/AdmitadProductsModule.php:24
 msgid ""
 "Добавляет товары партнерской сети <a href=\"https://www.admitad.com/ru/"
@@ -1559,7 +1598,7 @@ msgid "Поле \"API Key\" не может быть пустым."
 msgstr "The \"API Key\" can not be empty"
 
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:57
-#: application/modules/Aliexpress/AliexpressConfig.php:178
+#: application/modules/Aliexpress/AliexpressConfig.php:231
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:178
 #: application/modules/CjProducts/CjProductsConfig.php:156
 #: application/modules/Clickbank/ClickbankConfig.php:100
@@ -1602,7 +1641,7 @@ msgstr ""
 "Details about different search modes <a href=\"http://wiki.affiliatewindow."
 "com/index.php/GetProductList\">here</a>."
 
-#: application/modules/Affiliatewindow/AffiliatewindowModule.php:26
+#: application/modules/Affiliatewindow/AffiliatewindowModule.php:27
 msgid "Добавляет товары партнерской сети Affiliatewindow."
 msgstr "Module adds products from Affiliatewindow."
 
@@ -1682,92 +1721,112 @@ msgstr ""
 "support of aliexpress and deeplink. Option must be set before saving "
 "products to database"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:67
-#: application/modules/Aliexpress/AliexpressConfig.php:83
+#: application/modules/Aliexpress/AliexpressConfig.php:66
+#: application/modules/Aliexpress/AliexpressConfig.php:82
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:45
 msgid "Поле \"Результатов\" не может быть больше 40."
 msgstr "The \"Results\" can not be more than 40."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:90
+#: application/modules/Aliexpress/AliexpressConfig.php:89
 msgid "Ограничить поиск товаров этой категорией."
 msgstr "Limit the search of goods by this category."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:93
+#: application/modules/Aliexpress/AliexpressConfig.php:92
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:61
 msgid "Все категории"
 msgstr "All categories"
 
+#: application/modules/Aliexpress/AliexpressConfig.php:127
+msgid "Товары высокого качества"
+msgstr "Best quality products"
+
 #: application/modules/Aliexpress/AliexpressConfig.php:128
+msgid ""
+"Только товары с хорошим оформлением, высокими продажами и положительными "
+"отзывами покупателей."
+msgstr "Only products with high sales, good user feedbacks"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:134
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:138
+msgid "Валюта"
+msgstr "Currency"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:156
+#: application/modules/Clickbank/ClickbankConfig.php:127
+msgid "Язык"
+msgstr "Language"
+
+#: application/modules/Aliexpress/AliexpressConfig.php:181
 msgid "Минимальная комиссия"
 msgstr "Minimal commission"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:129
+#: application/modules/Aliexpress/AliexpressConfig.php:182
 msgid "Минимальная комиссия в процентах. Например, 3"
 msgstr "Minimal commission (without %). Example, 3"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:139
+#: application/modules/Aliexpress/AliexpressConfig.php:192
 msgid "Должна быть указана в USD. Например, 12.34"
 msgstr "Must be set in USD. Example, 12.34"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:149
+#: application/modules/Aliexpress/AliexpressConfig.php:202
 msgid "Должна быть указана в USD. Например, 56.78"
 msgstr "Must be set in USD. Example, 56.78"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:158
+#: application/modules/Aliexpress/AliexpressConfig.php:211
 msgid "Минимальные продажи"
 msgstr "Minimal sales"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:159
+#: application/modules/Aliexpress/AliexpressConfig.php:212
 msgid "Минимальное число партнерских продаж за последний месяц. Например, 123"
 msgstr "Minimal number of partner sales for last month. Example, 123"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:168
+#: application/modules/Aliexpress/AliexpressConfig.php:221
 msgid "Максимальные продажи"
 msgstr "Maximal sales"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:169
+#: application/modules/Aliexpress/AliexpressConfig.php:222
 msgid "Максимальное число партнерских продаж за последний месяц. Например, 456"
 msgstr "Max number of partner sales for last month. Example, 456"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:182
+#: application/modules/Aliexpress/AliexpressConfig.php:235
 #: application/modules/Linkshare/LinkshareConfig.php:83
 msgid "По умолчанию"
 msgstr "Default"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:183
+#: application/modules/Aliexpress/AliexpressConfig.php:236
 msgid "Цена от низкой к выскокой"
 msgstr "Price low to high"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:184
+#: application/modules/Aliexpress/AliexpressConfig.php:237
 msgid "Цена от высокой к низкой"
 msgstr "Price high to low"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:185
-#: application/modules/Aliexpress/AliexpressConfig.php:195
+#: application/modules/Aliexpress/AliexpressConfig.php:238
+#: application/modules/Aliexpress/AliexpressConfig.php:248
 msgid "Рейтинг продавца"
 msgstr "Seller rating"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:186
+#: application/modules/Aliexpress/AliexpressConfig.php:239
 msgid "Комиссия от низкой к высокой"
 msgstr "Commission from low to high"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:187
+#: application/modules/Aliexpress/AliexpressConfig.php:240
 msgid "Комиссия от высокой к низкой"
 msgstr "Commission from high to low"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:188
+#: application/modules/Aliexpress/AliexpressConfig.php:241
 msgid "Продажи"
 msgstr "Sales"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:189
+#: application/modules/Aliexpress/AliexpressConfig.php:242
 msgid "Время жизни от низкого к высокому"
 msgstr "Lifetime from low to high"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:190
+#: application/modules/Aliexpress/AliexpressConfig.php:243
 msgid "Время жизни от высокого к низкому"
 msgstr "Lifetime from high to low"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:196
+#: application/modules/Aliexpress/AliexpressConfig.php:249
 msgid "Минимальный рейтинг продавца, например, 12"
 msgstr "Minimal seller rating, for example 12"
 
@@ -2380,10 +2439,6 @@ msgstr "Minimal price, for example 10"
 msgid "Минимальная цена товара. Например, 100."
 msgstr "Maximum price, for example 100"
 
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:138
-msgid "Валюта"
-msgstr "Currency"
-
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:142
 #: application/modules/CjLinks/CjLinksConfig.php:129
 msgid "Любая"
@@ -2408,8 +2463,8 @@ msgid ""
 "Ключ для доступа к CJ API. Получить нужно <a href=\"https://api.cj.com/"
 "sign_up.cj\">здесь</a>."
 msgstr ""
-"CJ API access key. You can get it in Google <a href=\"https://api.cj.com/"
-"sign_up.cj\">here</a>."
+"CJ API access key. You can get it <a href=\"https://api.cj.com/sign_up.cj"
+"\">here</a>."
 
 #: application/modules/CjLinks/CjLinksConfig.php:29
 #: application/modules/CjProducts/CjProductsConfig.php:29
@@ -2485,10 +2540,6 @@ msgstr "The field \"ClickBank nickname\" can not be empty."
 #: application/modules/Clickbank/ClickbankConfig.php:117
 msgid "Минимум Gravity"
 msgstr "Minimum Gravity"
-
-#: application/modules/Clickbank/ClickbankConfig.php:127
-msgid "Язык"
-msgstr "Language"
 
 #: application/modules/Clickbank/ClickbankModule.php:26
 msgid "Добавляет офферы партнерской сети clickbank.com."
@@ -3904,17 +3955,13 @@ msgstr ""
 msgid "Подтвержденные"
 msgstr "Approved"
 
-#: application/modules/Zanox/ZanoxModule.php:27
+#: application/modules/Zanox/ZanoxModule.php:28
 msgid ""
 "Добавляет товары партнерской сети zanox.com. Вы должны получить аппрув от "
 "каждой программы отдельно."
 msgstr ""
 "Adds products from zanox.com. You must have approval from each program "
 "separately."
-
-#: application/templates/blocks/price_history.php:41
-msgid "Since"
-msgstr "Since"
 
 #. Plugin Name of the plugin/theme
 msgid "Content Egg"
@@ -3939,6 +3986,9 @@ msgstr "keywordrush.com"
 #. Author URI of the plugin/theme
 msgid "http://www.keywordrush.com"
 msgstr "http://www.keywordrush.com/en"
+
+#~ msgid "Since"
+#~ msgstr "Since"
 
 #~ msgid "Фото: %s на Flickr"
 #~ msgstr "Photo: %s on Flickr"

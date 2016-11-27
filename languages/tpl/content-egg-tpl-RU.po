@@ -5,7 +5,7 @@ msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
 "POT-Creation-Date: \n"
-"PO-Revision-Date: 2016-10-25 18:45+0200\n"
+"PO-Revision-Date: 2016-11-25 14:27+0200\n"
 "Last-Translator: \n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "Language: ru\n"
@@ -119,9 +119,9 @@ msgid "Current Price: <strong>%s</strong>"
 msgstr "Текущая цена: <strong>%s</strong>"
 
 #: application/PriceAlert.php:311
-#: application/modules/Amazon/templates/data_compare.php:108
-#: application/modules/Amazon/templates/data_item.php:75
+#: application/modules/Amazon/templates/data_compare.php:112
 #: application/modules/Ozon/templates/data_compare.php:75
+#: application/templates/data_item.php:64
 #: application/templates/data_price_tracker_alert.php:43
 msgid "as of"
 msgstr "от"
@@ -150,32 +150,32 @@ msgstr ""
 "Если вы больше не хотите получать никакие уведомления от нас, <a href=\"%s"
 "\">перейдите по ссылке</a>."
 
-#: application/helpers/TemplateHelper.php:20
-#: application/helpers/TemplateHelper.php:41
+#: application/helpers/TemplateHelper.php:22
+#: application/helpers/TemplateHelper.php:43
 msgid "number_format_decimal_point"
 msgstr ","
 
-#: application/helpers/TemplateHelper.php:21
-#: application/helpers/TemplateHelper.php:42
+#: application/helpers/TemplateHelper.php:23
+#: application/helpers/TemplateHelper.php:44
 msgid "number_format_thousands_sep"
 msgstr " "
 
-#: application/helpers/TemplateHelper.php:113
+#: application/helpers/TemplateHelper.php:115
 msgid "d"
 msgstr "д"
 
-#: application/helpers/TemplateHelper.php:115
+#: application/helpers/TemplateHelper.php:117
 msgid "h"
 msgstr "ч"
 
-#: application/helpers/TemplateHelper.php:117
 #: application/helpers/TemplateHelper.php:119
-#: application/modules/Ebay/templates/data_item.php:90
-#: application/modules/Ebay/templates/data_list.php:42
+#: application/helpers/TemplateHelper.php:121
+#: application/modules/Ebay/templates/data_item.php:71
+#: application/modules/Ebay/templates/data_list.php:53
 msgid "m"
 msgstr "м"
 
-#: application/helpers/TemplateHelper.php:300
+#: application/helpers/TemplateHelper.php:302
 #: application/modules/Amazon/templates/data_compare.php:79
 #: application/modules/Ozon/templates/data_compare.php:65
 #: application/templates/data_price_tracker_alert.php:41
@@ -187,7 +187,7 @@ msgstr "Цена"
 #: application/modules/Affiliatewindow/templates/data_grid.php:6
 #: application/modules/AffilinetProducts/templates/data_grid.php:6
 #: application/modules/Aliexpress/templates/data_grid.php:6
-#: application/modules/Amazon/templates/data_grid.php:6
+#: application/modules/Amazon/templates/data_grid.php:8
 #: application/modules/CityadsProducts/templates/data_grid.php:6
 #: application/modules/CjProducts/templates/data_grid.php:6
 #: application/modules/Ebay/templates/data_grid.php:6
@@ -195,7 +195,7 @@ msgstr "Цена"
 #: application/modules/GdeSlon/templates/data_grid.php:6
 #: application/modules/Linkshare/templates/data_grid.php:6
 #: application/modules/Optimisemedia/templates/data_grid.php:6
-#: application/modules/Ozon/templates/data_grid.php:6
+#: application/modules/Ozon/templates/data_list.php:6
 #: application/modules/PayTM/templates/data_grid.php:6
 #: application/modules/Shareasale/templates/data_grid.php:6
 #: application/modules/TradedoublerProducts/templates/data_grid.php:6
@@ -225,49 +225,6 @@ msgstr "Сетка"
 msgid "Product card"
 msgstr "Карточка товара"
 
-#: application/modules/AE/templates/data_item.php:61
-#: application/modules/AdmitadProducts/templates/data_item.php:52
-#: application/modules/Affiliatewindow/templates/data_item.php:46
-#: application/modules/AffilinetProducts/templates/data_item.php:50
-#: application/modules/Aliexpress/templates/data_item.php:50
-#: application/modules/Amazon/templates/data_compare.php:120
-#: application/modules/Amazon/templates/data_compare.php:241
-#: application/modules/Amazon/templates/data_item.php:79
-#: application/modules/CityadsProducts/templates/data_item.php:50
-#: application/modules/CjProducts/templates/data_item.php:46
-#: application/modules/Ebay/templates/data_item.php:68
-#: application/modules/Flipkart/templates/data_item.php:55
-#: application/modules/GdeSlon/templates/data_item.php:46
-#: application/modules/Linkshare/templates/data_item.php:46
-#: application/modules/Optimisemedia/templates/data_item.php:46
-#: application/modules/Ozon/templates/data_compare.php:87
-#: application/modules/Ozon/templates/data_compare.php:168
-#: application/modules/Ozon/templates/data_item.php:59
-#: application/modules/PayTM/templates/data_item.php:55
-#: application/modules/Shareasale/templates/data_item.php:50
-#: application/modules/TradedoublerProducts/templates/data_item.php:46
-#: application/modules/Zanox/templates/data_item.php:46
-#: application/templates/data_price_tracker_alert.php:49
-msgid "BUY THIS ITEM"
-msgstr "КУПИТЬ СЕЙЧАС"
-
-#: application/modules/AE/templates/data_item.php:82
-#: application/modules/AdmitadProducts/templates/data_item.php:65
-#: application/modules/Amazon/templates/data_compare.php:129
-#: application/modules/Amazon/templates/data_item.php:94
-#: application/modules/Flipkart/templates/data_item.php:81
-#: application/modules/Ozon/templates/data_item.php:95
-msgid "Features"
-msgstr "Характеристики"
-
-#: application/modules/AE/templates/data_item.php:91
-msgid "User reviews"
-msgstr "Отзывы покупателей"
-
-#: application/modules/AE/templates/data_item.php:103
-msgid "View all reviews"
-msgstr "Все отзывы"
-
 #: application/modules/AE/templates/data_list.php:6
 #: application/modules/AdmitadProducts/templates/data_list.php:6
 #: application/modules/Affiliatewindow/templates/data_list.php:6
@@ -281,7 +238,7 @@ msgstr "Все отзывы"
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Linkshare/templates/data_list.php:6
 #: application/modules/Optimisemedia/templates/data_list.php:6
-#: application/modules/Ozon/templates/data_list.php:6
+#: application/modules/Ozon/templates/data_grid.php:7
 #: application/modules/PayTM/templates/data_list.php:6
 #: application/modules/Shareasale/templates/data_list.php:6
 #: application/modules/TradedoublerProducts/templates/data_list.php:6
@@ -314,32 +271,6 @@ msgstr "Трекер цены и оповещения"
 msgid "Coupons"
 msgstr "Купоны"
 
-#: application/modules/AdmitadCoupons/templates/data_coupons.php:36
-#: application/modules/AffilinetCoupons/templates/data_coupons.php:35
-#: application/modules/CjLinks/templates/data_universal.php:36
-#: application/modules/TradedoublerCoupons/templates/data_coupons.php:37
-msgid "Coupon code:"
-msgstr "Купон:"
-
-#: application/modules/AdmitadCoupons/templates/data_coupons.php:42
-#: application/modules/TradedoublerCoupons/templates/data_coupons.php:44
-msgid "OFF"
-msgstr "скидка"
-
-#: application/modules/AdmitadCoupons/templates/data_coupons.php:47
-#: application/modules/AffilinetCoupons/templates/data_coupons.php:37
-#: application/modules/CjLinks/templates/data_universal.php:38
-#: application/modules/TradedoublerCoupons/templates/data_coupons.php:49
-msgid "Ends:"
-msgstr "Окончание:"
-
-#: application/modules/AdmitadCoupons/templates/data_coupons.php:57
-#: application/modules/AffilinetCoupons/templates/data_coupons.php:46
-#: application/modules/CjLinks/templates/data_universal.php:49
-#: application/modules/TradedoublerCoupons/templates/data_coupons.php:59
-msgid "Shop Sale"
-msgstr "Купить со скидкой"
-
 #: application/modules/Amazon/templates/data_compare.php:6
 #: application/modules/Amazon/templates/data_compare.php:40
 #: application/modules/Ozon/templates/data_compare.php:6
@@ -361,75 +292,86 @@ msgstr "рейтинг"
 msgid "See all reviews"
 msgstr "Все отзывы"
 
-#: application/modules/Amazon/templates/data_compare.php:87
-#: application/modules/Amazon/templates/data_item.php:53
+#: application/modules/Amazon/templates/data_compare.php:91
 #: application/modules/Amazon/templates/data_list.php:45
+#: application/templates/data_item.php:51 templates/block_offers_list.php:72
+#: templates/block_offers_logo.php:51
 msgid "Too low to display"
 msgstr "Уточните на сайте"
 
-#: application/modules/Amazon/templates/data_compare.php:90
-#: application/modules/Amazon/templates/data_item.php:57
+#: application/modules/Amazon/templates/data_compare.php:94
 #: application/modules/Amazon/templates/data_list.php:49
-#: application/modules/Ebay/templates/data_item.php:99
-#: application/modules/Ebay/templates/data_list.php:69
+#: application/modules/Ebay/templates/data_item.php:81
+#: application/modules/Ebay/templates/data_list.php:79
+#: application/templates/blocks/item_after_price_row.php:21
+#: templates/block_offers_list.php:80 templates/block_offers_logo.php:60
 msgid "Free shipping"
 msgstr "Бесплатная доставка"
 
-#: application/modules/Amazon/templates/data_compare.php:96
-#: application/modules/Amazon/templates/data_item.php:63
+#: application/modules/Amazon/templates/data_compare.php:100
+#: application/templates/blocks/item_after_price_row.php:10
 msgid "new"
 msgstr "новый"
 
-#: application/modules/Amazon/templates/data_compare.php:98
-#: application/modules/Amazon/templates/data_compare.php:103
-#: application/modules/Amazon/templates/data_item.php:65
-#: application/modules/Amazon/templates/data_item.php:70
+#: application/modules/Amazon/templates/data_compare.php:102
+#: application/modules/Amazon/templates/data_compare.php:107
+#: application/templates/blocks/item_after_price_row.php:12
+#: application/templates/blocks/item_after_price_row.php:17
 msgid "from"
 msgstr "от"
 
-#: application/modules/Amazon/templates/data_compare.php:103
-#: application/modules/Amazon/templates/data_item.php:70
+#: application/modules/Amazon/templates/data_compare.php:107
+#: application/templates/blocks/item_after_price_row.php:17
 msgid "used"
 msgstr "б.у."
 
-#: application/modules/Amazon/templates/data_compare.php:116
-#: application/modules/Amazon/templates/data_compare.php:237
+#: application/modules/Amazon/templates/data_compare.php:120
+#: application/modules/Amazon/templates/data_compare.php:241
 #: application/modules/Ozon/templates/data_compare.php:83
 #: application/modules/Ozon/templates/data_compare.php:164
 msgid "Shop Now"
 msgstr "Купить"
 
-#: application/modules/Amazon/templates/data_compare.php:179
+#: application/modules/Amazon/templates/data_compare.php:124
+#: application/modules/Amazon/templates/data_compare.php:245
+#: application/modules/Ebay/templates/data_item.php:53
+#: application/modules/Ozon/templates/data_compare.php:87
+#: application/modules/Ozon/templates/data_compare.php:168
+#: application/templates/data_price_tracker_alert.php:48
+msgid "BUY THIS ITEM"
+msgstr "КУПИТЬ СЕЙЧАС"
+
+#: application/modules/Amazon/templates/data_compare.php:133
+#: application/templates/blocks/item_features.php:3
+#: application/templates/blocks/item_features.php:13
+#: application/templates/blocks/item_features.php:22
+#: application/templates/blocks/item_features.php:31
+#: application/templates/blocks/item_features.php:40
+#: application/templates/blocks/item_features.php:49
+msgid "Features"
+msgstr "Характеристики"
+
+#: application/modules/Amazon/templates/data_compare.php:183
 #: application/modules/Ozon/templates/data_compare.php:137
 msgid "User Reviews"
 msgstr "Отзывы покупателей"
 
-#: application/modules/Amazon/templates/data_compare.php:204
+#: application/modules/Amazon/templates/data_compare.php:208
 msgid "Expert Reviews"
 msgstr "От производителя"
 
-#: application/modules/Amazon/templates/data_compare.php:220
+#: application/modules/Amazon/templates/data_compare.php:224
 msgid "Barcodes"
 msgstr "Код"
 
-#: application/modules/Amazon/templates/data_compare.php:248
+#: application/modules/Amazon/templates/data_compare.php:252
 msgid "Images"
 msgstr "Изображения"
 
-#: application/modules/Amazon/templates/data_grid.php:65
 #: application/modules/Amazon/templates/data_list.php:57
+#: application/templates/data_grid.php:83
 msgid "Last updated on"
 msgstr "Последнее обновление:"
-
-#: application/modules/Amazon/templates/data_item.php:106
-#: application/modules/Market/templates/data_item.php:106
-#: application/modules/Ozon/templates/data_item.php:80
-msgid "Customer reviews"
-msgstr "Отзывы покупателей"
-
-#: application/modules/Amazon/templates/data_item.php:111
-msgid "customer reviews"
-msgstr "отзывы покупателей"
 
 #: application/modules/BingImages/templates/data_image.php:5
 #: application/modules/GoogleImages/templates/data_image.php:5
@@ -449,6 +391,16 @@ msgstr "Галерея"
 msgid "Universal"
 msgstr "Универсальный"
 
+#: application/modules/CjLinks/templates/data_universal.php:38
+#: application/templates/data_coupon.php:40
+msgid "Ends:"
+msgstr "Окончание:"
+
+#: application/modules/CjLinks/templates/data_universal.php:49
+#: application/templates/data_coupon.php:56
+msgid "Shop Sale"
+msgstr "Купить со скидкой"
+
 #: application/modules/Clickbank/templates/data_simple.php:6
 #: application/modules/Flickr/templates/data_simple.php:5
 #: application/modules/Freebase/templates/data_simple.php:5
@@ -460,45 +412,45 @@ msgstr "Универсальный"
 msgid "Simple"
 msgstr "Простой"
 
-#: application/modules/Ebay/templates/data_grid.php:51
-#: application/modules/Ebay/templates/data_item.php:45
-#: application/modules/Ebay/templates/data_item.php:52
-#: application/modules/Ebay/templates/data_list.php:62
+#: application/modules/Ebay/templates/data_item.php:39
+#: application/modules/Ebay/templates/data_list.php:44
 msgid "Buy It Now"
 msgstr "Buy It Now"
 
-#: application/modules/Ebay/templates/data_grid.php:53
-#: application/modules/Ebay/templates/data_item.php:76
-#: application/modules/Ebay/templates/data_list.php:64
-msgid "Bids:"
-msgstr "Ставки"
-
-#: application/modules/Ebay/templates/data_item.php:54
-#: application/templates/blocks/price_history.php:17
-msgid "Current Price"
-msgstr "Текущая цена"
-
-#: application/modules/Ebay/templates/data_item.php:68
+#: application/modules/Ebay/templates/data_item.php:53
 msgid "VIEW THIS ITEM"
 msgstr "СМОТРЕТЬ"
 
-#: application/modules/Ebay/templates/data_item.php:81
+#: application/modules/Ebay/templates/data_item.php:58
+#: application/modules/Ebay/templates/data_list.php:46
+#: application/templates/data_grid.php:65
+msgid "Bids:"
+msgstr "Ставки"
+
+#: application/modules/Ebay/templates/data_item.php:63
 msgid "Item condition:"
 msgstr "Состояние"
 
-#: application/modules/Ebay/templates/data_item.php:89
-#: application/modules/Ebay/templates/data_list.php:41
+#: application/modules/Ebay/templates/data_item.php:70
+#: application/modules/Ebay/templates/data_list.php:52
 msgid "Time left:"
 msgstr "Оставшееся время:"
 
-#: application/modules/Ebay/templates/data_item.php:94
-#: application/modules/Ebay/templates/data_list.php:46
+#: application/modules/Ebay/templates/data_item.php:75
+#: application/modules/Ebay/templates/data_list.php:58
 msgid "Ended:"
 msgstr "Завершен:"
 
-#: application/modules/Ebay/templates/data_item.php:103
+#: application/modules/Ebay/templates/data_item.php:85
 msgid "EEK:"
 msgstr "EEK:"
+
+#: application/modules/Ebay/templates/data_list.php:75
+#: application/templates/data_grid.php:70
+#: application/templates/data_item.php:58 templates/block_offers_list.php:77
+#: templates/block_offers_logo.php:57
+msgid "Buy This Item"
+msgstr "Купить сейчас"
 
 #: application/modules/Flickr/templates/data_justified_gallery.php:62
 msgid "Photo: %s on Flickr"
@@ -512,56 +464,61 @@ msgstr "Фото %s на Flickr"
 msgid "Source:"
 msgstr "Источник:"
 
-#: application/modules/Market/templates/data_item.php:32
+#: application/modules/Market/templates/data_item.php:34
 msgid "Customer reviews:"
 msgstr "Отзывы покупателей:"
 
-#: application/modules/Market/templates/data_item.php:38
+#: application/modules/Market/templates/data_item.php:41
 msgid "Average price"
 msgstr "Средняя цена"
 
-#: application/modules/Market/templates/data_item.php:49
+#: application/modules/Market/templates/data_item.php:48
 msgid "Data from Yandex.Market"
 msgstr "Данные Яндекс.Маркет"
 
-#: application/modules/Market/templates/data_item.php:79
+#: application/modules/Market/templates/data_item.php:81
 msgid "free"
 msgstr "бесплатно"
 
-#: application/modules/Market/templates/data_item.php:86
+#: application/modules/Market/templates/data_item.php:88
 msgid "Pickup"
 msgstr "Самовывоз"
 
-#: application/modules/Market/templates/data_item.php:90
+#: application/modules/Market/templates/data_item.php:92
 msgid "In stock"
 msgstr "В наличии"
 
-#: application/modules/Market/templates/data_item.php:92
+#: application/modules/Market/templates/data_item.php:94
 msgid "Not available"
 msgstr "Нет в наличии"
 
-#: application/modules/Market/templates/data_item.php:97
+#: application/modules/Market/templates/data_item.php:99
 msgid "Visit store"
 msgstr "В магазин"
 
-#: application/modules/Market/templates/data_item.php:123
+#: application/modules/Market/templates/data_item.php:107
+#: application/templates/blocks/item_reviews.php:4
+#: application/templates/blocks/item_reviews.php:57
+msgid "Customer reviews"
+msgstr "Отзывы покупателей"
+
+#: application/modules/Market/templates/data_item.php:125
 msgid "Pros:"
 msgstr "Плюсы:"
 
-#: application/modules/Market/templates/data_item.php:124
+#: application/modules/Market/templates/data_item.php:126
 msgid "Cons:"
 msgstr "Минусы:"
 
-#: application/modules/Market/templates/data_item.php:125
+#: application/modules/Market/templates/data_item.php:127
 msgid "Comment:"
 msgstr "Комментарий:"
 
-#: application/modules/Market/templates/data_item.php:130
+#: application/modules/Market/templates/data_item.php:133
 msgid "All reviews on Yandex.Market"
 msgstr "Все отзывы на Яндекс.Маркет"
 
 #: application/modules/Ozon/templates/data_compare.php:54
-#: application/modules/Ozon/templates/data_item.php:41
 msgid "Reviews:"
 msgstr "Отзывы покупателей:"
 
@@ -576,6 +533,18 @@ msgstr "Широкий"
 #: application/modules/Youtube/templates/data_tile.php:5
 msgid "Tile"
 msgstr "Плитка"
+
+#: application/templates/blocks/item_reviews.php:9
+msgid "customer reviews"
+msgstr "отзывы покупателей"
+
+#: application/templates/blocks/item_reviews.php:37
+msgid "User reviews"
+msgstr "Отзывы покупателей"
+
+#: application/templates/blocks/item_reviews.php:51
+msgid "View all reviews"
+msgstr "Все отзывы"
 
 #: application/templates/blocks/price_alert_inline.php:8
 msgid "Wait For A Price Drop"
@@ -607,6 +576,10 @@ msgstr "Динамика цены"
 msgid "Statistics"
 msgstr "Статистика"
 
+#: application/templates/blocks/price_history.php:17
+msgid "Current Price"
+msgstr "Текущая цена"
+
 #: application/templates/blocks/price_history.php:29
 msgid "Highest Price"
 msgstr "Максимальная цена"
@@ -621,11 +594,20 @@ msgstr "Начиная с"
 
 #: application/templates/blocks/price_history.php:44
 msgid "Last price changes"
-msgstr "Динамика цен"
+msgstr "Изменения цены"
+
+#: application/templates/data_coupon.php:28
+#: application/templates/data_coupon.php:35
+msgid "OFF"
+msgstr "скидка"
 
 #: templates/block_offers_list.php:9
 msgid "All offers list"
 msgstr "Все предложения"
+
+#: templates/block_offers_logo.php:9
+msgid "All offers list with logos"
+msgstr "Все предложения с логотипами"
 
 #. Plugin Name of the plugin/theme
 msgid "Content Egg"
@@ -648,6 +630,9 @@ msgstr "keywordrush.com"
 #. Author URI of the plugin/theme
 msgid "http://www.keywordrush.com"
 msgstr "http://www.keywordrush.com"
+
+#~ msgid "Coupon code:"
+#~ msgstr "Купон:"
 
 #~ msgid "Source: %s"
 #~ msgstr "Источник: %s"

@@ -76,7 +76,7 @@ class PrefillController {
         $module_id = TextHelper::clear($_GET['module_id']);
         $post_id = (int) $_GET['post_id'];
         $keyword_source = InputHelper::get('keyword_source');
-        $autoupdate = InputHelper::get('autoupdate');
+        $autoupdate = (bool) InputHelper::get('autoupdate', false);
         $keyword_count = (int) InputHelper::get('keyword_count');
 
         $parser = ModuleManager::getInstance()->parserFactory($module_id);
@@ -124,7 +124,7 @@ class PrefillController {
             $log .= ' - ' . __('Ошибка:', 'content-egg') . ' ' . $e->getMessage();
             $this->printResult($log);
         }
-        
+
         // nodata!
         if (!$data)
         {
@@ -154,6 +154,9 @@ class PrefillController {
         {
             $post = \get_post($post_id);
             $keyword = $post->post_title;
+        } elseif ($keyword_source == '_tags')
+        {
+            $keyword = join(' ', \wp_get_post_tags($post_id, array('fields' => 'names')));
         } elseif ($keyword_source == '_density')
         {
             $kd = new KeywordDensity(GeneralConfig::getInstance()->option('lang'));
@@ -167,7 +170,8 @@ class PrefillController {
 
         // split into words
         $wordlist = preg_split('/\W/u', $keyword, 0, PREG_SPLIT_NO_EMPTY);
-        
+        $wordlist = array_unique($wordlist);
+
         // returns only words that have minimum 2 chars
         $wordlist = array_filter($wordlist, function($val) {
             return mb_strlen($val, 'UTF-8') >= 2;

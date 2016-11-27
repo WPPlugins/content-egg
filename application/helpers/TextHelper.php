@@ -403,4 +403,29 @@ class TextHelper {
         return implode($pass);
     }
 
+    public static function getHostName($url)
+    {
+        return TextHelper::getDomainWithoutSubdomain(strtolower(str_ireplace('www.', '', parse_url($url, PHP_URL_HOST))));
+    }
+
+    public static function parseDomain($url, $go_param)
+    {
+        if (!$query = parse_url($url, PHP_URL_QUERY))
+            return '';
+        parse_str($query, $arr);
+        if (isset($arr[$go_param]))
+            return TextHelper::getHostName($arr[$go_param]);
+        else
+            return '';
+    }
+
+    public static function getDomainWithoutSubdomain($domain)
+    {
+        if (preg_match('/(?P<domain>[a-z0-9][a-z0-9\-]{1,63}\.[a-z\.]{2,6})$/i', $domain, $regs))
+        {
+            return $regs['domain'];
+        }
+        return $domain;
+    }
+
 }

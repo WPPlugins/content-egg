@@ -15,7 +15,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <table class="table table-hover">
                 <tr>
                     <td><?php _e('Current Price', 'content-egg-tpl'); ?></td> 
-                    <td>
+                    <td >
                         <?php if ($item['price']): ?>
                             <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?>
                         <?php else: ?>

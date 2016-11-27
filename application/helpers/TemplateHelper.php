@@ -15,7 +15,9 @@ use ContentEgg\application\models\PriceHistoryModel;
  */
 class TemplateHelper {
 
-    public static function formatPriceCurrency($price, $currencyCode)
+    const MERHANT_LOGO_DIR = 'ce-logos';
+
+    public static function formatPriceCurrency($price, $currencyCode, $before_symbol = '', $after_symbol = '')
     {
         $decimal_sep = __('number_format_decimal_point', 'content-egg-tpl');
         $thousand_sep = __('number_format_thousands_sep', 'content-egg-tpl');
@@ -24,7 +26,7 @@ class TemplateHelper {
         if ($thousand_sep == 'number_format_thousands_sep')
             $thousand_sep = null;
 
-        return CurrencyHelper::getInstance()->currencyFormat($price, $currencyCode, $thousand_sep, $decimal_sep);
+        return CurrencyHelper::getInstance()->currencyFormat($price, $currencyCode, $thousand_sep, $decimal_sep, $before_symbol = '', $after_symbol = '');
     }
 
     public static function currencyTyping($c)
@@ -336,16 +338,97 @@ class TemplateHelper {
     {
         return \ContentEgg\application\PriceAlert::isPriceAlertAllowed($unique_id, $module_id);
     }
-    
+
     public static function getCurrencyPos($currency)
     {
         return CurrencyHelper::getInstance()->getCurrencyPos($currency);
     }
-    
+
     public static function getCurrencySymbol($currency)
     {
         return CurrencyHelper::getInstance()->getSymbol($currency);
     }
-    
+
+    private static function getMerchantImageUrl(array $item, $prefix = '', $remote_url = null, $blank_on_error = false)
+    {
+        $default_ext = 'png'; // ???
+
+        if (!empty($item['domain']))
+            $logo_file_name = $item['domain'];
+        elseif (!empty($item['logo']))
+            $logo_file_name = md5($item['logo']);
+        else
+            return $blank_on_error ? self::getBlankImg() : false;
+
+        $logo_file_name = str_replace('.', '-', $logo_file_name);
+        $logo_file_name .= '.' . $default_ext;
+        $logo_file_name = $prefix . $logo_file_name;
+
+        // check in distrib
+        if (file_exists(\ContentEgg\PLUGIN_PATH . 'res/logos/' . $logo_file_name))
+            return \ContentEgg\PLUGIN_RES . '/logos/' . $logo_file_name;
+
+        $uploads = \wp_upload_dir();
+        if (!$logo_dir = self::getMerchantLogoDir())
+            return $blank_on_error ? self::getBlankImg() : false;
+        $logo_file = \trailingslashit($logo_dir) . $logo_file_name;
+        $logo_url = $uploads['baseurl'] . '/' . self::MERHANT_LOGO_DIR . '/' . $logo_file_name;
+
+        // logo exists
+        if (file_exists($logo_file))
+            return $logo_url;
+
+        // download
+        if (!$remote_url)
+            return $blank_on_error ? self::getBlankImg() : false;
+        if ($logo_file_name = ImageHelper::downloadImg($remote_url, $logo_dir, $logo_file_name, '', true))
+            return $uploads['baseurl'] . '/' . self::MERHANT_LOGO_DIR . '/' . $logo_file_name;
+        else
+        {
+            // save blank to prevent new requests           
+            copy(\ContentEgg\PLUGIN_PATH . 'res/img/blank.gif', $logo_file);
+            return $blank_on_error ? self::getBlankImg() : false;
+        }
+    }
+
+    public static function getMerhantLogoUrl(array $item, $blank_on_error = false)
+    {
+        $prefix = '';
+        if (!empty($item['logo']))
+            $remote_url = $item['logo'];
+        elseif (!empty($item['domain']))
+            $remote_url = 'https://logo.clearbit.com/' . urlencode($item['domain']) . '?size=128';
+        else
+            $remote_url = '';
+        return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
+    }
+
+    public static function getMerhantIconUrl(array $item, $blank_on_error = false)
+    {
+        $prefix = 'icon_';
+        if (empty($item['domain']))
+            return $blank_on_error ? self::getBlankImg() : false;
+        $remote_url = 'http://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
+        return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
+    }
+
+    public static function getMerchantLogoDir()
+    {
+        $uploads = \wp_upload_dir();
+        $logo_dir = \trailingslashit($uploads['basedir']) . self::MERHANT_LOGO_DIR;
+        if (is_dir($logo_dir))
+            return $logo_dir;
+
+        // create
+        if (\wp_mkdir_p($logo_dir))
+            return $logo_dir;
+        else
+            return false;
+    }
+
+    public static function getBlankImg()
+    {
+        return \ContentEgg\PLUGIN_RES . '/img/blank.gif';
+    }
 
 }

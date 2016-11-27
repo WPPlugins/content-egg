@@ -4,13 +4,14 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\Plugin;
 use ContentEgg\application\admin\LicConfig;
+use ContentEgg\application\models\AutoblogModel;
 
 /**
  * Installer class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2016 keywordrush.com
  */
 class Installer {
 
@@ -18,7 +19,6 @@ class Installer {
 
     public static function getInstance()
     {
-
         if (self::$instance == null)
             self::$instance = new self;
 
@@ -49,13 +49,16 @@ class Installer {
 
         self::requirements();
 
-        AutoblogScheduler::addScheduleEvent(true);
+        ModuleUpdateScheduler::addScheduleEvent();
+        if (AutoblogModel::isActiveAutoblogs())
+            AutoblogScheduler::addScheduleEvent();
         \add_option(Plugin::slug . '_do_activation_redirect', true);
         self::upgradeTables();
     }
 
     public static function deactivate()
     {
+        ModuleUpdateScheduler::clearScheduleEvent();
         AutoblogScheduler::clearScheduleEvent();
     }
 
@@ -111,6 +114,13 @@ class Installer {
         if ((int) $db_version >= (int) self::dbVesrion())
             return;
         self::upgradeTables();
+
+        if ($db_version < 24)
+        {
+            self::upgrade_v24();
+        }
+
+        \update_option(Plugin::slug . '_db_version', self::dbVesrion());
     }
 
     private static function upgradeTables()
@@ -125,8 +135,14 @@ class Installer {
         }
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
         dbDelta($sql);
+    }
 
-        \update_option(Plugin::slug . '_db_version', self::dbVesrion());
+    /**
+     * v 2.9.0
+     */
+    private static function upgrade_v24()
+    {
+        ModuleUpdateScheduler::addScheduleEvent();
     }
 
     public function redirect_after_activation()

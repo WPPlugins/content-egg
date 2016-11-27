@@ -15,7 +15,7 @@ __('Simple', 'content-egg-tpl');
     <div class="row">
         <?php foreach ($items as $item): ?>
             <div class="col-md-12" style="padding-bottom: 20px;">
-                <img src="<?php echo $item['img']; ?>" alt="<?php echo esc_attr($item['keyword']); ?>" class="img-thumbnail" />
+                <img src="<?php echo $item['img']; ?>"<?php if(!empty($item['keyword'])):?> alt="<?php echo esc_attr($item['keyword']); ?>" <?php endif;?>class="img-thumbnail" />
                 <div class="text-center">
                     <p class="small"><?php printf(__('Source: %s', 'content-egg'), esc_attr($item['extra']['source'])); ?></p>
                     <h4><?php echo esc_html($item['title']); ?></h4>

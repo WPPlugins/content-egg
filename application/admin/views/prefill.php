@@ -29,14 +29,13 @@ use ContentEgg\application\components\ModuleManager;
                     </select>
                 </td>
             </tr>
-            
-
             <tr>
                 <th scope="row"><label for="keyword_source"><?php _e('Источник ключевого слова', 'content-egg'); ?></label></th>
                 <td>
                     <select id="keyword_source">
                         <option value="_density"><?php _e('Вычислить на основании плотности ключевых слов поста', 'content-egg'); ?></option>                                                
                         <option value="_title"><?php _e('Заголовк поста', 'content-egg'); ?></option>
+                        <option value="_tags"><?php _e('Тэги поста', 'content-egg'); ?></option>
                         <?php foreach (ModuleManager::getInstance()->getAffiliateParsers() as $module): ?>
                             <option value="<?php echo $module->getId(); ?>"><?php _e('Копировать с', 'content-egg'); ?> <?php echo esc_html($module->getName()); ?></option>
                         <?php endforeach; ?>

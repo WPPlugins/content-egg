@@ -12,14 +12,10 @@ namespace ContentEgg\application\helpers;
  */
 class ImageHelper {
 
+    const DOWNLOAD_TIMEOUT = 5;
+
     public static function saveImgLocaly($img_uri, $title = '', $check_image_type = true)
     {
-        if (!defined('FS_CHMOD_FILE'))
-            define('FS_CHMOD_FILE', ( fileperms(ABSPATH . 'index.php') & 0777 | 0644));
-
-        $uploads = \wp_upload_dir();
-
-        $ext = pathinfo(basename($img_uri), PATHINFO_EXTENSION);
         $newfilename = TextHelper::truncate($title);
         $newfilename = TextHelper::rus2latin($newfilename);
         $newfilename = preg_replace('/[^a-zA-Z0-9\-]/', '', $newfilename);
@@ -27,61 +23,74 @@ class ImageHelper {
         if (!$newfilename)
             $newfilename = time();
 
-        $response = \wp_remote_get($img_uri, array('timeout' => 3, 'redirection' => 1));
+        $uploads = \wp_upload_dir();
+        if ($newfilename = self::downloadImg($img_uri, $uploads['path'], $newfilename, $ext, $check_image_type))
+            return $newfilename;
+        else
+            return false;
+    }
+
+    public static function downloadImg($img_uri, $save_dir, $file_name, $file_ext = null, $check_image_type = true)
+    {
+        $response = \wp_remote_get($img_uri, array('timeout' => self::DOWNLOAD_TIMEOUT, 'redirection' => 1));
         if (\is_wp_error($response) || (int) \wp_remote_retrieve_response_code($response) !== 200)
             return false;
 
-        if (!$ext)
+        if ($file_ext === null)
         {
-            $headers = \wp_remote_retrieve_headers($response);
-            if (empty($headers['content-type']))
-                return false;
-            $types = array_search($headers['content-type'], \wp_get_mime_types());
-            if (!$types)
-                return false;
+            if ($ext = pathinfo(basename($img_uri), PATHINFO_EXTENSION))
+                $file_ext = $ext;
+            else
+            {
+                $headers = \wp_remote_retrieve_headers($response);
+                if (empty($headers['content-type']))
+                    return false;
+                $types = array_search($headers['content-type'], \wp_get_mime_types());
+                if (!$types)
+                    return false;
 
-            $exts = explode('|', $types);
-            $ext = $exts[0];
+                $exts = explode('|', $types);
+                $file_ext = $exts[0];
+            }
         }
+        if ($file_ext)
+            $file_name .= '.' . $file_ext;
 
-        $newfilename .= '.' . $ext;
-        $newfilename = \wp_unique_filename($uploads['path'], $newfilename);
+        $file_name = \wp_unique_filename($save_dir, $file_name);
 
         if ($check_image_type)
         {
-            $filetype = \wp_check_filetype($newfilename, null);
+            $filetype = \wp_check_filetype($file_name, null);
             if (substr($filetype['type'], 0, 5) != 'image')
                 return false;
         }
 
         $image_string = \wp_remote_retrieve_body($response);
-        $file_path = $uploads['path'] . DIRECTORY_SEPARATOR . $newfilename;
+        $file_path = \trailingslashit($save_dir) . $file_name;
         if (!file_put_contents($file_path, $image_string))
             return false;
 
-        if ($check_image_type)
+        if ($check_image_type && !self::isImage($file_path))
         {
-            if (!self::isImage($file_path))
-            {
-                @unlink($file_path);
-                return false;
-            }
+            @unlink($file_path);
+            return false;
         }
-
+        if (!defined('FS_CHMOD_FILE'))
+            define('FS_CHMOD_FILE', ( fileperms(ABSPATH . 'index.php') & 0777 | 0644));
         @chmod($file_path, FS_CHMOD_FILE);
-        return $newfilename;
+
+        return $file_name;
     }
 
     public static function isImage($path)
     {
-        $a = getimagesize($path);
+        if (!$a = getimagesize($path))
+            return false;
         $image_type = $a[2];
-
         if (in_array($image_type, array(IMAGETYPE_GIF, IMAGETYPE_JPEG, IMAGETYPE_PNG, IMAGETYPE_BMP)))
-        {
             return true;
-        }
-        return false;
+        else
+            return false;
     }
 
     public static function getFullImgPath($img_path)
