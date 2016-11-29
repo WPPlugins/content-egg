@@ -14,4 +14,5 @@ class ContentCoupon extends Content {
     public $code;
     public $startDate;
     public $endDate;
+
 }

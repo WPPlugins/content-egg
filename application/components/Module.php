@@ -184,19 +184,19 @@ abstract class Module {
     {
         return self::getPathId($this->getId());
     }
-    
+
     public function getMyShortId()
     {
         return self::getShortId($this->getId());
-    }    
-    
+    }
+
     public static function getPathId($module_id)
     {
         // AE module?
         $parts = explode('__', $module_id);
         return $parts[0];
     }
-    
+
     public function getShortId($module_id)
     {
         // AE module?
@@ -205,7 +205,6 @@ abstract class Module {
             return $parts[1];
         else
             return $module_id;
-    }    
-    
+    }
 
 }

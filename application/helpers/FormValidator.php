@@ -1,4 +1,5 @@
 <?php
+
 namespace ContentEgg\application\helpers;
 
 /**
@@ -171,10 +172,10 @@ class FormValidator {
     {
         if (empty($str))
             return FALSE;
-        
-	$pattern='/^(http|https):\/\/(([A-Z0-9][A-Z0-9_-]*)(\.[A-Z0-9][A-Z0-9_-]*)+)/i';
-        
-	if (is_string($str) && strlen($str) < 2000)
+
+        $pattern = '/^(http|https):\/\/(([A-Z0-9][A-Z0-9_-]*)(\.[A-Z0-9][A-Z0-9_-]*)+)/i';
+
+        if (is_string($str) && strlen($str) < 2000)
         {
             if (preg_match($pattern, $str))
                 return true;
@@ -182,34 +183,34 @@ class FormValidator {
         return false;
 
         /*
-        if (empty($str))
-        {
-            return FALSE;
-        } elseif (preg_match('/^(?:([^:]*)\:)?\/\/(.+)$/', $str, $matches))
-        {
-            if (empty($matches[2]))
-            {
-                return FALSE;
-            } elseif (!in_array($matches[1], array('http', 'https'), TRUE))
-            {
-                return FALSE;
-            }
+          if (empty($str))
+          {
+          return FALSE;
+          } elseif (preg_match('/^(?:([^:]*)\:)?\/\/(.+)$/', $str, $matches))
+          {
+          if (empty($matches[2]))
+          {
+          return FALSE;
+          } elseif (!in_array($matches[1], array('http', 'https'), TRUE))
+          {
+          return FALSE;
+          }
 
-            $str = $matches[2];
-        }
+          $str = $matches[2];
+          }
 
-        $str = 'http://' . $str;
+          $str = 'http://' . $str;
 
-        // There's a bug affecting PHP 5.2.13, 5.3.2 that considers the
-        // underscore to be a valid hostname character instead of a dash.
-        // Reference: https://bugs.php.net/bug.php?id=51192
-        if (version_compare(PHP_VERSION, '5.2.13', '==') === 0 OR version_compare(PHP_VERSION, '5.3.2', '==') === 0)
-        {
-            sscanf($str, 'http://%[^/]', $host);
-            $str = substr_replace($str, strtr($host, array('_' => '-', '-' => '_')), 7, strlen($host));
-        }
+          // There's a bug affecting PHP 5.2.13, 5.3.2 that considers the
+          // underscore to be a valid hostname character instead of a dash.
+          // Reference: https://bugs.php.net/bug.php?id=51192
+          if (version_compare(PHP_VERSION, '5.2.13', '==') === 0 OR version_compare(PHP_VERSION, '5.3.2', '==') === 0)
+          {
+          sscanf($str, 'http://%[^/]', $host);
+          $str = substr_replace($str, strtr($host, array('_' => '-', '-' => '_')), 7, strlen($host));
+          }
 
-        return (filter_var($str, FILTER_VALIDATE_URL) !== FALSE);
+          return (filter_var($str, FILTER_VALIDATE_URL) !== FALSE);
          * 
          */
     }
@@ -553,8 +554,10 @@ class FormValidator {
 
 if (!function_exists('affegg_intval_bool'))
 {
+
     function affegg_intval_bool($str)
     {
         return intval((bool) $str);
     }
+
 }

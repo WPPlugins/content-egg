@@ -25,7 +25,7 @@ class AEConfig extends AffiliateParserModuleConfig {
                     'trim',
                 ),
                 'section' => 'default',
-            ),             
+            ),
             'entries_per_page' => array(
                 'title' => __('Результатов', 'content-egg'),
                 'description' => __('Количество результатов для одного поискового запроса.', 'content-egg'),
@@ -57,7 +57,7 @@ class AEConfig extends AffiliateParserModuleConfig {
                     ),
                 ),
                 'section' => 'default',
-            ),           
+            ),
             'save_img' => array(
                 'title' => __('Сохранять картинки', 'content-egg'),
                 'description' => __('Сохранять картинки на сервер.', 'content-egg'),
@@ -68,7 +68,7 @@ class AEConfig extends AffiliateParserModuleConfig {
         );
 
         $parent = parent::options();
-        $parent['ttl']['default'] = 4320000;        
+        $parent['ttl']['default'] = 4320000;
         $parent['ttl_items']['default'] = 2592000;
         return array_merge($parent, $options);
     }

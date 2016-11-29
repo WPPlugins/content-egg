@@ -58,7 +58,7 @@
     </h4>                               
     <?php foreach ($item['extra']['Reviews'] as $review): ?>
         <div class="cegg-review-block">
-            <em><?php if($review['Title']): ?><?php echo esc_html($review['Title']); ?>,<?php endif; ?> <small><?php echo date(get_option('date_format'), $review['Date']); ?></small></em>
+            <em><?php if ($review['Title']): ?><?php echo esc_html($review['Title']); ?>,<?php endif; ?> <small><?php echo date(get_option('date_format'), $review['Date']); ?></small></em>
             <span class="rating_small">
                 <?php echo str_repeat("<span>&#x2605</span>", (int) $review['Rate']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rate']); ?>
             </span>
@@ -66,4 +66,3 @@
         <blockquote><?php echo esc_html($review['Comment']); ?></blockquote>
     <?php endforeach; ?>
 <?php endif; ?> 
-        

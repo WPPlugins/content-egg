@@ -60,30 +60,32 @@ $barcodes = array(
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 products">
                     <?php if ((int) $item['rating'] > 0): ?>
-                        <span class="rating"><?php echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
-                        echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']); ?></span><br>
+                        <span class="rating"><?php
+                            echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
+                            echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
+                            ?></span><br>
                     <?php endif; ?>
-                    <?php if (!empty($item['extra']['customerReviews']['TotalReviews'])): ?>
-                        <?php echo $item['extra']['customerReviews']['TotalReviews']; ?> <?php _e('ratings', 'content-egg-tpl'); ?><br>
+                        <?php if (!empty($item['extra']['customerReviews']['TotalReviews'])): ?>
+                            <?php echo $item['extra']['customerReviews']['TotalReviews']; ?> <?php _e('ratings', 'content-egg-tpl'); ?><br>
                     <?php endif; ?>
-                     
+
                     <?php if ($link = TemplateHelper::getAmazonLink($item['extra']['itemLinks'], 'All Customer Reviews')): ?>
                         <a rel="nofollow" target="_blank" href="<?php echo $link; ?>"><?php _e('See all reviews', 'content-egg-tpl'); ?></a>
-                    <?php endif; ?>
+                <?php endif; ?>
                 </div>
-            <?php endforeach; ?>
+    <?php endforeach; ?>
         </div>         
 
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Price', 'content-egg-tpl'); ?>
+            <?php _e('Price', 'content-egg-tpl'); ?>
             </div>
-            <?php foreach ($current_items as $item): ?>
+                <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center products">
-                    <?php if ($item['price']): ?>
+                        <?php if ($item['price']): ?>
                         <span class="cegg-price">
-                                <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<small>', '</small>'); ?>
-                            </span>
+                        <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<small>', '</small>'); ?>
+                        </span>
                         <?php if ($item['priceOld']): ?>
                             <br><strike class="text-muted"><?php echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode']); ?></strike>
                         <?php endif; ?>
@@ -92,58 +94,58 @@ $barcodes = array(
                     <?php endif; ?>
                     <?php if ((bool) $item['extra']['IsEligibleForSuperSaverShipping']): ?>
                         <p class="text-muted"><small><?php _e('Free shipping', 'content-egg-tpl'); ?></small></p>
-                    <?php endif; ?>
-                        
+        <?php endif; ?>
+
                     <span class="text-muted">
-                    <?php if (!empty($item['extra']['totalNew'])): ?>
-                        <?php echo $item['extra']['totalNew']; ?>
-                        <?php _e('new', 'content-egg-tpl'); ?> 
-                        <?php if($item['extra']['lowestNewPrice']): ?>
-                            <?php _e('from', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currency']); ?>
+                        <?php if (!empty($item['extra']['totalNew'])): ?>
+                            <?php echo $item['extra']['totalNew']; ?>
+                            <?php _e('new', 'content-egg-tpl'); ?> 
+                            <?php if ($item['extra']['lowestNewPrice']): ?>
+                                <?php _e('from', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currency']); ?>
+                            <?php endif; ?>
                         <?php endif; ?>
-                    <?php endif; ?>
-                    <?php if (!empty($item['extra']['totalUsed'])): ?>
-                        <br><?php echo $item['extra']['totalUsed']; ?>
-                        <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
-                        <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currency']); ?>
-                    <?php endif; ?>
+                        <?php if (!empty($item['extra']['totalUsed'])): ?>
+                            <br><?php echo $item['extra']['totalUsed']; ?>
+                            <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
+                            <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currency']); ?>
+        <?php endif; ?>
                     </span>
                     <span class="text-muted">
                         <br><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted('Amazon', true, $post_id); ?>
                     </span>
                 </div>
-            <?php endforeach; ?>
+    <?php endforeach; ?>
         </div>     
 
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Shop Now', 'content-egg-tpl'); ?>
+            <?php _e('Shop Now', 'content-egg-tpl'); ?>
             </div>
-            <?php foreach ($current_items as $item): ?>
+    <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center">
                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
                     <br>
                     <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small><?php echo esc_html($item['domain']); ?></small>
                 </div>
-            <?php endforeach; ?>
+    <?php endforeach; ?>
         </div>
-        
+
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Features', 'content-egg-tpl'); ?>
+            <?php _e('Features', 'content-egg-tpl'); ?>
             </div>
-            <?php foreach ($current_items as $item): ?>
+                <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5">
-                    <?php if (!empty($item['extra']['itemAttributes']['Feature'])): ?>
+                        <?php if (!empty($item['extra']['itemAttributes']['Feature'])): ?>
                         <ul>
                             <?php foreach ($item['extra']['itemAttributes']['Feature'] as $k => $feature): ?>
                                 <li><?php echo TemplateHelper::truncate($feature, 100); ?></li>
                                 <?php if ($k >= 3) break; ?>                                    
-                            <?php endforeach; ?>
+                        <?php endforeach; ?>
                         </ul>
-                    <?php endif; ?>
+                <?php endif; ?>
                 </div>
-            <?php endforeach; ?>
+    <?php endforeach; ?>
         </div>         
 
         <?php
@@ -162,103 +164,103 @@ $barcodes = array(
             $i++;
         }
         ?>
-        <?php foreach ($lines as $attribute => $line): ?>
+    <?php foreach ($lines as $attribute => $line): ?>
             <div class="row">
                 <div class="col-sm-12 col-md-2 text-info">
-                    <?php _e(TemplateHelper::splitAttributeName($attribute), 'content-egg-tpl'); ?>
+                <?php _e(TemplateHelper::splitAttributeName($attribute), 'content-egg-tpl'); ?>
                 </div>
-                <?php for ($i = 0; $i < count($current_items); $i++): ?>
+                    <?php for ($i = 0; $i < count($current_items); $i++): ?>
                     <div class="col-sm-6 col-md-5">
                         <?php if (isset($line[$i])): ?>
                             <?php echo esc_html($line[$i]); ?>
-                        <?php endif; ?>
+                    <?php endif; ?>
                     </div>
-                <?php endfor; ?>
+            <?php endfor; ?>
             </div>         
         <?php endforeach; ?>    
-        
-        <?php if ($first['extra']['customerReviews']): ?>
-        <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+
+    <?php if ($first['extra']['customerReviews']): ?>
+            <div class="row">
+                <div class="col-sm-12 col-md-2 text-info">
                 <?php _e('User Reviews', 'content-egg-tpl'); ?>
-            </div>
-            <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5 products">
+                </div>
+                    <?php foreach ($current_items as $item): ?>
+                    <div class="col-sm-6 col-md-5 products">
                         <?php if (!empty($item['extra']['customerReviews']['reviews'])): ?>
-                            <?php foreach ($item['extra']['customerReviews']['reviews'] as $review): ?>
+                <?php foreach ($item['extra']['customerReviews']['reviews'] as $review): ?>
                                 <div>
                                     <em><?php echo esc_html($review['Summary']); ?>, <small><?php echo date(get_option('date_format'), $review['Date']); ?></small></em>
                                     <span class="rating_small">
-                                    <?php echo str_repeat("<span>&#x2605</span>", (int) $review['Rating']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rating']); ?>
+                    <?php echo str_repeat("<span>&#x2605</span>", (int) $review['Rating']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rating']); ?>
                                     </span>
                                 </div>
                                 <p><?php echo esc_html($review['Content']); ?></p>
                             <?php endforeach; ?>
                         <?php elseif ($item['extra']['customerReviews']['HasReviews'] == 'true'): ?>
                             <iframe src='<?php echo $item['extra']['customerReviews']['IFrameURL']; ?>' width='100%' height='500'></iframe>
-                        <?php endif; ?>
-                </div>
-            <?php endforeach; ?>
-        </div>         
-        <?php endif; ?>
-        
-        <?php if ($first['extra']['editorialReviews']): ?>
-        <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Expert Reviews', 'content-egg-tpl'); ?>
-            </div>
-            <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5 products">
-                    <?php if ($item['extra']['editorialReviews']): ?>
-                        <?php $review = $item['extra']['editorialReviews'][0];?>
-                        <p><?php echo $review['Content']; ?></p>
                     <?php endif; ?>
-                </div>
+                    </div>
             <?php endforeach; ?>
-        </div>         
-        <?php endif; ?>                    
-        
-        
+            </div>         
+        <?php endif; ?>
+
+    <?php if ($first['extra']['editorialReviews']): ?>
+            <div class="row">
+                <div class="col-sm-12 col-md-2 text-info">
+                <?php _e('Expert Reviews', 'content-egg-tpl'); ?>
+                </div>
+                    <?php foreach ($current_items as $item): ?>
+                    <div class="col-sm-6 col-md-5 products">
+                        <?php if ($item['extra']['editorialReviews']): ?>
+                            <?php $review = $item['extra']['editorialReviews'][0]; ?>
+                            <p><?php echo $review['Content']; ?></p>
+                    <?php endif; ?>
+                    </div>
+            <?php endforeach; ?>
+            </div>         
+    <?php endif; ?>                    
+
+
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Barcodes', 'content-egg-tpl'); ?>
+            <?php _e('Barcodes', 'content-egg-tpl'); ?>
             </div>
-            <?php foreach ($current_items as $item): ?>
+    <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5">
                     <ul>
                         <?php foreach ($barcodes as $bkey => $bname): ?>
-                            <?php if(!empty($item['extra']['itemAttributes'][$bkey])) :?>
+                            <?php if (!empty($item['extra']['itemAttributes'][$bkey])) : ?>
                                 <li><strong><?php echo $bname; ?>:</strong> <?php echo $item['extra']['itemAttributes'][$bkey]; ?></li>                   
                             <?php endif; ?>
-                        <?php endforeach; ?>                    
+        <?php endforeach; ?>                    
                     </ul>
                 </div>
-            <?php endforeach; ?>
+    <?php endforeach; ?>
         </div>        
 
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Shop Now', 'content-egg-tpl'); ?>
+            <?php _e('Shop Now', 'content-egg-tpl'); ?>
             </div>
-            <?php foreach ($current_items as $item): ?>
+    <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center">
                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
                 </div>
-            <?php endforeach; ?>
+    <?php endforeach; ?>
         </div>  
-        
+
         <div class="row">
             <div class="col-sm-12 col-md-2 text-info">
-                <?php _e('Images', 'content-egg-tpl'); ?>
+            <?php _e('Images', 'content-egg-tpl'); ?>
             </div>
-            <?php foreach ($current_items as $item): ?>
+                <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5">
-                <?php if (!empty($item['extra']['imageSet'][1])):?>
-                    <?php $img = str_replace('.jpg', '._AA300_.jpg', $item['extra']['imageSet'][1]['LargeImage']); ?>                        
-                    <img class="img-responsive" src="<?php echo esc_attr($img) ?>" alt="<?php echo esc_attr($item['title']); ?>" />                    
+                    <?php if (!empty($item['extra']['imageSet'][1])): ?>
+                        <?php $img = str_replace('.jpg', '._AA300_.jpg', $item['extra']['imageSet'][1]['LargeImage']); ?>                        
+                        <img class="img-responsive" src="<?php echo esc_attr($img) ?>" alt="<?php echo esc_attr($item['title']); ?>" />                    
                 <?php endif; ?>
                 </div>
-            <?php endforeach; ?>
+        <?php endforeach; ?>
         </div>         
-    <?php endfor; ?>
+<?php endfor; ?>
 </div>

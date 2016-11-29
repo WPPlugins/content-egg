@@ -25,33 +25,33 @@ class FreebaseModule extends ParserModule {
     {
         return array(
             'name' => 'Freebase',
-            'description' => '<span style="color:red;">' . __('Этот модуль больше не работает по причине закрытия Freebase API. Модуль оставлен в целях совместимости с предыдущими версиями плагина.', 'content-egg') . '</span>',          
-            //'api_agreement' => 'https://developers.google.com/freebase/terms',
+            'description' => '<span style="color:red;">' . __('Этот модуль больше не работает по причине закрытия Freebase API. Модуль оставлен в целях совместимости с предыдущими версиями плагина.', 'content-egg') . '</span>',
+                //'api_agreement' => 'https://developers.google.com/freebase/terms',
         );
     }
-    
+
     public function getParserType()
     {
         return self::PARSER_TYPE_CONTENT;
-    }    
+    }
 
     public function isFree()
     {
         return true;
-    }    
-    
+    }
+
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
         // The Freebase API will be completely shut-down on Aug 31 2016. 
         throw new \Exception('The Freebse API has been officially closed.');
-        
+
         $params = array();
         /**
          * For a list of all currently supported language codes, visit the following:
          * @link: https://www.googleapis.com/freebase/v1/search?help=langs&indent=true
          */
         $params['lang'] = GeneralConfig::getInstance()->option('lang');
-        
+
         if ($is_autoupdate)
             $params['limit'] = $this->config('entries_per_page_update');
         else
@@ -86,7 +86,7 @@ class FreebaseModule extends ParserModule {
 
             if ($max_size = $this->config('description_size'))
                 $content->description = TextHelper::truncate($content->description, $max_size);
-            
+
             if (!empty($result['/common/topic/description']['values'][0]['citation']['uri']))
                 $content->url = strip_tags($result['/common/topic/description']['values'][0]['citation']['uri']);
             if (!empty($result['/common/topic/image']))

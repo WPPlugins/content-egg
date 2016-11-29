@@ -96,7 +96,7 @@ class ModuleUpdateVisit {
         {
             if (!in_array($module->config('update_mode'), array('visit', 'visit_cron')))
                 continue;
-            
+
             if (!$module->isItemsUpdateAvailable())
                 continue;
 

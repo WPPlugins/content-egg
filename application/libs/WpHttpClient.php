@@ -366,12 +366,12 @@ class WpHttpClient {
         }
         return $headers;
     }
-    
+
     protected function _prepareParams()
     {
         $options = array();
         $options['method'] = $this->method;
-        
+
         if ($this->timeout !== null)
             $options['timeout'] = $this->timeout;
         if ($this->sslverify !== null)
@@ -380,14 +380,14 @@ class WpHttpClient {
             $options['user-agent'] = $this->useragent;
         if ($this->redirection !== null)
             $options['redirection'] = $this->redirection;
-        
+
         $options['headers'] = $this->_prepareHeaders();
         $options['body'] = $this->_prepareBody();
         return $options;
     }
 
     public function request($method = null)
-    {       
+    {
         if (!$this->uri)
             throw new \Exception('No valid URI has been passed to the client');
 
@@ -401,10 +401,10 @@ class WpHttpClient {
             if (!empty($query))
                 $this->uri .= '&';
             else
-                $this->uri .= '?';                
+                $this->uri .= '?';
             $this->uri .= http_build_query($this->paramsGet, null, '&');
         }
-        
+
         $this->last_response = \wp_remote_request($this->uri, $this->_prepareParams());
         return $this->last_response;
     }

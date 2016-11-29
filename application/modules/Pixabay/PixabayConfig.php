@@ -70,13 +70,13 @@ class PixabayConfig extends ParserModuleConfig {
                 'dropdown_options' => array(
                     '_180' => '180px',
                     '_340' => '340px',
-                    '_640' => '640px',                    
+                    '_640' => '640px',
                     '_960' => '960px',
                 ),
                 'default' => '_640',
                 'section' => 'default',
                 'metaboxInit' => true,
-            ),            
+            ),
             'image_type' => array(
                 'title' => __('Тип изображения', 'content-egg'),
                 'description' => 'A media type to search within.',
@@ -137,14 +137,14 @@ class PixabayConfig extends ParserModuleConfig {
             ),
             'editors_choice' => array(
                 'title' => __('Выбор редактора', 'content-egg'),
-                'description' => __("Select images that have received an Editor's Choice award.", 'content-egg'),
+                'description' => "Select images that have received an Editor's Choice award.",
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
                 'section' => 'default',
             ),
             'safesearch' => array(
                 'title' => __('Безопасный поиск', 'content-egg'),
-                'description' => __("A flag indicating that only images suitable for all ages should be returned.", 'content-egg'),
+                'description' => 'A flag indicating that only images suitable for all ages should be returned.',
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
                 'section' => 'default',

@@ -35,11 +35,11 @@ class PixabayModule extends ParserModule {
     {
         return 'data_image';
     }
-    
+
     public function isFree()
     {
         return true;
-    }        
+    }
 
     public static function availableLanguages()
     {

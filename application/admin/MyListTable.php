@@ -31,10 +31,10 @@ class MyListTable extends \WP_List_Table {
         global $status, $page;
 
         /*
-        if (isset($config['numeric_search']))
-            $this->numeric_search = (bool) $config['numeric_search'];
-        if (isset($config['owner_check']))
-            $this->owner_check = (bool) $config['owner_check'];
+          if (isset($config['numeric_search']))
+          $this->numeric_search = (bool) $config['numeric_search'];
+          if (isset($config['owner_check']))
+          $this->owner_check = (bool) $config['owner_check'];
          * 
          */
 
@@ -45,12 +45,12 @@ class MyListTable extends \WP_List_Table {
             'screen' => get_current_screen()
         ));
     }
-    
+
     function default_orderby()
     {
         return 'id';
     }
-             
+
     function prepare_items()
     {
         global $wp_version;
@@ -146,11 +146,11 @@ class MyListTable extends \WP_List_Table {
     {
         return $this->view_column_datetime($item, 'last_check');
     }
-    
+
     function column_last_run($item)
     {
         return $this->view_column_datetime($item, 'last_run');
-    }    
+    }
 
     function column_cb($item)
     {
@@ -178,14 +178,14 @@ class MyListTable extends \WP_List_Table {
             {
                 $id = (int) $id;
                 /*
-                if ($this->owner_check && !is_super_admin())
-                {
-                    $egg = EggModel::model()->findByPk($id);
-                    if (!$egg || $egg['user_id'] != get_current_user_id())
-                    {
-                        \wp_die(__('You do not have sufficient permissions to access this page.', 'default'));
-                    }
-                }
+                  if ($this->owner_check && !is_super_admin())
+                  {
+                  $egg = EggModel::model()->findByPk($id);
+                  if (!$egg || $egg['user_id'] != get_current_user_id())
+                  {
+                  \wp_die(__('You do not have sufficient permissions to access this page.', 'default'));
+                  }
+                  }
                  * 
                  */
                 $this->model->delete($id);

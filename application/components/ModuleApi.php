@@ -45,14 +45,14 @@ class ModuleApi {
         if (!$parser->isActive())
             throw new \Exception("Parser module " . $parser->getId() . " is inactive.");
 
-        $query = stripslashes (InputHelper::get('query', ''));
+        $query = stripslashes(InputHelper::get('query', ''));
         $query = json_decode($query, true);
-        
+
         if (!$query)
             throw new \Exception("Error: 'query' parameter cannot be empty.");
         if (empty($query['keyword']) || !($keyword = TextHelper::clear_utf8($query['keyword'])))
             throw new \Exception("Error: 'keyword' parameter cannot be empty.");
-        
+
         try
         {
             $data = $parser->doRequest($keyword, $query);
@@ -60,7 +60,7 @@ class ModuleApi {
             {
                 if (!$item->unique_id)
                     throw new \Exception('Item data "unique_id" must be specified.');
-                
+
                 if ($item->description)
                 {
                     $item->description = TextHelper::br2nl($item->description);

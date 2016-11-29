@@ -31,11 +31,11 @@ class RelatedKeywordsModule extends ParserModule {
     {
         return self::PARSER_TYPE_CONTENT;
     }
-    
+
     public function isFree()
     {
         return true;
-    }    
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {

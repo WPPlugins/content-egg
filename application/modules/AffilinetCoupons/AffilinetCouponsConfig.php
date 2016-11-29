@@ -89,7 +89,7 @@ class AffilinetCouponsConfig extends AffiliateParserModuleConfig {
                 ),
                 'default' => 0,
                 'section' => 'default',
-                'metaboxInit' => true,                
+                'metaboxInit' => true,
             ),
             'VoucherType' => array(
                 'title' => 'Voucher type',
@@ -106,7 +106,7 @@ class AffilinetCouponsConfig extends AffiliateParserModuleConfig {
                 ),
                 'default' => 0,
                 'section' => 'default',
-                'metaboxInit' => true,                                
+                'metaboxInit' => true,
             ),
             'MinimumOrderValue' => array(
                 'title' => 'Minimum order value',

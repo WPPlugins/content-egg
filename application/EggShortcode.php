@@ -71,17 +71,17 @@ class EggShortcode {
     public function viewData($atts, $content = "")
     {
         $a = $this->prepareAttr($atts);
-        
+
         if (empty($a['module']))
             return;
-        
+
         if (empty($a['post_id']))
         {
             global $post;
             $post_id = $post->ID;
         } else
             $post_id = $a['post_id'];
-        
+
         $module_id = $a['module'];
         if (!ModuleManager::getInstance()->isModuleActive($module_id))
             return;

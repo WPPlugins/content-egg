@@ -82,7 +82,7 @@ class RestClient {
             'sslverify' => false,
             'redirection' => 3,
             'timeout' => static::$timeout,
-            'user-agent' => 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.9) Gecko/20071025 Firefox/2.0.0.9',            
+            'user-agent' => 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.9) Gecko/20071025 Firefox/2.0.0.9',
         );
         if ($opts)
             $_opts = $opts + $_opts;

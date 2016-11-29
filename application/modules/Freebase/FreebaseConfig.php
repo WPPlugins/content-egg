@@ -62,7 +62,7 @@ class FreebaseConfig extends ParserModuleConfig {
                     ),
                 ),
                 'section' => 'default',
-            ),           
+            ),
             'save_img' => array(
                 'title' => __('Сохранять картинки', 'content-egg'),
                 'description' => __('Сохранять картинки на сервер', 'content-egg'),

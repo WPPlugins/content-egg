@@ -33,7 +33,7 @@ class CjLinksModule extends AffiliateParserModule {
     {
         return 'universal';
     }
-    
+
     public function getParserType()
     {
         return self::PARSER_TYPE_COUPON;

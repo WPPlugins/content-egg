@@ -43,7 +43,7 @@ class EggAutoblogger {
 
             try
             {
-                $data = $module->doRequest($keyword, array(), true);                
+                $data = $module->doRequest($keyword, array(), true);
             } catch (\Exception $e)
             {
                 // error
@@ -55,7 +55,7 @@ class EggAutoblogger {
             }
             $modules_data[$module->getId()] = $data;
         }
-        
+
         // @todo: проверки обязательных плагинов и т.д.
         // create post
         $post = array(
@@ -77,7 +77,7 @@ class EggAutoblogger {
         {
             ContentManager::saveData($data, $module_id, $post_id);
         }
-        
+
         //@todo: пересохранить заданеи автоблоггинга
 
         return $post_id;

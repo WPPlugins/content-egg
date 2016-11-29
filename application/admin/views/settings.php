@@ -7,7 +7,7 @@
 
 <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     <div class="cegg-maincol">
-<?php endif; ?>
+    <?php endif; ?>
     <div class="wrap">
         <h2>
             <?php _e('Content Egg Настройки', 'content-egg'); ?>
@@ -81,7 +81,7 @@
     </div>
 
 
-<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
+    <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     </div>    
-    <?php include('_promo_box.php');?>
+    <?php include('_promo_box.php'); ?>
 <?php endif; ?>

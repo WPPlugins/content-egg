@@ -87,7 +87,6 @@ class AffilinetCoupons extends RestClient {
         $response = $this->restGet('/SearchVoucherCodes', $options);
         return $this->_decodeResponse($response);
     }
-    
 
     /**
      * @link: http://publisher.affili.net/HtmlContent/de/downloads/Web%20Services/Documentation_GetPrograms.pdf
@@ -97,5 +96,5 @@ class AffilinetCoupons extends RestClient {
     {
         throw new \Exception('This method not implemented yet.');
     }
-    
+
 }

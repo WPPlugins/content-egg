@@ -55,7 +55,7 @@
         });
     </script>        
 
-<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
+    <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     </div>    
     <?php include('_promo_box.php'); ?>
 <?php endif; ?>  

@@ -52,7 +52,7 @@ class YoutubeConfig extends ParserModuleConfig {
                     'absint',
                 ),
                 'section' => 'default',
-            ),             
+            ),
             'order' => array(
                 'title' => __('Сортировка', 'content-egg'),
                 'description' => '',
@@ -66,7 +66,7 @@ class YoutubeConfig extends ParserModuleConfig {
                 ),
                 'default' => 'relevance',
                 'section' => 'default',
-                'metaboxInit' => true,                
+                'metaboxInit' => true,
             ),
             'license' => array(
                 'title' => __('Тип лицензии', 'content-egg'),
@@ -79,7 +79,7 @@ class YoutubeConfig extends ParserModuleConfig {
                 ),
                 'default' => 'any',
                 'section' => 'default',
-                'metaboxInit' => true,                
+                'metaboxInit' => true,
             ),
             'description_size' => array(
                 'title' => __('Обрезать описание', 'content-egg'),

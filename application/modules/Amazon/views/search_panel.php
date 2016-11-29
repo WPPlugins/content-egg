@@ -4,14 +4,14 @@ $default_locale = \ContentEgg\application\modules\Amazon\AmazonConfig::getInstan
 ?>
 
 <?php if (count($locales) > 1): ?>
-<select ng-model="query_params.Amazon.locale" ng-init="query_params.Amazon.locale = '<?php echo $default_locale; ?>'">
+    <select ng-model="query_params.Amazon.locale" ng-init="query_params.Amazon.locale = '<?php echo $default_locale; ?>'">
         <?php foreach ($locales as $value => $name): ?>
             <option value="<?php echo $value; ?>"><?php echo $name; ?></option>
         <?php endforeach; ?>
     </select>
 <?php endif; ?>
 
-<input ng-model="query_params.Amazon.associate_tag" ng-init="query_params.Amazon.associate_tag=''" placeholder="custom associate tag" />
+<input ng-model="query_params.Amazon.associate_tag" ng-init="query_params.Amazon.associate_tag = ''" placeholder="custom associate tag" />
 
 <select ng-model="query_params.<?php echo $module_id; ?>.min_percentage_off">
     <option value=""><?php _e('Мин. скидка', 'content-egg'); ?></option>

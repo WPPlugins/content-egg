@@ -63,10 +63,16 @@
                 <?php if (!empty($specificationList['key'])) echo '<b>' . esc_html($specificationList['key']) . '</b>'; ?>
                 <?php foreach ($specificationList['values'] as $feature): ?>
                     <li><?php echo '<strong>' . esc_html($feature['key']) . '</strong>' . ': ' . esc_html(join('; ', $feature['value'])); ?></li>
-                    <?php $i++; if ($i >= 20) break; ?>
+                    <?php $i++;
+                    if ($i >= 20)
+                        break;
+                    ?>
                 <?php endforeach; ?>
-                <?php $i++; if ($i >= 20) break; ?>
-            <?php endforeach; ?>
+                <?php $i++;
+                if ($i >= 20)
+                    break;
+                ?>
+    <?php endforeach; ?>
         </ul>
     </div>
 <?php endif; ?>

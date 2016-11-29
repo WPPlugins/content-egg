@@ -4,7 +4,6 @@ namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\TextHelper;
 
-
 /**
  * TemplateManager class file
  *
@@ -94,14 +93,14 @@ abstract class TemplateManager {
 
         $this->last_render_data = $_data;
         extract($_data, EXTR_PREFIX_SAME, 'data');
-        
+
         ob_start();
         ob_implicit_flush(false);
         include $file;
         $res = ob_get_clean();
         return $res;
     }
-    
+
     public function renderPartial($view_name, array $_data = array(), $block = false)
     {
         $file = \ContentEgg\PLUGIN_PATH . 'application/templates/';
@@ -110,14 +109,14 @@ abstract class TemplateManager {
         else
             $file .= $this->getTempatePrefix();
         $file .= $view_name . '.php';
-        
+
         if (!$file)
             return '';
         $_data = array_merge($this->last_render_data, $_data);
-        extract($_data, EXTR_PREFIX_SAME, 'data');        
+        extract($_data, EXTR_PREFIX_SAME, 'data');
         include $file;
     }
-    
+
     public function renderBlock($view_name, array $data = array())
     {
         $this->renderPartial($view_name, $data, true);
@@ -199,6 +198,5 @@ abstract class TemplateManager {
 
         return $template;
     }
-    
 
 }

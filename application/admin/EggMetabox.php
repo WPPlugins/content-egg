@@ -117,14 +117,13 @@ class EggMetabox {
         $init_options = array();
         foreach (ModuleManager::getInstance()->getModules(true) as $module)
         {
-            $init_options[$module->getId()] = array();             
+            $init_options[$module->getId()] = array();
             foreach ($module->getConfigInstance()->options() as $option_name => $option)
             {
                 if (isset($option['metaboxInit']) && $option['metaboxInit'])
                 {
                     $init_options[$module->getId()][$option_name] = $module->config($option_name);
                 }
-                    
             }
         }
         $this->addAppParam('modulesOptions', $init_options);
@@ -177,8 +176,8 @@ class EggMetabox {
          * to parent post id if passed revision post id. So you might modify original post,
          * thinking you are modifying revision.
          * 
-        if (\wp_is_post_revision($post_id))
-            return;
+          if (\wp_is_post_revision($post_id))
+          return;
          * 
          */
 

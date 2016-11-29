@@ -1,6 +1,10 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
+
+\wp_enqueue_style('egg-bootstrap');
+\wp_enqueue_style('content-egg-products');
+
 ?>
 
 <div class="egg-container egg-grid">
@@ -80,8 +84,8 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php endforeach; ?>  
             <?php if ($module_id == 'Amazon'): ?>
                 <div class="text-muted text-right">
-                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, true, $post_id); ?></small>
-            </div>
+                    <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, true, $post_id); ?></small>
+                </div>
             <?php endif; ?>
 
         </div>

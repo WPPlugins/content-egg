@@ -29,7 +29,7 @@ class GoogleImagesConfig extends ParserModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
-                'metaboxInit' => true,                
+                'metaboxInit' => true,
             ),
             'entries_per_page' => array(
                 'title' => __('Результатов', 'content-egg'),
@@ -62,7 +62,7 @@ class GoogleImagesConfig extends ParserModuleConfig {
                     ),
                 ),
                 'section' => 'default',
-            ),              
+            ),
             'imgc' => array(
                 'title' => __('Цвет', 'content-egg'),
                 'description' => '',
@@ -110,7 +110,7 @@ class GoogleImagesConfig extends ParserModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
-                'metaboxInit' => true,                
+                'metaboxInit' => true,
             ),
             'imgtype' => array(
                 'title' => __('Тип', 'content-egg'),

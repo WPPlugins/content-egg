@@ -18,4 +18,5 @@ class ExtraDataAdmitadProducts extends ExtraData {
     public $model;
     public $param = array();
     public $id;
+
 }

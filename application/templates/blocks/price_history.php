@@ -11,7 +11,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
     <div class="row">
         <div class='col-md-7'>
-            <h4><?php _e('Statistics', 'content-egg-tpl');?></h4>
+            <h4><?php _e('Statistics', 'content-egg-tpl'); ?></h4>
             <table class="table table-hover">
                 <tr>
                     <td><?php _e('Current Price', 'content-egg-tpl'); ?></td> 
@@ -41,7 +41,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <div class='text-right text-muted'><?php _e('Since', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $since); ?></div>
         </div>
         <div class='col-md-5'>
-            <h4><?php _e('Last price changes', 'content-egg-tpl');?></h4>
+            <h4><?php _e('Last price changes', 'content-egg-tpl'); ?></h4>
             <table class="table table-hover table-condensed">
                 <?php foreach ($prices as $price): ?>
                     <tr>

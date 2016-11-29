@@ -16,4 +16,5 @@ class ExtraDataYouTube extends ExtraData {
     public $guid;
     public $category;
     public $channel_title;
+
 }

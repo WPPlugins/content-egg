@@ -55,7 +55,7 @@ class RssFetcherModule extends ParserModule {
             throw new \Exception(strip_tags($e->getMessage()));
         }
 
-        
+
         $results = $this->normaliseResults($results, $entries_per_page);
 
         $data = array();
@@ -103,7 +103,7 @@ class RssFetcherModule extends ParserModule {
         }
 
         $results = array_slice($results, 0, $entries_per_page);
-        
+
         foreach ($results as $key => $res)
         {
             //получаем title

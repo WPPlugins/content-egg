@@ -67,5 +67,5 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig {
     {
         return true;
     }
-    
+
 }

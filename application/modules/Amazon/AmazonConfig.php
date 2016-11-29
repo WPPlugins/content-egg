@@ -344,7 +344,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
         }
         return $active;
     }
-    
+
     public static function getDomainByLocale($locale)
     {
         $domains = array(
@@ -364,6 +364,6 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             return $domains[$locale];
         else
             return 'amazon.com';
-    }    
+    }
 
 }

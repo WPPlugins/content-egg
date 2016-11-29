@@ -62,5 +62,5 @@ class ModuleTemplateManager extends TemplateManager {
         $templates = \apply_filters('content_egg_module_templates', $templates, $this->getModuleId());
         return $templates;
     }
-    
+
 }

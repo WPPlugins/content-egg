@@ -5,9 +5,7 @@
 __('Price tracker & alert', 'content-egg-tpl');
 
 use ContentEgg\application\helpers\TemplateHelper;
-?>
 
-<?php
 \wp_enqueue_style('egg-bootstrap');
 \wp_enqueue_style('content-egg-products');
 ?>
@@ -48,7 +46,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
                                     <?php if (!empty($item['domain'])): ?>
                                         <div class="cegg-mb5">
-                                        <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="text-muted"><?php echo $item['domain']; ?></small>
+                                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="text-muted"><?php echo $item['domain']; ?></small>
                                         </div>
                                     <?php endif; ?>
                                 </div>
@@ -63,9 +61,9 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <div class="col-md-4">
                     <?php if ($item['img']): ?>
                         <div class="cegg-thumb">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
-                            <img src="<?php echo $item['img']; ?>" alt="<?php echo esc_attr($item['title']); ?>" />
-                        </a>
+                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
+                                <img src="<?php echo $item['img']; ?>" alt="<?php echo esc_attr($item['title']); ?>" />
+                            </a>
                         </div>
                     <?php endif; ?>
                 </div>

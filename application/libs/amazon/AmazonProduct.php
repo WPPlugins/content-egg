@@ -81,10 +81,10 @@ class AmazonProduct extends RestClient {
         $this->setLocale('us');
         $this->setResponseType('xml');
     }
-    
+
     public function setAssociateTag($associate_tag)
     {
-        $this->_associate_tag = $associate_tag;        
+        $this->_associate_tag = $associate_tag;
     }
 
     /**
@@ -191,7 +191,7 @@ class AmazonProduct extends RestClient {
 
         $response = $this->signedGet('', $params);
         $decoded = $this->_decodeResponse($response);
-        
+
         return $this->_parseResult($decoded);
     }
 

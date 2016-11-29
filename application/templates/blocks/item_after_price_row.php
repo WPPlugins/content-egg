@@ -1,7 +1,6 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 <div class="after-price-row cegg-mb20 cegg-lineh-20">
     <span class="text-muted">

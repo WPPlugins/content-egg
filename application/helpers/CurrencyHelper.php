@@ -168,7 +168,7 @@ class CurrencyHelper {
                 'thousand_sep' => '.',
                 'decimal_sep' => ',',
                 'num_decimals' => 0,
-            ),            
+            ),
         );
     }
 
@@ -188,7 +188,7 @@ class CurrencyHelper {
             $value = $this->currencies[$currency][$key];
         else
             $value = null;
-        
+
         if (is_array($value) && isset($value[$this->locale]))
             return $value[$this->locale];
         elseif (isset($this->locales[$this->locale]) && isset($this->locales[$this->locale][$key]))
@@ -205,7 +205,7 @@ class CurrencyHelper {
     {
         $amount = $this->numberFormat($amount, $currency, $thousand_sep, $decimal_sep);
         $symbol = $this->getSymbol($currency);
-        $currency_pos = $this->getCurrencyPos($currency);        
+        $currency_pos = $this->getCurrencyPos($currency);
         $symbol = $before_symbol . $symbol . $after_symbol;
         switch ($currency_pos)
         {

@@ -60,7 +60,7 @@ use ContentEgg\application\components\ModuleManager;
                         <?php endfor; ?>
                     </select>
                     <p class="description"><?php _e('Максимум слов в поисковом запросе.', 'content-egg'); ?></p>
-                    
+
                 </td>
             </tr>            
         </table>        
@@ -73,11 +73,11 @@ use ContentEgg\application\components\ModuleManager;
             <button class="button-primary" type="button" id="start_prefill"><?php _e('Старт', 'content-egg'); ?></button>
             <button class="button-primary" type="button" id="start_prefill_begin"><?php _e('Начать сначала', 'content-egg'); ?></button>
             <button class="button-secondary" type="button" id="stop_prefill" disabled><?php _e('Стоп', 'content-egg'); ?></button>
-            
+
             <span id="ajaxWaiting__" style="display:none;"><img src="<?php echo \ContentEgg\PLUGIN_RES . '/img/ajax-loader.gif' ?>" /></span>
             <span id="ajaxBusy" style="display:none;"><img src="<?php echo \ContentEgg\PLUGIN_RES . '/img/ajax-loader.gif' ?>" /></span>
-            
-            
+
+
         </div>
 
         <div class="egg-prefill-log" id="logs"></div>
@@ -85,7 +85,7 @@ use ContentEgg\application\components\ModuleManager;
 
 
     </div>
-<?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
+    <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     </div>    
     <?php include('_promo_box.php'); ?>
 <?php endif; ?>  

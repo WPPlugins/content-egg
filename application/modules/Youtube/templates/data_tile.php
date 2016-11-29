@@ -11,7 +11,7 @@ __('Tile', 'content-egg-tpl');
     <?php if ($title): ?>
         <h3><?php echo esc_html($title); ?></h3>
     <?php endif; ?>    
-    
+
     <div class="row">
         <?php foreach ($items as $item): ?>
             <div class="col-md-6">

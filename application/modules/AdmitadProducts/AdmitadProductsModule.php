@@ -22,7 +22,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
         return array(
             'name' => 'Admitad Products',
             'description' => __('Добавляет товары партнерской сети <a href="https://www.admitad.com/ru/promo/?ref=770f943d83">Admitad</a>.', 'content-egg') . ' ' . __('Вы должны получить аппрув в каждой программе отдельно.', 'content-egg')
-                . '<br>' . __('Используется API <a href="https://www.admitadgoods.ru" target="_blank">Admitad Goods</a> WP плагин.', 'content-egg')
+            . '<br>' . __('Используется API <a href="https://www.admitadgoods.ru" target="_blank">Admitad Goods</a> WP плагин.', 'content-egg')
         );
     }
 
@@ -96,7 +96,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->description = $r['description'];
             if ($max_size = $this->config('description_size'))
                 $content->description = TextHelper::truncate($content->description, $max_size);
-            
+
             $content->extra = new ExtraDataAdmitadProducts;
             $content->extra->offer_id = $offer_id;
             $content->extra->id_item = $r['id_item'];

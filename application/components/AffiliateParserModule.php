@@ -44,4 +44,5 @@ abstract class AffiliateParserModule extends ParserModule {
         }
         return $data;
     }
+
 }

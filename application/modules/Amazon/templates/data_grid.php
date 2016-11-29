@@ -1,4 +1,5 @@
 <?php
+
 /*
   Name: Grid
  */
@@ -9,6 +10,7 @@ __('Grid', 'content-egg-tpl');
 ?>
 
 <?php
+
 foreach ($items as $key => $item)
 {
     if ($item['img'])

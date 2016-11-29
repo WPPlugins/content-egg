@@ -21,7 +21,7 @@ class AutoblogScheduler extends Scheduler {
     {
         return self::CRON_TAG;
     }
-    
+
     public static function run()
     {
         @set_time_limit(1200);

@@ -21,4 +21,5 @@ class ExtraDataAffilinetCoupons extends ExtraData {
     public $MinimumOrderValue;
     public $CustomerRestriction;
     public $logo;
+
 }

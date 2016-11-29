@@ -25,27 +25,27 @@ class YoutubeModule extends ParserModule {
             'api_agreement' => 'http://code.google.com/apis/youtube/terms.html',
         );
     }
-    
+
     public function getParserType()
     {
         return self::PARSER_TYPE_VIDEO;
     }
-    
+
     public function isFree()
     {
         return true;
-    }    
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
 
         $params = array();
-        
+
         if ($is_autoupdate)
             $params['maxResults'] = $this->config('entries_per_page_update');
         else
             $params['maxResults'] = $this->config('entries_per_page');
-        
+
         $params['relevanceLanguage'] = GeneralConfig::getInstance()->option('lang');
         $params['key'] = $this->config('api_key');
 

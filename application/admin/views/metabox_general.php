@@ -23,7 +23,8 @@
             <div class="col-sm-6">
                 <input ng-model="blockShortcode" select-on-click readonly type="text" class="form-control input-sm" />                
             </div>
-            <div class="col-sm-6" ng-init="selectedBlockTemplate = '<?php echo key($templates);?>';buildBlockShortcode();">
+            <div class="col-sm-6" ng-init="selectedBlockTemplate = '<?php echo key($templates); ?>';
+                    buildBlockShortcode();">
                 <select ng-model="selectedBlockTemplate" ng-change="buildBlockShortcode();">
                     <?php foreach ($templates as $id => $name): ?>
                         <option value="<?php echo esc_attr($id); ?>"><?php echo esc_html($name); ?></option>

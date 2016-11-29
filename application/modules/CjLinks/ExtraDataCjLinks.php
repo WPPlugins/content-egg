@@ -23,7 +23,7 @@ class ExtraDataCjLinks extends ExtraData {
     public $destination;
     public $linkName;
     public $linkType;
-    public $promotionStartDate;    
+    public $promotionStartDate;
     public $promotionEndDate;
     public $promotionType;
     public $couponCode;

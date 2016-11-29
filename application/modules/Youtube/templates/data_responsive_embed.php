@@ -11,7 +11,7 @@ __('Large', 'content-egg-tpl');
     <?php if ($title): ?>
         <h3><?php echo esc_html($title); ?></h3>
     <?php endif; ?>    
-    
+
     <?php foreach ($items as $item): ?>
         <h4><?php echo esc_html($item['title']); ?></h4>
         <div class="embed-responsive embed-responsive-16by9">

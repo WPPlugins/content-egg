@@ -55,7 +55,7 @@ class FeaturedImage {
         if (!$featured_image)
             return false;
 
-        $data = ContentManager::getData($post_id, $module->getId());        
+        $data = ContentManager::getData($post_id, $module->getId());
         if (!$data)
             return false;
 

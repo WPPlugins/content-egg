@@ -23,24 +23,24 @@ class GoogleImagesModule extends ParserModule {
         return array(
             'name' => 'Google Images',
             'description' => __('<span style="color:red;">Этот модуль больше не работает по причине закрытия Google Image Search API. Модуль оставлен в целях совместимости с предыдущими версиями плагина.</span>', 'content-egg'),
-            //'api_agreement' => 'https://developers.google.com/image-search/terms',
+                //'api_agreement' => 'https://developers.google.com/image-search/terms',
         );
     }
-    
+
     public function getParserType()
     {
         return self::PARSER_TYPE_IMAGE;
-    }    
-    
+    }
+
     public function defaultTemplateName()
     {
         return 'data_image';
-    }    
-    
+    }
+
     public function isFree()
     {
         return true;
-    }    
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
@@ -52,24 +52,24 @@ class GoogleImagesModule extends ParserModule {
         // supports image search.
 
         throw new \Exception('The Google Image Search API has been officially closed.');
-        
+
         $options = array();
 
         if ($is_autoupdate)
             $options['rsz'] = $this->config('entries_per_page_update');
         else
             $options['rsz'] = $this->config('entries_per_page');
-        
+
         if (isset($query_params['license']))
             $options['as_rights'] = $query_params['license'];
         elseif ($this->config('license'))
             $options['as_rights'] = $this->config('license');
-        
+
         if (isset($query_params['imgsz']))
             $options['imgsz'] = $query_params['imgsz'];
         elseif ($this->config('imgsz'))
             $options['imgsz'] = $this->config('imgsz');
-        
+
         $options['hl'] = GeneralConfig::getInstance()->option('lang');
         if (!empty($_SERVER['REMOTE_ADDR']))
             $options['userip'] = $_SERVER['REMOTE_ADDR'];

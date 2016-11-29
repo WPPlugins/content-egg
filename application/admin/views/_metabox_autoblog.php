@@ -45,129 +45,129 @@ use ContentEgg\application\components\ModuleManager;
                 <p class="description"><?php _e('Как часто запускать это задание автоблоггинга.', 'content-egg'); ?></p>                
             </td>
         </tr> 
-        <?php if(!$batch): ?>
-        <tr class="form-field">
-            <th valign="top" scope="row">
-                <label for="keywords"><?php _e('Ключевые слова', 'content-egg'); ?></label>
-            </th>
-            <td>
+        <?php if (!$batch): ?>
+            <tr class="form-field">
+                <th valign="top" scope="row">
+                    <label for="keywords"><?php _e('Ключевые слова', 'content-egg'); ?></label>
+                </th>
+                <td>
 
-                <table width='100%'>
-                    <tr>
-                        <td valign="top" style="vertical-align: top;" width="50%">
-                            <div style="margin-bottom: 10px;">
-                                <button id="tool_capitalise" title="<?php _e('Заглавная Первая Буква Каждого Слова', 'content-egg'); ?>"><?php _e('Заглавная Первая Буква Каждого Слова', 'content-egg'); ?></button>
-                                <button href="#" id="tool_upper_first" title="<?php _e('Заглавная первая буква', 'content-egg'); ?>"><?php _e('Заглавная первая буква', 'content-egg'); ?></button>
-                                <button href="#" id="tool_sort" title="<?php _e('Сортировать в алфавитном порядке', 'content-egg'); ?>"><?php _e('Сортировать в алфавитном порядке', 'content-egg'); ?></button>
-                                <button href="#" id="tool_add_minus" title="<?php _e('Все слова неактивные', 'content-egg'); ?>"><?php _e('Все слова неактивные', 'content-egg'); ?></button>
-                                <button href="#" id="tool_del_minus" title="<?php _e('Все слова активные', 'content-egg'); ?>"><?php _e('Все слова активные', 'content-egg'); ?></button>
-                                <button href="#" id="tool_delete" title="<?php _e('Очистить список', 'content-egg'); ?>"><?php _e('Очистить список', 'content-egg'); ?></button>
-                            </div>    
-                            <textarea rows="28" id="keywords" name="item[keywords]" class="small-text"><?php echo esc_html($item['keywords']) ?></textarea>
-                            <div>
-                                <?php _e('Всего', 'content-egg'); ?>: <b><span id="k_count">0</span></b>
-                            </div>
-                        </td>
-                        <td valign="top" style="vertical-align: top;">
-                            <div id="cegg-parsers-tabs">
-                                <ul>
-                                    <li><a href="#fragment-1"><?php _e('Подсказки', 'content-egg'); ?></a></li>
-                                    <li><a href="#fragment-2"><?php _e('Тренды', 'content-egg'); ?></a></a></li>
-                                    <li><a href="#fragment-3"><?php _e('Товары', 'content-egg'); ?></a></a></li>
-                                </ul>
-                                <div id="fragment-1">
-                                    <div id="sug_btn_group" class="btn-group" style="margin-bottom: 10px;">
-                                        <input id="sug_google" name="sug_radio" value="sug_google" type="radio" checked="checked"><label for="sug_google">Google</label>
-                                        <input id="sug_amazon" name="sug_radio" value="sug_amazon" type="radio"><label for="sug_amazon">Amazon</label>
-                                        <?php if (\ContentEgg\application\admin\GeneralConfig::getInstance()->option('lang') == 'ru'): ?>
-                                            <input id="sug_yandex" name="sug_radio" value="sug_yandex" type="radio"><label for="sug_yandex"><?php _e('Яндекс', 'content-egg'); ?></label>
-                                            <input id="sug_market" name="sug_radio" value="sug_market" type="radio"><label for="sug_market"><?php _e('Я.Маркет', 'content-egg'); ?></label>
-                                        <?php endif; ?>
-                                    </div>    
-                                    <input type="text" id="sug_query" placeholder="<?php _e('Начните вводить ключевое слово', 'content-egg'); ?>" />
-                                    <select multiple="multiple" id="sug_keywords" style="width: 98%" size="23"></select>
+                    <table width='100%'>
+                        <tr>
+                            <td valign="top" style="vertical-align: top;" width="50%">
+                                <div style="margin-bottom: 10px;">
+                                    <button id="tool_capitalise" title="<?php _e('Заглавная Первая Буква Каждого Слова', 'content-egg'); ?>"><?php _e('Заглавная Первая Буква Каждого Слова', 'content-egg'); ?></button>
+                                    <button href="#" id="tool_upper_first" title="<?php _e('Заглавная первая буква', 'content-egg'); ?>"><?php _e('Заглавная первая буква', 'content-egg'); ?></button>
+                                    <button href="#" id="tool_sort" title="<?php _e('Сортировать в алфавитном порядке', 'content-egg'); ?>"><?php _e('Сортировать в алфавитном порядке', 'content-egg'); ?></button>
+                                    <button href="#" id="tool_add_minus" title="<?php _e('Все слова неактивные', 'content-egg'); ?>"><?php _e('Все слова неактивные', 'content-egg'); ?></button>
+                                    <button href="#" id="tool_del_minus" title="<?php _e('Все слова активные', 'content-egg'); ?>"><?php _e('Все слова активные', 'content-egg'); ?></button>
+                                    <button href="#" id="tool_delete" title="<?php _e('Очистить список', 'content-egg'); ?>"><?php _e('Очистить список', 'content-egg'); ?></button>
+                                </div>    
+                                <textarea rows="28" id="keywords" name="item[keywords]" class="small-text"><?php echo esc_html($item['keywords']) ?></textarea>
+                                <div>
+                                    <?php _e('Всего', 'content-egg'); ?>: <b><span id="k_count">0</span></b>
                                 </div>
-                                <div id="fragment-2">
-                                    <div style="margin-bottom: 10px;">
-                                        <button id="trend_google" type="button">Hot Trends...</button>
+                            </td>
+                            <td valign="top" style="vertical-align: top;">
+                                <div id="cegg-parsers-tabs">
+                                    <ul>
+                                        <li><a href="#fragment-1"><?php _e('Подсказки', 'content-egg'); ?></a></li>
+                                        <li><a href="#fragment-2"><?php _e('Тренды', 'content-egg'); ?></a></a></li>
+                                        <li><a href="#fragment-3"><?php _e('Товары', 'content-egg'); ?></a></a></li>
+                                    </ul>
+                                    <div id="fragment-1">
+                                        <div id="sug_btn_group" class="btn-group" style="margin-bottom: 10px;">
+                                            <input id="sug_google" name="sug_radio" value="sug_google" type="radio" checked="checked"><label for="sug_google">Google</label>
+                                            <input id="sug_amazon" name="sug_radio" value="sug_amazon" type="radio"><label for="sug_amazon">Amazon</label>
+                                            <?php if (\ContentEgg\application\admin\GeneralConfig::getInstance()->option('lang') == 'ru'): ?>
+                                                <input id="sug_yandex" name="sug_radio" value="sug_yandex" type="radio"><label for="sug_yandex"><?php _e('Яндекс', 'content-egg'); ?></label>
+                                                <input id="sug_market" name="sug_radio" value="sug_market" type="radio"><label for="sug_market"><?php _e('Я.Маркет', 'content-egg'); ?></label>
+                                            <?php endif; ?>
+                                        </div>    
+                                        <input type="text" id="sug_query" placeholder="<?php _e('Начните вводить ключевое слово', 'content-egg'); ?>" />
+                                        <select multiple="multiple" id="sug_keywords" style="width: 98%" size="23"></select>
                                     </div>
-                                    <select multiple="multiple" id="trend_keywords" style="width: 98%" size="24"></select>
-                                </div>
-                                <div id="fragment-3">
-                                    <div style="margin-bottom: 10px;">
+                                    <div id="fragment-2">
+                                        <div style="margin-bottom: 10px;">
+                                            <button id="trend_google" type="button">Hot Trends...</button>
+                                        </div>
+                                        <select multiple="multiple" id="trend_keywords" style="width: 98%" size="24"></select>
+                                    </div>
+                                    <div id="fragment-3">
+                                        <div style="margin-bottom: 10px;">
 
-                                        <select id='amazon_categ'>
-                                            <?php foreach ($item['amazon_categs'] as $ac_value => $ac_name): ?>
-                                                <option value='<?php echo $ac_value; ?>'><?php echo $ac_name; ?></option>
-                                            <?php endforeach; ?>
-                                        </select>
-                                        <select id='amazon_section'>
-                                            <option value='bestsellers'>Bestsellers</option>
-                                            <option value='new-releases'>New Releases</option>
-                                            <option value='movers-and-shakers'>Movers and Shakers</option>
-                                            <option value='top-rated'>Top Rated</option>
-                                            <option value='most-wished-for'>Most Wished For</option>
-                                            <option value='most-gifted'>Most Gifted</option>
-                                        </select>                                        
-                                        <button id="trend_goods" type="button"><?php _e('Загрузить...', 'content-egg'); ?></button>
+                                            <select id='amazon_categ'>
+                                                <?php foreach ($item['amazon_categs'] as $ac_value => $ac_name): ?>
+                                                    <option value='<?php echo $ac_value; ?>'><?php echo $ac_name; ?></option>
+                                                <?php endforeach; ?>
+                                            </select>
+                                            <select id='amazon_section'>
+                                                <option value='bestsellers'>Bestsellers</option>
+                                                <option value='new-releases'>New Releases</option>
+                                                <option value='movers-and-shakers'>Movers and Shakers</option>
+                                                <option value='top-rated'>Top Rated</option>
+                                                <option value='most-wished-for'>Most Wished For</option>
+                                                <option value='most-gifted'>Most Gifted</option>
+                                            </select>                                        
+                                            <button id="trend_goods" type="button"><?php _e('Загрузить...', 'content-egg'); ?></button>
+
+                                        </div>
+                                        <select multiple="multiple" id="goods_keywords" style="width: 98%" size="24"></select>
+
 
                                     </div>
-                                    <select multiple="multiple" id="goods_keywords" style="width: 98%" size="24"></select>
-
-
                                 </div>
-                            </div>
-                        </td>                      
-                    </tr>
-                </table>
-                <p class="">
-                    <?php _e('Каждое слово - с новой строки.', 'content-egg'); ?>
-                    <?php _e('Одно ключевое слово - это один пост.', 'content-egg'); ?>
-                    <?php _e('Обработанные слова отмечены [квадратными скобками].', 'content-egg'); ?>
-                    <?php _e('Когда обработка всех слов закончится, задание будет остановлено.', 'content-egg'); ?>
-                </p>
+                            </td>                      
+                        </tr>
+                    </table>
+                    <p class="">
+                        <?php _e('Каждое слово - с новой строки.', 'content-egg'); ?>
+                        <?php _e('Одно ключевое слово - это один пост.', 'content-egg'); ?>
+                        <?php _e('Обработанные слова отмечены [квадратными скобками].', 'content-egg'); ?>
+                        <?php _e('Когда обработка всех слов закончится, задание будет остановлено.', 'content-egg'); ?>
+                    </p>
 
-            </td>
-        </tr>        
+                </td>
+            </tr>        
         <?php endif; ?>
-        <?php if($batch): ?>
+        <?php if ($batch): ?>
 
-        
-        
-        <tr class="form-field">
-            <th valign="top" scope="row">
-                <label for="keywords_file"><?php _e('Ключевые слова', 'content-egg'); ?></label>
-            </th>
-            
-            <td>
-                <input id="keywords_file" type="file" name="item[keywords_file]" value="" />               
-                
-                <p class="description">
-                    
-                    <?php _e('Поддерживаются два вида файлов:', 'content-egg'); ?>
-                    <br>
-                    <br>
-                    <b>1. <?php _e('CSV файлы в формате:', 'content-egg'); ?></b>                    
-                    <br>
-                    category 1;keyword 1<br>
-                    category 1;keyword 2<br>
-                    category 2;keyword 1<br>
-                    category 2;keyword 2<br>
-                    ...
-                    <br>
-                    <?php _e('Разделитель - ";" - точка с запятой.', 'content-egg'); ?><br>
-                    <?php _e('Для каждой категории будет создано отдельное задание автоблоггинга.', 'content-egg'); ?>
-                    <br><br>
-                    <b>2. <?php _e('TXT файлы:', 'content-egg'); ?></b><br>
-                    - <?php _e('обычный текстовый файл со списком ключевых слов (каждое слово - с новой строки).', 'content-egg'); ?>
-                    <br> 
-                    <?php _e('Кодировка файлов должна быть UTF-8.', 'content-egg'); ?>
-                </p>                
-            </td>
-        </tr>        
-        
+
+
+            <tr class="form-field">
+                <th valign="top" scope="row">
+                    <label for="keywords_file"><?php _e('Ключевые слова', 'content-egg'); ?></label>
+                </th>
+
+                <td>
+                    <input id="keywords_file" type="file" name="item[keywords_file]" value="" />               
+
+                    <p class="description">
+
+                        <?php _e('Поддерживаются два вида файлов:', 'content-egg'); ?>
+                        <br>
+                        <br>
+                        <b>1. <?php _e('CSV файлы в формате:', 'content-egg'); ?></b>                    
+                        <br>
+                        category 1;keyword 1<br>
+                        category 1;keyword 2<br>
+                        category 2;keyword 1<br>
+                        category 2;keyword 2<br>
+                        ...
+                        <br>
+                        <?php _e('Разделитель - ";" - точка с запятой.', 'content-egg'); ?><br>
+                        <?php _e('Для каждой категории будет создано отдельное задание автоблоггинга.', 'content-egg'); ?>
+                        <br><br>
+                        <b>2. <?php _e('TXT файлы:', 'content-egg'); ?></b><br>
+                        - <?php _e('обычный текстовый файл со списком ключевых слов (каждое слово - с новой строки).', 'content-egg'); ?>
+                        <br> 
+                        <?php _e('Кодировка файлов должна быть UTF-8.', 'content-egg'); ?>
+                    </p>                
+                </td>
+            </tr>        
+
         <?php endif; ?>
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="keywords_per_run"><?php _e('Обрабатывать ключевых слов', 'content-egg'); ?></label>
@@ -283,7 +283,7 @@ use ContentEgg\application\components\ModuleManager;
             <td>
                 <?php
                 $opt = array('name' => 'item[category]', 'id' => 'category', 'selected' => $item['category'], 'hide_empty' => false);
-                if($batch) 
+                if ($batch)
                 {
                     $opt['show_option_none'] = __('Создать автоматически', 'content-egg'); // -1
                     $opt['selected'] = -1;
@@ -292,13 +292,13 @@ use ContentEgg\application\components\ModuleManager;
                 ?>
                 <p class="description">
                     <?php _e('Категория для постов.', 'content-egg'); ?>
-                    <?php if($batch): ?>
+                    <?php if ($batch): ?>
                         <?php _e('"Создать автоматически" - означает, что категории будут созданы на основании данных CSV файла с ключевыми словами и категориями.', 'content-egg'); ?>                    
                     <?php endif; ?>
                 </p>
             </td>
         </tr>      
-        
+
 
         <tr class="form-field">
             <th valign="top" scope="row">

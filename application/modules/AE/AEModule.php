@@ -71,8 +71,8 @@ class AEModule extends AffiliateParserModule {
             return array();
 
         //2. Parse products
-        $product_sleep = \Keywordrush\AffiliateEgg\GeneralConfig::getInstance()->option('product_sleep');    
-        
+        $product_sleep = \Keywordrush\AffiliateEgg\GeneralConfig::getInstance()->option('product_sleep');
+
         $results = array();
         foreach ($product_urls as $key => $url)
         {
@@ -83,7 +83,7 @@ class AEModule extends AffiliateParserModule {
             {
                 continue;
             }
-            
+
             // sleep
             if ($product_sleep && $key < count($product_urls) - 1)
                 usleep($product_sleep);
@@ -101,7 +101,7 @@ class AEModule extends AffiliateParserModule {
         {
             $content = new ContentProduct;
             $content->unique_id = md5($r['orig_url']);
-            $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink);            
+            $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink);
             $content->orig_url = $r['orig_url'];
             $content->img = $r['img'];
             $content->title = $r['title'];
@@ -111,7 +111,7 @@ class AEModule extends AffiliateParserModule {
             $content->currencyCode = $r['currency'];
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
             $content->manufacturer = $r['manufacturer'];
-            $content->availability = $r['in_stock'];            
+            $content->availability = $r['in_stock'];
             $content->rating = $r['rating'];
 
             $content->extra = new ExtraDataAE;
@@ -140,13 +140,13 @@ class AEModule extends AffiliateParserModule {
     public function doRequestItems(array $items)
     {
         $key = 0;
-        $product_sleep = \Keywordrush\AffiliateEgg\GeneralConfig::getInstance()->option('product_update_sleep');        
+        $product_sleep = \Keywordrush\AffiliateEgg\GeneralConfig::getInstance()->option('product_update_sleep');
         foreach ($items as $i => $item)
         {
             if ($product_sleep && $key > 0)
                 usleep($product_sleep);
             $key++;
-            
+
             try
             {
                 $r = ParserManager::getInstance()->parseProduct($item['orig_url']);

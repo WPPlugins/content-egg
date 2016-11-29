@@ -20,7 +20,7 @@ class ContentProduct extends Content {
     public $category;
     public $merchant;
     public $logo;
-    public $domain;    
+    public $domain;
     public $rating;
     public $reviewsCount;
     public $availability;
@@ -29,5 +29,5 @@ class ContentProduct extends Content {
     public $upc;
     public $sku;
     public $isbn;
-	
+
 }

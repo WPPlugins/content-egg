@@ -9,7 +9,7 @@
             <p ng-show="result.price">{{result.currencyCode}} <strike ng-show="result.priceOld">{{result.priceOld}}</strike> {{result.price}}</p>
             <div ng-show="result.code">
                 <?php _e('Код купона:', 'content-egg'); ?> <em>{{result.code}}</em>
-                - <span ng-show="result.startDate">{{result.startDate * 1000 |date:'mediumDate'}} - {{result.endDate * 1000 |date:'mediumDate'}}</span>
+                - <span ng-show="result.startDate">{{result.startDate * 1000|date:'mediumDate'}} - {{result.endDate * 1000|date:'mediumDate'}}</span>
             </div>
         </div>
     </div>

@@ -52,11 +52,11 @@ class PluginAdmin {
             new PrefillController;
             new AutoblogController;
             AeIntegrationConfig::getInstance()->adminInit();
-        }        
+        }
         if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))
             EnvatoConfig::getInstance()->adminInit();
         elseif (Plugin::isPro())
-            LicConfig::getInstance()->adminInit();        
+            LicConfig::getInstance()->adminInit();
         if (Plugin::isPro() && Plugin::isActivated())
         {
             new \ContentEgg\application\Autoupdate(Plugin::version(), plugin_basename(\ContentEgg\PLUGIN_FILE), Plugin::getApiBase(), Plugin::slug);

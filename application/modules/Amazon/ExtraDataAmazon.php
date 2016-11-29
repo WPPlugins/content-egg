@@ -29,15 +29,16 @@ class ExtraDataAmazon extends ExtraData {
     public $ASIN;
     public $itemAttributes;
     public $toLowToDisplay;
-    public $availability;    
+    public $availability;
     public $lowestNewPrice;
     public $lowestUsedPrice;
     public $lowestCollectiblePrice;
-    public $lowestRefurbishedPrice;    
+    public $lowestRefurbishedPrice;
     public $totalNew;
     public $totalUsed;
     public $totalCollectible;
     public $totalRefurbished;
+
 }
 
 class ExtraAmazonItemLinks {

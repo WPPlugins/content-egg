@@ -65,8 +65,8 @@ abstract class ParserModule extends Module {
                     $url = $item['url'];
                 if ($url)
                     $data[$key]['domain'] = TextHelper::getHostName($url);
-            }            
-            
+            }
+
             // save img
             if ($this->config('save_img') && !wp_is_post_revision($post_id))
             {
@@ -83,7 +83,6 @@ abstract class ParserModule extends Module {
                     $data[$key] = $item;
                 }
             }
-
         }
         return $data;
     }

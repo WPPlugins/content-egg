@@ -24,4 +24,5 @@ class ExtraDataFreebase extends ExtraData {
     public $artistTrack = array();
     public $dateOfBirth;
     public $freebaseId;
+
 }

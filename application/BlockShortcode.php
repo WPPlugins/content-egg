@@ -42,14 +42,13 @@ class BlockShortcode {
             'offset' => 0,
             'next' => 0,
             'title' => '',
-            
                 ), $atts);
 
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
         $a['offset'] = (int) $a['offset'];
         $a['title'] = \sanitize_text_field($a['title']);
-        
+
         if ($a['modules'])
         {
             $modules = explode(',', $a['modules']);
@@ -87,7 +86,7 @@ class BlockShortcode {
         $tpl_manager = BlockTemplateManager::getInstance();
         if (empty($a['template']) || !$tpl_manager->isTemplateExists($a['template']))
             return;
-        
+
         if (!$template_file = $tpl_manager->getViewPath($a['template']))
             return '';
 
@@ -115,7 +114,8 @@ class BlockShortcode {
         {
             $module_ids = array_intersect($module_ids, $supported_module_ids);
         }
-        
+
         return ModuleViewer::getInstance()->viewBlockData($module_ids, $post_id, $a);
     }
+
 }

@@ -89,20 +89,19 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                     'Content Link' => 'Content Link',
                     'Advanced Link' => 'Advanced Link',
                     'Flash Link' => 'Flash Link',
-
-                    //'SmartLink' => 'SmartLink',
-                    //'Product Catalog' => 'Product Catalog',
-                    //'Advertiser SmartZone' => 'Advertiser SmartZone',
-                    //'Lead Form' => 'Lead Form',
-                    //'Placement Text Link' => 'Placement Text Link',
-                    //'Placement Banner' => 'Placement Banner',
-                    //'Branded Placement Text Link' => 'Branded Placement Text Link',
-                    //'Branded Placement Banner' => 'Branded Placement Banner',
+                //'SmartLink' => 'SmartLink',
+                //'Product Catalog' => 'Product Catalog',
+                //'Advertiser SmartZone' => 'Advertiser SmartZone',
+                //'Lead Form' => 'Lead Form',
+                //'Placement Text Link' => 'Placement Text Link',
+                //'Placement Banner' => 'Placement Banner',
+                //'Branded Placement Text Link' => 'Branded Placement Text Link',
+                //'Branded Placement Banner' => 'Branded Placement Banner',
                 ),
                 'default' => 'Text Link',
                 'section' => 'default',
-                'metaboxInit' => true,                
-            ),            
+                'metaboxInit' => true,
+            ),
             'promotion_type' => array(
                 'title' => 'Promotion type',
                 'description' => '',
@@ -118,15 +117,14 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                 ),
                 'default' => '',
                 'section' => 'default',
-                'metaboxInit' => true,                                
+                'metaboxInit' => true,
             ),
-
             'category' => array(
                 'title' => __('Категория', 'content-egg'),
                 'description' => '',
                 'callback' => array($this, 'render_dropdown'),
                 'dropdown_options' => array(
-                    '' => __('Любая', 'content-egg'),                    
+                    '' => __('Любая', 'content-egg'),
                     'Accessories' => 'Accessories',
                     'Air' => 'Air',
                     'Apparel' => 'Apparel',
@@ -307,7 +305,6 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                 'default' => '',
                 'section' => 'default',
             ),
-            
         );
         $parent = parent::options();
         unset($parent['featured_image']);
