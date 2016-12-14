@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+use ContentEgg\application\admin\GeneralConfig;
+
 /**
  * ModuleTemplateManager class file
  *
@@ -61,6 +63,23 @@ class ModuleTemplateManager extends TemplateManager {
         $templates = parent::getTemplatesList($short_mode);
         $templates = \apply_filters('content_egg_module_templates', $templates, $this->getModuleId());
         return $templates;
+    }
+
+    public function render($view_name, array $_data = array(), $enqueue_style = true)
+    {
+        if ($enqueue_style)
+            $this->enqueueProductsStyle();
+        return parent::render($view_name, $_data);
+    }
+
+    public function enqueueProductsStyle()
+    {
+        \wp_enqueue_style('egg-bootstrap');
+        \wp_enqueue_style('content-egg-products');
+
+        $button_color = GeneralConfig::getInstance()->option('button_color');
+        $custom_css = ".egg-container .btn-success{background-color:" . \wp_strip_all_tags($button_color) . " !important}";
+        \wp_add_inline_style('content-egg-products', $custom_css);
     }
 
 }

@@ -74,7 +74,7 @@ class PluginAdmin {
             return;
         \wp_enqueue_script('content_egg_common', \ContentEgg\PLUGIN_RES . '/js/common.js', array('jquery'));
         \wp_localize_script('content_egg_common', 'contenteggL10n', array(
-            'are_you_shure' => __('Вы уверены?', 'content-egg'),
+            'are_you_shure' => __('Are you sure?', 'content-egg'),
             'sitelang' => GeneralConfig::getInstance()->option('lang'),
         ));
 
@@ -88,7 +88,7 @@ class PluginAdmin {
         {
             return array_merge(
                     $links, array(
-                '<a href="' . get_bloginfo('wpurl') . '/wp-admin/admin.php?page=content-egg">' . __('Настройки', 'content-egg') . '</a>',
+                '<a href="' . get_bloginfo('wpurl') . '/wp-admin/admin.php?page=content-egg">' . __('Settings', 'content-egg') . '</a>',
                     )
             );
         }

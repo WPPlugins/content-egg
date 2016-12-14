@@ -63,6 +63,7 @@ abstract class ParserModule extends Module {
                     $url = $item['orig_url'];
                 else
                     $url = $item['url'];
+					
                 if ($url)
                     $data[$key]['domain'] = TextHelper::getHostName($url);
             }

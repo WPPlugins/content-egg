@@ -80,7 +80,7 @@ abstract class TemplateManager {
             else
                 $templates[$template_id] = $template_id;
             if ($custom)
-                $templates[$template_id] .= ' ' . __('[пользовательский]', 'content-egg');
+                $templates[$template_id] .= ' ' . __('[user]', 'content-egg');
         }
         return $templates;
     }
