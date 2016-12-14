@@ -3,7 +3,6 @@
 namespace ContentEgg\application\modules\RelatedKeywords;
 
 use ContentEgg\application\components\ParserModuleConfig;
-use ContentEgg\application\modules\BingImages\BingImagesConfig;
 
 /**
  * RelatedKeywordsConfig class file
@@ -69,7 +68,7 @@ class RelatedKeywordsConfig extends ParserModuleConfig {
                 'title' => __('Market code', 'content-egg'),
                 'description' => __('The market where the results come from. The market must be in the form [language code]-[country code].', 'content-egg'),
                 'callback' => array($this, 'render_dropdown'),
-                'dropdown_options' => array_merge(array('' => __('(unspecified)', 'content-egg')), BingImagesConfig::marketCodes()),
+                'dropdown_options' => array_merge(array('' => __('(unspecified)', 'content-egg')), self::marketCodes()),
                 'default' => '',
             ),
         );
@@ -77,5 +76,12 @@ class RelatedKeywordsConfig extends ParserModuleConfig {
         unset($parent['featured_image']);
         return array_merge($parent, $optiosn);
     }
+    
+    static public function marketCodes()
+    {
+        $codes = array('es-AR', 'en-AU', 'de-AT', 'nl-BE', 'fr-BE', 'pt-BR', 'en-CA', 'fr-CA', 'es-CL', 'da-DK', 'fi-FI', 'fr-FR', 'de-DE', 'zh-HK', 'en-IN', 'en-ID', 'en-IE', 'it-IT', 'ja-JP', 'ko-KR', 'en-MY', 'es-MX', 'nl-NL', 'en-NZ', 'no-NO', 'zh-CN', 'pl-PL', 'pt-PT', 'en-PH', 'ru-RU', 'ar-SA', 'en-ZA', 'es-ES', 'sv-SE', 'fr-CH', 'de-CH', 'zh-TW', 'tr-TR', 'en-GB', 'en-US', 'es-US');
+        return array_combine($codes, $codes);
+    }
+    
 
 }
