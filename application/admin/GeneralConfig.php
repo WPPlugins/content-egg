@@ -139,7 +139,6 @@ class GeneralConfig extends Config {
                 '<p class="description">' . sprintf(__('Active subscriptions now: <b>%d</b>', 'content-egg'), $total_price_alerts) .
                 '. ' . sprintf(__('Messages are sent for last %d days: <b>%d</b>', 'content-egg'), PriceAlertModel::CLEAN_DELETED_DAYS, $sent_price_alerts) . '.</p>' .
                 '<p class="description">' . __('This option requires "Price history" option (must be enabled) to work.', 'content-egg') . '</p>',
-                'checkbox_options' => $post_types,
                 'callback' => array($this, 'render_checkbox'),
                 'default' => true,
                 'section' => 'default',

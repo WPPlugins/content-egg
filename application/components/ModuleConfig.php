@@ -17,7 +17,7 @@ abstract class ModuleConfig extends Config {
     protected $module_id;
 
     protected function __construct($module_id = null)
-    {
+    {        
         if ($module_id)
         {
             $this->module_id = $module_id;
@@ -46,7 +46,7 @@ abstract class ModuleConfig extends Config {
 
     public function page_slug()
     {
-        return Plugin::slug() . '-' . $this->getModuleId();
+        return Plugin::slug() . '--' . $this->getModuleId();
     }
 
     public function option_name()
@@ -56,7 +56,7 @@ abstract class ModuleConfig extends Config {
 
     public function add_admin_menu()
     {
-        \add_submenu_page(null, $this->getModuleId() . ' ' . __('settings', 'content-egg') . ' &lsaquo; Content Egg', '', 'manage_options', $this->page_slug, array($this, 'settings_page'));
+        \add_submenu_page('options.php', $this->getModuleId() . ' ' . __('settings', 'content-egg') . ' &lsaquo; Content Egg', '', 'manage_options', $this->page_slug, array($this, 'settings_page'));
     }
 
     public function settings_page()

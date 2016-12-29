@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
 "POT-Creation-Date: 2016-12-13 17:20+0200\n"
-"PO-Revision-Date: 2016-12-13 17:36+0200\n"
+"PO-Revision-Date: 2016-12-25 12:37+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
@@ -952,7 +952,7 @@ msgstr "Вы действительно хотите удалить все ре�
 #: application/admin/views/metabox_module.php:54
 #: application/modules/GoogleImages/GoogleImagesConfig.php:160
 msgid "Search"
-msgstr "Поиск по сайту"
+msgstr "Поиск"
 
 # msgid "No data found..."
 # msgstr "Данные не найдены..."

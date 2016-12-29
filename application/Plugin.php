@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '3.0.2';
+    const version = '3.0.5';
     const db_version = 26;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
@@ -58,7 +58,7 @@ class Plugin {
     {
         \wp_register_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
         \wp_register_script('bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/js/bootstrap.min.js', array('jquery'), null, false);
-        \wp_register_style('content-egg-products', \ContentEgg\PLUGIN_RES . '/css/products.css');
+        \wp_register_style('egg-products', \ContentEgg\PLUGIN_RES . '/css/products.css');
         \wp_register_script('raphaeljs', \ContentEgg\PLUGIN_RES . '/js/morris.js/raphael.min.js', array('jquery'));
         \wp_register_script('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morris.js/morris.min.js', array('raphaeljs'));
         \wp_register_style('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morris.js/morris.min.css');

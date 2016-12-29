@@ -48,10 +48,10 @@
                             <img ng-if="data.img" ng-src="{{data.img}}" class="img-responsive" style="max-height: 100px;" />
                         </div>
                         <div ng-class="data.img ? 'col-md-9' : 'col-md-10'">
-                            <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?>" ng-model="data.title" class="form-control" style="margin-bottom: 5px;">
+                            <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?> (<?php _e('required', 'content-egg'); ?>)" ng-model="data.title" class="form-control" style="margin-bottom: 5px;">
                             <div class="row" style="margin:0px;">
                                 <div class="col-md-6" style="padding:0px;">
-                                    <input type="text" placeholder="<?php _e('Offer URL', 'content-egg'); ?>" ng-model="data.orig_url" class="form-control" style="margin-bottom: 5px;">
+                                    <input type="text" placeholder="<?php _e('Offer URL', 'content-egg'); ?> (<?php _e('required', 'content-egg'); ?>)" ng-model="data.orig_url" class="form-control" style="margin-bottom: 5px;">
                                 </div>
                                 <div class="col-md-6" style="padding-right:0px;">
                                     <input type="text" placeholder="<?php _e('Deeplink', 'content-egg'); ?>" ng-model="data.extra.deeplink" class="form-control" style="margin-bottom: 5px;">

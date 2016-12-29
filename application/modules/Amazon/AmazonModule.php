@@ -260,7 +260,7 @@ class AmazonModule extends AffiliateParserModule {
                 $items[$key]['extra']['customerReviews'] = (array) new ExtraAmazonCustomerReviews;
                 $items[$key]['extra']['customerReviews'] = ExtraData::fillAttributes($items[$key]['extra']['customerReviews'], $results[$i]['CustomerReviews']);
             }
-
+            $items[$key]['domain'] = AmazonConfig::getDomainByLocale($locale);
             $return[$item['unique_id']] = $items[$key];
             $i++;
         }

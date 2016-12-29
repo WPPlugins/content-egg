@@ -65,21 +65,11 @@ class ModuleTemplateManager extends TemplateManager {
         return $templates;
     }
 
-    public function render($view_name, array $_data = array(), $enqueue_style = true)
+    public function render($view_name, array $_data = array())
     {
-        if ($enqueue_style)
+        if (!self::isCustomTemplate($view_name))
             $this->enqueueProductsStyle();
         return parent::render($view_name, $_data);
-    }
-
-    public function enqueueProductsStyle()
-    {
-        \wp_enqueue_style('egg-bootstrap');
-        \wp_enqueue_style('content-egg-products');
-
-        $button_color = GeneralConfig::getInstance()->option('button_color');
-        $custom_css = ".egg-container .btn-success{background-color:" . \wp_strip_all_tags($button_color) . " !important}";
-        \wp_add_inline_style('content-egg-products', $custom_css);
     }
 
 }

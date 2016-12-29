@@ -104,6 +104,7 @@ class AEModule extends AffiliateParserModule {
             $content->unique_id = md5($r['orig_url']);
             $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink);
             $content->orig_url = $r['orig_url'];
+            $content->domain = TextHelper::getHostName($r['orig_url']);            
             $content->img = $r['img'];
             $content->title = $r['title'];
             $content->description = $r['description'];
