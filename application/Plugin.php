@@ -14,8 +14,8 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '3.2.1';
-    const db_version = 28;
+    const version = '3.4.1';
+    const db_version = 29;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
     const api_base = 'http://www.keywordrush.com/api/v1';

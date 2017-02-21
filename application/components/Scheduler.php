@@ -22,7 +22,7 @@ abstract class Scheduler implements iScheduler {
             $timestamp = time();
 
         if (!\wp_next_scheduled(static::getCronTag()))
-            \wp_schedule_event(time(), $recurrence, static::getCronTag());
+            \wp_schedule_event($timestamp, $recurrence, static::getCronTag());
     }
 
     public static function clearScheduleEvent()

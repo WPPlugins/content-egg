@@ -44,6 +44,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                             echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
                             echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                             ?></span>
+                            <?php if(!empty($item['reviewsCount'])): ?><small>(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
                             </div>
                         <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                             <div class="cegg-title-rating">
@@ -81,7 +82,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php endforeach; ?>  
             <?php if ($module_id == 'Amazon'): ?>
                 <div class="text-muted text-right">
-                    <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, true, $post_id); ?></small>
+                    <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?></small>
                 </div>
             <?php endif; ?>
 

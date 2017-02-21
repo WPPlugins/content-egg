@@ -1,7 +1,6 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 
 <div class="egg-container egg-list egg-list-coupons">
@@ -35,7 +34,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>
 
                     <?php if ($item['endDate']): ?>
-                        <span class="text-muted small text-center"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $item['endDate']); ?></em></span>
+                        <span class="text-muted small text-center"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php TemplateHelper::formatDate($item['endDate']); ?></em></span>
                     <?php endif; ?>    
                 </div>
                 <div class="col-md-3 col-sm-3 col-xs-12 offer_price cegg-price-cell">

@@ -92,7 +92,8 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->manufacturer = $r['vendor'];
             $content->orig_url = $this->parseUrl($r['url']);
             $content->domain = TextHelper::parseDomain($content->orig_url, 'ulp');
-            $content->url = $this->config('deeplink') . urlencode($content->orig_url);
+
+            $content->url = $this->createAffUrl($content->orig_url);
             $content->description = $r['description'];
             if ($max_size = $this->config('description_size'))
                 $content->description = TextHelper::truncate($content->description, $max_size);
@@ -131,7 +132,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
                 {
                     $items[$key]['priceOld'] = (float) $r['oldprice'];
                     $items[$key]['price'] = (float) $r['price'];
-                    //$items['url'] = $this->config('deeplink') . urlencode($content->orig_url);             $content->description = $r['description'];
+                    //$items[$key]['url'] = $this->createAffUrl($r['orig_url']);
                     break;
                 }
             }
@@ -156,6 +157,15 @@ class AdmitadProductsModule extends AffiliateParserModule {
         if (empty($params['ulp']))
             throw new \Exception('Invalid product URI');
         return $params['ulp'];
+    }
+
+    private function createAffUrl($orig_url)
+    {
+        /**
+         * &i=13 подставить
+         * это метка адмитада чтоб понимать что с плагина действия
+         */
+        return $this->config('deeplink') . urlencode($orig_url) . '&i=13';
     }
 
 }

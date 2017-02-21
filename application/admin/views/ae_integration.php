@@ -18,7 +18,7 @@
             <p>
                 <b><?php _e('For first step make next actions:', 'content-egg'); ?></b>
             <ul>
-                <li><?php _e('Set and activate <a href="www.keywordrush.com/en/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
+                <li><?php _e('Set and activate <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
                 <li><?php _e('Version of Affiliate Egg must be great than', 'content-egg'); ?> <?php echo ContentEgg\application\admin\AeIntegrationConfig::MIN_AE_VERSION; ?>
                 </li>
             </ul>

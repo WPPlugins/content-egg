@@ -2,7 +2,7 @@
 
 namespace ContentEgg\application\components;
 
-use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\helpers\TextHelper;
 
 /**
  * ModuleTemplateManager class file
@@ -43,7 +43,7 @@ class ModuleTemplateManager extends TemplateManager {
     {
         return \ContentEgg\PLUGIN_PATH . 'application/modules/' . Module::getPathId($this->module_id) . '/' . self::TEMPLATE_DIR;
     }
-
+    
     public function getCustomTempateDirs()
     {
         return array(
@@ -71,5 +71,21 @@ class ModuleTemplateManager extends TemplateManager {
             $this->enqueueProductsStyle();
         return parent::render($view_name, $_data);
     }
+    
+    public function renderPartialModule($view_name, $module_ids = array(), $data = array())
+    {
+        if (!$module_ids)
+            $module_ids = array();
+        
+        if (!is_array($module_ids))
+            $module_ids = array($module_ids);
+
+        $current_module_id = $this->module_id;
+        if ($module_ids && !in_array($current_module_id, $module_ids))
+            return;
+
+        $view_path = $this->getTempateDir() . DIRECTORY_SEPARATOR . TextHelper::clear($view_name) . '.php';
+        $this->renderPath($view_path, $data);
+    }    
 
 }

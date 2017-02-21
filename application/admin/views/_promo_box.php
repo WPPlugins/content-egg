@@ -15,11 +15,13 @@
              */
             ?>
             <h4><?php _e('Many additional modules and extended functions.', 'content-egg'); ?></h4>
-
             <p>
                 <a target="_blank" class="button-cegg-banner" href="<?php echo ContentEgg\application\Plugin::pluginSiteUrl(); ?>">Get it now!</a>
             </p>
         </div>
+    
+
+        <?php /*
         <div class="cegg-box" style="margin-top: 15px;">
             <?php _e('Thanks for use this plugin!', 'content-egg'); ?><br>
             <?php _e('If you like it and want to thank, you can write a 5 star review on Wordpress.', 'content-egg'); ?>
@@ -27,6 +29,9 @@
                 <a class="button button-primary" href="https://wordpress.org/support/plugin/content-egg/reviews/#new-post"><?php _e('Rate', 'content-egg'); ?> &#x2605 &#x2605 &#x2605 &#x2605 &#x2605</a>
             </p>
         </div>
+         * 
+         */
+        ?>
     <?php endif; ?>
     <?php if (\ContentEgg\application\Plugin::isEnvato()): ?>
         <div class="cegg-box" style="margin-top: 95px;">

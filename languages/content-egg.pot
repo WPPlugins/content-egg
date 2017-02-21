@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 3.2.0\n"
+"Project-Id-Version: Content Egg 3.4.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2017-01-24 19:09:19+00:00\n"
+"POT-Creation-Date: 2017-02-18 11:38:44+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -67,7 +67,7 @@ msgstr ""
 msgid "Add autoblogging - bulk mode"
 msgstr ""
 
-#: application/admin/AutoblogController.php:201
+#: application/admin/AutoblogController.php:203
 msgid "Autoblogging is not found"
 msgstr ""
 
@@ -125,6 +125,7 @@ msgid "The field  \"%s\" can not be empty"
 msgstr ""
 
 #: application/admin/EnvatoConfig.php:38 application/admin/EnvatoConfig.php:56
+#: application/admin/GeneralConfig.php:190
 msgid "Field \"%s\" filled with wrong data."
 msgstr ""
 
@@ -215,6 +216,39 @@ msgstr ""
 
 #: application/admin/GeneralConfig.php:148
 msgid "Button color for standard templates."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:156
+#: application/admin/GeneralConfig.php:166
+msgid "Redirect prefix"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:157
+msgid "Custom prefix for local redirect links."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:166
+msgid "The field \"%s\" can contain only Latin letters and digits."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:171
+msgid "From Name"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:172
+msgid "This name will appear in the From Name column of emails sent from CE plugin."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:181
+msgid "From Email"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:182
+msgid "Customize the From Email address."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:182
+msgid "To avoid your email being marked as spam, it is recommended your \"from\" match your website."
 msgstr ""
 
 #: application/admin/ImportExportController.php:26
@@ -315,7 +349,7 @@ msgid "Data saved:"
 msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:10
-#: application/models/AutoblogModel.php:70
+#: application/models/AutoblogModel.php:71
 #: application/modules/Ozon/OzonConfig.php:82
 msgid "Name"
 msgstr ""
@@ -370,7 +404,7 @@ msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:51
 #: application/admin/views/_metabox_autoblog.php:140
-#: application/models/AutoblogModel.php:76
+#: application/models/AutoblogModel.php:77
 msgid "Keywords"
 msgstr ""
 
@@ -524,7 +558,8 @@ msgid "You can use shortcodes, for example:"
 msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:216
-#: application/admin/views/_metabox_autoblog.php:408
+#: application/admin/views/_metabox_autoblog.php:398
+#: application/admin/views/_metabox_autoblog.php:420
 msgid "\"Formulas\", and also all tags from title template, will also work here."
 msgstr ""
 
@@ -640,22 +675,22 @@ msgid "Then you can use tags:"
 msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:390
+msgid "Tags"
+msgstr ""
+
+#: application/admin/views/_metabox_autoblog.php:397
+msgid "Comma separated list of tags."
+msgstr ""
+
+#: application/admin/views/_metabox_autoblog.php:406
 msgid "Add custom fields"
 msgstr ""
 
-#: application/admin/views/_metabox_autoblog.php:394
-#: application/admin/views/_metabox_autoblog.php:395
-#: application/admin/views/_metabox_autoblog.php:396
-#: application/admin/views/_metabox_autoblog.php:397
-#: application/admin/views/_metabox_autoblog.php:398
+#: application/admin/views/_metabox_autoblog.php:411
 msgid "Custom Field"
 msgstr ""
 
-#: application/admin/views/_metabox_autoblog.php:401
-#: application/admin/views/_metabox_autoblog.php:402
-#: application/admin/views/_metabox_autoblog.php:403
-#: application/admin/views/_metabox_autoblog.php:404
-#: application/admin/views/_metabox_autoblog.php:405
+#: application/admin/views/_metabox_autoblog.php:416
 msgid "Value"
 msgstr ""
 
@@ -673,7 +708,7 @@ msgid "Description"
 msgstr ""
 
 #: application/admin/views/_metabox_results.php:13
-#: application/admin/views/_promo_box.php:37
+#: application/admin/views/_promo_box.php:42
 #: application/modules/Offer/views/metabox_module.php:95
 msgid "Go to "
 msgstr ""
@@ -700,28 +735,16 @@ msgstr ""
 msgid "Many additional modules and extended functions."
 msgstr ""
 
-#: application/admin/views/_promo_box.php:24
-msgid "Thanks for use this plugin!"
-msgstr ""
-
-#: application/admin/views/_promo_box.php:25
-msgid "If you like it and want to thank, you can write a 5 star review on Wordpress."
-msgstr ""
-
-#: application/admin/views/_promo_box.php:27
-msgid "Rate"
-msgstr ""
-
-#: application/admin/views/_promo_box.php:33
+#: application/admin/views/_promo_box.php:38
 msgid "Activate plugin"
 msgstr ""
 
-#: application/admin/views/_promo_box.php:34
+#: application/admin/views/_promo_box.php:39
 #: application/admin/views/envato_activation.php:4
 msgid "In order to receive all benefits of Contennt Egg, you need to activate your copy of the plugin."
 msgstr ""
 
-#: application/admin/views/_promo_box.php:35
+#: application/admin/views/_promo_box.php:40
 #: application/admin/views/envato_activation.php:5
 msgid "By activating Contennt Egg license you will unlock premium options - direct plugin updates, access to user panel and official support."
 msgstr ""
@@ -1107,39 +1130,39 @@ msgstr ""
 msgid "[user]"
 msgstr ""
 
-#: application/models/AutoblogModel.php:71
+#: application/models/AutoblogModel.php:72
 msgid "Date of creation"
 msgstr ""
 
-#: application/models/AutoblogModel.php:72
+#: application/models/AutoblogModel.php:73
 msgid "Last work"
 msgstr ""
 
-#: application/models/AutoblogModel.php:73
+#: application/models/AutoblogModel.php:74
 msgid "Status"
 msgstr ""
 
-#: application/models/AutoblogModel.php:74
+#: application/models/AutoblogModel.php:75
 msgid "Total posts"
 msgstr ""
 
-#: application/models/AutoblogModel.php:75
+#: application/models/AutoblogModel.php:76
 msgid "Last error"
 msgstr ""
 
-#: application/models/AutoblogModel.php:200
+#: application/models/AutoblogModel.php:201
 msgid "Required module %s will not run. The module is not configured or deleted."
 msgstr ""
 
-#: application/models/AutoblogModel.php:260
+#: application/models/AutoblogModel.php:261
 msgid "Data was not found for required module %s."
 msgstr ""
 
-#: application/models/AutoblogModel.php:267
+#: application/models/AutoblogModel.php:268
 msgid "It does not reach the desired amount of data. Minimum required modules: %d."
 msgstr ""
 
-#: application/models/AutoblogModel.php:319
+#: application/models/AutoblogModel.php:327
 msgid "Post can't be created. Unknown error."
 msgstr ""
 
@@ -1167,6 +1190,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:50
 #: application/modules/Clickbank/ClickbankConfig.php:35
 #: application/modules/Ebay/EbayConfig.php:97
+#: application/modules/Envato/EnvatoConfig.php:45
 #: application/modules/Flickr/FlickrConfig.php:35
 #: application/modules/Flipkart/FlipkartConfig.php:50
 #: application/modules/Freebase/FreebaseConfig.php:35
@@ -1190,6 +1214,7 @@ msgstr ""
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:35
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:35
 #: application/modules/Twitter/TwitterConfig.php:80
+#: application/modules/Udemy/UdemyConfig.php:64
 #: application/modules/VkNews/VkNewsConfig.php:20
 #: application/modules/Youtube/YoutubeConfig.php:35
 #: application/modules/Zanox/ZanoxConfig.php:45
@@ -1209,6 +1234,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:51
 #: application/modules/Clickbank/ClickbankConfig.php:36
 #: application/modules/Ebay/EbayConfig.php:98
+#: application/modules/Envato/EnvatoConfig.php:46
 #: application/modules/Flipkart/FlipkartConfig.php:51
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Impactradius/ImpactradiusConfig.php:49
@@ -1220,6 +1246,7 @@ msgstr ""
 #: application/modules/Shareasale/ShareasaleConfig.php:66
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:36
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:36
+#: application/modules/Udemy/UdemyConfig.php:65
 #: application/modules/Zanox/ZanoxConfig.php:46
 msgid "Number of results for one search query."
 msgstr ""
@@ -1249,6 +1276,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:61
 #: application/modules/Clickbank/ClickbankConfig.php:51
 #: application/modules/Ebay/EbayConfig.php:113
+#: application/modules/Envato/EnvatoConfig.php:60
 #: application/modules/Flipkart/FlipkartConfig.php:66
 #: application/modules/GdeSlon/GdeSlonConfig.php:61
 #: application/modules/Impactradius/ImpactradiusConfig.php:63
@@ -1260,6 +1288,7 @@ msgstr ""
 #: application/modules/Shareasale/ShareasaleConfig.php:76
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:46
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:46
+#: application/modules/Udemy/UdemyConfig.php:79
 #: application/modules/Zanox/ZanoxConfig.php:61
 msgid "Results for updates "
 msgstr ""
@@ -1277,6 +1306,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:62
 #: application/modules/Clickbank/ClickbankConfig.php:52
 #: application/modules/Ebay/EbayConfig.php:114
+#: application/modules/Envato/EnvatoConfig.php:61
 #: application/modules/Flipkart/FlipkartConfig.php:67
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Impactradius/ImpactradiusConfig.php:64
@@ -1288,6 +1318,7 @@ msgstr ""
 #: application/modules/Shareasale/ShareasaleConfig.php:77
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:47
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:47
+#: application/modules/Udemy/UdemyConfig.php:80
 #: application/modules/Zanox/ZanoxConfig.php:62
 msgid "Number of results for automatic updates and autoblogging."
 msgstr ""
@@ -1310,6 +1341,7 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:215
 #: application/modules/CjProducts/CjProductsConfig.php:216
 #: application/modules/Ebay/EbayConfig.php:344
+#: application/modules/Envato/EnvatoConfig.php:207
 #: application/modules/Flickr/FlickrConfig.php:104
 #: application/modules/Flipkart/FlipkartConfig.php:82
 #: application/modules/Freebase/FreebaseConfig.php:67
@@ -1329,6 +1361,7 @@ msgstr ""
 #: application/modules/Shareasale/ShareasaleConfig.php:107
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:157
 #: application/modules/Twitter/TwitterConfig.php:125
+#: application/modules/Udemy/UdemyConfig.php:202
 #: application/modules/VkNews/VkNewsConfig.php:42
 #: application/modules/Zanox/ZanoxConfig.php:152
 msgid "Save images"
@@ -1344,6 +1377,7 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:216
 #: application/modules/CjProducts/CjProductsConfig.php:217
 #: application/modules/Ebay/EbayConfig.php:345
+#: application/modules/Envato/EnvatoConfig.php:208
 #: application/modules/Flickr/FlickrConfig.php:105
 #: application/modules/Flipkart/FlipkartConfig.php:83
 #: application/modules/Freebase/FreebaseConfig.php:68
@@ -1362,12 +1396,13 @@ msgstr ""
 #: application/modules/Shareasale/ShareasaleConfig.php:108
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:158
 #: application/modules/Twitter/TwitterConfig.php:126
+#: application/modules/Udemy/UdemyConfig.php:203
 #: application/modules/VkNews/VkNewsConfig.php:43
 #: application/modules/Zanox/ZanoxConfig.php:153
 msgid "Save images on server"
 msgstr ""
 
-#: application/modules/AE/AEModule.php:39
+#: application/modules/AE/AEModule.php:38
 msgid "Affiliate Egg parser for %s"
 msgstr ""
 
@@ -1475,6 +1510,7 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:222
 #: application/modules/CjProducts/CjProductsConfig.php:223
 #: application/modules/Clickbank/ClickbankConfig.php:158
+#: application/modules/Envato/EnvatoConfig.php:195
 #: application/modules/Flickr/FlickrConfig.php:111
 #: application/modules/Flipkart/FlipkartConfig.php:89
 #: application/modules/Freebase/FreebaseConfig.php:74
@@ -1502,6 +1538,7 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:223
 #: application/modules/CjProducts/CjProductsConfig.php:224
 #: application/modules/Clickbank/ClickbankConfig.php:159
+#: application/modules/Envato/EnvatoConfig.php:196
 #: application/modules/Flickr/FlickrConfig.php:112
 #: application/modules/Flipkart/FlipkartConfig.php:90
 #: application/modules/Freebase/FreebaseConfig.php:75
@@ -1579,10 +1616,13 @@ msgstr ""
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:103
 #: application/modules/Aliexpress/AliexpressConfig.php:235
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:182
+#: application/modules/Envato/EnvatoConfig.php:144
+#: application/modules/Envato/EnvatoConfig.php:162
 #: application/modules/GdeSlon/GdeSlonConfig.php:81
 #: application/modules/Linkshare/LinkshareConfig.php:83
 #: application/modules/PayTM/PayTMConfig.php:93
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:147
+#: application/modules/Udemy/UdemyConfig.php:108
 msgid "Default"
 msgstr ""
 
@@ -1640,7 +1680,7 @@ msgid "Specify if you want to send traffic through the original affiliate progra
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:47
-msgid "Set this option, if you want to send traffic to one of CPA-network with support of aliexpress and deeplink. Option must be set before saving products to database"
+msgid "Set this option, if you want to send traffic to one of CPA-network with support of aliexpress and deeplink."
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:66
@@ -1656,6 +1696,7 @@ msgstr ""
 #: application/modules/Aliexpress/AliexpressConfig.php:92
 #: application/modules/Pepperjam/PepperjamConfig.php:100
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:61
+#: application/modules/Udemy/UdemyConfig.php:123
 msgid "All categories"
 msgstr ""
 
@@ -1674,6 +1715,7 @@ msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:156
 #: application/modules/Clickbank/ClickbankConfig.php:127
+#: application/modules/Udemy/UdemyConfig.php:94
 msgid "Language"
 msgstr ""
 
@@ -1878,6 +1920,7 @@ msgstr ""
 #: application/modules/CjLinks/CjLinksConfig.php:110
 #: application/modules/CjLinks/CjLinksConfig.php:127
 #: application/modules/Clickbank/ClickbankConfig.php:131
+#: application/modules/Envato/EnvatoConfig.php:122
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:100
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:71
 msgid "Any"
@@ -2041,12 +2084,16 @@ msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:46
 #: application/modules/BingImages/BingImagesConfig.php:62
+#: application/modules/Envato/EnvatoConfig.php:55
+#: application/modules/Envato/EnvatoConfig.php:70
 #: application/modules/Impactradius/ImpactradiusConfig.php:58
 #: application/modules/Impactradius/ImpactradiusConfig.php:73
 #: application/modules/Pepperjam/PepperjamConfig.php:66
 #: application/modules/Pepperjam/PepperjamConfig.php:81
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:62
+#: application/modules/Udemy/UdemyConfig.php:74
+#: application/modules/Udemy/UdemyConfig.php:89
 msgid "The field \"%s\" can not be more than %d."
 msgstr ""
 
@@ -2127,10 +2174,15 @@ msgstr ""
 #: application/modules/BingImages/BingImagesConfig.php:166
 #: application/modules/BingImages/BingImagesConfig.php:181
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:91
+#: application/modules/Envato/EnvatoConfig.php:79
+#: application/modules/Envato/EnvatoConfig.php:173
+#: application/modules/Envato/EnvatoConfig.php:186
 #: application/modules/Ozon/OzonConfig.php:95
 #: application/modules/Pixabay/PixabayConfig.php:85
 #: application/modules/Pixabay/PixabayConfig.php:99
 #: application/modules/Pixabay/PixabayConfig.php:112
+#: application/modules/Udemy/UdemyConfig.php:147
+#: application/modules/Udemy/UdemyConfig.php:194
 #: application/modules/Zanox/ZanoxConfig.php:145
 msgid "All"
 msgstr ""
@@ -2782,6 +2834,102 @@ msgstr ""
 msgid "Adds Ebay products. Supports different local sites. Several ways of moneymaking."
 msgstr ""
 
+#: application/modules/Envato/EnvatoConfig.php:21
+msgid "You can <a href=\"https://build.envato.com/create-token/\">generate a personal token</a> to access Envato API."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:29
+#: application/modules/Impactradius/ImpactradiusConfig.php:29
+#: application/modules/Impactradius/ImpactradiusConfig.php:43
+#: application/modules/Pepperjam/PepperjamConfig.php:30
+#: application/modules/Udemy/UdemyConfig.php:29
+#: application/modules/Udemy/UdemyConfig.php:44
+msgid "The field \"%s\" can not be empty."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:36
+msgid "Set this parameter if you want to make a referral links and have commissions."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:75
+msgid "Site"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:76
+msgid "The site to match."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:91
+msgid "Rating min"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:92
+msgid "Minimum rating to filter by."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:100
+msgid "Price min"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:101
+msgid "Minimum price to include."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:109
+msgid "Price max"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:110
+msgid "Maximum price to include."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:118
+#: application/modules/Youtube/YoutubeConfig.php:61
+#: application/modules/Youtube/views/search_panel.php:8
+msgid "Date"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:119
+msgid "Restrict items by original uploaded date."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:131
+msgid "Username"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:132
+msgid "Username to restrict by."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:140
+#: application/modules/Udemy/UdemyConfig.php:104
+msgid "Order"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:158
+msgid "Order direction"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:169
+msgid "Resolution"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:170
+msgid "The minimum resolution for video content."
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:182
+msgid "Vocals"
+msgstr ""
+
+#: application/modules/Envato/EnvatoConfig.php:183
+msgid "The type of vocal content in audio files."
+msgstr ""
+
+#: application/modules/Envato/EnvatoModule.php:28
+msgid "Adds items from <a href=\"https://envato.com/?ref=keywordrush\">Envato Market</a>."
+msgstr ""
+
 #: application/modules/Flickr/FlickrConfig.php:21
 msgid "The key for use Flickr API. You can get <a href=\"http://www.flickr.com/services/api/misc.api_keys.html\">here</a>."
 msgstr ""
@@ -2973,6 +3121,7 @@ msgstr ""
 
 #: application/modules/GdeSlon/GdeSlonConfig.php:82
 #: application/modules/Offer/views/metabox_module.php:77
+#: application/modules/Udemy/UdemyConfig.php:143
 msgid "Price"
 msgstr ""
 
@@ -3116,12 +3265,6 @@ msgstr ""
 msgid "Special key for Impactradius API. Get it <a hreh=\"https://member.impactradius.com/secure/mediapartner/accountSettings/mp-wsapi-flow.ihtml\">here</a>."
 msgstr ""
 
-#: application/modules/Impactradius/ImpactradiusConfig.php:29
-#: application/modules/Impactradius/ImpactradiusConfig.php:43
-#: application/modules/Pepperjam/PepperjamConfig.php:30
-msgid "The field \"%s\" can not be empty."
-msgstr ""
-
 #: application/modules/Impactradius/ImpactradiusConfig.php:35
 msgid "Your password for API is your Auth Token. Get it <a hreh=\"https://member.impactradius.com/secure/mediapartner/accountSettings/mp-wsapi-flow.ihtml\">here</a>."
 msgstr ""
@@ -3135,6 +3278,7 @@ msgid "Search in product description"
 msgstr ""
 
 #: application/modules/Impactradius/ImpactradiusConfig.php:104
+#: application/modules/Udemy/UdemyConfig.php:119
 msgid "Category"
 msgstr ""
 
@@ -3482,7 +3626,7 @@ msgstr ""
 msgid "Date of publication"
 msgstr ""
 
-#: application/modules/Ozon/OzonModule.php:26
+#: application/modules/Ozon/OzonModule.php:27
 msgid "Adds goods from OZON.ru."
 msgstr ""
 
@@ -3498,7 +3642,7 @@ msgstr ""
 msgid "Only products which are in stock"
 msgstr ""
 
-#: application/modules/PayTM/PayTMModule.php:24
+#: application/modules/PayTM/PayTMModule.php:25
 msgid "Adds items from paytm.com"
 msgstr ""
 
@@ -3687,13 +3831,105 @@ msgstr ""
 msgid "Mix"
 msgstr ""
 
-#: application/modules/VkNews/VkNewsModule.php:25
-msgid "Adds news from Russian-language social network vk.com"
+#: application/modules/Udemy/UdemyConfig.php:21
+#: application/modules/Udemy/UdemyConfig.php:36
+msgid "Sign up on udemy.com and go to <a href=\"https://www.udemy.com/user/edit-api-clients\">API Clients</a> page in your user profile."
 msgstr ""
 
-#: application/modules/Youtube/YoutubeConfig.php:61
-#: application/modules/Youtube/views/search_panel.php:8
-msgid "Date"
+#: application/modules/Udemy/UdemyConfig.php:51
+msgid "Set this parameter if you want to have commissions. Rakuten <a href=\"https://pubhelp.rakutenmarketing.com/hc/en-us/articles/201295755-Guide-to-Deep-Linking\">Guide to Deep Linking</a>"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:95
+msgid "Filter courses by <a href=\"http://www.loc.gov/standards/iso639-2/php/code_list.php\">alpha-2 language code</a>."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:144
+msgid "Rank courses by price-paid, or price-free."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:148
+msgid "Paid"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:149
+msgid "Free"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:154
+msgid "Affiliate agreed"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:155
+msgid "Filter courses that are affiliate agreed."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:160
+msgid "Fixed priced deal"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:161
+msgid "Filter courses that are fixed priced deal agreed."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:166
+msgid "Percentage deals"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:167
+msgid "Filter courses that are percentage deal agreed."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:172
+msgid "Closed caption"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:173
+msgid "Filter courses that has closed caption."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:178
+msgid "Coding exercises"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:179
+msgid "Filter courses that has coding exercises."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:184
+msgid "Simple quiz"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:185
+msgid "Filter courses that has simple quiz."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:190
+msgid "Instructional level"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:191
+msgid "Filter courses by instructional level."
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:195
+msgid "Beginner"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:196
+msgid "Intermediate"
+msgstr ""
+
+#: application/modules/Udemy/UdemyConfig.php:197
+msgid "Expert"
+msgstr ""
+
+#: application/modules/Udemy/UdemyModule.php:28
+msgid "Adds cources from %s."
+msgstr ""
+
+#: application/modules/VkNews/VkNewsModule.php:25
+msgid "Adds news from Russian-language social network vk.com"
 msgstr ""
 
 #: application/modules/Youtube/YoutubeConfig.php:65

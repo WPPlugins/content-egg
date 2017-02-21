@@ -2,29 +2,42 @@
 
 namespace ContentEgg\application;
 
-use ContentEgg\application\helpers\InputHelper;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\helpers\InputHelper;
+use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\admin\GeneralConfig;
 
 /**
  * LocalRedirect class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @copyright Copyright &copy; 2017 keywordrush.com
  */
 class LocalRedirect {
 
-    const REDIRECT_PREFIX_PARSER = 'goce';
+    const DEFAULT_REDIRECT_PREFIX = 'go';
 
-    public function __construct()
-    {
-        $this->initRedirect();
-    }
+    private static $prefix;
 
     public static function initAction()
     {
         \add_action('template_redirect', array(__CLASS__, 'go'));
+    }
+
+    public static function getPrefix()
+    {
+        if (!self::$prefix)
+        {
+            $prefix = GeneralConfig::getInstance()->option('redirect_prefix');
+            $prefix = TextHelper::clear($prefix);
+            if (!$prefix)
+                $prefix = self::DEFAULT_REDIRECT_PREFIX;
+            self::$prefix = $prefix;
+        }
+
+        return self::$prefix;
     }
 
     public static function go()
@@ -32,18 +45,71 @@ class LocalRedirect {
         if (\get_option('permalink_structure'))
         {
             global $wp;
-            if (preg_match("/" . self::REDIRECT_PREFIX_PARSER . "\/(.+?)$/", $wp->request, $match))
+            if (preg_match("/" . self::getPrefix() . "\/(.+?)$/", $wp->request, $match))
                 $goce = $match[1];
             else
                 $goce = '';
         } else
-            $goce = InputHelper::get(self::REDIRECT_PREFIX_PARSER);
+            $goce = InputHelper::get(self::getPrefix());
 
         if (!$goce)
             return;
 
-        $goce_parts = explode('_', $goce);
+        // short url?
+        $url = self::parseShortUrl($goce);
 
+        // long url?
+        if (!$url)
+            $url = self::parseLongUrl($goce);
+
+        if (!$url)
+            return;
+
+        \wp_redirect(esc_url_raw($url), 301);
+        exit;
+    }
+
+    public static function parseShortUrl($goce)
+    {
+        $segments = explode('-', $goce, 2);
+        if (count($segments) != 2)
+            return false;
+
+        $post_id = (int) $segments[0];
+        $unique_id = TextHelper::clearId($segments[1]);
+
+        // post exists?
+        if (!\get_post_status($post_id))
+            return false;
+
+        $module_ids = ModuleManager::getInstance()->getParserModuleIdsByTypes('ALL', true);
+        foreach ($module_ids as $module_id)
+        {
+            $parser = ModuleManager::getInstance()->parserFactory($module_id);
+            if (!$parser->config('set_local_redirect'))
+                continue;
+            $data = ContentManager::getData($post_id, $module_id);
+            if (!$data)
+                continue;
+
+            foreach ($data as $d)
+            {
+                if (TextHelper::clearId($d['unique_id']) == $unique_id)
+                {
+                    if (!empty($data[$unique_id]['url']))
+                        return $data[$unique_id]['url'];
+                    else
+                        return false;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    public static function parseLongUrl($goce)
+    {
+        $goce_parts = explode('_', $goce);
         if (count($goce_parts) == 2)
         {
             $url = $goce_parts[0];
@@ -53,23 +119,41 @@ class LocalRedirect {
             $url = $goce_parts[1];
             $code = $goce_parts[2];
         } else
-            self::send404();
+            return false;
 
         if ($code != substr(md5($url), 0, 3))
-            self::send404();
-
-        $url = self::base64_url_decode($url);
-        \wp_redirect(esc_url_raw($url), 301);
-        exit;
+            return false;
+        return self::base64_url_decode($url);
     }
 
-    public static function createRedirectUrl($url, $title, $prefix)
+    public static function createRedirectUrl(array $item)
     {
-        if (\get_option('permalink_structure'))
-            $path = $prefix . '/';
-        else
-            $path = '?' . $prefix . '=';
+        global $post;
 
+        $prefix = self::getPrefix();
+        if (\get_option('permalink_structure'))
+            $path = urlencode($prefix) . '/';
+        else
+            $path = '?' . urlencode($prefix) . '=';
+
+        if ($post && $post->ID && !empty($item['unique_id']))
+            $path .= self::createShortRedirectPath($post->ID, $item['unique_id']); // url urlencoded
+        elseif (!empty($item['url']))
+            $path .= self::createLongRedirectPath($item['url']); // url urlencoded
+        else
+            $path = '/';
+
+        return \get_site_url(\get_current_blog_id(), $path);
+    }
+
+    private static function createShortRedirectPath($post_id, $unique_id)
+    {
+        $unique_id = TextHelper::clearId($unique_id);
+        return urlencode($post_id . '-' . $unique_id);
+    }
+
+    private static function createLongRedirectPath($url, $title = '')
+    {
         $r_url = self::base64_url_encode($url);
         $secure = substr(md5($r_url), 0, 3);
         if ($title)
@@ -80,22 +164,23 @@ class LocalRedirect {
             $title = explode('-', $title, 4);
             $title = array_slice($title, 0, 3);
             $title = join('-', $title);
-            $r_url = $title . '_' . $r_url;
+            $r_url = urlencode($title) . '_' . $r_url;
         }
-        $r_url .= '_' . $secure;
-        $path .= $r_url;
-
-        return \get_site_url(\get_current_blog_id(), $path);
+        $r_url .= '_' . urlencode($secure);
+        return $r_url;
     }
 
-    public static function send404()
-    {
-        global $wp_query;
-        $wp_query->set_404();
-        \status_header(404);
-        include( \get_query_template('404') );
-        exit;
-    }
+    /*
+      public static function send404()
+      {
+      global $wp_query;
+      $wp_query->set_404();
+      \status_header(404);
+      include( \get_query_template('404') );
+      exit;
+      }
+     * 
+     */
 
     public static function base64_url_encode($input)
     {

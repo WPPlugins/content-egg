@@ -151,9 +151,47 @@ class GeneralConfig extends Config {
                 'validator' => array(
                     'trim',
                 ),
-            ),            
+            ),
+            'redirect_prefix' => array(
+                'title' => __('Redirect prefix', 'content-egg'),
+                'description' => __('Custom prefix for local redirect links.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
+                    'allow_empty',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'alpha_numeric'),
+                        'arg' => 365,
+                        'message' => sprintf(__('The field "%s" can contain only Latin letters and digits.', 'content-egg'), __('Redirect prefix', 'content-egg')),
+                    ),
+                ),
+            ),
+            'from_name' => array(
+                'title' => __('From Name', 'content-egg'),
+                'description' => __('This name will appear in the From Name column of emails sent from CE plugin.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
+                    'allow_empty',
+                ),
+            ),
+            'from_email' => array(
+                'title' => __('From Email', 'content-egg'),
+                'description' => __('Customize the From Email address.', 'content-egg') . ' ' . __('To avoid your email being marked as spam, it is recommended your "from" match your website.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
+                    'allow_empty',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'valid_email'),
+                        'message' => sprintf(__('Field "%s" filled with wrong data.', 'content-egg'), 'Email'),
+                    ),
+                ),
+            ),
         );
-        
     }
 
     public static function getDefaultLang()

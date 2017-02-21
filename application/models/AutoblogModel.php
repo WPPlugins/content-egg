@@ -49,6 +49,7 @@ class AutoblogModel extends Model {
                     autoupdate_modules text,
                     custom_field_names text,
                     custom_field_values text,
+                    tags text,
                     post_type varchar(100) DEFAULT NULL,
                     last_error varchar(255) DEFAULT NULL,
                     main_product varchar(30) DEFAULT NULL,
@@ -293,10 +294,16 @@ class AutoblogModel extends Model {
                     $cf_value = @unserialize($cf_value);
                 else
                     $cf_value = $this->buildTemplate($cf_value, $modules_data, $keyword, $module_keywords, $main_product);
-                
+
                 $meta_input[$custom_field] = $cf_value;
             }
         }
+
+        //tags
+        if ($autoblog['tags'])
+            $tags_input = $this->buildTemplate($autoblog['tags'], $modules_data, $keyword, $module_keywords, $main_product);
+        else
+            $tags_input = '';
 
         // create post
         $post = array(
@@ -308,6 +315,7 @@ class AutoblogModel extends Model {
             'post_category' => array($autoblog['category']),
             'post_type' => $autoblog['post_type'],
             'meta_input' => $meta_input,
+            'tags_input' => $tags_input,
                 //'tax_input' => '',
         );
         // @todo:
@@ -330,7 +338,8 @@ class AutoblogModel extends Model {
             }
         }
 
-        // \do_action('content_egg_autoblog_create_post', $post_id);
+        \do_action('content_egg_autoblog_create_post', $post_id);
+        
         // set featured image
         $fi = new FeaturedImage();
         $fi->setImage($post_id);
@@ -455,15 +464,18 @@ class AutoblogModel extends Model {
     }
 
     private function getMainProduct($modules_data, $autoblog_main_product)
-    {
+    {        
         $all_items = array();
         foreach ($modules_data as $module_id => $items)
         {
             foreach ($items as $item)
             {
                 $item = ArrayHelper::object2Array($item);
+                /*
                 if (empty($item['price']))
                     continue;
+                 * 
+                 */
                 $all_items[] = $item;
             }
         }
@@ -475,9 +487,9 @@ class AutoblogModel extends Model {
             return $all_items[array_rand($all_items)];
 
         if ($autoblog_main_product == 'max_price')
-            return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price')];
+            return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price', true)];
         else
-            return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price')];
+            return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price', true)];
     }
 
 }

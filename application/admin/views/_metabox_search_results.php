@@ -8,7 +8,7 @@
             <p ng-show="result.description">{{result.description| limitTo: 200}}{{result.description.length > 200 ? '&hellip;' : ''}}</p>
             <p>
                 <span ng-show="result.price">{{result.currencyCode}} <strike ng-show="result.priceOld">{{result.priceOld}}</strike> {{result.price}}</span>
-                <span ng-show="result.domain" class="text-muted">&nbsp;&nbsp;<img src="http://www.google.com/s2/favicons?domain={{result.domain}}"> {{result.domain}}</span>
+                <span ng-show="result.domain" class="text-muted">&nbsp;&nbsp;<img src="https://www.google.com/s2/favicons?domain={{result.domain}}"> {{result.domain}}</span>
                 &nbsp;&nbsp;<small class="text-muted" ng-show="result.ean"><?php _e('EAN:'); ?> {{result.ean}}</small>
             </p>
             <div ng-show="result.code">

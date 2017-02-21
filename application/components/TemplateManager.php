@@ -102,25 +102,45 @@ abstract class TemplateManager {
         return $res;
     }
 
-    public function renderPartial($view_name, array $_data = array(), $block = false)
+    public function renderPartial($view_name, array $_data = array())
     {
+        $file = $this->getPartialViewPath($view_name, false);
+        if (!$file)
+            return '';
+        $this->renderPath($file, $_data);
+    }
+    
+    public function renderBlock($view_name, array $data = array())
+    {
+        $file = $this->getPartialViewPath($view_name, true);
+        if (!$file)
+            return '';
+        $this->renderPath($file, $data);
+    }    
+
+    protected function renderPath($view_path, $_data = array())
+    {
+        if (!is_file($view_path) || !is_readable($view_path))
+            throw new \Exception('View file "' . $view_path . '" does not exist.');
+
+        $_data = array_merge($this->last_render_data, $_data);
+        extract($_data, EXTR_PREFIX_SAME, 'data');
+        include $view_path;
+    }    
+
+    private function getPartialViewPath($view_name, $block = false)
+    {
+        $view_name = str_replace('.', '', $view_name);        
         $file = \ContentEgg\PLUGIN_PATH . 'application/templates/';
         if ($block)
             $file .= 'blocks/';
         else
             $file .= $this->getTempatePrefix();
-        $file .= $view_name . '.php';
-
-        if (!$file)
-            return '';
-        $_data = array_merge($this->last_render_data, $_data);
-        extract($_data, EXTR_PREFIX_SAME, 'data');
-        include $file;
-    }
-
-    public function renderBlock($view_name, array $data = array())
-    {
-        $this->renderPartial($view_name, $data, true);
+        $file .= TextHelper::clear($view_name) . '.php';
+        if (is_file($file) && is_readable($file))
+            return $file;
+        else
+            return false;
     }
 
     public function getViewPath($view_name)

@@ -115,9 +115,10 @@ class AutoblogController {
             'autoupdate_modules' => array(),
             'min_modules_count' => 1,
             'post_type' => 'post',
-            'custom_field_names' => array_fill(0, 5, ''),
-            'custom_field_values' => array_fill(0, 5, ''),
+            'custom_field_names' => array_fill(0, 8, ''),
+            'custom_field_values' => array_fill(0, 8, ''),
             'main_product' => 'min_price',
+            'tags' => '',
         );
 
         $message = '';
@@ -146,7 +147,8 @@ class AutoblogController {
             $item['custom_field_names'] = (isset($_POST['item']['custom_field_names'])) ? $_POST['item']['custom_field_names'] : array();
             $item['custom_field_values'] = (isset($_POST['item']['custom_field_values'])) ? $_POST['item']['custom_field_values'] : array();
             $item['main_product'] = (isset($_POST['item']['main_product'])) ? $_POST['item']['main_product'] : 'min_price';
-            
+            $item['tags'] = (isset($_POST['item']['tags'])) ? TextHelper::commaList($_POST['item']['tags']) : '';
+
             $redirect_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-autoblog');
             if ($batch)
             {

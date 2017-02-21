@@ -1,7 +1,7 @@
 .egg-container img { max-width: 100%; height: auto; }
-.egg-container .products .rating > span {display: inline-block;position: relative;font-size: 30px;color: #337ACE;}
-.egg-container .products .rating_small > span {display: inline-block;position: relative;font-size: 16px;color: #337ACE;}     
-.egg-container .products .rating_default > span {display: inline-block;position: relative;font-size: 22px;color: #337ACE;}          
+.egg-container .rating > span {display: inline-block;position: relative;font-size: 30px;color: #337ACE;}
+.egg-container .rating_small > span {display: inline-block;position: relative;font-size: 16px;color: #337ACE;}     
+.egg-container .rating_default > span {display: inline-block;position: relative;font-size: 22px;color: #337ACE;}          
 span.rating_small{white-space:nowrap}
 .egg-item .cegg-price-row .cegg-price{font-size: 32px;line-height: 30px;white-space: nowrap;	font-weight: bold;margin-bottom: 15px;display: inline-block;}
 .egg-container .egg-item .cegg-price small{font-size: 22px;}

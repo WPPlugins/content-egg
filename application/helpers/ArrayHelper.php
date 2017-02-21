@@ -66,12 +66,15 @@ class ArrayHelper {
     /**
      * Hightest value of an associative array
      */
-    public static function getMaxKeyAssoc($array, $key_name)
+    public static function getMaxKeyAssoc($array, $key_name, $zero_ignore = false)
     {
-        $max_value = reset($array);
+        $first = reset($array);
         $max_key = key($array);
+        $max_value = $first[$key_name];
         foreach ($array as $k => $v)
         {
+            if ($zero_ignore && !(float) $v[$key_name])
+                continue;
             if ((float) $v[$key_name] > (float) $max_value)
             {
                 $max_value = $v[$key_name];
@@ -81,12 +84,15 @@ class ArrayHelper {
         return $max_key;
     }
 
-    public static function getMinKeyAssoc($array, $key_name)
+    public static function getMinKeyAssoc($array, $key_name, $zero_ignore = false)
     {
-        $min_value = reset($array);
+        $first = reset($array);
         $min_key = key($array);
+        $min_value = $first[$key_name];
         foreach ($array as $k => $v)
         {
+            if ($zero_ignore && !(float) $v[$key_name])
+                continue;
             if ((float) $v[$key_name] < (float) $min_value)
             {
                 $min_value = $v[$key_name];

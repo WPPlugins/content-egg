@@ -50,7 +50,15 @@ class ModuleApi {
 
         if (!$query)
             throw new \Exception("Error: 'query' parameter cannot be empty.");
-        if (empty($query['keyword']) || !($keyword = TextHelper::clear_utf8($query['keyword'])))
+
+        if (empty($query['keyword']))
+            throw new \Exception("Error: 'keyword' parameter cannot be empty.");
+
+        if (filter_var($query['keyword'], FILTER_VALIDATE_URL))
+            $keyword = filter_var($query['keyword'], FILTER_SANITIZE_URL);
+        else
+            $keyword = TextHelper::clear_utf8($query['keyword']);
+        if (!$keyword)
             throw new \Exception("Error: 'keyword' parameter cannot be empty.");
 
         try

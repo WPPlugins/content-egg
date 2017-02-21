@@ -167,7 +167,7 @@ use ContentEgg\application\components\ModuleManager;
                         <br><br> 
                         <?php _e('You can also use separate keywords for some modules:', 'content-egg'); ?><br>
                         <code>Main Keyword;ModuleId1:Keyword 1;ModuleId2:Keyword 2;</code>
-                        
+
                     </p>                
                 </td>
             </tr>        
@@ -194,7 +194,7 @@ use ContentEgg\application\components\ModuleManager;
                        type="text" class="regular-text ltr">
                 <p class="description">
                     <?php _e('Template for title of post', 'content-egg'); ?>
-                    <?php _e('Use tags:', 'content-egg'); ?> %KEYWORD%, %KEYWORD.ModuleID%, %PRODUCT.title%, %PRODUCT.price%,...<br>
+                    <?php _e('Use tags:', 'content-egg'); ?> %KEYWORD%, %KEYWORD.ModuleID%, %PRODUCT.title%, %PRODUCT.price%, %PRODUCT.merchant%, %PRODUCT.domain%, %PRODUCT.manufacturer%,...<br>
                     <?php _e('For display data of plugin use special tags, for example:', 'content-egg'); ?> %Amazon.title%.<br>
                     <?php _e('You also can set index number for access to data of plugin', 'content-egg'); ?> %Amazon.0.price%.<br>
                     <?php _e('You can use "formulas" with synonyms, of which one will be selected with a random option, for example, {Discount|Sale|Cheap}.', 'content-egg'); ?>
@@ -380,29 +380,41 @@ use ContentEgg\application\components\ModuleManager;
                 </select>
                 <p class="description">
                     <?php _e('How to choose "main" product?', 'content-egg'); ?>
-                    <?php _e('Then you can use tags:', 'content-egg'); ?> %PRODUCT.title%, %PRODUCT.price%,...
+                    <?php _e('Then you can use tags:', 'content-egg'); ?> %PRODUCT.title%, %PRODUCT.price%, %PRODUCT.merchant%, %PRODUCT.domain%, %PRODUCT.manufacturer%,...
                 </p>
             </td>
         </tr>   
-        
+
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="tags"><?php _e('Tags', 'content-egg'); ?></label>
+            </th>
+            <td>
+
+                <input id="tags" name="item[tags]" value="<?php echo esc_attr($item['tags']) ?>"
+                       type="text" class="regular-text ltr">
+                <p class="description">
+                    <?php _e('Comma separated list of tags.', 'content-egg'); ?>
+                    <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>
+                </p>                
+            </td>
+        </tr>          
+
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="custom_fields"><?php _e('Add custom fields', 'content-egg'); ?></label>
             </th>
             <td>
                 <div style="width: 50%;float:left;">
-                    <input type="text" value="<?php echo esc_attr($item['custom_field_names'][0]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> 1" id="custom_fields" /> 
-                    <input type="text" value="<?php echo esc_attr($item['custom_field_names'][1]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> 2" /> 
-                    <input type="text" value="<?php echo esc_attr($item['custom_field_names'][2]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> 3" /> 
-                    <input type="text" value="<?php echo esc_attr($item['custom_field_names'][3]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> 4" /> 
-                    <input type="text" value="<?php echo esc_attr($item['custom_field_names'][4]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> 5" />                     
+                    <?php for ($i = 0; $i < count($item['custom_field_names']); $i++): ?>
+                        <input type="text" value="<?php echo esc_attr($item['custom_field_names'][$i]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> <?php echo $i + 1;?>" id="custom_fields" /> 
+                    <?php endfor; ?>
                 </div>
                 <div style="width: 50%;float:left;">
-                    <input value="<?php echo esc_attr($item['custom_field_values'][0]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> 1" />
-                    <input value="<?php echo esc_attr($item['custom_field_values'][1]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> 2" />                    
-                    <input value="<?php echo esc_attr($item['custom_field_values'][2]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> 3" />                    
-                    <input value="<?php echo esc_attr($item['custom_field_values'][3]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> 4" />                    
-                    <input value="<?php echo esc_attr($item['custom_field_values'][4]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> 5" />                    
+                    <?php for ($i = 0; $i < count($item['custom_field_values']); $i++): ?>
+                        <input value="<?php echo esc_attr($item['custom_field_values'][$i]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> <?php echo $i + 1;?>" />
+                    <?php endfor; ?>
                 </div>
                 <p class="description">
                     <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>

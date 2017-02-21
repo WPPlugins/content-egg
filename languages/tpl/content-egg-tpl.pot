@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 3.2.0\n"
+"Project-Id-Version: Content Egg 3.4.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2017-01-24 19:09:16+00:00\n"
+"POT-Creation-Date: 2017-02-20 14:57:22+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,122 +12,119 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: application/PriceAlert.php:88
+#: application/PriceAlert.php:87
 msgid "All fields are required."
 msgstr ""
 
-#: application/PriceAlert.php:91
+#: application/PriceAlert.php:90
 msgid "Your email address is invalid."
 msgstr ""
 
-#: application/PriceAlert.php:94
+#: application/PriceAlert.php:93
 msgid "The price has already been reached."
 msgstr ""
 
-#: application/PriceAlert.php:102
+#: application/PriceAlert.php:101
 msgid "You already tracking this product."
 msgstr ""
 
-#: application/PriceAlert.php:120
+#: application/PriceAlert.php:119
 msgid "We are now tracking this product for you. Please verify your email address to be notified of price drops."
 msgstr ""
 
-#: application/PriceAlert.php:122
+#: application/PriceAlert.php:121
 msgid "Internal Error. Please notify the administrator."
 msgstr ""
 
-#: application/PriceAlert.php:128
+#: application/PriceAlert.php:127
 msgid "Welcome to %s"
 msgstr ""
 
-#: application/PriceAlert.php:138
+#: application/PriceAlert.php:137
 msgid "Hello,"
 msgstr ""
 
-#: application/PriceAlert.php:139
+#: application/PriceAlert.php:138
 msgid "You have successfully set a price drop alert for %s."
 msgstr ""
 
-#: application/PriceAlert.php:140
+#: application/PriceAlert.php:139
 msgid "We will not send you any price alerts until you verified your email address."
 msgstr ""
 
-#: application/PriceAlert.php:141
+#: application/PriceAlert.php:140
 msgid "Please open this link to validate your email address:<br> <a href=\"%s\">%s</a>"
 msgstr ""
 
-#: application/PriceAlert.php:149
-msgid ""
-"<br><pre class=\"moz-signature\" cols=\"72\">--\n"
-"Thank You,\n"
-" Team %s</pre>"
+#: application/PriceAlert.php:148
+msgid "Thank You,\\r\\n Team %s"
 msgstr ""
 
-#: application/PriceAlert.php:202
+#: application/PriceAlert.php:201
 msgid "Your email has been verified. We will let you know by email when the Price Drops."
 msgstr ""
 
-#: application/PriceAlert.php:202
+#: application/PriceAlert.php:201
 msgid "Success!"
 msgstr ""
 
-#: application/PriceAlert.php:219
+#: application/PriceAlert.php:218
 msgid "You are now unsubscribed from our Price Alerts via email."
 msgstr ""
 
-#: application/PriceAlert.php:219
+#: application/PriceAlert.php:218
 msgid "Unsubscribed!"
 msgstr ""
 
-#: application/PriceAlert.php:235
+#: application/PriceAlert.php:234
 msgid "  Ok  "
 msgstr ""
 
-#: application/PriceAlert.php:289
+#: application/PriceAlert.php:306
 msgid "Price alert: \"%s\""
 msgstr ""
 
-#: application/PriceAlert.php:305
+#: application/PriceAlert.php:322
 msgid "Good news!"
 msgstr ""
 
-#: application/PriceAlert.php:306
+#: application/PriceAlert.php:323
 msgid "The price target you set for the item has been reached."
 msgstr ""
 
-#: application/PriceAlert.php:307
+#: application/PriceAlert.php:324
 msgid "<a href=\"%s\">Save %s (%s%%) on %s</a>"
 msgstr ""
 
-#: application/PriceAlert.php:309
+#: application/PriceAlert.php:326
 msgid "Desired Price: %s"
 msgstr ""
 
-#: application/PriceAlert.php:310
+#: application/PriceAlert.php:327
 msgid "Current Price: <strong>%s</strong>"
 msgstr ""
 
-#: application/PriceAlert.php:311
-#: application/modules/Amazon/templates/data_compare.php:114
+#: application/PriceAlert.php:328
+#: application/modules/Amazon/templates/data_compare.php:120
 #: application/modules/Ozon/templates/data_compare.php:77
 #: application/templates/data_item.php:62
 #: application/templates/data_price_tracker_alert.php:39
 msgid "as of"
 msgstr ""
 
-#: application/PriceAlert.php:312
+#: application/PriceAlert.php:329
 msgid "Price dropped from %s to %s"
 msgstr ""
 
-#: application/PriceAlert.php:314
+#: application/PriceAlert.php:331
 msgid "<a href=\"%s\">More info...</a>"
 msgstr ""
 
-#: application/PriceAlert.php:317
+#: application/PriceAlert.php:334
 msgid "This present alert has now expired. You may <a href=\"%s\">create a new alert</a> for this item."
 msgstr ""
 
-#: application/PriceAlert.php:318
+#: application/PriceAlert.php:335
 msgid "If you don't want to receive any price alerts from us in the future, <a href=\"%s\">please click here</a>."
 msgstr ""
 
@@ -140,7 +137,7 @@ msgstr ""
 msgid "Last update:"
 msgstr ""
 
-#: application/components/ContentManager.php:438
+#: application/components/ContentManager.php:447
 msgid "Rating"
 msgstr ""
 
@@ -168,8 +165,8 @@ msgstr ""
 msgid "m"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:303
-#: application/modules/Amazon/templates/data_compare.php:81
+#: application/helpers/TemplateHelper.php:310
+#: application/modules/Amazon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:67
 #: application/templates/data_price_tracker_alert.php:37
 msgid "Price"
@@ -184,6 +181,7 @@ msgstr ""
 #: application/modules/CityadsProducts/templates/data_grid.php:7
 #: application/modules/CjProducts/templates/data_grid.php:7
 #: application/modules/Ebay/templates/data_grid.php:7
+#: application/modules/Envato/templates/data_grid.php:7
 #: application/modules/Flipkart/templates/data_grid.php:7
 #: application/modules/GdeSlon/templates/data_grid.php:7
 #: application/modules/Impactradius/templates/data_grid.php:7
@@ -194,6 +192,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_grid.php:7
 #: application/modules/Shareasale/templates/data_grid.php:7
 #: application/modules/TradedoublerProducts/templates/data_grid.php:7
+#: application/modules/Udemy/templates/data_grid.php:7
 #: application/modules/Zanox/templates/data_grid.php:7
 msgid "Grid"
 msgstr ""
@@ -207,6 +206,7 @@ msgstr ""
 #: application/modules/CityadsProducts/templates/data_item.php:7
 #: application/modules/CjProducts/templates/data_item.php:7
 #: application/modules/Ebay/templates/data_item.php:6
+#: application/modules/Envato/templates/data_item.php:7
 #: application/modules/Flipkart/templates/data_item.php:7
 #: application/modules/GdeSlon/templates/data_item.php:7
 #: application/modules/Impactradius/templates/data_item.php:7
@@ -219,6 +219,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_item.php:7
 #: application/modules/Shareasale/templates/data_item.php:7
 #: application/modules/TradedoublerProducts/templates/data_item.php:7
+#: application/modules/Udemy/templates/data_item.php:7
 #: application/modules/Zanox/templates/data_item.php:7
 msgid "Product card"
 msgstr ""
@@ -232,6 +233,7 @@ msgstr ""
 #: application/modules/CityadsProducts/templates/data_list.php:6
 #: application/modules/CjProducts/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
+#: application/modules/Envato/templates/data_list.php:6
 #: application/modules/Flipkart/templates/data_list.php:6
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Impactradius/templates/data_list.php:6
@@ -244,6 +246,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_list.php:6
 #: application/modules/Shareasale/templates/data_list.php:6
 #: application/modules/TradedoublerProducts/templates/data_list.php:6
+#: application/modules/Udemy/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
 msgstr ""
@@ -284,65 +287,65 @@ msgstr ""
 msgid "Compare"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:58
+#: application/modules/Amazon/templates/data_compare.php:64
 #: application/modules/Ozon/templates/data_compare.php:45
 msgid "User Rating"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:69
+#: application/modules/Amazon/templates/data_compare.php:75
 msgid "ratings"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:73
+#: application/modules/Amazon/templates/data_compare.php:79
 #: application/modules/Ozon/templates/data_compare.php:59
 msgid "See all reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:93
+#: application/modules/Amazon/templates/data_compare.php:99
 #: application/templates/data_item.php:49
-#: application/templates/data_list.php:59 templates/block_offers_list.php:69
+#: application/templates/data_list.php:68 templates/block_offers_list.php:69
 #: templates/block_offers_logo.php:47
 msgid "Too low to display"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:96
+#: application/modules/Amazon/templates/data_compare.php:102
 #: application/modules/Ebay/templates/data_item.php:81
 #: application/templates/blocks/item_after_price_row.php:20
-#: application/templates/data_list.php:66 templates/block_offers_list.php:77
+#: application/templates/data_list.php:75 templates/block_offers_list.php:77
 #: templates/block_offers_logo.php:56
 msgid "Free shipping"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:102
+#: application/modules/Amazon/templates/data_compare.php:108
 #: application/templates/blocks/item_after_price_row.php:9
-#: application/templates/data_list.php:31
+#: application/templates/data_list.php:40
 msgid "new"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:104
-#: application/modules/Amazon/templates/data_compare.php:109
+#: application/modules/Amazon/templates/data_compare.php:110
+#: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:11
 #: application/templates/blocks/item_after_price_row.php:16
-#: application/templates/data_list.php:33
-#: application/templates/data_list.php:40
+#: application/templates/data_list.php:42
+#: application/templates/data_list.php:49
 msgid "from"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:109
+#: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:16
-#: application/templates/data_list.php:40
+#: application/templates/data_list.php:49
 msgid "used"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:122
-#: application/modules/Amazon/templates/data_compare.php:243
+#: application/modules/Amazon/templates/data_compare.php:128
+#: application/modules/Amazon/templates/data_compare.php:249
 #: application/modules/Ozon/templates/data_compare.php:85
 #: application/modules/Ozon/templates/data_compare.php:166
 msgid "Shop Now"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:126
-#: application/modules/Amazon/templates/data_compare.php:247
+#: application/modules/Amazon/templates/data_compare.php:132
+#: application/modules/Amazon/templates/data_compare.php:253
 #: application/modules/Ebay/templates/data_item.php:53
 #: application/modules/Ozon/templates/data_compare.php:89
 #: application/modules/Ozon/templates/data_compare.php:170
@@ -350,7 +353,7 @@ msgstr ""
 msgid "BUY THIS ITEM"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:135
+#: application/modules/Amazon/templates/data_compare.php:141
 #: application/templates/blocks/item_features.php:3
 #: application/templates/blocks/item_features.php:13
 #: application/templates/blocks/item_features.php:22
@@ -360,20 +363,20 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:185
+#: application/modules/Amazon/templates/data_compare.php:191
 #: application/modules/Ozon/templates/data_compare.php:139
 msgid "User Reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:210
+#: application/modules/Amazon/templates/data_compare.php:216
 msgid "Expert Reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:226
+#: application/modules/Amazon/templates/data_compare.php:232
 msgid "Barcodes"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:254
+#: application/modules/Amazon/templates/data_compare.php:260
 msgid "Images"
 msgstr ""
 
@@ -396,12 +399,12 @@ msgid "Universal"
 msgstr ""
 
 #: application/modules/CjLinks/templates/data_universal.php:38
-#: application/templates/data_coupon.php:38
+#: application/templates/data_coupon.php:37
 msgid "Ends:"
 msgstr ""
 
 #: application/modules/CjLinks/templates/data_universal.php:49
-#: application/templates/data_coupon.php:54
+#: application/templates/data_coupon.php:53
 msgid "Shop Sale"
 msgstr ""
 
@@ -425,7 +428,7 @@ msgid "VIEW THIS ITEM"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:58
-#: application/templates/data_grid.php:66
+#: application/templates/data_grid.php:67
 msgid "Bids:"
 msgstr ""
 
@@ -445,6 +448,21 @@ msgstr ""
 msgid "EEK:"
 msgstr ""
 
+#: application/modules/Envato/templates/_item_details.php:2
+#: application/modules/Udemy/templates/_item_details.php:2
+msgid "What Will I Learn?"
+msgstr ""
+
+#: application/modules/Envato/templates/_item_details.php:10
+#: application/modules/Udemy/templates/_item_details.php:10
+msgid "Requirements"
+msgstr ""
+
+#: application/modules/Envato/templates/_item_details.php:18
+#: application/modules/Udemy/templates/_item_details.php:18
+msgid "Target audience"
+msgstr ""
+
 #: application/modules/Flickr/templates/data_justified_gallery.php:62
 msgid "Photo: %s on Flickr"
 msgstr ""
@@ -461,53 +479,53 @@ msgstr ""
 msgid "Customer reviews:"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:42
+#: application/modules/Market/templates/data_item.php:43
 msgid "Average price"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:49
+#: application/modules/Market/templates/data_item.php:50
 msgid "Data from Yandex.Market"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:82
+#: application/modules/Market/templates/data_item.php:83
 msgid "free"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:89
+#: application/modules/Market/templates/data_item.php:90
 msgid "Pickup"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:93
+#: application/modules/Market/templates/data_item.php:94
 msgid "In stock"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:95
+#: application/modules/Market/templates/data_item.php:96
 msgid "Not available"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:100
+#: application/modules/Market/templates/data_item.php:101
 msgid "Visit store"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:108
+#: application/modules/Market/templates/data_item.php:109
 #: application/templates/blocks/item_reviews.php:4
 #: application/templates/blocks/item_reviews.php:57
 msgid "Customer reviews"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:126
+#: application/modules/Market/templates/data_item.php:127
 msgid "Pros:"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:127
+#: application/modules/Market/templates/data_item.php:128
 msgid "Cons:"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:128
+#: application/modules/Market/templates/data_item.php:129
 msgid "Comment:"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:134
+#: application/modules/Market/templates/data_item.php:135
 msgid "All reviews on Yandex.Market"
 msgstr ""
 
@@ -597,20 +615,20 @@ msgstr ""
 msgid "Last price changes"
 msgstr ""
 
-#: application/templates/data_coupon.php:26
-#: application/templates/data_coupon.php:33
+#: application/templates/data_coupon.php:25
+#: application/templates/data_coupon.php:32
 msgid "OFF"
 msgstr ""
 
-#: application/templates/data_grid.php:71
+#: application/templates/data_grid.php:72
 #: application/templates/data_item.php:56
-#: application/templates/data_list.php:63 templates/block_offers_list.php:74
+#: application/templates/data_list.php:72 templates/block_offers_list.php:74
 #: templates/block_offers_logo.php:53
 msgid "Buy This Item"
 msgstr ""
 
-#: application/templates/data_grid.php:84
-#: application/templates/data_list.php:76
+#: application/templates/data_grid.php:85
+#: application/templates/data_list.php:85
 msgid "Last updated on"
 msgstr ""
 
@@ -626,23 +644,23 @@ msgstr ""
 msgid "Price statistics"
 msgstr ""
 
-#: templates/block_price_statistics.php:33
+#: templates/block_price_statistics.php:34
 msgid "All prices mentioned above are in %s."
 msgstr ""
 
-#: templates/block_price_statistics.php:35
+#: templates/block_price_statistics.php:37
 msgid "This product is available in %s."
 msgstr ""
 
-#: templates/block_price_statistics.php:36
+#: templates/block_price_statistics.php:39
 msgid "At %s you can purchase %s for only %s"
 msgstr ""
 
-#: templates/block_price_statistics.php:36
+#: templates/block_price_statistics.php:39
 msgid "which is %s%% less than the cost in %s (%s)."
 msgstr ""
 
-#: templates/block_price_statistics.php:37
+#: templates/block_price_statistics.php:40
 msgid "The lowest price of %s was obtained on %s."
 msgstr ""
 #. Plugin Name of the plugin/theme

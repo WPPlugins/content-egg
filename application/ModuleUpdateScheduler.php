@@ -29,7 +29,7 @@ class ModuleUpdateScheduler extends Scheduler {
         @set_time_limit(2000);
 
         // 1. By keyword update
-        //self::byKeywordUpdate();
+        self::byKeywordUpdate();
         // 2. Price update
         self::priceUpdate();
     }
@@ -68,7 +68,7 @@ class ModuleUpdateScheduler extends Scheduler {
             if (!$results)
                 continue;
 
-            \ContentEgg\prn($results);
+            //\ContentEgg\prn($results);
             // update!
             foreach ($results as $r)
             {

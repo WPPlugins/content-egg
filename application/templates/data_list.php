@@ -1,7 +1,6 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 
 <div class="egg-container egg-list">
@@ -25,6 +24,16 @@ use ContentEgg\application\helpers\TemplateHelper;
                             <?php echo $item['title']; ?>
                         </a>
                     </h4>
+
+                    <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
+                        <div class="cegg-title-rating">
+                            <span class="rating_default"><?php
+                        echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
+                        echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
+                        ?></span>
+                        </div>
+                    <?php endif; ?>                    
+
                     <?php if (!empty($item['extra']['totalNew'])): ?>
                         <span class="text-muted">
                             <?php echo $item['extra']['totalNew']; ?>
@@ -73,7 +82,7 @@ use ContentEgg\application\helpers\TemplateHelper;
     <?php if ($module_id == 'Amazon'): ?>
         <div class="row">
             <div class="col-md-12 text-right text-muted">
-                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, true, $post_id); ?></small>
+                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?></small>
             </div>
         </div>        
     <?php endif; ?>

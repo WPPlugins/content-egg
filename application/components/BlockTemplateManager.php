@@ -62,12 +62,26 @@ class BlockTemplateManager extends TemplateManager {
         $templates = \apply_filters('content_egg_block_templates', $templates);
         return $templates;
     }
-    
+
     public function render($view_name, array $_data = array())
     {
         if (!self::isCustomTemplate($view_name))
             $this->enqueueProductsStyle();
         return parent::render($view_name, $_data);
+    }
+
+    public function getPartialViewPath($view_name, $block = false)
+    {
+        $file = parent::getPartialViewPath($view_name, $block);
+        if ($file)
+            return $file;
+
+        // allow render general block templates as partial
+        $file = $this->getViewPath($view_name);
+        if ($file)
+            return $file;
+        else
+            return false;
     }
 
 }

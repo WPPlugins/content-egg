@@ -4,6 +4,7 @@ namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\LocalRedirect;
 
 /**
  * ParserModule abstract class file
@@ -63,7 +64,7 @@ abstract class ParserModule extends Module {
                     $url = $item['img'];
                 else
                     $url = $item['url'];
-					
+
                 if ($url)
                     $data[$key]['domain'] = TextHelper::getHostName($url);
             }
@@ -97,6 +98,21 @@ abstract class ParserModule extends Module {
     public function defaultTemplateName()
     {
         return 'data_simple';
+    }
+
+    public function viewDataPrepare($data)
+    {
+        // local redirect
+        if ($this->config('set_local_redirect'))
+        {
+            foreach ($data as $key => $d)
+            {
+                $data[$key]['url'] = LocalRedirect::createRedirectUrl($d);
+                //$data[$key]['url'] = LocalRedirect::createRedirectUrl($d['url'], $d['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
+            }
+        }
+
+        return $data;
     }
 
 }

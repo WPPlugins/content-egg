@@ -22,23 +22,23 @@ use ContentEgg\application\helpers\TemplateHelper;
                             -
                         <?php endif; ?>
                     </td>
-                    <td><?php echo TemplateHelper::getLastUpdateFormatted($module_id, false, $post_id, false); ?></td>
+                    <td><?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id, false); ?></td>
                 </tr>        
                 <?php $price = TemplateHelper::priceHistoryMax($item['unique_id'], $module_id); ?>
                 <tr>
                     <td class="text-danger"><?php _e('Highest Price', 'content-egg-tpl'); ?></td> 
                     <td><?php echo TemplateHelper::formatPriceCurrency($price['price'], $item['currencyCode']); ?></td>
-                    <td><?php echo date(get_option('date_format'), $price['date']); ?></td>
+                    <td><?php echo TemplateHelper::formatDate($price['date']); ?></td>
                 </tr>
                 <?php $price = TemplateHelper::priceHistoryMin($item['unique_id'], $module_id); ?>
                 <tr>
                     <td class="text-success"><?php _e('Lowest Price', 'content-egg-tpl'); ?></td> 
                     <td><?php echo TemplateHelper::formatPriceCurrency($price['price'], $item['currencyCode']); ?></td>
-                    <td><?php echo date(get_option('date_format'), $price['date']); ?></td>
+                    <td><?php echo TemplateHelper::formatDate($price['date']); ?></td>
                 </tr>
             </table>   
             <?php $since = TemplateHelper::priceHistorySinceDate($item['unique_id'], $module_id); ?>
-            <div class='text-right text-muted'><?php _e('Since', 'content-egg-tpl'); ?> <?php echo date(get_option('date_format'), $since); ?></div>
+            <div class='text-right text-muted'><?php _e('Since', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($since); ?></div>
         </div>
         <div class='col-md-5'>
             <h4><?php _e('Last price changes', 'content-egg-tpl'); ?></h4>
@@ -46,7 +46,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <?php foreach ($prices as $price): ?>
                     <tr>
                         <td><?php echo TemplateHelper::formatPriceCurrency($price['price'], $item['currencyCode']); ?></td>
-                        <td><?php echo date(get_option('date_format'), $price['date']); ?></td>
+                        <td><?php echo TemplateHelper::formatDate($price['date']); ?></td>
                     </tr>
                 <?php endforeach; ?>
             </table>        

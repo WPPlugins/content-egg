@@ -160,6 +160,11 @@ class TemplateHelper {
         }
     }
 
+    public static function formatDate($timestamp, $gmt = false)
+    {
+        return date_i18n(get_option('date_format'), $timestamp, $gmt);
+    }
+
     public static function splitAttributeName($attribute)
     {
         return trim(preg_replace('/([A-Z])/', ' $1', $attribute));
@@ -185,9 +190,9 @@ class TemplateHelper {
         return \get_post_meta($post_id, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module_id, true);
     }
 
-    public static function getLastUpdateFormatted($module_id, $timezone = true, $post_id = null, $time = true)
+    public static function getLastUpdateFormatted($module_id, $post_id = null, $time = true)
     {
-        if (!$post_id)
+        if (!$post_id || $post_id === true) // $post_id === true - fix func params...
         {
             global $post;
             $post_id = $post->ID;
@@ -196,10 +201,12 @@ class TemplateHelper {
         $format = \get_option('date_format');
         if ($time)
             $format .= ' ' . \get_option('time_format');
-        if ($timezone)
-            $format .= ' T';
-        // local time
-        return get_date_from_gmt(date('Y-m-d H:i:s', self::getLastUpdate($module_id, $post_id)), $format);
+        
+        $last_update = self::getLastUpdate($module_id, $post_id);
+        // last update date stored in gmt, convert into local time
+        $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
+        
+        return \date_i18n($format, $last_update);
     }
 
     public static function filterDataByType($data, $type)
@@ -414,7 +421,7 @@ class TemplateHelper {
         $prefix = 'icon_';
         if (empty($item['domain']))
             return $blank_on_error ? self::getBlankImg() : false;
-        $remote_url = 'http://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
+        $remote_url = 'https://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
     }
 
@@ -452,12 +459,12 @@ class TemplateHelper {
 
     public static function getMaxPriceItem(array $data)
     {
-        return $data[ArrayHelper::getMaxKeyAssoc($data, 'price')];
+        return $data[ArrayHelper::getMaxKeyAssoc($data, 'price', true)];
     }
 
     public static function getMinPriceItem(array $data)
     {
-        return $data[ArrayHelper::getMinKeyAssoc($data, 'price')];
+        return $data[ArrayHelper::getMinKeyAssoc($data, 'price', true)];
     }
 
     public static function getCommonCurrencyCode($data)
@@ -478,13 +485,27 @@ class TemplateHelper {
         foreach ($data as $d)
         {
             if (!isset($list[$d['domain']]))
-            {
-                $parts = explode('.', $d['domain']);
-                $list[$d['domain']] = ucfirst($parts[0]);
-            }
+                $list[$d['domain']] = self::getNameFromDomain($d['domain']);
         }
         return $list;
     }
 
+    public static function getNameFromDomain($domain)
+    {
+        $parts = explode('.', $domain);
+        return ucfirst($parts[0]);
+    }
+
+    public static function sortByPrice(array $data)
+    {
+        usort($data, function($a, $b) {
+            if (!$a['price'])
+                return 1;
+            if (!$b['price'])
+                return -1;
+            return $a['price'] - $b['price'];
+        });
+        return $data;
+    }
 
 }

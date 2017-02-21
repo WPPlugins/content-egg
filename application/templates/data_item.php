@@ -59,7 +59,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     </div>
                     <div class="cegg-last-update-row cegg-mb15">
                         <span class="text-muted">
-                            <small><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, true, $post_id); ?></small>
+                            <small><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?></small>
                         </span>                    
                     </div>
                 </div>
@@ -71,6 +71,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php if ($item['description']): ?>
                             <p><?php echo $item['description']; ?></p>
                         <?php endif; ?>                    
+                        <?php $this->renderPartialModule('_item_details', 'Udemy', array('item' => $item)); ?>                            
                         <?php $this->renderBlock('item_reviews', array('item' => $item)); ?>
                     </div>
                 </div>

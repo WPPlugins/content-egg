@@ -10,7 +10,7 @@
                     <textarea type="text" placeholder="<?php _e('Description', 'content-egg'); ?>" rows="2" ng-model="data.description" class="col-sm-12 "></textarea>
                 </div>
                 <div class="col-md-2">
-                    <a href="{{data.url}}" target="_blank"><span ng-show="data.domain"><img src="http://www.google.com/s2/favicons?domain={{data.domain}}"> {{data.domain}}</span><span ng-hide="data.domain"><?php _e('Go to ', 'content-egg'); ?></span></a><br><br>
+                    <a href="{{data.url}}" target="_blank"><span ng-show="data.domain"><img src="https://www.google.com/s2/favicons?domain={{data.domain}}"> {{data.domain}}</span><span ng-hide="data.domain"><?php _e('Go to ', 'content-egg'); ?></span></a><br><br>
                     <a ng-click="delete(data, '<?php echo $module_id; ?>')"><?php _e('Delete', 'content-egg'); ?></a><br>
                     <small class="text-muted" ng-show="data.ean"><br><?php _e('EAN:'); ?> {{data.ean}}</small>
                     <small class="text-muted" ng-show="data.last_update"><br><?php _e('Last update:'); ?> {{data.last_update * 1000 | date:'shortDate'}}</small>

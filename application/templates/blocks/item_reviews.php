@@ -14,7 +14,7 @@
         </h4>
         <?php foreach ($item['extra']['customerReviews']['reviews'] as $review): ?>
             <div class="cegg-review-block">
-                <em><?php echo esc_html($review['Summary']); ?>, <small><?php echo date(get_option('date_format'), $review['Date']); ?></small></em>
+                <em><?php echo esc_html($review['Summary']); ?>, <small><?php echo dTemplateHelper::formatDate($review['Date']); ?></small></em>
                 <span class="rating_small">
                     <?php echo str_repeat("<span>&#x2605</span>", (int) $review['Rating']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rating']); ?>
                 </span>
@@ -58,7 +58,7 @@
     </h4>                               
     <?php foreach ($item['extra']['Reviews'] as $review): ?>
         <div class="cegg-review-block">
-            <em><?php if ($review['Title']): ?><?php echo esc_html($review['Title']); ?>,<?php endif; ?> <small><?php echo date(get_option('date_format'), $review['Date']); ?></small></em>
+            <em><?php if ($review['Title']): ?><?php echo esc_html($review['Title']); ?>,<?php endif; ?> <small><?php echo TemplateHelper::formatDate($review['Date']); ?></small></em>
             <span class="rating_small">
                 <?php echo str_repeat("<span>&#x2605</span>", (int) $review['Rate']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rate']); ?>
             </span>

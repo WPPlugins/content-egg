@@ -33,7 +33,6 @@ class PriceAlert {
 
     private function __construct()
     {
-        
     }
 
     public function init()
@@ -146,7 +145,7 @@ class PriceAlert {
 
     private function getEmailSignature()
     {
-        return sprintf(__("<br><pre class=\"moz-signature\" cols=\"72\">--\r\nThank You,\r\n Team %s</pre>", 'content-egg-tpl'), \get_bloginfo('name'));
+        return "<br><pre class=\"moz-signature\" cols=\"72\">--\r\n" . sprintf(__('Thank You,\r\n Team %s', 'content-egg-tpl'), \get_bloginfo('name')) . "</pre>";
     }
 
     private function jsonResult($message, $status = 'success')
@@ -240,13 +239,31 @@ class PriceAlert {
     public static function mail($to, $subject, $message, $headers = '', $attachments = array())
     {
         \add_filter('wp_mail_content_type', array(__CLASS__, 'setMailContentType'));
+        if (GeneralConfig::getInstance()->option('from_email'))
+            \add_filter('wp_mail_from', array(__CLASS__, 'setMailFrom'));
+        if (GeneralConfig::getInstance()->option('from_name'))
+            \add_filter('wp_mail_from_name', array(__CLASS__, 'setMailFromName'));		
+		
         \wp_mail($to, $subject, $message, $headers, $attachments);
+		
         \remove_filter('wp_mail_content_type', 'setMailContentType');
+        \remove_filter('wp_mail_from', 'setMailFrom');
+        \remove_filter('wp_mail_from_name', 'setMailFromName');
     }
 
     public static function setMailContentType()
     {
         return 'text/html';
+    }
+    
+    public static function setMailFrom()
+    {
+        return GeneralConfig::getInstance()->option('from_email');
+    }
+
+    public static function setMailFromName()
+    {
+        return GeneralConfig::getInstance()->option('from_name');
     }
 
     public function sendAlerts(array $data, $module_id, $post_id)
@@ -308,7 +325,7 @@ class PriceAlert {
             $body .= '<ul>';
             $body .= '<li>' . sprintf(__('Desired Price: %s', 'content-egg-tpl'), $desired_price) . '</li>';
             $body .= '<li>' . sprintf(__('Current Price: <strong>%s</strong>', 'content-egg-tpl'), $current_price)
-                    . ' (' . __('as of', 'content-egg-tpl') . ' ' . TemplateHelper::getLastUpdateFormatted($alert['module_id'], true, $post_id) . ')</li>';
+                    . ' (' . __('as of', 'content-egg-tpl') . ' ' . TemplateHelper::getLastUpdateFormatted($alert['module_id'], $post_id) . ')</li>';
             $body .= '<li>' . sprintf(__('Price dropped from %s to %s', 'content-egg-tpl'), $start_price, $current_price) . '</li>';
             $body .= '</ul><br>';
             $body .= sprintf(__('<a href="%s">More info...</a>', 'content-egg-tpl'), $post_url);

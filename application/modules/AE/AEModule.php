@@ -10,6 +10,7 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\components\ContentManager;
 use \Keywordrush\AffiliateEgg\ParserManager;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * AEModule class file
@@ -31,13 +32,20 @@ class AEModule extends AffiliateParserModule {
     public function info()
     {
         $name = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getShopName($this->getMyShortId());
-        $uri = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getShopUri($this->getMyShortId());
-        $uri = str_replace('http://', '', $uri);
-        $uri = str_replace('www.', '', $uri);
+        $uri = $this->getShopHost();
         return array(
             'name' => 'AE:' . $name,
             'description' => sprintf(__('Affiliate Egg parser for %s', 'content-egg'), $uri),
         );
+    }
+
+    public function getShopHost()
+    {
+        $uri = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getShopUri($this->getMyShortId());
+        $uri = str_replace('http://', '', $uri);
+        $uri = str_replace('https://', '', $uri);
+        $uri = str_replace('www.', '', $uri);
+        return $uri;
     }
 
     public function getParserType()
@@ -67,15 +75,43 @@ class AEModule extends AffiliateParserModule {
         else
             $entries_per_page = $this->config('entries_per_page');
 
-        // 1. Parse catalog
-        $product_urls = ParserManager::getInstance()->parseSearchCatalog($this->getMyShortId(), $keyword, $entries_per_page);
-        if (!$product_urls || !is_array($product_urls))
-            return array();
+        $results = array();
 
-        //2. Parse products
+        $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && $this->getShopHost() == TextHelper::getHostName($keyword);
+
+        // 1. Url passed?
+        if ($is_url_passed)
+        {
+            $url = $keyword;
+            
+            // parse product by url
+            try
+            {
+                $results[] = ParserManager::getInstance()->parseProduct($url);
+            } catch (\Exception $e)
+            {
+                // error
+            }
+            if ($results)
+                return $this->prepareResults($results);
+
+            // try parse catalog           
+            $product_urls = ParserManager::getInstance()->parseCatalog($url, $entries_per_page);
+            if (!$product_urls)
+                return array();
+        }
+
+        // 2. Parse catalog
+        if (!$is_url_passed)
+        {
+            $product_urls = ParserManager::getInstance()->parseSearchCatalog($this->getMyShortId(), $keyword, $entries_per_page);
+            if (!$product_urls || !is_array($product_urls))
+                return array();
+        }
+
+        // 3. Parse products
         $product_sleep = \Keywordrush\AffiliateEgg\GeneralConfig::getInstance()->option('product_sleep');
 
-        $results = array();
         foreach ($product_urls as $key => $url)
         {
             try
@@ -103,9 +139,12 @@ class AEModule extends AffiliateParserModule {
         {
             $content = new ContentProduct;
             $content->unique_id = md5($r['orig_url']);
+
+            // we have viewDataPrepare, but need url for theme synchronization
             $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink);
             $content->orig_url = $r['orig_url'];
             $content->domain = TextHelper::getHostName($r['orig_url']);
+            $content->merchant = TemplateHelper::getNameFromDomain($content->domain);
             $content->img = $r['img'];
             $content->title = $r['title'];
             $content->description = $r['description'];
@@ -115,6 +154,10 @@ class AEModule extends AffiliateParserModule {
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
             $content->manufacturer = $r['manufacturer'];
             $content->availability = $r['in_stock'];
+
+            if (!$content->availability)
+                $content->price = 0;
+
             if (isset($r['rating']))
                 $content->rating = $r['rating'];
 
@@ -161,6 +204,10 @@ class AEModule extends AffiliateParserModule {
                 $items[$i]['priceOld'] = $r['old_price'];
                 $items[$i]['currencyCode'] = $r['currency'];
                 $items[$i]['currency'] = TextHelper::currencyTyping($items[$i]['currencyCode']);
+                $items[$i]['availability'] = $r['in_stock'];
+
+                if (!$items[$i]['availability'])
+                    $items[$i]['price'] = 0;
             } catch (\Exception $e)
             {
                 continue;
@@ -173,7 +220,6 @@ class AEModule extends AffiliateParserModule {
     public function presavePrepare($data, $post_id)
     {
         $data = parent::presavePrepare($data, $post_id);
-        
 
         if ($this->config('reviews_as_comments'))
         {
@@ -189,6 +235,17 @@ class AEModule extends AffiliateParserModule {
             }
         }
         return $data;
+    }
+
+    public function viewDataPrepare($data)
+    {
+        $deeplink = $this->config('deeplink');
+        foreach ($data as $key => $d)
+        {
+            $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink);
+        }
+
+        return parent::viewDataPrepare($data);
     }
 
     public function renderResults()

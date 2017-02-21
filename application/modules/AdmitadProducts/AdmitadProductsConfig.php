@@ -41,7 +41,7 @@ class AdmitadProductsConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                     array(
-                        'call' => array($this, 'deeplinkPrepare'),
+                        'call' => array('\ContentEgg\application\components\Cpa', 'deeplinkPrepare'),
                         'type' => 'filter'
                     ),
                     array(
@@ -152,47 +152,6 @@ class AdmitadProductsConfig extends AffiliateParserModuleConfig {
         );
 
         return array_merge($parent, $optiosn);
-    }
-
-    public function deeplinkPrepare($deeplink)
-    {
-        $cpa = array(
-            'ad.admitad.com' => 'ulp',
-            'modato.ru' => 'ulp', // lamoda admitad?
-            'f.gdeslon.ru' => 'goto',
-            'cityadspix.com' => 'url',
-            'www.cityads.ru' => 'url',
-            'epnclick.ru' => 'to',
-        );
-
-        $p = parse_url($deeplink);
-
-        if ($p === false || empty($p['host']))
-            return $deeplink;
-
-        $host = $p['host'];
-
-        if ($host == 'n.actionpay.ru')
-        {
-            return str_replace('url=example.com', 'url=', $deeplink);
-        }
-
-        if (array_key_exists($host, $cpa))
-        {
-            $param = $cpa[$host];
-            if (!empty($p['query']))
-                parse_str($p['query'], $query);
-            else
-                $query = array();
-            if (isset($query[$param]))
-                unset($query[$param]);
-            $url = $p['scheme'] . '://' . $p['host'] . $p['path'] . '?';
-            if ($query)
-                $url .= http_build_query($query) . '&';
-            $url .= $param . '=';
-            return $url;
-        }
-        return $deeplink;
     }
 
 }

@@ -35,6 +35,8 @@ abstract class AffiliateParserModule extends ParserModule {
         foreach ($data as $key => $item)
         {
             $data[$key]['percentageSaved'] = 0;
+            if (!isset($data[$key]['priceOld']))
+                $data[$key]['priceOld'] = 0;
             if ($item['priceOld'] && $item['priceOld'] <= $item['price'])
                 $data[$key]['priceOld'] = 0;
             

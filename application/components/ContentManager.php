@@ -4,7 +4,6 @@ namespace ContentEgg\application\components;
 
 use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\ArrayHelper;
-use ContentEgg\application\LocalRedirect;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\PriceAlert;
@@ -22,6 +21,8 @@ class ContentManager {
     const META_PREFIX_LAST_ITEMS_UPDATE = '_cegg_last_update_';
     const META_PREFIX_KEYWORD = '_cegg_keyword';
     const META_PREFIX_LAST_BYKEYWORD_UPDATE = '_cegg_last_bykeyword_update';
+
+    private static $_view_data = array();
 
     public static function saveData(array $data, $module_id, $post_id)
     {
@@ -185,40 +186,48 @@ class ContentManager {
 
     public static function getViewData($module_id, $post_id, $params = array())
     {
-        $data = self::getData($post_id, $module_id);
-        if (!$data)
-            return array();
-
-        foreach ($data as $key => $d)
+        $data_id = $post_id . '-' . $module_id;
+        if (!isset(self::$_view_data[$data_id]))
         {
-            // domain fix && logo
-            if (empty($d['extra']['domain']) && isset($d['domain']))
-                $data[$key]['extra']['domain'] = $d['domain'];
-            elseif (empty($d['domain']) && isset($d['extra']['domain']))
-                $data[$key]['domain'] = $d['extra']['domain'];
-            if (empty($d['extra']['logo']) && isset($d['logo']))
-                $data[$key]['extra']['logo'] = $d['logo'];
-            elseif (empty($d['logo']) && isset($d['extra']['logo']))
-                $data[$key]['logo'] = $d['extra']['logo'];
+            $data = self::getData($post_id, $module_id);
+            if (!$data)
+                return array();
 
-            // locale fix...
-            if (!empty($params['locale']))
-            {
-                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
-                    unset($data[$key]);
-            }
-        }
-
-        // local redirect
-        $module = ModuleManager::getInstance()->factory($module_id);
-        if ($module->isParser() && $module->config('set_local_redirect'))
-        {
+            $is_ssl = \is_ssl();
+            $http_home_url = str_replace('https://', 'http://', \home_url('/'));
             foreach ($data as $key => $d)
             {
-                $data[$key]['url'] = LocalRedirect::createRedirectUrl($d['url'], $d['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
+                // domain fix && logo
+                if (empty($d['extra']['domain']) && isset($d['domain']))
+                    $data[$key]['extra']['domain'] = $d['domain'];
+                elseif (empty($d['domain']) && isset($d['extra']['domain']))
+                    $data[$key]['domain'] = $d['extra']['domain'];
+                if (empty($d['extra']['logo']) && isset($d['logo']))
+                    $data[$key]['extra']['logo'] = $d['logo'];
+                elseif (empty($d['logo']) && isset($d['extra']['logo']))
+                    $data[$key]['logo'] = $d['extra']['logo'];
+
+                // locale fix...
+                if (!empty($params['locale']))
+                {
+                    if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                        unset($data[$key]);
+                }
+
+                // https fix for local images
+                if ($is_ssl && strstr($d['img'], $http_home_url))
+                {
+                    $data[$key]['img'] = str_replace('http://', '//', $d['img']);
+                }
             }
+            // local redirect & other
+            $module = ModuleManager::getInstance()->factory($module_id);
+            if ($module->isParser())
+                $data = $module->viewDataPrepare($data);
+
+            self::$_view_data[$data_id] = $data;
         }
-        return $data;
+        return self::$_view_data[$data_id];
     }
 
     public static function getProductbyUniqueId($unique_id, $module_id, $post_id)
