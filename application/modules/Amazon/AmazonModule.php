@@ -197,7 +197,14 @@ class AmazonModule extends AffiliateParserModule {
                 if ($item['extra']['locale'] == $locale)
                     $request[] = $item;
             }
-            $results = array_merge($results, $this->requestItems($request, $locale));
+            
+            // Your request contains too many values for ItemId. This parameter can have a maximum of 10 values.
+            $pages_count = ceil(count($request) / 10);
+            for ($i = 0; $i < $pages_count; $i++)
+            {
+                $request10 = array_slice($request, $i * 10, 10);
+                $results = array_merge($results, $this->requestItems($request10, $locale));                
+            }
         }
 
         // assign new data
@@ -240,7 +247,7 @@ class AmazonModule extends AffiliateParserModule {
         $client->setAssociateTag($associate_tag);
 
         $results = $client->ItemLookup($item_ids, $options);
-
+        
         if (!isset($results['Items']))
             throw new \Exception('ItemLookup request error.');
 
@@ -454,13 +461,13 @@ class AmazonModule extends AffiliateParserModule {
         if (isset($r['OfferSummary']))
         {
             if (!empty($r['OfferSummary']['LowestNewPrice']) && isset($r['OfferSummary']['LowestNewPrice']['Amount']))
-                $extra->lowestNewPrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestNewPrice']['Amount'], false);
+                $extra->lowestNewPrice = self::pricePenniesDenomination($r['OfferSummary']['LowestNewPrice']['Amount'], $r['OfferSummary']['LowestNewPrice']);
             if (!empty($r['OfferSummary']['LowestUsedPrice']) && isset($r['OfferSummary']['LowestUsedPrice']['Amount']))
-                $extra->lowestUsedPrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestUsedPrice']['Amount'], false);
+                $extra->lowestUsedPrice = self::pricePenniesDenomination($r['OfferSummary']['LowestUsedPrice']['Amount'], $r['OfferSummary']['LowestUsedPrice']);
             if (!empty($r['OfferSummary']['LowestCollectiblePrice']) && isset($r['OfferSummary']['LowestCollectiblePrice']['Amount']))
-                $extra->lowestCollectiblePrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestCollectiblePrice']['Amount'], false);
+                $extra->lowestCollectiblePrice = self::pricePenniesDenomination($r['OfferSummary']['LowestCollectiblePrice']['Amount'], $r['OfferSummary']['LowestCollectiblePrice']);
             if (!empty($r['OfferSummary']['LowestRefurbishedPrice']) && isset($r['OfferSummary']['LowestRefurbishedPrice']['Amount']))
-                $extra->lowestRefurbishedPrice = TextHelper::pricePenniesDenomination($r['OfferSummary']['LowestRefurbishedPrice']['Amount'], false);
+                $extra->lowestRefurbishedPrice = self::pricePenniesDenomination($r['OfferSummary']['LowestRefurbishedPrice']['Amount'], $r['OfferSummary']['LowestRefurbishedPrice']);
             $extra->totalNew = (int) $r['OfferSummary']['TotalNew'];
             $extra->totalUsed = (int) $r['OfferSummary']['TotalUsed'];
             $extra->totalCollectible = (int) $r['OfferSummary']['TotalCollectible'];
@@ -504,7 +511,7 @@ class AmazonModule extends AffiliateParserModule {
                 $r['ItemAttributes']['ListPrice']['Amount'] &&
                 ( (isset($r['Price']['Amount']) && $r['ItemAttributes']['ListPrice']['Amount'] > $r['Price']['Amount']) || $r['Price']['FormattedPrice'] == 'Too low to display'))
         {
-            $content->priceOld = TextHelper::pricePenniesDenomination($r['ItemAttributes']['ListPrice']['Amount'], false);
+            $content->priceOld = self::pricePenniesDenomination($r['ItemAttributes']['ListPrice']['Amount'], $r['ItemAttributes']['ListPrice']);
             $content->currencyCode = $r['ItemAttributes']['ListPrice']['CurrencyCode'];
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
         }
@@ -514,12 +521,12 @@ class AmazonModule extends AffiliateParserModule {
 
         if (!empty($r['Price']['Amount']))
         {
-            $content->price = TextHelper::pricePenniesDenomination($r['Price']['Amount'], false);
+            $content->price = self::pricePenniesDenomination($r['Price']['Amount'], $r['Price']);
             $content->currencyCode = $r['Price']['CurrencyCode'];
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
         } else
             $content->price = 0;
-
+        
         $content->ean = $extra->itemAttributes->EAN;
 
         if ($return_array)
@@ -624,6 +631,17 @@ class AmazonModule extends AffiliateParserModule {
                 $fixed[$key] = $item;
         }
         return $fixed;
+    }
+    
+    private static function pricePenniesDenomination($amount, $currency)
+    {
+        if (is_array($currency) && isset($currency['CurrencyCode']))
+            $currency = $currency['CurrencyCode'];
+        
+        if ($currency == 'JPY')
+            return $amount;
+        else
+            return TextHelper::pricePenniesDenomination($amount, false);
     }
 
 }

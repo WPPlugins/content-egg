@@ -28,7 +28,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-title-rating">
                             <span class="rating_default"><?php
-                        echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
+                        echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
                         echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                         ?></span>
                         </div>
@@ -69,7 +69,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php endif; ?> 
                     </div>         
                     <div class="cegg-btn-row cegg-mb10">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Buy This Item', 'content-egg-tpl'); ?></a> 
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
                     </div>  
                     <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
                         <small class="text-muted text-success"><?php _e('Free shipping', 'content-egg-tpl'); ?></small>

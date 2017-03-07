@@ -3,7 +3,7 @@ Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato
 Requires at least: 4.2.2
 Tested up to: 4.7.2
-Stable tag: 3.4.1
+Stable tag: 3.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,14 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 3.5.0 =
+* New: Frontend product search.
+* New: Buy now button text / Coupon button text options.
+* Improvement: Prefix for catalog url: [catalog limit=3]
+* Improvement: IW language for templates.
+* Fix: Amazon JP prices.
+* Fix: Amazon price update if more than 10 items on page.
 
 = 3.4.0 =
 * New: Short redirect url.

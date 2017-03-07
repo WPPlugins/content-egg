@@ -160,6 +160,19 @@ abstract class Config {
         }
     }
 
+    public function render_textarea($args)
+    {
+        echo '<textarea name="' . esc_attr($args['option_name']) . '['
+        . esc_attr($args['name']) . ']" id="'
+        . esc_attr($args['label_for']) . '" rows="4" class="large-text code">' . esc_html($args['value']) . '</textarea>';
+        if (!empty($args['render_after']))
+            echo $args['render_after'];
+        if ($args['description'])
+        {
+            echo '<p class="description">' . $args['description'] . '</p>';
+        }
+    }
+
     public function render_checkbox($args)
     {
         if ((bool) $args['value'])

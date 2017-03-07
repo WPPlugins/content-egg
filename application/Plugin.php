@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '3.4.1';
+    const version = '3.5.0';
     const db_version = 29;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
@@ -49,7 +49,9 @@ class Plugin {
                 ModuleUpdateVisit::getInstance()->init();
                 LocalRedirect::initAction();
                 CurrencyHelper::getInstance(GeneralConfig::getInstance()->option('lang'));
+                ProductSearch::initAction();
             }
+            ProductSearchWidget::initAction();
             PriceAlert::getInstance()->init();
             AutoblogScheduler::initAction();
         }
@@ -172,4 +174,3 @@ class Plugin {
     }
 
 }
-    

@@ -158,7 +158,7 @@ class TextHelper {
                     $lastTag = array_pop($lastTagMatches[0]);
                     $spacepos = mb_strrpos($truncate, $lastTag, 'UTF-8') + mb_strlen($lastTag, 'UTF-8');
                 }
-                $bits = mb_substr($truncate, $spacepos, 'UTF-8');
+                $bits = mb_substr($truncate, $spacepos, null, 'UTF-8');
                 preg_match_all('/<\/([a-z]+)>/', $bits, $droppedTags, PREG_SET_ORDER);
                 if (!empty($droppedTags))
                 {

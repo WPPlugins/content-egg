@@ -50,7 +50,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </div>
                     <?php endif; ?>         
                     <div class="cegg-btn-row cegg-mb10">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Shop Sale', 'content-egg-tpl'); ?></a> 
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::couponBtnText(); ?></a> 
                     </div> 
                 </div>
             </div>        

@@ -50,7 +50,7 @@ use ContentEgg\application\helpers\TextHelper;
                     </div>                    
                     <div class="col-md-3 col-sm-3 col-xs-12 cegg-btn-cell">        
                         <div class="cegg-btn-row cegg-mb5">
-                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Buy This Item', 'content-egg-tpl'); ?></a> 
+                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
                         </div>  
                         <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
                             <strong class="text-success small cegg-mb10"><?php _e('Free shipping', 'content-egg-tpl'); ?></strong>

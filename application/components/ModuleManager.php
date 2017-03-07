@@ -82,12 +82,14 @@ class ModuleManager {
             // create module
             self::factory($module_id);
         }
+        
         // fill active modules
         foreach (self::$modules as $module)
         {
             if ($module->isActive())
                 self::$active_modules[$module->getId()] = $module;
         }
+        
     }
 
     private function scanForModules($path = null)
@@ -337,5 +339,4 @@ class ModuleManager {
         }
         return $result;
     }
-
 }

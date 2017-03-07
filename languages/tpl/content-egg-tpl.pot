@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 3.4.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2017-02-20 14:57:22+00:00\n"
+"POT-Creation-Date: 2017-03-06 14:27:53+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -128,6 +128,28 @@ msgstr ""
 msgid "If you don't want to receive any price alerts from us in the future, <a href=\"%s\">please click here</a>."
 msgstr ""
 
+#: application/ProductSearch.php:67
+msgid "Sorry. No products found."
+msgstr ""
+
+#: application/ProductSearch.php:112
+msgid "Search Results for \"%s\""
+msgstr ""
+
+#: application/ProductSearchWidget.php:95
+msgid "Product Search..."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:160
+#: application/helpers/TemplateHelper.php:518
+msgid "Buy This Item"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:169
+#: application/helpers/TemplateHelper.php:523
+msgid "Shop Sale"
+msgstr ""
+
 #: application/admin/views/_metabox_results.php:15
 #: application/admin/views/_metabox_search_results.php:12
 msgid "EAN:"
@@ -137,35 +159,35 @@ msgstr ""
 msgid "Last update:"
 msgstr ""
 
-#: application/components/ContentManager.php:447
+#: application/components/ContentManager.php:452
 msgid "Rating"
-msgstr ""
-
-#: application/helpers/TemplateHelper.php:23
-#: application/helpers/TemplateHelper.php:44
-msgid "number_format_decimal_point"
 msgstr ""
 
 #: application/helpers/TemplateHelper.php:24
 #: application/helpers/TemplateHelper.php:45
+msgid "number_format_decimal_point"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:25
+#: application/helpers/TemplateHelper.php:46
 msgid "number_format_thousands_sep"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:116
+#: application/helpers/TemplateHelper.php:117
 msgid "d"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:118
+#: application/helpers/TemplateHelper.php:119
 msgid "h"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:120
-#: application/helpers/TemplateHelper.php:122
+#: application/helpers/TemplateHelper.php:121
+#: application/helpers/TemplateHelper.php:123
 #: application/modules/Ebay/templates/data_item.php:71
 msgid "m"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:310
+#: application/helpers/TemplateHelper.php:314
 #: application/modules/Amazon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:67
 #: application/templates/data_price_tracker_alert.php:37
@@ -344,15 +366,6 @@ msgstr ""
 msgid "Shop Now"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:132
-#: application/modules/Amazon/templates/data_compare.php:253
-#: application/modules/Ebay/templates/data_item.php:53
-#: application/modules/Ozon/templates/data_compare.php:89
-#: application/modules/Ozon/templates/data_compare.php:170
-#: application/templates/data_price_tracker_alert.php:44
-msgid "BUY THIS ITEM"
-msgstr ""
-
 #: application/modules/Amazon/templates/data_compare.php:141
 #: application/templates/blocks/item_features.php:3
 #: application/templates/blocks/item_features.php:13
@@ -401,11 +414,6 @@ msgstr ""
 #: application/modules/CjLinks/templates/data_universal.php:38
 #: application/templates/data_coupon.php:37
 msgid "Ends:"
-msgstr ""
-
-#: application/modules/CjLinks/templates/data_universal.php:49
-#: application/templates/data_coupon.php:53
-msgid "Shop Sale"
 msgstr ""
 
 #: application/modules/Clickbank/templates/data_simple.php:6
@@ -508,8 +516,8 @@ msgid "Visit store"
 msgstr ""
 
 #: application/modules/Market/templates/data_item.php:109
-#: application/templates/blocks/item_reviews.php:4
-#: application/templates/blocks/item_reviews.php:57
+#: application/templates/blocks/item_reviews.php:8
+#: application/templates/blocks/item_reviews.php:61
 msgid "Customer reviews"
 msgstr ""
 
@@ -553,15 +561,15 @@ msgstr ""
 msgid "Specifications"
 msgstr ""
 
-#: application/templates/blocks/item_reviews.php:9
+#: application/templates/blocks/item_reviews.php:13
 msgid "customer reviews"
 msgstr ""
 
-#: application/templates/blocks/item_reviews.php:37
+#: application/templates/blocks/item_reviews.php:41
 msgid "User reviews"
 msgstr ""
 
-#: application/templates/blocks/item_reviews.php:51
+#: application/templates/blocks/item_reviews.php:55
 msgid "View all reviews"
 msgstr ""
 
@@ -618,13 +626,6 @@ msgstr ""
 #: application/templates/data_coupon.php:25
 #: application/templates/data_coupon.php:32
 msgid "OFF"
-msgstr ""
-
-#: application/templates/data_grid.php:72
-#: application/templates/data_item.php:56
-#: application/templates/data_list.php:72 templates/block_offers_list.php:74
-#: templates/block_offers_logo.php:53
-msgid "Buy This Item"
 msgstr ""
 
 #: application/templates/data_grid.php:85

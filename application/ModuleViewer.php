@@ -21,6 +21,7 @@ class ModuleViewer {
     private static $instance = null;
     private $module_data_pointer = array();
     private $block_data_pointer = array();
+    private $data = array();
 
     public static function getInstance()
     {
@@ -41,9 +42,29 @@ class ModuleViewer {
         \add_filter('the_content', array($this, 'viewData'), 12);
     }
 
+    public function setData($module_id, $post_id, array $data)
+    {
+        if (!isset($this->data[$post_id]))
+            $this->data[$post_id] = array();
+        $this->data[$post_id][$module_id] = $data;
+    }
+
+    public function getData($module_id, $post_id, $params = array())
+    {
+        if (isset($this->data[$post_id]) && isset($this->data[$post_id][$module_id]))
+            return $this->data[$post_id][$module_id];
+        else
+            return ContentManager::getViewData($module_id, $post_id, $params);
+    }
+
     public function viewData($content)
     {
         global $post;
+        if ($post)
+            $post_id = $post->ID;
+        else
+            $post_id = -1;
+
         /*
           if (!is_single() && !is_page)
           return $content;
@@ -56,7 +77,7 @@ class ModuleViewer {
             $embed_at = $module->config('embed_at');
             if ($embed_at != 'post_bottom' && $embed_at != 'post_top')
                 continue;
-            if (Shortcoded::getInstance($post->ID)->isShortcoded($module->getId()))
+            if (Shortcoded::getInstance($post_id)->isShortcoded($module->getId()))
                 continue;
 
             $priority = (int) $module->config('priority');
@@ -74,11 +95,11 @@ class ModuleViewer {
         $top_modules_priorities = array_reverse($top_modules_priorities, true);
         foreach ($top_modules_priorities as $module_id => $p)
         {
-            $content = $this->viewModuleData($module_id) . $content;
+            $content = $this->viewModuleData($module_id, $post_id, array()) . $content;
         }
         foreach ($bottom_modules_priorities as $module_id => $p)
         {
-            $content = $content . $this->viewModuleData($module_id);
+            $content = $content . $this->viewModuleData($module_id, $post_id, array());
         }
 
         return $content;
@@ -91,16 +112,17 @@ class ModuleViewer {
             global $post;
             $post_id = $post->ID;
         }
-        $module = ModuleManager::factory($module_id);
 
-        $data = ContentManager::getViewData($module_id, $post_id, $params);
+        $data = $this->getData($module_id, $post_id, $params);
         if (!$data)
             return '';
 
+        $module = ModuleManager::factory($module_id);
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
 
         if (!isset($this->module_data_pointer[$post_id]))
             $this->module_data_pointer[$post_id] = array();
+
         // next param
         if (!empty($params['next']))
         {
@@ -149,7 +171,7 @@ class ModuleViewer {
         $data = array();
         foreach ($module_ids as $module_id)
         {
-            $module_data = ContentManager::getViewData($module_id, $post_id);
+            $module_data = $this->getData($module_id, $post_id, $params);
             if ($module_data)
                 $data[$module_id] = $module_data;
 

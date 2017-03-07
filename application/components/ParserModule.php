@@ -49,8 +49,8 @@ abstract class ParserModule extends Module {
 
         $data = parent::presavePrepare($data, $post_id);
 
-        // do not save images for revisions
-        if ($post && wp_is_post_revision($post_id))
+        // do not save images for revisions & search results
+        if (($post && wp_is_post_revision($post_id)) || $post_id < 0)
             return $data;
 
         foreach ($data as $key => $item)
@@ -107,8 +107,8 @@ abstract class ParserModule extends Module {
         {
             foreach ($data as $key => $d)
             {
+                $data[$key]['aff_url'] = $d['url']; // url without redirect
                 $data[$key]['url'] = LocalRedirect::createRedirectUrl($d);
-                //$data[$key]['url'] = LocalRedirect::createRedirectUrl($d['url'], $d['title'], LocalRedirect::REDIRECT_PREFIX_PARSER);
             }
         }
 

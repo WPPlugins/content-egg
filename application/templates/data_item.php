@@ -24,7 +24,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-mb10">
                             <span class="rating"><?php
-                                echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
+                                echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
                                 echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                                 ?>
                             </span>
@@ -32,7 +32,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                         <div class="cegg-mb10">
                             <span class="rating"><?php
-                                echo str_repeat("<span>&#x2605</span>", $item['extra']['data']['rating']);
+                                echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
                                 echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
                                 ?></span>   
                         </div>  
@@ -53,7 +53,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php $this->renderBlock('item_after_price_row', array('item' => $item)); ?>
 
                     <div class="cegg-btn-row cegg-mb20">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success cegg-btn-big cegg-mb5"><?php _e('Buy This Item', 'content-egg-tpl'); ?></a>
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success cegg-btn-big cegg-mb5"><?php TemplateHelper::buyNowBtnText(); ?></a>
                         <br/>
                         <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small><?php echo esc_html($item['domain']); ?></small>
                     </div>

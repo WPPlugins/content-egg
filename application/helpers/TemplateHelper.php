@@ -5,6 +5,7 @@ namespace ContentEgg\application\helpers;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\helpers\ArrayHelper;
+use ContentEgg\application\admin\GeneralConfig;
 
 /**
  * TemplateHelper class file
@@ -187,7 +188,10 @@ class TemplateHelper {
             global $post;
             $post_id = $post->ID;
         }
-        return \get_post_meta($post_id, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module_id, true);
+        $res = \get_post_meta($post_id, ContentManager::META_PREFIX_LAST_ITEMS_UPDATE . $module_id, true);
+        if (!$res)
+            $res = time();
+        return $res;
     }
 
     public static function getLastUpdateFormatted($module_id, $post_id = null, $time = true)
@@ -201,11 +205,11 @@ class TemplateHelper {
         $format = \get_option('date_format');
         if ($time)
             $format .= ' ' . \get_option('time_format');
-        
+
         $last_update = self::getLastUpdate($module_id, $post_id);
         // last update date stored in gmt, convert into local time
         $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
-        
+
         return \date_i18n($format, $last_update);
     }
 
@@ -310,7 +314,8 @@ class TemplateHelper {
             'labels' => array(__('Price', 'content-egg-tpl')),
         );
         $options = array_merge($data, $options);
-        $id = $module_id . '-' . $unique_id . '-chart';
+
+        $id = $module_id . '-' . $unique_id . '-chart' . rand(0, 10000);
         self::viewMorrisChart($id, $options, $htmlOptions);
     }
 
@@ -507,5 +512,28 @@ class TemplateHelper {
         });
         return $data;
     }
+
+    public static function buyNowBtnText($print = true)
+    {
+        return self::btnText('btn_text_buy_now', __('Buy This Item', 'content-egg-tpl'), $print);
+    }
+    
+    public static function couponBtnText($print = true)
+    {
+        return self::btnText('btn_text_coupon', __('Shop Sale', 'content-egg-tpl'), $print);
+    }
+    
+    private static function btnText($option_name, $default, $print = true)
+    {
+        $text = GeneralConfig::getInstance()->option($option_name);
+        if (!$text)
+            $text = $default;
+        $text = \esc_attr($text);
+
+        if (!$print)
+            return $text;
+
+        echo $text;
+    } 
 
 }

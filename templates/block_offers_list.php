@@ -71,7 +71,7 @@ usort($all_items, function($a, $b) {
 
                     </div>         
                     <div class="cegg-btn-row cegg-mb10">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Buy This Item', 'content-egg-tpl'); ?></a> 
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
                     </div>  
                     <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
                         <small class="text-muted text-success"><?php _e('Free shipping', 'content-egg-tpl'); ?></small>

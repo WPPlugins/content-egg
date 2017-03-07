@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 1.1.1\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2017-02-18 13:40+0200\n"
-"PO-Revision-Date: 2017-02-18 13:45+0200\n"
+"POT-Creation-Date: 2017-03-06 16:28+0200\n"
+"PO-Revision-Date: 2017-03-06 16:31+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: en_EN\n"
@@ -17,6 +17,18 @@ msgstr ""
 #: application/Autoupdate.php:83
 msgid "New version"
 msgstr "Новая версия"
+
+#: application/ProductSearchWidget.php:27
+msgid "CE:Product Search"
+msgstr ""
+
+#: application/ProductSearchWidget.php:27
+msgid "A search form for affiliate products."
+msgstr "Поисковая форма для товаров."
+
+#: application/ProductSearchWidget.php:60
+msgid "Title:"
+msgstr "Заголовок:"
 
 #: application/admin/AdminNotice.php:23
 msgid "Task for autoblogging is saved."
@@ -139,7 +151,7 @@ msgid "The field  \"%s\" can not be empty"
 msgstr "Поле \"%s\" не может быть пустым."
 
 #: application/admin/EnvatoConfig.php:38 application/admin/EnvatoConfig.php:56
-#: application/admin/GeneralConfig.php:190
+#: application/admin/GeneralConfig.php:210
 msgid "Field \"%s\" filled with wrong data."
 msgstr "Поле \"%s\" введено неверно."
 
@@ -173,15 +185,15 @@ msgstr ""
 msgid "Error."
 msgstr "Error."
 
-#: application/admin/GeneralConfig.php:31 application/admin/PluginAdmin.php:92
+#: application/admin/GeneralConfig.php:34 application/admin/PluginAdmin.php:92
 msgid "Settings"
 msgstr "Настройки"
 
-#: application/admin/GeneralConfig.php:96
+#: application/admin/GeneralConfig.php:99
 msgid "Website language"
 msgstr "Язык сайта"
 
-#: application/admin/GeneralConfig.php:97
+#: application/admin/GeneralConfig.php:100
 msgid ""
 "Modules, which have Multilanguage support, will have priority for this "
 "language. Also, this setting will point on language of output templates"
@@ -190,25 +202,25 @@ msgstr ""
 "контенту на этом языке. Также эта настройка указывает на язык для "
 "локализации шаблонов."
 
-#: application/admin/GeneralConfig.php:105
+#: application/admin/GeneralConfig.php:108
 msgid "What post types do you want to use for Content Egg?"
 msgstr "К каким типам постов добавить Content Egg metabox?"
 
-#: application/admin/GeneralConfig.php:106
+#: application/admin/GeneralConfig.php:109
 msgid "This setting also shows post types for Autofill extension"
 msgstr ""
 "Эта настройка также показывает к каким типам постов применять автозаполнение "
 "на странице \"Заполнить\"."
 
-#: application/admin/GeneralConfig.php:113
+#: application/admin/GeneralConfig.php:116
 msgid "Filter bots"
 msgstr "Фильтровать ботов"
 
-#: application/admin/GeneralConfig.php:114
+#: application/admin/GeneralConfig.php:117
 msgid "Bots can't activate parsers."
 msgstr "Боты не могут запускать парсеры."
 
-#: application/admin/GeneralConfig.php:115
+#: application/admin/GeneralConfig.php:118
 msgid ""
 "Updating price and keyword updating is made with page opening. If we "
 "determine update by useragent, and page is opened by one of known bots, no "
@@ -219,85 +231,133 @@ msgstr ""
 "на страницу зашел один из известных ботов, никакие парсеры запускаться не "
 "будут."
 
-#: application/admin/GeneralConfig.php:122
-#: application/admin/GeneralConfig.php:132
+#: application/admin/GeneralConfig.php:125
+#: application/admin/GeneralConfig.php:135
 msgid "Price history"
 msgstr "История изменения цены"
 
-#: application/admin/GeneralConfig.php:123
+#: application/admin/GeneralConfig.php:126
 msgid "How long save price history. 0 - deactivate price history."
 msgstr ""
 "Сколько дней хранить историю изменения цены для товаров. 0 - не сохранять "
 "историю."
 
-#: application/admin/GeneralConfig.php:132
+#: application/admin/GeneralConfig.php:135
 msgid "The field \"%s\" can't be more than %d."
 msgstr "Поле \"%s\" не может быть больше %d."
 
-#: application/admin/GeneralConfig.php:138
+#: application/admin/GeneralConfig.php:141
 msgid "Allow members to subscribe for price drop alert on email."
 msgstr ""
 "Разрешить посетителям подписываться на уведомления по email о снижении цены."
 
-#: application/admin/GeneralConfig.php:139
+#: application/admin/GeneralConfig.php:142
 msgid "Active subscriptions now: <b>%d</b>"
 msgstr "Активных подписок сейчас: <b>%d</b>"
 
-#: application/admin/GeneralConfig.php:140
+#: application/admin/GeneralConfig.php:143
 msgid "Messages are sent for last %d days: <b>%d</b>"
 msgstr "Отправлено уведомлений за последнии %d дней: <b>%d</b>"
 
-#: application/admin/GeneralConfig.php:141
+#: application/admin/GeneralConfig.php:144
 msgid ""
 "This option requires \"Price history\" option (must be enabled) to work."
 msgstr ""
 "Для работы этой опции \"История изменения цены\" также должна быть включена."
 
-#: application/admin/GeneralConfig.php:147
+#: application/admin/GeneralConfig.php:150
 msgid "Button color"
 msgstr "Цвет кнопок"
 
-#: application/admin/GeneralConfig.php:148
+#: application/admin/GeneralConfig.php:151
 msgid "Button color for standard templates."
 msgstr "Цвет кнопок для стандартных шаблонов."
 
-#: application/admin/GeneralConfig.php:156
-#: application/admin/GeneralConfig.php:166
+#: application/admin/GeneralConfig.php:159
+msgid "Buy now button text"
+msgstr "Текст кнопки \"Купить\""
+
+#: application/admin/GeneralConfig.php:160
+#: application/admin/GeneralConfig.php:169
+msgid "It will be used instead of \"%s\"."
+msgstr "Будет использовано вместо \"%s\"."
+
+#: application/admin/GeneralConfig.php:168
+msgid "Coupon button text"
+msgstr "Текст кнопки для купонов"
+
+#: application/admin/GeneralConfig.php:177
+#: application/admin/GeneralConfig.php:186
 msgid "Redirect prefix"
 msgstr "Редирект префикс"
 
-#: application/admin/GeneralConfig.php:157
+#: application/admin/GeneralConfig.php:178
 msgid "Custom prefix for local redirect links."
 msgstr "Пользовательский префикс для локальных ссылок с переадресацией."
 
-#: application/admin/GeneralConfig.php:166
+#: application/admin/GeneralConfig.php:186
 msgid "The field \"%s\" can contain only Latin letters and digits."
 msgstr "Поле \"%s\" может содержать только латинские буквы и цифры."
 
-#: application/admin/GeneralConfig.php:171
+#: application/admin/GeneralConfig.php:191
 msgid "From Name"
 msgstr "From Name"
 
-#: application/admin/GeneralConfig.php:172
+#: application/admin/GeneralConfig.php:192
 msgid ""
 "This name will appear in the From Name column of emails sent from CE plugin."
 msgstr "Это имя будет подставлено в From Name поле исходящей почты."
 
-#: application/admin/GeneralConfig.php:181
+#: application/admin/GeneralConfig.php:201
 msgid "From Email"
 msgstr "From Email"
 
-#: application/admin/GeneralConfig.php:182
+#: application/admin/GeneralConfig.php:202
 msgid "Customize the From Email address."
 msgstr "Настройте поле From Email для исходящей почты."
 
-#: application/admin/GeneralConfig.php:182
+#: application/admin/GeneralConfig.php:202
 msgid ""
 "To avoid your email being marked as spam, it is recommended your \"from\" "
 "match your website."
 msgstr ""
 "Рекомендуем указывать почту на вашем домене, чтобы предотвратить попадание "
 "писем в спам."
+
+#: application/admin/GeneralConfig.php:215
+msgid "Search modules"
+msgstr "Модули для поиска"
+
+#: application/admin/GeneralConfig.php:216
+msgid "Select modules to search on frontend."
+msgstr "Выберите модули для поиска товаров посетителями вашего сайта."
+
+#: application/admin/GeneralConfig.php:217
+msgid "Do not select more than 1-2 modules."
+msgstr "Не рекомендуется выбирать более 1-2 модулей."
+
+#: application/admin/GeneralConfig.php:218
+msgid ""
+"Do not forget to add search widget or shorcode [content-egg-search-form]."
+msgstr ""
+"Не забудьте добавить виджет с формой поиска или шорткод [content-egg-search-"
+"form]."
+
+#: application/admin/GeneralConfig.php:224
+msgid "Search page template"
+msgstr "Шаблон для страницы поиска"
+
+#: application/admin/GeneralConfig.php:225
+msgid "Template for body of search page."
+msgstr "Шаблон для тела страницы поиска."
+
+#: application/admin/GeneralConfig.php:226
+msgid ""
+"You can use shortcodes, for example: [content-egg module=Amazon "
+"template=grid]"
+msgstr ""
+"Вы можете использовать шорткоды, например, [content-egg module=Amazon "
+"template=grid]."
 
 #: application/admin/ImportExportController.php:26
 msgid "Import/Export"
@@ -354,14 +414,12 @@ msgstr ""
 msgid ""
 "If you have correct key, but it's not accepted, this means that your server "
 "blocks external connections or there is any other reason that your server "
-"doesn't allow to connect to keywordbrush.com site. Contact to our support"
+"doesn't allow to connect to keywordbrush.com site."
 msgstr ""
-"Если ключ верный, скорее всего, на вашем сервере заблокированы внешние "
-"соединения или по другой причине блокируется доступ к домену keywordrush.com."
 
 #: application/admin/LicConfig.php:61
-msgid "Please, write about this to your hosting provider"
-msgstr "Пожалуйста, выясните это у своего хостинг-провайдера."
+msgid "Please, write about this to your hosting provider."
+msgstr ""
 
 #: application/admin/LicConfig.php:63
 msgid ""
@@ -681,7 +739,7 @@ msgid "This user will be author of posts."
 msgstr "От имени этого пользователя будут публиковаться посты."
 
 #: application/admin/views/_metabox_autoblog.php:303
-#: application/modules/Aliexpress/AliexpressConfig.php:88
+#: application/modules/Aliexpress/AliexpressConfig.php:87
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:87
 #: application/modules/CjLinks/CjLinksConfig.php:123
 #: application/modules/Clickbank/ClickbankConfig.php:67
@@ -870,6 +928,8 @@ msgid ""
 "Here are the <a href=\"http://www.keywordrush.com/res/ae_supported_shops.txt"
 "\">full list</a> of Affiliate Egg supported shops."
 msgstr ""
+"<a href=\"http://www.keywordrush.com/res/ae_supported_shops.txt\">Полный "
+"список</a> магазинов, которые поддерживает Affiliate Egg плагин."
 
 #: application/admin/views/ae_integration.php:19
 msgid "For first step make next actions:"
@@ -877,11 +937,11 @@ msgstr "Для начала работы выполните следующие �
 
 #: application/admin/views/ae_integration.php:21
 msgid ""
-"Set and activate <a href=\"www.keywordrush.com/en/affiliateegg\">Affiliate "
-"Egg</a>"
+"Set and activate <a href=\"http://www.keywordrush.com/en/affiliateegg"
+"\">Affiliate Egg</a>"
 msgstr ""
 "Установите и активируйте <a href=\"http://www.keywordrush.com/affiliateegg"
-"\">Affiliate Egg плагин</a>"
+"\">Affiliate Egg</a> плагин."
 
 #: application/admin/views/ae_integration.php:22
 msgid "Version of Affiliate Egg must be great than"
@@ -1342,7 +1402,7 @@ msgstr ""
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:37
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
-#: application/modules/Aliexpress/AliexpressConfig.php:56
+#: application/modules/Aliexpress/AliexpressConfig.php:55
 #: application/modules/Amazon/AmazonConfig.php:77
 #: application/modules/BingImages/BingImagesConfig.php:36
 #: application/modules/BingImages/BingImagesConfig.php:46
@@ -1389,7 +1449,7 @@ msgstr "Результатов"
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:38
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
-#: application/modules/Aliexpress/AliexpressConfig.php:57
+#: application/modules/Aliexpress/AliexpressConfig.php:56
 #: application/modules/Amazon/AmazonConfig.php:78
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:36
 #: application/modules/CjLinks/CjLinksConfig.php:51
@@ -1431,7 +1491,7 @@ msgstr "Поле \"Результатов\" не может быть больш�
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:48
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
-#: application/modules/Aliexpress/AliexpressConfig.php:72
+#: application/modules/Aliexpress/AliexpressConfig.php:71
 #: application/modules/Amazon/AmazonConfig.php:94
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:51
 #: application/modules/CjLinks/CjLinksConfig.php:61
@@ -1461,7 +1521,7 @@ msgstr "Результатов для обновления"
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:49
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
-#: application/modules/Aliexpress/AliexpressConfig.php:73
+#: application/modules/Aliexpress/AliexpressConfig.php:72
 #: application/modules/Amazon/AmazonConfig.php:95
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:52
 #: application/modules/CjLinks/CjLinksConfig.php:62
@@ -1497,7 +1557,7 @@ msgstr "Сохранять отзывы пользователей как ком
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:115
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:128
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
-#: application/modules/Aliexpress/AliexpressConfig.php:259
+#: application/modules/Aliexpress/AliexpressConfig.php:258
 #: application/modules/Amazon/AmazonConfig.php:290
 #: application/modules/BingImages/BingImagesConfig.php:202
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:215
@@ -1533,7 +1593,7 @@ msgstr "Сохранять картинки"
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:116
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:129
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
-#: application/modules/Aliexpress/AliexpressConfig.php:260
+#: application/modules/Aliexpress/AliexpressConfig.php:259
 #: application/modules/Amazon/AmazonConfig.php:291
 #: application/modules/BingImages/BingImagesConfig.php:203
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:216
@@ -1656,7 +1716,7 @@ msgid "Only products with discount."
 msgstr "Только товары со скидкой."
 
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:95
-#: application/modules/Aliexpress/AliexpressConfig.php:191
+#: application/modules/Aliexpress/AliexpressConfig.php:190
 #: application/modules/Amazon/AmazonConfig.php:165
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:118
 #: application/modules/CjProducts/CjProductsConfig.php:96
@@ -1670,7 +1730,7 @@ msgid "Minimal price"
 msgstr "Минимальная цена"
 
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:105
-#: application/modules/Aliexpress/AliexpressConfig.php:201
+#: application/modules/Aliexpress/AliexpressConfig.php:200
 #: application/modules/Amazon/AmazonConfig.php:175
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:128
 #: application/modules/CjProducts/CjProductsConfig.php:106
@@ -1775,7 +1835,7 @@ msgstr ""
 "\">здесь</a>."
 
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:31
-#: application/modules/Aliexpress/AliexpressConfig.php:30
+#: application/modules/Aliexpress/AliexpressConfig.php:29
 #: application/modules/Flickr/FlickrConfig.php:29
 #: application/modules/Freebase/FreebaseConfig.php:29
 #: application/modules/GdeSlon/GdeSlonConfig.php:29
@@ -1787,7 +1847,7 @@ msgid "The \"API Key\" can not be empty"
 msgstr "Поле \"API Key\" не может быть пустым."
 
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:59
-#: application/modules/Aliexpress/AliexpressConfig.php:231
+#: application/modules/Aliexpress/AliexpressConfig.php:230
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:178
 #: application/modules/CjProducts/CjProductsConfig.php:156
 #: application/modules/Clickbank/ClickbankConfig.php:100
@@ -1807,7 +1867,7 @@ msgstr "Сортировка"
 
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:63
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:103
-#: application/modules/Aliexpress/AliexpressConfig.php:235
+#: application/modules/Aliexpress/AliexpressConfig.php:234
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:182
 #: application/modules/Envato/EnvatoConfig.php:144
 #: application/modules/Envato/EnvatoConfig.php:162
@@ -1884,7 +1944,7 @@ msgstr ""
 "Добавляет товары партнерской сети Affili.net. Вы должны получить аппрув в "
 "каждой программе отдельно."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:22
+#: application/modules/Aliexpress/AliexpressConfig.php:21
 msgid ""
 "Special key to access Aliexpress API. You can get it <a target=\"_blank\" "
 "href=\"http://portals.aliexpress.com/adcenter/api_setting.htm\">here</a>."
@@ -1893,7 +1953,7 @@ msgstr ""
 "\"_blank\" href=\"http://portals.aliexpress.com/adcenter/api_setting.htm"
 "\">здесь</a>."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:37
+#: application/modules/Aliexpress/AliexpressConfig.php:36
 msgid ""
 "Specify if you want to send traffic through the original affiliate program "
 "Aliexpress. You can find it <a target=\"_blank\" href=\"http://portals."
@@ -1905,7 +1965,7 @@ msgstr ""
 "aliexpress.com/track_id_manage.htm\">здесь</a>. Опция должна быть задана до "
 "сохранения товаров в базу данных."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:47
+#: application/modules/Aliexpress/AliexpressConfig.php:46
 msgid ""
 "Set this option, if you want to send traffic to one of CPA-network with "
 "support of aliexpress and deeplink."
@@ -1913,111 +1973,111 @@ msgstr ""
 "Установите эту опцию, чтобы направить трафик через одну из CPA-сетей с "
 "поддержкой Aliexpress."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:66
-#: application/modules/Aliexpress/AliexpressConfig.php:82
+#: application/modules/Aliexpress/AliexpressConfig.php:65
+#: application/modules/Aliexpress/AliexpressConfig.php:81
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:45
 msgid "The \"Results\" can not be more than 40."
 msgstr "Поле \"Результатов\" не может быть больше 40."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:89
+#: application/modules/Aliexpress/AliexpressConfig.php:88
 msgid "Limit the search of goods by this category."
 msgstr "Ограничить поиск товаров этой категорией."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:92
+#: application/modules/Aliexpress/AliexpressConfig.php:91
 #: application/modules/Pepperjam/PepperjamConfig.php:100
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:61
 #: application/modules/Udemy/UdemyConfig.php:123
 msgid "All categories"
 msgstr "Все категории"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:127
+#: application/modules/Aliexpress/AliexpressConfig.php:126
 msgid "Best quality products"
 msgstr "Товары высокого качества"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:128
+#: application/modules/Aliexpress/AliexpressConfig.php:127
 msgid "Only products with high sales, good user feedbacks"
 msgstr ""
 "Только товары с хорошим оформлением, высокими продажами и положительными "
 "отзывами покупателей."
 
-#: application/modules/Aliexpress/AliexpressConfig.php:134
+#: application/modules/Aliexpress/AliexpressConfig.php:133
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:138
 msgid "Currency"
 msgstr "Валюта"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:156
+#: application/modules/Aliexpress/AliexpressConfig.php:155
 #: application/modules/Clickbank/ClickbankConfig.php:127
 #: application/modules/Udemy/UdemyConfig.php:94
 msgid "Language"
 msgstr "Язык"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:181
+#: application/modules/Aliexpress/AliexpressConfig.php:180
 msgid "Minimal commission"
 msgstr "Минимальная комиссия"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:182
+#: application/modules/Aliexpress/AliexpressConfig.php:181
 msgid "Minimal commission (without %). Example, 3"
 msgstr "Минимальная комиссия в процентах. Например, 3"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:192
+#: application/modules/Aliexpress/AliexpressConfig.php:191
 msgid "Must be set in USD. Example, 12.34"
 msgstr "Должна быть указана в USD. Например, 12.34"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:202
+#: application/modules/Aliexpress/AliexpressConfig.php:201
 msgid "Must be set in USD. Example, 56.78"
 msgstr "Должна быть указана в USD. Например, 56.78"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:211
+#: application/modules/Aliexpress/AliexpressConfig.php:210
 msgid "Minimal sales"
 msgstr "Минимальные продажи"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:212
+#: application/modules/Aliexpress/AliexpressConfig.php:211
 msgid "Minimal number of partner sales for last month. Example, 123"
 msgstr "Минимальное число партнерских продаж за последний месяц. Например, 123"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:221
+#: application/modules/Aliexpress/AliexpressConfig.php:220
 msgid "Maximal sales"
 msgstr "Максимальные продажи"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:222
+#: application/modules/Aliexpress/AliexpressConfig.php:221
 msgid "Max number of partner sales for last month. Example, 456"
 msgstr ""
 "Максимальное число партнерских продаж за последний месяц. Например, 456"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:236
+#: application/modules/Aliexpress/AliexpressConfig.php:235
 msgid "Price low to high"
 msgstr "Цена от низкой к выскокой"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:237
+#: application/modules/Aliexpress/AliexpressConfig.php:236
 msgid "Price high to low"
 msgstr "Цена от высокой к низкой"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:238
-#: application/modules/Aliexpress/AliexpressConfig.php:248
+#: application/modules/Aliexpress/AliexpressConfig.php:237
+#: application/modules/Aliexpress/AliexpressConfig.php:247
 msgid "Seller rating"
 msgstr "Рейтинг продавца"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:239
+#: application/modules/Aliexpress/AliexpressConfig.php:238
 msgid "Commission from low to high"
 msgstr "Комиссия от низкой к высокой"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:240
+#: application/modules/Aliexpress/AliexpressConfig.php:239
 msgid "Commission from high to low"
 msgstr "Комиссия от высокой к низкой"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:241
+#: application/modules/Aliexpress/AliexpressConfig.php:240
 msgid "Sales"
 msgstr "Продажи"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:242
+#: application/modules/Aliexpress/AliexpressConfig.php:241
 msgid "Lifetime from low to high"
 msgstr "Время жизни от низкого к высокому"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:243
+#: application/modules/Aliexpress/AliexpressConfig.php:242
 msgid "Lifetime from high to low"
 msgstr "Время жизни от высокого к низкому"
 
-#: application/modules/Aliexpress/AliexpressConfig.php:249
+#: application/modules/Aliexpress/AliexpressConfig.php:248
 msgid "Minimal seller rating, for example 12"
 msgstr "Минимальный рейтинг продавца, например, 12"
 
@@ -4658,6 +4718,26 @@ msgstr "keywordrush.com"
 #, fuzzy
 msgid "http://www.keywordrush.com"
 msgstr "http://www.keywordrush.com"
+
+#~ msgid ""
+#~ "If you have correct key, but it's not accepted, this means that your "
+#~ "server blocks external connections or there is any other reason that your "
+#~ "server doesn't allow to connect to keywordbrush.com site. Contact to our "
+#~ "support"
+#~ msgstr ""
+#~ "Если ключ верный, скорее всего, на вашем сервере заблокированы внешние "
+#~ "соединения или по другой причине блокируется доступ к домену keywordrush."
+#~ "com."
+
+#~ msgid "Please, write about this to your hosting provider"
+#~ msgstr "Пожалуйста, выясните это у своего хостинг-провайдера."
+
+#~ msgid ""
+#~ "Set and activate <a href=\"www.keywordrush.com/en/affiliateegg"
+#~ "\">Affiliate Egg</a>"
+#~ msgstr ""
+#~ "Установите и активируйте <a href=\"http://www.keywordrush.com/affiliateegg"
+#~ "\">Affiliate Egg плагин</a>"
 
 #~ msgid ""
 #~ "Set this option, if you want to send traffic to one of CPA-network with "

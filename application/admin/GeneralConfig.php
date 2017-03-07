@@ -6,6 +6,7 @@ use ContentEgg\application\components\Config;
 use ContentEgg\application\Plugin;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\models\PriceAlertModel;
+use ContentEgg\application\components\ModuleManager;
 
 /**
  * GeneralSettings class file
@@ -15,6 +16,8 @@ use ContentEgg\application\models\PriceAlertModel;
  * @copyright Copyright &copy; 2015 keywordrush.com
  */
 class GeneralConfig extends Config {
+
+    private static $search_midules;
 
     public function page_slug()
     {
@@ -152,6 +155,24 @@ class GeneralConfig extends Config {
                     'trim',
                 ),
             ),
+            'btn_text_buy_now' => array(
+                'title' => __('Buy now button text', 'content-egg'),
+                'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Buy This Item', 'content-egg-tpl')),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'strip_tags',
+                ),                
+            ),
+            'btn_text_coupon' => array(
+                'title' => __('Coupon button text', 'content-egg'),
+                'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Shop Sale', 'content-egg-tpl')),
+                'callback' => array($this, 'render_input'),
+                'default' =>'',
+                'validator' => array(
+                    'strip_tags',
+                ),                
+            ),
             'redirect_prefix' => array(
                 'title' => __('Redirect prefix', 'content-egg'),
                 'description' => __('Custom prefix for local redirect links.', 'content-egg'),
@@ -162,7 +183,6 @@ class GeneralConfig extends Config {
                     'allow_empty',
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'alpha_numeric'),
-                        'arg' => 365,
                         'message' => sprintf(__('The field "%s" can contain only Latin letters and digits.', 'content-egg'), __('Redirect prefix', 'content-egg')),
                     ),
                 ),
@@ -191,6 +211,22 @@ class GeneralConfig extends Config {
                     ),
                 ),
             ),
+            'search_modules' => array(
+                'title' => __('Search modules', 'content-egg'),
+                'description' => __('Select modules to search on frontend.', 'content-egg') . ' ' .
+                __('Do not select more than 1-2 modules.', 'content-egg') . ' ' .
+                __('Do not forget to add search widget or shorcode [content-egg-search-form].', 'content-egg'),
+                'checkbox_options' => self::getSearchModuleIds(),
+                'callback' => array($this, 'render_checkbox_list'),
+                'default' => array(),
+            ),
+            'search_page_tpl' => array(
+                'title' => __('Search page template', 'content-egg'),
+                'description' => __('Template for body of search page.', 'content-egg') . ' ' .
+                __('You can use shortcodes, for example: [content-egg module=Amazon template=grid]', 'content-egg'),
+                'callback' => array($this, 'render_textarea'),
+                'default' => '',
+            ),
         );
     }
 
@@ -207,6 +243,22 @@ class GeneralConfig extends Config {
     public function settings_page()
     {
         PluginAdmin::render('settings', array('page_slug' => $this->page_slug()));
+    }
+
+    private static function getSearchModuleIds()
+    {
+        if (self::$search_midules === null)
+        {
+            $modules = ModuleManager::getInstance()->getAffiliateParsers(false);
+            foreach ($modules as $module_id => $module)
+            {
+                // AE module?
+                if ($module_id != $module->getMyShortId())
+                    continue;
+                self::$search_midules[$module_id] = $module->getName();
+            }
+        }
+        return self::$search_midules;
     }
 
 }

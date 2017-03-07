@@ -26,7 +26,7 @@
             <?php _e('Thanks for use this plugin!', 'content-egg'); ?><br>
             <?php _e('If you like it and want to thank, you can write a 5 star review on Wordpress.', 'content-egg'); ?>
             <p>
-                <a class="button button-primary" href="https://wordpress.org/support/plugin/content-egg/reviews/#new-post"><?php _e('Rate', 'content-egg'); ?> &#x2605 &#x2605 &#x2605 &#x2605 &#x2605</a>
+                <a class="button button-primary" href="https://wordpress.org/support/plugin/content-egg/reviews/#new-post"><?php _e('Rate', 'content-egg'); ?> &#x2605; &#x2605; &#x2605; &#x2605; &#x2605;</a>
             </p>
         </div>
          * 

@@ -122,7 +122,7 @@ class CurrencyHelper {
                 'currency_pos' => 'left',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
-                'num_decimals' => 2,
+                'num_decimals' => 0,
                 'name' => 'Japanese yen',
             ),
             'CNY' => array(

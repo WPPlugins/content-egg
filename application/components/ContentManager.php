@@ -31,20 +31,12 @@ class ContentManager {
             self::deleteData($module_id, $post_id);
             return;
         }
-        foreach ($data as $i => $d)
-        {
-            if (is_object($d))
-                $data[$i] = ArrayHelper::object2Array($d);
-        }
 
-        $data = self::setIds($data);
+        $data = self::dataPresavePrepare($data, $module_id, $post_id);
         $old_data = ContentManager::getData($post_id, $module_id);
 
-        if (!$old_data)
-            $old_data = array();
         $outdated = array();
         $data_changed = true;
-
         if ($old_data)
         {
             $outdated = array_diff_key($old_data, $data);
@@ -52,18 +44,10 @@ class ContentManager {
 
             if (!$outdated && !$new)
                 $data_changed = false;
-
             /*
              * we need force data update because title or description can be edited manually or items price update
-              if (!$data_changed)
-              return;
-             *
              */
         }
-        // Sanitize content for allowed HTML tags and more.
-        array_walk_recursive($data, array('self', 'sanitizeData'));
-        $module = ModuleManager::getInstance()->factory($module_id);
-        $data = $module->presavePrepare($data, $post_id);
 
         // save data
         \update_post_meta($post_id, self::META_PREFIX_DATA . $module_id, $data);
@@ -85,6 +69,21 @@ class ContentManager {
         }
 
         \do_action('content_egg_save_data', $data, $module_id, $post_id);
+    }
+
+    public static function dataPresavePrepare(array $data, $module_id, $post_id)
+    {
+        foreach ($data as $i => $d)
+        {
+            if (is_object($d))
+                $data[$i] = ArrayHelper::object2Array($d);
+        }
+        $data = self::setIds($data);
+        // Sanitize content for allowed HTML tags and more.
+        array_walk_recursive($data, array('self', 'sanitizeData'));
+        $module = ModuleManager::getInstance()->factory($module_id);
+        $data = $module->presavePrepare($data, $post_id);
+        return $data;
     }
 
     public static function deleteData($module_id, $post_id)
@@ -169,7 +168,10 @@ class ContentManager {
 
     public static function getData($post_id, $module_id)
     {
-        return self::fixData(\get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module_id, true), $module_id);
+        $data = self::fixData(\get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module_id, true), $module_id);
+        if (!$data)
+            $data = array();
+        return $data;
     }
 
     public static function fixData($data, $module_id)
@@ -190,44 +192,47 @@ class ContentManager {
         if (!isset(self::$_view_data[$data_id]))
         {
             $data = self::getData($post_id, $module_id);
-            if (!$data)
-                return array();
-
-            $is_ssl = \is_ssl();
-            $http_home_url = str_replace('https://', 'http://', \home_url('/'));
-            foreach ($data as $key => $d)
-            {
-                // domain fix && logo
-                if (empty($d['extra']['domain']) && isset($d['domain']))
-                    $data[$key]['extra']['domain'] = $d['domain'];
-                elseif (empty($d['domain']) && isset($d['extra']['domain']))
-                    $data[$key]['domain'] = $d['extra']['domain'];
-                if (empty($d['extra']['logo']) && isset($d['logo']))
-                    $data[$key]['extra']['logo'] = $d['logo'];
-                elseif (empty($d['logo']) && isset($d['extra']['logo']))
-                    $data[$key]['logo'] = $d['extra']['logo'];
-
-                // locale fix...
-                if (!empty($params['locale']))
-                {
-                    if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
-                        unset($data[$key]);
-                }
-
-                // https fix for local images
-                if ($is_ssl && strstr($d['img'], $http_home_url))
-                {
-                    $data[$key]['img'] = str_replace('http://', '//', $d['img']);
-                }
-            }
-            // local redirect & other
-            $module = ModuleManager::getInstance()->factory($module_id);
-            if ($module->isParser())
-                $data = $module->viewDataPrepare($data);
-
+            $data = self::dataPreviewPrepare($data, $module_id, $post_id, $params);
             self::$_view_data[$data_id] = $data;
         }
         return self::$_view_data[$data_id];
+    }
+
+    public static function dataPreviewPrepare(array $data, $module_id, $post_id, $params = array())
+    {
+        $is_ssl = \is_ssl();
+        $http_home_url = str_replace('https://', 'http://', \home_url('/'));
+        foreach ($data as $key => $d)
+        {
+            // domain fix && logo
+            if (empty($d['extra']['domain']) && isset($d['domain']))
+                $data[$key]['extra']['domain'] = $d['domain'];
+            elseif (empty($d['domain']) && isset($d['extra']['domain']))
+                $data[$key]['domain'] = $d['extra']['domain'];
+            if (empty($d['extra']['logo']) && isset($d['logo']))
+                $data[$key]['extra']['logo'] = $d['logo'];
+            elseif (empty($d['logo']) && isset($d['extra']['logo']))
+                $data[$key]['logo'] = $d['extra']['logo'];
+
+            // locale fix...
+            if (!empty($params['locale']))
+            {
+                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                    unset($data[$key]);
+            }
+
+            // https fix for local images
+            if ($is_ssl && strstr($d['img'], $http_home_url))
+            {
+                $data[$key]['img'] = str_replace('http://', '//', $d['img']);
+            }
+        }
+        // local redirect & other
+        $module = ModuleManager::getInstance()->factory($module_id);
+        if ($module->isParser())
+            $data = $module->viewDataPrepare($data);
+
+        return $data;
     }
 
     public static function getProductbyUniqueId($unique_id, $module_id, $post_id)

@@ -67,7 +67,7 @@ $barcodes = array(
                 <div class="col-sm-6 col-md-5 products">
                     <?php if ((int) $item['rating'] > 0): ?>
                         <span class="rating"><?php
-                            echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
+                            echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
                             echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                             ?></span><br>
                     <?php endif; ?>
@@ -129,7 +129,7 @@ $barcodes = array(
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center">
-                    <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
+                    <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
                     <br>
                     <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small><?php echo esc_html($item['domain']); ?></small>
                 </div>
@@ -197,7 +197,7 @@ $barcodes = array(
                                 <div>
                                     <em><?php echo esc_html($review['Summary']); ?>, <small><?php echo TemplateHelper::formatDate($review['Date']); ?></small></em>
                                     <span class="rating_small">
-                                        <?php echo str_repeat("<span>&#x2605</span>", (int) $review['Rating']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rating']); ?>
+                                        <?php echo str_repeat("<span>&#x2605;</span>", (int) $review['Rating']); ?><?php echo str_repeat("<span>☆</span>", 5 - (int) $review['Rating']); ?>
                                     </span>
                                 </div>
                                 <p><?php echo esc_html($review['Content']); ?></p>
@@ -250,7 +250,7 @@ $barcodes = array(
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-sm-6 col-md-5 text-center">
-                    <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('BUY THIS ITEM', 'content-egg-tpl'); ?></a>
+                    <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
                 </div>
             <?php endforeach; ?>
         </div>  

@@ -77,23 +77,42 @@ class AEModule extends AffiliateParserModule {
 
         $results = array();
 
-        $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && $this->getShopHost() == TextHelper::getHostName($keyword);
+        $is_url_passed = false;
+        $is_catalog_url_passed = false;
+        // Catalog url?
+        if ($keyword[0] == '[' && preg_match('/^\[catalog(.*?)\](.+)/', $keyword, $matches))
+        {
+            $catalog_default = array(
+                'limit' => $entries_per_page,
+            );
+            if ($matches[1])
+                $catalog_atts = \shortcode_atts($catalog_default, \shortcode_parse_atts($matches[1]));
+            else
+                $catalog_atts = $catalog_default;
+            $keyword = trim($matches[2]);
+            $entries_per_page = (int) $catalog_atts['limit'];
+            $is_catalog_url_passed = true;
+        }
 
         // 1. Url passed?
+        $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && $this->getShopHost() == TextHelper::getHostName($keyword);
         if ($is_url_passed)
         {
             $url = $keyword;
-            
+
             // parse product by url
-            try
+            if (!$is_catalog_url_passed)
             {
-                $results[] = ParserManager::getInstance()->parseProduct($url);
-            } catch (\Exception $e)
-            {
-                // error
+                try
+                {
+                    $results[] = ParserManager::getInstance()->parseProduct($url);
+                } catch (\Exception $e)
+                {
+                    // error
+                }
+                if ($results)
+                    return $this->prepareResults($results);
             }
-            if ($results)
-                return $this->prepareResults($results);
 
             // try parse catalog           
             $product_urls = ParserManager::getInstance()->parseCatalog($url, $entries_per_page);
@@ -111,7 +130,6 @@ class AEModule extends AffiliateParserModule {
 
         // 3. Parse products
         $product_sleep = \Keywordrush\AffiliateEgg\GeneralConfig::getInstance()->option('product_sleep');
-
         foreach ($product_urls as $key => $url)
         {
             try
@@ -221,7 +239,7 @@ class AEModule extends AffiliateParserModule {
     {
         $data = parent::presavePrepare($data, $post_id);
 
-        if ($this->config('reviews_as_comments'))
+        if ($post_id > 0 && $this->config('reviews_as_comments'))
         {
             // get reviews from module data
             $comments = ContentManager::getNormalizedReviews($data);

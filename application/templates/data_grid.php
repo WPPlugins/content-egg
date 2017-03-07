@@ -41,7 +41,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                             <div class="cegg-title-rating">
                                 <span class="rating_small"><?php
-                            echo str_repeat("<span>&#x2605</span>", (int) $item['rating']);
+                            echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
                             echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                             ?></span>
                             <?php if(!empty($item['reviewsCount'])): ?><small>(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
@@ -49,7 +49,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                             <div class="cegg-title-rating">
                                 <span class="rating_small"><?php
-                            echo str_repeat("<span>&#x2605</span>", (int) $item['extra']['data']['rating']);
+                            echo str_repeat("<span>&#x2605;</span>", (int) $item['extra']['data']['rating']);
                             echo str_repeat("<span>☆</span>", 5 - (int) $item['extra']['data']['rating']);
                             ?></span>
                             </div>           
@@ -69,7 +69,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php endif; ?>
 
                         <div class="cegg-btn-grid cegg-hidden">
-                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php _e('Buy This Item', 'content-egg-tpl'); ?></a> 
+                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
                         </div>
                     </a>
                 </div>
