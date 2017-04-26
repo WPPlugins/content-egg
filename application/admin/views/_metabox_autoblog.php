@@ -313,25 +313,49 @@ use ContentEgg\application\components\ModuleManager;
                 \wp_dropdown_categories($opt);
                 ?>
                 <p class="description">
-                    <?php _e('Category for posts.', 'content-egg'); ?>
+                    <?php _e('Default category for posts.', 'content-egg'); ?>
                     <?php if ($batch): ?>
                         <?php _e('"Create Automatically" means, that categories will be created based on data of CSV file with keywords and categories.', 'content-egg'); ?>                    
                     <?php endif; ?>
                 </p>
             </td>
         </tr>      
-
+        
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="dynamic_categories"><?php _e('Dynamic categories', 'content-egg'); ?></label>
+            </th>
+            <td>
+                <select id="post_status" name="item[config][dynamic_categories]">
+                    <option value="0"<?php if ($item['config']['dynamic_categories'] == 0) echo ' selected="selected"'; ?>><?php _e('Do not create', 'content-egg'); ?></option>
+                    <option value="1"<?php if ($item['config']['dynamic_categories'] == 1) echo ' selected="selected"'; ?>><?php _e('Create category', 'content-egg'); ?></option>
+                    <option value="2"<?php if ($item['config']['dynamic_categories'] == 2) echo ' selected="selected"'; ?>><?php _e('Create nested categories', 'content-egg'); ?></option>
+                </select>                
+                <p class="description"><?php _e('Create a category automatically, if the main product has a category data.', 'content-egg'); ?></p>                
+            </td>
+        </tr>         
 
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="min_modules_count"><?php _e('Minimum number of modules are required', 'content-egg'); ?></label>
+                <label for="min_modules_count"><?php _e('Minimum modules required', 'content-egg'); ?></label>
             </th>
             <td>
                 <input id="min_modules_count" name="item[min_modules_count]" value="<?php echo esc_attr($item['min_modules_count']) ?>"
                        type="number" class="small-text">
                 <p class="description"><?php _e('Post will not be published if no content for such number of modules.', 'content-egg'); ?></p>                
             </td>
-        </tr>        
+        </tr>      
+        
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="min_comment_count"><?php _e('Minimum reviews required', 'content-egg'); ?></label>
+            </th>
+            <td>
+                <input id="min_modules_count" name="item[config][min_comments_count]" value="<?php echo esc_attr($item['config']['min_comments_count']) ?>"
+                       type="number" class="small-text">
+                <p class="description"><?php _e('Post will not be published if there are no user reviews. This option works only for AE modules.', 'content-egg'); ?></p>                
+            </td>
+        </tr>         
 
         <tr class="form-field">
             <th valign="top" scope="row">

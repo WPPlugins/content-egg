@@ -37,49 +37,49 @@ class GeneralConfig extends Config {
     public static function langs()
     {
         return array(
-            'ar' => 'Arabic',
-            'bg' => 'Bulgarian',
-            'ca' => 'Catalan',
+            'ar' => 'Arabic (ar)',
+            'bg' => 'Bulgarian (bg)',
+            'ca' => 'Catalan (ca)',
             //'zh_CN' => 'Chinese (simplified)',
             //'zh_TW' => 'Chinese (traditional)',
-            'hr' => 'Croatian',
-            'cs' => 'Czech',
-            'da' => 'Danish',
-            'nl' => 'Dutch',
-            'en' => 'English',
-            'et' => 'Estonian',
-            'tl' => 'Filipino',
-            'fi' => 'Finnish',
-            'fr' => 'French',
-            'de' => 'German',
-            'el' => 'Greek',
-            'iw' => 'Hebrew',
-            'hi' => 'Hindi',
-            'hu' => 'Hungarian',
-            'is' => 'Icelandic',
-            'id' => 'Indonesian',
-            'it' => 'Italian',
-            'ja' => 'Japanese',
-            'ko' => 'Korean',
-            'lv' => 'Latvian',
-            'lt' => 'Lithuanian',
-            'ms' => 'Malay',
-            'no' => 'Norwegian',
-            'fa' => 'Persian',
-            'pl' => 'Polish',
-            'pt' => 'Portuguese',
-            'ro' => 'Romanian',
-            'ru' => 'Russian',
-            'sr' => 'Serbian',
-            'sk' => 'Slovak',
-            'sl' => 'Slovenian',
-            'es' => 'Spanish',
-            'sv' => 'Swedish',
-            'th' => 'Thai',
-            'tr' => 'Turkish',
-            'uk' => 'Ukrainian',
-            'ur' => 'Urdu',
-            'vi' => 'Vietnamese',
+            'hr' => 'Croatian (hr)',
+            'cs' => 'Czech (cs)',
+            'da' => 'Danish (da)',
+            'nl' => 'Dutch (nl)',
+            'en' => 'English (en)',
+            'et' => 'Estonian (et)',
+            'tl' => 'Filipino (tl)',
+            'fi' => 'Finnish (fi)',
+            'fr' => 'French (fr)',
+            'de' => 'German (de)',
+            'el' => 'Greek (el)',
+            'iw' => 'Hebrew (iw)',
+            'hi' => 'Hindi (hi)',
+            'hu' => 'Hungarian (hu)',
+            'is' => 'Icelandic (is)',
+            'id' => 'Indonesian (id)',
+            'it' => 'Italian (it)',
+            'ja' => 'Japanese (ja)',
+            'ko' => 'Korean (ko)',
+            'lv' => 'Latvian (lv)',
+            'lt' => 'Lithuanian (lt)',
+            'ms' => 'Malay (ms)',
+            'no' => 'Norwegian (no)',
+            'fa' => 'Persian (fa)',
+            'pl' => 'Polish (pl)',
+            'pt' => 'Portuguese (pt)',
+            'ro' => 'Romanian (ro)',
+            'ru' => 'Russian (ru)',
+            'sr' => 'Serbian (sr)',
+            'sk' => 'Slovak (sk)',
+            'sl' => 'Slovenian (sl)',
+            'es' => 'Spanish (es)',
+            'sv' => 'Swedish (sv)',
+            'th' => 'Thai (th)',
+            'tr' => 'Turkish (tr)',
+            'uk' => 'Ukrainian (uk)',
+            'ur' => 'Urdu (ur)',
+            'vi' => 'Vietnamese (vi)',
         );
     }
 
@@ -214,7 +214,8 @@ class GeneralConfig extends Config {
             'search_modules' => array(
                 'title' => __('Search modules', 'content-egg'),
                 'description' => __('Select modules to search on frontend.', 'content-egg') . ' ' .
-                __('Do not select more than 1-2 modules.', 'content-egg') . ' ' .
+                __('Do not select more than 1-2 modules.', 'content-egg') . '<br>' .
+                __('Please note, AE modules work slowly and are not recommended for use as search modules.', 'content-egg') . '<br>' .
                 __('Do not forget to add search widget or shorcode [content-egg-search-form].', 'content-egg'),
                 'checkbox_options' => self::getSearchModuleIds(),
                 'callback' => array($this, 'render_checkbox_list'),
@@ -253,8 +254,8 @@ class GeneralConfig extends Config {
             foreach ($modules as $module_id => $module)
             {
                 // AE module?
-                if ($module_id != $module->getMyShortId())
-                    continue;
+                //if ($module_id != $module->getMyShortId())
+                //    continue;
                 self::$search_midules[$module_id] = $module->getName();
             }
         }

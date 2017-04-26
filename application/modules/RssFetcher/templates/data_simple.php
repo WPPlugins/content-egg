@@ -2,7 +2,7 @@
 /*
   Name: Simple
  */
-__('Simple', 'content-egg-simple');
+__('Simple', 'content-egg');
 ?>
 <?php \wp_enqueue_style('egg-bootstrap'); ?>
 

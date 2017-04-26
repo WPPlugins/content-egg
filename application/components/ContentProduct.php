@@ -17,7 +17,8 @@ class ContentProduct extends Content {
     public $currency;
     public $currencyCode;
     public $manufacturer;
-    public $category;
+    public $category; //primary category
+    public $categoryPath = array();
     public $merchant;
     public $logo;
     public $domain;

@@ -4,8 +4,6 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\BlockTemplateManager;
-use ContentEgg\application\components\Shortcoded;
-use ContentEgg\application\components\ContentManager;
 
 /**
  * BlockShortcode class file

@@ -339,7 +339,7 @@ class TemplateHelper {
             $html_attr .= ' ' . esc_attr($name) . '="' . esc_attr($value) . '"';
         }
 
-        echo '<div id="' . esc_attr($id) . '"' . $html_attr . '></div>
+        echo '<div style="direction: ltr;" id="' . esc_attr($id) . '"' . $html_attr . '></div>
         <script>
         jQuery(document).ready(function($) {
             new Morris.' . $chartType . '(' . json_encode($options) . ');
@@ -508,7 +508,7 @@ class TemplateHelper {
                 return 1;
             if (!$b['price'])
                 return -1;
-            return $a['price'] - $b['price'];
+            return ($a['price'] < $b['price']) ? -1 : 1;
         });
         return $data;
     }

@@ -5,5 +5,4 @@
  */
 
 __('Product card', 'content-egg-tpl');
-
 $this->renderPartial('item');

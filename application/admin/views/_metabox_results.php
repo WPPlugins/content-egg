@@ -2,8 +2,9 @@
     <div ui-sortable="{ 'ui-floating': true }" ng-model="models.<?php echo $module_id; ?>.added" class="row">
         <div class="col-md-12 added_data" ng-repeat="data in models.<?php echo $module_id; ?>.added">
             <div class="row" style="padding: 5px;">
-                <div class="col-md-1" ng-if="data.img">
+                <div class="col-md-1 text-center" ng-if="data.img">
                     <img ng-src="{{data.img}}" class="img-responsive" style="max-height: 100px;" />
+                    <small ng-show="data.price">{{data.currencyCode}} {{data.price}}</small>
                 </div>
                 <div ng-class="data.img ? 'col-md-9' : 'col-md-10'">
                     <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?>" ng-model="data.title" class="form-control" style="margin-bottom: 5px;">

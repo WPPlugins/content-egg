@@ -197,9 +197,9 @@ class ModuleViewer {
                 $this->block_data_pointer[$post_id][$template] = 0;
 
             $data = $this->spliceBlockData($data, $this->block_data_pointer[$post_id][$template], $params['next']);
-            if (count($data) < $params['next'])
-                $params['next'] = count($data);
-
+            $count = $this->countBlockData($data);
+            if ($count < $params['next'])
+                $params['next'] = $count;
             $this->block_data_pointer[$post_id][$template] += $params['next'];
         } elseif (!empty($params['limit']))
         {
@@ -225,6 +225,7 @@ class ModuleViewer {
     {
         $results = array();
         $count = 0;
+        $results_count = 0;
         foreach ($data as $module_id => $module_data)
         {
             $results[$module_id] = array();
@@ -238,11 +239,22 @@ class ModuleViewer {
 
                 $results[$module_id][$key] = $data;
                 $count++;
-                if ($count >= $length)
+                $results_count++;
+                if ($results_count >= $length)
                     return $results;
             }
         }
         return $results;
+    }
+
+    private function countBlockData($data)
+    {
+        $count = 0;
+        foreach ($data as $module_id => $module_data)
+        {
+            $count += count($module_data);
+        }
+        return $count;
     }
 
 }

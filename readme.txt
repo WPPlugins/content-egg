@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,wpsoul
-Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato
+Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker
 Requires at least: 4.2.2
 Tested up to: 4.7.2
-Stable tag: 3.5.1
+Stable tag: 3.6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,7 +43,7 @@ Easily adding auto updating products from affiliate systems and additional conte
 >
 >Modules of free version: Amazon, Pixabay, Google Images, Youtube, Commission Junction Links, Freebase, Affili.net Coupons, Related Keywords, RSS Fetcher, Admitad Products, Offer.
 >
->Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Affilitewindow, Flipkart, Optimisemedia, Tradedoubler, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
+>Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Affilitewindow, Flipkart, Optimisemedia, Tradedoubler, Tradetracker, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
@@ -107,6 +107,15 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 3.6.0 =
+* New: Autoblogging: Minimum reviews required.
+* New: Autoblogging: Dynamic categories.
+* Improvement: Offer module: Old price.
+* Improvement: GoogleBooks module: Country option.
+* Improvement: Ability to use AE modules as Search modules.
+* Improvement: NGN currency support.
+* Improvement: Loco Translate ready.
 
 = 3.5.0 =
 * New: Frontend product search.

@@ -34,7 +34,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>
 
                     <?php if ($item['endDate']): ?>
-                        <span class="text-muted small text-center"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php TemplateHelper::formatDate($item['endDate']); ?></em></span>
+                        <span class="text-muted small text-center"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($item['endDate']); ?></em></span>
                     <?php endif; ?>    
                 </div>
                 <div class="col-md-3 col-sm-3 col-xs-12 offer_price cegg-price-cell">
@@ -51,6 +51,12 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>         
                     <div class="cegg-btn-row cegg-mb10">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::couponBtnText(); ?></a> 
+                        <?php if (!empty($item['domain'])): ?>
+                            <div class="cegg-mb5">
+                                <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="text-muted"><?php echo esc_html($item['domain']); ?></small>
+                            </div>
+                        <?php endif; ?>                    
+
                     </div> 
                 </div>
             </div>        

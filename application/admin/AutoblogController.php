@@ -119,6 +119,7 @@ class AutoblogController {
             'custom_field_values' => array_fill(0, 8, ''),
             'main_product' => 'min_price',
             'tags' => '',
+            'config' => array('dynamic_categories' => 0, 'min_comments_count' => 0),
         );
 
         $message = '';
@@ -148,6 +149,7 @@ class AutoblogController {
             $item['custom_field_values'] = (isset($_POST['item']['custom_field_values'])) ? $_POST['item']['custom_field_values'] : array();
             $item['main_product'] = (isset($_POST['item']['main_product'])) ? $_POST['item']['main_product'] : 'min_price';
             $item['tags'] = (isset($_POST['item']['tags'])) ? TextHelper::commaList($_POST['item']['tags']) : '';
+            $item['config'] = $_POST['item']['config'];
 
             $redirect_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-autoblog');
             if ($batch)
@@ -210,10 +212,10 @@ class AutoblogController {
                     $item['autoupdate_modules'] = unserialize($item['autoupdate_modules']);
                     $item['custom_field_names'] = unserialize($item['custom_field_names']);
                     $item['custom_field_values'] = unserialize($item['custom_field_values']);
+                    $item['config'] = unserialize($item['config']);
                 }
             }
         }
-
         $item['keywords'] = join("\n", $item['keywords']);
 
         \add_meta_box('autoblog_metabox', 'Autoblog data', array($this, 'metaboxAutoblogCreateHandler'), 'autoblog_create', 'normal', 'default');

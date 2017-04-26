@@ -195,6 +195,18 @@ class AEModule extends AffiliateParserModule {
                 $content->extra->images = $r['extra']['images'];
                 unset($r['extra']['images']);
             }
+            if (isset($r['extra']['category']))
+            {
+                $content->category = $r['extra']['category'];
+                unset($r['extra']['category']);
+            }
+
+            if (isset($r['extra']['categoryPath']))
+            {
+                $content->categoryPath = $r['extra']['categoryPath'];
+                unset($r['extra']['categoryPath']);
+            }
+
             $content->extra->data = $r['extra'];
 
             $data[] = $content;

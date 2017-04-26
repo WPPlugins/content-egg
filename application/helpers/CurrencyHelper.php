@@ -192,10 +192,18 @@ class CurrencyHelper {
             'TND' => array(
                 'currency_symbol' => 'DT',
                 'currency_pos' => 'right',
+                'thousand_sep' => ' ',
+                'decimal_sep' => '.',
+                'num_decimals' => 3,
+                'name' => 'Tunisian dinar',
+            ),
+            'NGN' => array(
+                'currency_symbol' => '₦',
+                'currency_pos' => 'left',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
                 'num_decimals' => 2,
-                'name' => 'Tunisian dinar',
+                'name' => 'Nigerian naira',
             ),
         );
     }

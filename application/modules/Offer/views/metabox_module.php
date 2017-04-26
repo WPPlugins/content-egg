@@ -73,8 +73,11 @@
                             </div>                            
                             <input type="text" placeholder="<?php _e('Image URL', 'content-egg'); ?>" ng-model="data.img" class="form-control" style="margin-bottom: 5px;">
                             <div class="row" style="margin:0px;">
-                                <div class="col-md-4" style="padding:0px;">
+                                <div class="col-md-3" style="padding:0px;">
                                     <input type="text" placeholder="<?php _e('Price', 'content-egg'); ?>" ng-model="data.price" class="form-control">
+                                </div>
+                                <div class="col-md-3" style="padding:0px;">
+                                    <input type="text" placeholder="<?php _e('Old price', 'content-egg'); ?>" ng-model="data.priceOld" class="form-control">
                                 </div>
                                 <div class="col-md-1" style="padding-right:0px;">
                                     <select class="form-control" ng-model="data.currencyCode">
@@ -83,7 +86,7 @@
                                     <?php endforeach; ?>
                                     </select>                                
                                 </div>
-                                <div class="col-md-7" style="padding-right:0px;">
+                                <div class="col-md-5" style="padding-right:0px;">
                                     <input type="text" placeholder="<?php _e('XPath Price Selector', 'content-egg'); ?>" ng-model="data.extra.priceXpath" class="form-control">
 
                                 </div>                                

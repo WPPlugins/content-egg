@@ -42,7 +42,7 @@ class AutoblogModel extends Model {
                     min_modules_count int(11) DEFAULT '0',
                     template_body text,
                     template_title text,
-                    keywords text,
+                    keywords mediumtext,
                     include_modules text,
                     exclude_modules text,
                     required_modules text,
@@ -50,6 +50,7 @@ class AutoblogModel extends Model {
                     custom_field_names text,
                     custom_field_values text,
                     tags text,
+                    config text,
                     post_type varchar(100) DEFAULT NULL,
                     last_error varchar(255) DEFAULT NULL,
                     main_product varchar(30) DEFAULT NULL,
@@ -90,6 +91,7 @@ class AutoblogModel extends Model {
             'autoupdate_modules',
             'custom_field_names',
             'custom_field_values',
+            'config',
         );
         foreach ($serialized_fileds as $field)
         {
@@ -123,6 +125,7 @@ class AutoblogModel extends Model {
         $autoblog['autoupdate_modules'] = unserialize($autoblog['autoupdate_modules']);
         $autoblog['custom_field_names'] = unserialize($autoblog['custom_field_names']);
         $autoblog['custom_field_values'] = unserialize($autoblog['custom_field_values']);
+        $autoblog['config'] = unserialize($autoblog['config']);
 
         $autoblog_save = array();
         $autoblog_save['id'] = $autoblog['id'];
@@ -209,6 +212,7 @@ class AutoblogModel extends Model {
         $keyword_arr = str_getcsv($keyword, ';');
         $keyword = '';
         $tmp_module_keywords = array();
+
         foreach ($keyword_arr as $k)
         {
             $k_parts = explode(':', $k);
@@ -219,6 +223,11 @@ class AutoblogModel extends Model {
             {
                 $module_id = trim($k_parts[0]);
                 $module_id = str_replace(' ', '', $module_id); // name -> id
+                if (!ModuleManager::getInstance()->moduleExists($module_id))
+                {
+                    $keyword = trim($k);
+                    continue;
+                }
                 $tmp_module_keywords[$module_id] = trim($k_parts[1]);
             } else
                 continue; //error            
@@ -270,6 +279,20 @@ class AutoblogModel extends Model {
             $count--;
         }
 
+        if (!empty($autoblog['config']['min_comments_count']))
+        {
+            $comments_count = 0;
+            foreach ($modules_data as $module_id => $data)
+            {
+                foreach ($data as $d)
+                {
+                    $comments_count += count(ContentManager::getNormalizedReviews($data));
+                }
+            }
+            if ($comments_count < (int) $autoblog['config']['min_comments_count'])
+                throw new \Exception(sprintf(__('Total reviews found: %d. Minimum reviews required: %d.', 'content-egg'), $comments_count, $autoblog['config']['min_comments_count']));
+        }
+
         // main product
         $main_product = $this->getMainProduct($modules_data, $autoblog['main_product']);
 
@@ -305,6 +328,18 @@ class AutoblogModel extends Model {
         else
             $tags_input = '';
 
+        // create category
+        if (!function_exists('wp_create_category'))
+            require_once(ABSPATH . 'wp-admin/includes/taxonomy.php');
+        if (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] == 2 && $main_product['categoryPath'])
+            $categ_id = self::createNestedCategories($main_product['categoryPath']);
+        elseif (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] && $main_product['category'])
+            $categ_id = \wp_create_category($main_product['category']);
+        else
+            $categ_id = $autoblog['category'];
+        if (!$categ_id)
+            $categ_id = $autoblog['category'];
+
         // create post
         $post = array(
             'ID' => null,
@@ -312,7 +347,7 @@ class AutoblogModel extends Model {
             'post_content' => $body,
             'post_status' => $post_status,
             'post_author' => $autoblog['user_id'],
-            'post_category' => array($autoblog['category']),
+            'post_category' => array($categ_id),
             'post_type' => $autoblog['post_type'],
             'meta_input' => $meta_input,
             'tags_input' => $tags_input,
@@ -327,7 +362,6 @@ class AutoblogModel extends Model {
             throw new \Exception(sprintf(__('Post can\'t be created. Unknown error.', 'content-egg'), $autoblog['min_modules_count']));
 
         // save modules data & keyword for autoupdate
-        $comments = array();
         foreach ($modules_data as $module_id => $data)
         {
             $autoupdate_keyword = \sanitize_text_field($module_keywords[$module_id]);
@@ -339,7 +373,7 @@ class AutoblogModel extends Model {
         }
 
         \do_action('content_egg_autoblog_create_post', $post_id);
-        
+
         // set featured image
         $fi = new FeaturedImage();
         $fi->setImage($post_id);
@@ -464,7 +498,7 @@ class AutoblogModel extends Model {
     }
 
     private function getMainProduct($modules_data, $autoblog_main_product)
-    {        
+    {
         $all_items = array();
         foreach ($modules_data as $module_id => $items)
         {
@@ -472,8 +506,8 @@ class AutoblogModel extends Model {
             {
                 $item = ArrayHelper::object2Array($item);
                 /*
-                if (empty($item['price']))
-                    continue;
+                  if (empty($item['price']))
+                  continue;
                  * 
                  */
                 $all_items[] = $item;
@@ -490,6 +524,20 @@ class AutoblogModel extends Model {
             return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price', true)];
         else
             return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price', true)];
+    }
+
+    static public function createNestedCategories(array $categoryPath)
+    {
+        $parent = 0;
+        foreach ($categoryPath as $category)
+        {
+            // If the category already exists, it is not duplicated. 
+            // The ID of the original existing category is returned without error. 
+            if (!$id = \wp_create_category($category, $parent))
+                return $id;
+            $parent = $id;
+        }
+        return $id;
     }
 
 }

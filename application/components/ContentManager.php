@@ -329,6 +329,9 @@ class ContentManager {
         $reviews = array();
         foreach ($data as $item)
         {
+            if (is_object($item))
+                $item = ContentManager::object2Array($item);
+            
             // AE modules
             if (!empty($item['extra']['comments']))
             {
@@ -374,9 +377,9 @@ class ContentManager {
                 if ($review['review'])
                     $review['comment'] = $review['review'];
                 if ($review['pros'])
-                    $review['comment'] .= "\r\n" . __('Pros:', 'affegg-tpl') . $review['pros'];
+                    $review['comment'] .= "\r\n" . __('Pros:', 'content-egg-tpl') . $review['pros'];
                 if ($review['cons'])
-                    $review['comment'] .= "\r\n" . __('Cons:', 'affegg-tpl') . $review['cons'];
+                    $review['comment'] .= "\r\n" . __('Cons:', 'content-egg-tpl') . $review['cons'];
                 $review['comment'] = trim($review['comment']);
                 $reviews[$i] = $review;
             }

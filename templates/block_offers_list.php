@@ -26,7 +26,7 @@ usort($all_items, function($a, $b) {
         return 1;
     if (!$b['price'])
         return -1;
-    return $a['price'] - $b['price'];
+    return ($a['price'] < $b['price']) ? -1 : 1;
 });
 ?>
 

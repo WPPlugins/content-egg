@@ -14,9 +14,9 @@ span.rating_small{white-space:nowrap}
 .cegg-gridbox .producttitle, .cegg-gridbox .producttitle a {line-height: 20px;margin-bottom: 10px;font-weight:normal;color: gray;}
 .cegg-gridbox .productprice {color: black;font-weight:bold;line-height: 20px;margin-bottom: 10px;}
 .cegg-gridbox .productprice strike {color: grey;font-weight:normal;}
-.cegg-gridbox .cegg-thumb{text-align: center; padding: 15px}
+.cegg-gridbox .cegg-thumb{text-align: center; padding: 15px;}
 .cegg-price-tracker-item .cegg-thumb{text-align: center;}
-.cegg-gridbox .cegg-thumb img, .cegg-price-tracker-item .cegg-thumb img{border: 0 none;box-shadow: none; max-height: 320px; }
+.cegg-gridbox .cegg-thumb img, .cegg-price-tracker-item .cegg-thumb img{border: 0 none;box-shadow: none; max-height: 200px; }
 .egg-list-coupons .cegg-thumb{text-align: center; margin-bottom: 10px}
 .egg-list-coupons .cegg-thumb img{max-height: 30px;}
 .egg-container .cegg-promotion {line-height: 18px;}

@@ -57,7 +57,7 @@ abstract class VirtualPage {
         elseif (\get_option('permalink_structure'))
         {
             $home_path = parse_url( \home_url('/'), PHP_URL_PATH );            
-            $page = preg_replace( "#^" . preg_quote($home_path) . "#", '', filter_input(INPUT_SERVER, 'REQUEST_URI'));            
+            $page = preg_replace( "#^" . preg_quote($home_path) . "#", '', $_SERVER['REQUEST_URI']);            
             $page = parse_url($page, PHP_URL_PATH);
             $page = trim($page, '/');
         }

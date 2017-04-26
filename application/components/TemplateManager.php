@@ -109,14 +109,14 @@ abstract class TemplateManager {
             return '';
         $this->renderPath($file, $_data);
     }
-    
+
     public function renderBlock($view_name, array $data = array())
     {
         $file = $this->getPartialViewPath($view_name, true);
         if (!$file)
             return '';
         $this->renderPath($file, $data);
-    }    
+    }
 
     protected function renderPath($view_path, $_data = array())
     {
@@ -126,11 +126,11 @@ abstract class TemplateManager {
         $_data = array_merge($this->last_render_data, $_data);
         extract($_data, EXTR_PREFIX_SAME, 'data');
         include $view_path;
-    }    
+    }
 
     private function getPartialViewPath($view_name, $block = false)
     {
-        $view_name = str_replace('.', '', $view_name);        
+        $view_name = str_replace('.', '', $view_name);
         $file = \ContentEgg\PLUGIN_PATH . 'application/templates/';
         if ($block)
             $file .= 'blocks/';
@@ -226,7 +226,7 @@ abstract class TemplateManager {
         \wp_enqueue_style('egg-products');
 
         $button_color = GeneralConfig::getInstance()->option('button_color');
-        $custom_css = ".egg-container .btn-success{background-color:" . \wp_strip_all_tags($button_color) . " !important}";
+        $custom_css = ".egg-container .btn-success{background-color:" . \wp_strip_all_tags($button_color) . " !important;border-color:" . \wp_strip_all_tags($button_color) . " !important}";
         \wp_add_inline_style('egg-products', $custom_css);
     }
 

@@ -15,7 +15,7 @@ use ContentEgg\application\components\Scheduler;
 class AutoblogScheduler extends Scheduler {
 
     const CRON_TAG = 'cegg_autoblog_cron';
-    const AUTOBLOG_LIMIT = 1;
+    const AUTOBLOG_LIMIT = 3;
 
     public static function getCronTag()
     {

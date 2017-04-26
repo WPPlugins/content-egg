@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 3.4.1\n"
+"Project-Id-Version: Content Egg 3.6.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2017-03-06 14:27:53+00:00\n"
+"POT-Creation-Date: 2017-04-08 09:51:07+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -150,16 +150,26 @@ msgstr ""
 msgid "Shop Sale"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:15
+#: application/admin/views/_metabox_results.php:16
 #: application/admin/views/_metabox_search_results.php:12
 msgid "EAN:"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:16
+#: application/admin/views/_metabox_results.php:17
 msgid "Last update:"
 msgstr ""
 
-#: application/components/ContentManager.php:452
+#: application/components/ContentManager.php:380
+#: application/modules/Market/templates/data_item.php:127
+msgid "Pros:"
+msgstr ""
+
+#: application/components/ContentManager.php:382
+#: application/modules/Market/templates/data_item.php:128
+msgid "Cons:"
+msgstr ""
+
+#: application/components/ContentManager.php:455
 msgid "Rating"
 msgstr ""
 
@@ -214,6 +224,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_grid.php:7
 #: application/modules/Shareasale/templates/data_grid.php:7
 #: application/modules/TradedoublerProducts/templates/data_grid.php:7
+#: application/modules/TradetrackerProducts/templates/data_grid.php:7
 #: application/modules/Udemy/templates/data_grid.php:7
 #: application/modules/Zanox/templates/data_grid.php:7
 msgid "Grid"
@@ -241,6 +252,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_item.php:7
 #: application/modules/Shareasale/templates/data_item.php:7
 #: application/modules/TradedoublerProducts/templates/data_item.php:7
+#: application/modules/TradetrackerProducts/templates/data_item.php:7
 #: application/modules/Udemy/templates/data_item.php:7
 #: application/modules/Zanox/templates/data_item.php:7
 msgid "Product card"
@@ -268,6 +280,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_list.php:6
 #: application/modules/Shareasale/templates/data_list.php:6
 #: application/modules/TradedoublerProducts/templates/data_list.php:6
+#: application/modules/TradetrackerProducts/templates/data_list.php:6
 #: application/modules/Udemy/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
@@ -291,6 +304,7 @@ msgstr ""
 #: application/modules/Pepperjam/templates/data_price_tracker_alert.php:7
 #: application/modules/Shareasale/templates/data_price_tracker_alert.php:7
 #: application/modules/TradedoublerProducts/templates/data_price_tracker_alert.php:7
+#: application/modules/TradetrackerProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/Zanox/templates/data_price_tracker_alert.php:7
 #: application/templates/data_price_tracker_alert.php:5
 msgid "Price tracker & alert"
@@ -299,6 +313,7 @@ msgstr ""
 #: application/modules/AdmitadCoupons/templates/data_coupons.php:6
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:6
 #: application/modules/TradedoublerCoupons/templates/data_coupons.php:6
+#: application/modules/TradetrackerCoupons/templates/data_coupons.php:6
 msgid "Coupons"
 msgstr ""
 
@@ -521,14 +536,6 @@ msgstr ""
 msgid "Customer reviews"
 msgstr ""
 
-#: application/modules/Market/templates/data_item.php:127
-msgid "Pros:"
-msgstr ""
-
-#: application/modules/Market/templates/data_item.php:128
-msgid "Cons:"
-msgstr ""
-
 #: application/modules/Market/templates/data_item.php:129
 msgid "Comment:"
 msgstr ""
@@ -537,7 +544,7 @@ msgstr ""
 msgid "All reviews on Yandex.Market"
 msgstr ""
 
-#: application/modules/Offer/views/metabox_module.php:97
+#: application/modules/Offer/views/metabox_module.php:100
 msgid "Last update: "
 msgstr ""
 
