@@ -31,7 +31,7 @@ abstract class AffiliateParserModule extends ParserModule {
     public function presavePrepare($data, $post_id)
     {
         $data = parent::presavePrepare($data, $post_id);
-        
+
         foreach ($data as $key => $item)
         {
             $data[$key]['percentageSaved'] = 0;
@@ -39,7 +39,7 @@ abstract class AffiliateParserModule extends ParserModule {
                 $data[$key]['priceOld'] = 0;
             if ($item['priceOld'] && $item['priceOld'] <= $item['price'])
                 $data[$key]['priceOld'] = 0;
-            
+
             if (!isset($data[$key]['priceOld']))
                 $data[$key]['priceOld'] = 0;
             if ($data[$key]['priceOld'] && $data[$key]['price'] && $data[$key]['price'] < $data[$key]['priceOld'])
@@ -48,6 +48,11 @@ abstract class AffiliateParserModule extends ParserModule {
             }
         }
         return $data;
+    }
+
+    public function renderUpdatePanel()
+    {
+        
     }
 
 }

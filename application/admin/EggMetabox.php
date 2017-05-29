@@ -51,8 +51,8 @@ class EggMetabox {
         $this->metadataInit();
         $title = 'Content Egg';
         if (Plugin::isFree())
-            $title .= '&nbsp;&nbsp;&nbsp;<a href="'.Plugin::pluginSiteUrl ().'">'.__('Upgrade to PRO Version', 'content-egg').'</a>';
-        
+            $title .= '&nbsp;&nbsp;&nbsp;<a href="' . Plugin::pluginSiteUrl() . '">' . __('Upgrade to PRO Version', 'content-egg') . '</a>';
+
         \add_meta_box('content_meta_box', $title, array($this, 'renderMetabox'), $post_type, 'normal', 'high');
         $this->angularInit();
     }
@@ -107,6 +107,7 @@ class EggMetabox {
 
         // keywords
         $init_keywords = array();
+        $init_updateParams = array();
         foreach ($modules as $module)
         {
             if (!$module->isAffiliateParser())
@@ -115,9 +116,15 @@ class EggMetabox {
             if (!$keywords_meta)
                 continue;
             $init_keywords[$module->getId()] = $keywords_meta;
+
+            $update_params_meta = \get_post_meta($post->ID, ContentManager::META_PREFIX_UPDATE_PARAMS . $module->getId(), true);
+            if (!$update_params_meta)
+                continue;
+            $init_updateParams[$module->getId()] = $update_params_meta;
         }
         $this->addAppParam('initKeywords', $init_keywords);
-        
+        $this->addAppParam('initUpdateParams', $init_updateParams);
+
         // blank content model
         $content = new ContentProduct;
         $content->extra = new ExtraData;
@@ -214,6 +221,7 @@ class EggMetabox {
 
         // keywords for automatic updates
         $keywords = InputHelper::post('cegg_updateKeywords', array(), $stripslashes);
+        $update_params = InputHelper::post('cegg_updateParams', array(), $stripslashes);
         foreach ($keywords as $module_id => $keyword)
         {
             if (!ModuleManager::getInstance()->moduleExists($module_id) || !ModuleManager::getInstance()->isModuleActive($module_id))
@@ -227,9 +235,14 @@ class EggMetabox {
             if ($keyword)
             {
                 \update_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, $keyword);
+                if (isset($update_params[$module_id]))
+                {
+                    \update_post_meta($post_id, ContentManager::META_PREFIX_UPDATE_PARAMS . $module_id, json_decode($update_params[$module_id], true));
+                }
             } else
             {
                 \delete_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id);
+                \delete_post_meta($post_id, ContentManager::META_PREFIX_UPDATE_PARAMS . $module_id);
             }
         }
 

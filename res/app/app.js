@@ -7,6 +7,7 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
     $scope.query_params = {};
     $scope.keywords = {};
     $scope.updateKeywords = {};
+    $scope.updateParams = {};
     $scope.activeSearchTabs = {};
     $scope.activeResultTabs = {};
     $scope.shortcodes = {};
@@ -19,6 +20,7 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         $scope.models[module_id] = new ModuleService(module_id);
         $scope.keywords[module_id] = '';
         $scope.updateKeywords[module_id] = '';
+        $scope.updateParams[module_id] = '';
         $scope.shortcodes[module_id] = '[content-egg module=' + module_id + ']';
 
         // init modules options
@@ -43,6 +45,11 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         {
             $scope.updateKeywords[module_id] = contentegg_params.initKeywords[module_id];
         }
+        if (contentegg_params.initUpdateParams[module_id])
+        {
+            $scope.updateParams[module_id] = contentegg_params.initUpdateParams[module_id];
+        }
+        
     });
 
     $scope.find = function (module_id) {

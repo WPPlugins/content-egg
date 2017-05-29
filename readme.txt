@@ -3,7 +3,7 @@ Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker
 Requires at least: 4.2.2
 Tested up to: 4.7.2
-Stable tag: 3.6.2
+Stable tag: 3.7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,13 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 3.7.0 =
+* New: Price filter in search form.
+* New: Price filter for autoupdate (Amazon, Ebay, Aliexpress).
+* New: Amazon.com.mx support.
+* New: Search by product URL (Amazon, Aliexpress).
+* New: Prefill from Arbitrary custom field keyword source.
 
 = 3.6.0 =
 * New: Autoblogging: Minimum reviews required.

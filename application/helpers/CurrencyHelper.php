@@ -205,6 +205,23 @@ class CurrencyHelper {
                 'num_decimals' => 2,
                 'name' => 'Nigerian naira',
             ),
+            'MXN' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Mexican peso',
+            ),
+            'MDL' => array(
+                'currency_symbol' => 'MDL',
+                'currency_pos' => 'right',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Moldovan leu',
+            ),
+            
         );
     }
 

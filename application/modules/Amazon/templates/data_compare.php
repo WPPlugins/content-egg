@@ -36,11 +36,11 @@ $barcodes = array(
         <?php $current_items = array_slice($items, $offset, $length); ?>
         <?php $first = reset($current_items); ?>
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Compare', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5">
+                <div class="col-xs-6 col-md-5">
                     <?php if ($item['img']): ?>
                         <?php
                         $img = $item['img'];
@@ -60,11 +60,11 @@ $barcodes = array(
         </div>
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('User Rating', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5 products">
+                <div class="col-xs-6 col-md-5 products">
                     <?php if ((int) $item['rating'] > 0): ?>
                         <span class="rating"><?php
                             echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
@@ -83,11 +83,11 @@ $barcodes = array(
         </div>         
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Price', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5 text-center products">
+                <div class="col-xs-6 col-md-5 text-center products">
                     <?php if ($item['price']): ?>
                         <span class="cegg-price">
                             <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<small>', '</small>'); ?>
@@ -124,11 +124,11 @@ $barcodes = array(
         </div>     
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Shop Now', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5 text-center">
+                <div class="col-xs-6 col-md-5 text-center">
                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
                     <br>
                     <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small><?php echo esc_html($item['domain']); ?></small>
@@ -137,11 +137,11 @@ $barcodes = array(
         </div>
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Features', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5">
+                <div class="col-xs-6 col-md-5">
                     <?php if (!empty($item['extra']['itemAttributes']['Feature'])): ?>
                         <ul>
                             <?php foreach ($item['extra']['itemAttributes']['Feature'] as $k => $feature): ?>
@@ -172,11 +172,11 @@ $barcodes = array(
         ?>
         <?php foreach ($lines as $attribute => $line): ?>
             <div class="row">
-                <div class="col-sm-12 col-md-2 text-info">
+                <div class="col-xs-12 col-md-2 text-info">
                     <?php _e(TemplateHelper::splitAttributeName($attribute), 'content-egg-tpl'); ?>
                 </div>
                 <?php for ($i = 0; $i < count($current_items); $i++): ?>
-                    <div class="col-sm-6 col-md-5">
+                    <div class="col-xs-6 col-md-5">
                         <?php if (isset($line[$i])): ?>
                             <?php echo esc_html($line[$i]); ?>
                         <?php endif; ?>
@@ -187,11 +187,11 @@ $barcodes = array(
 
         <?php if ($first['extra']['customerReviews']): ?>
             <div class="row">
-                <div class="col-sm-12 col-md-2 text-info">
+                <div class="col-xs-12 col-md-2 text-info">
                     <?php _e('User Reviews', 'content-egg-tpl'); ?>
                 </div>
                 <?php foreach ($current_items as $item): ?>
-                    <div class="col-sm-6 col-md-5 products">
+                    <div class="col-xs-6 col-md-5 products">
                         <?php if (!empty($item['extra']['customerReviews']['reviews'])): ?>
                             <?php foreach ($item['extra']['customerReviews']['reviews'] as $review): ?>
                                 <div>
@@ -212,11 +212,11 @@ $barcodes = array(
 
         <?php if ($first['extra']['editorialReviews']): ?>
             <div class="row">
-                <div class="col-sm-12 col-md-2 text-info">
+                <div class="col-xs-12 col-md-2 text-info">
                     <?php _e('Expert Reviews', 'content-egg-tpl'); ?>
                 </div>
                 <?php foreach ($current_items as $item): ?>
-                    <div class="col-sm-6 col-md-5 products">
+                    <div class="col-xs-6 col-md-5 products">
                         <?php if ($item['extra']['editorialReviews']): ?>
                             <?php $review = $item['extra']['editorialReviews'][0]; ?>
                             <p><?php echo $review['Content']; ?></p>
@@ -228,11 +228,11 @@ $barcodes = array(
 
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Barcodes', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5">
+                <div class="col-xs-6 col-md-5">
                     <ul>
                         <?php foreach ($barcodes as $bkey => $bname): ?>
                             <?php if (!empty($item['extra']['itemAttributes'][$bkey])) : ?>
@@ -245,22 +245,22 @@ $barcodes = array(
         </div>        
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Shop Now', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5 text-center">
+                <div class="col-xs-6 col-md-5 text-center">
                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
                 </div>
             <?php endforeach; ?>
         </div>  
 
         <div class="row">
-            <div class="col-sm-12 col-md-2 text-info">
+            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Images', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-sm-6 col-md-5">
+                <div class="col-xs-6 col-md-5">
                     <?php if (!empty($item['extra']['imageSet'][1])): ?>
                         <?php $img = str_replace('.jpg', '._AA300_.jpg', $item['extra']['imageSet'][1]['LargeImage']); ?>                        
                         <img class="img-responsive" src="<?php echo esc_attr($img) ?>" alt="<?php echo esc_attr($item['title']); ?>" />                    

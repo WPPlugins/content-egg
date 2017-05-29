@@ -93,13 +93,12 @@ class AEModule extends AffiliateParserModule {
             $entries_per_page = (int) $catalog_atts['limit'];
             $is_catalog_url_passed = true;
         }
-
+        
         // 1. Url passed?
         $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && $this->getShopHost() == TextHelper::getHostName($keyword);
         if ($is_url_passed)
         {
             $url = $keyword;
-
             // parse product by url
             if (!$is_catalog_url_passed)
             {

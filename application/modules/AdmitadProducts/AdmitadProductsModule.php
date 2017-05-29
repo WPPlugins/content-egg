@@ -56,9 +56,15 @@ class AdmitadProductsModule extends AffiliateParserModule {
         if ($this->config('only_sale'))
             $options['only_sale'] = 1;
 
-        if ($this->config('price_from'))
+        
+        if (!empty($query_params['price_from']))
+            $options['price_from'] = $query_params['price_from'];
+        elseif ($this->config('price_from'))
             $options['price_from'] = (int) $this->config('price_from');
-        if ($this->config('price_to'))
+        
+        if (!empty($query_params['price_to']))
+            $options['price_to'] = $query_params['price_to'];
+        elseif ($this->config('price_to'))
             $options['price_to'] = (int) $this->config('price_to');
 
         $client = new AdmitadProducts();
@@ -167,5 +173,11 @@ class AdmitadProductsModule extends AffiliateParserModule {
          */
         return $this->config('deeplink') . urlencode($orig_url) . '&i=13';
     }
+    
+    public function renderSearchPanel()
+    {
+        $this->render('search_panel', array('module_id' => $this->getId()));
+    }
+    
 
 }

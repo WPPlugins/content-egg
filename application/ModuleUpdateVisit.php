@@ -45,7 +45,6 @@ class ModuleUpdateVisit {
                 return;
             }
         }
-
         // priority = 10 because ModuleViewer added with a priority of 12 
         // & do_shortcode() is registered as a default filter on 'the_content' with a priority of 11.
         \add_filter('the_content', array($this, 'update'), 10);

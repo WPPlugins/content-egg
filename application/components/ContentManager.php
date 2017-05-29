@@ -20,6 +20,7 @@ class ContentManager {
     const META_PREFIX_DATA = '_cegg_data_';
     const META_PREFIX_LAST_ITEMS_UPDATE = '_cegg_last_update_';
     const META_PREFIX_KEYWORD = '_cegg_keyword';
+    const META_PREFIX_UPDATE_PARAMS = '_cegg_update_params';
     const META_PREFIX_LAST_BYKEYWORD_UPDATE = '_cegg_last_bykeyword_update';
 
     private static $_view_data = array();
@@ -249,6 +250,8 @@ class ContentManager {
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, true);
         if (!$keyword)
             return;
+        
+        $updateParams = \get_post_meta($post_id, ContentManager::META_PREFIX_UPDATE_PARAMS . $module_id, true);
 
         $module = ModuleManager::getInstance()->factory($module_id);
 
@@ -256,7 +259,7 @@ class ContentManager {
         ContentManager::touchUpdateTime($post_id, $module_id);
         try
         {
-            $data = $module->doRequest($keyword, array(), true);
+            $data = $module->doRequest($keyword, $updateParams, true);
             // nodata!
             if (!$data)
             {
@@ -279,6 +282,7 @@ class ContentManager {
             return;
 
         $items = ContentManager::getData($post_id, $module_id);
+		
         if (!$items)
             return;
 
@@ -413,6 +417,7 @@ class ContentManager {
 
         $is_rehub_theme = (basename(get_template_directory()) == 'rehub') ? true : false;
         $rehub_post_type = get_post_meta($post_id, 'rehub_framework_post_type', true);
+        
         if ($rehub_post_type && $rehub_post_type == 'review')
             $is_review_post_type = true;
         else

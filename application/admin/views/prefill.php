@@ -32,17 +32,19 @@ use ContentEgg\application\components\ModuleManager;
                         <option value="_density"><?php _e('Calculate as base of the density of keywords inside post', 'content-egg'); ?></option>                                                
                         <option value="_title"><?php _e('Title for post', 'content-egg'); ?></option>
                         <option value="_tags"><?php _e('Post tags', 'content-egg'); ?></option>
+                        <option value="_custom_field"><?php _e('Arbitrary custom field', 'content-egg'); ?></option>
                         <?php foreach (ModuleManager::getInstance()->getAffiliateParsers() as $module): ?>
                             <option value="<?php echo $module->getId(); ?>"><?php _e('Copy from', 'content-egg'); ?> <?php echo esc_html($module->getName()); ?></option>
                         <?php endforeach; ?>
                     </select>
+                    <input style="display: none;" id="custom_field" type="text" class="regular-text" placeholder="<?php _e('Set the name of a custom field', 'content-egg'); ?>">
                 </td>
             </tr>
 
             <tr>
                 <th scope="row"><label for="autoupdate"><?php _e('Autoupdate', 'content-egg'); ?></label></th>
                 <td>
-                    <label><input id="autoupdate" type="checkbox" checked="1" value="1"> <?php _e('Add Keyword for the automatic update', 'content-egg'); ?></label>
+                    <label><input id="autoupdate" type="checkbox" value="1"> <?php _e('Add Keyword for the automatic update', 'content-egg'); ?></label>
                     <p class="description"><?php _e('Only for those modules, which have autoupdate function.', 'content-egg'); ?></p>
                 </td>
             </tr>            
@@ -58,7 +60,7 @@ use ContentEgg\application\components\ModuleManager;
                     <p class="description"><?php _e('Maximum words for one search query.', 'content-egg'); ?></p>
                 </td>
             </tr>      
-            
+
             <tr>
                 <th scope="row"><label for="minus_words"><?php _e('"Minus" words', 'content-egg'); ?></label></th>
                 <td>
@@ -66,7 +68,7 @@ use ContentEgg\application\components\ModuleManager;
                     <p class="description"><?php _e('Remove these words from keyword. You can set several minus words/phrases with commas.', 'content-egg'); ?></p>
                 </td>
             </tr>              
-            
+
         </table>        
 
         <div id="progressbar" name="progressbar"></div>

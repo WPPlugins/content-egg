@@ -76,11 +76,14 @@ class PrefillController {
         $module_id = TextHelper::clear($_GET['module_id']);
         $post_id = (int) $_GET['post_id'];
         $keyword_source = InputHelper::get('keyword_source');
-        $autoupdate = (bool) InputHelper::get('autoupdate', false);
+        $autoupdate = InputHelper::get('autoupdate', false);
+        $autoupdate = filter_var($autoupdate, FILTER_VALIDATE_BOOLEAN);
         $keyword_count = (int) InputHelper::get('keyword_count');
         $minus_words = TextHelper::commaList(InputHelper::get('minus_words'));
         if ($minus_words)
             $minus_words = explode(',', $minus_words);
+        $custom_field = InputHelper::get('custom_field', '');
+        $custom_field = TextHelper::clear($custom_field);
 
         $parser = ModuleManager::getInstance()->parserFactory($module_id);
         if (!$parser->isActive())
@@ -99,7 +102,7 @@ class PrefillController {
             $this->printResult($log);
         }
 
-        $keyword = $this->getKeyword($post_id, $keyword_source, $keyword_count);
+        $keyword = $this->getKeyword($post_id, $keyword_source, $keyword_count, $custom_field);
 
         if ($minus_words)
         {
@@ -156,7 +159,7 @@ class PrefillController {
         \wp_die();
     }
 
-    private function getKeyword($post_id, $keyword_source, $keyword_count)
+    private function getKeyword($post_id, $keyword_source, $keyword_count, $meta_name = '')
     {
         $keyword = '';
         if ($keyword_source == '_title')
@@ -172,6 +175,12 @@ class PrefillController {
             $kd->setText($this->getDensText($post_id));
             $popular = $kd->getPopularWords($keyword_count);
             $keyword = join(' ', $popular);
+        } elseif ($keyword_source == '_custom_field')
+        {            
+            if (!$meta_name)
+                return '';
+            $keyword = \get_post_meta($post_id, $meta_name, true);
+            
         } elseif (ModuleManager::getInstance()->moduleExists($keyword_source))
         {
             $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $keyword_source, true);

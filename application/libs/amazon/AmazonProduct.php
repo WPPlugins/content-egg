@@ -109,6 +109,7 @@ class AmazonProduct extends RestClient {
             'ca' => 'http://ecs.amazonaws.ca/onca/xml',
             'br' => 'http://webservices.amazon.com.br/onca/xml',
             'in' => 'http://webservices.amazon.in/onca/xml',
+            'mx' => 'http://webservices.amazon.com.mx/onca/xml',
         );
         if (!isset($urls[$locale]))
         {
@@ -193,7 +194,6 @@ class AmazonProduct extends RestClient {
 
         $response = $this->signedGet('', $params);
         $decoded = $this->_decodeResponse($response);
-
         return $this->_parseResult($decoded);
     }
     

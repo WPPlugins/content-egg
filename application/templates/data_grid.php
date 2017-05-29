@@ -13,7 +13,6 @@ use ContentEgg\application\helpers\TemplateHelper;
         <?php $i = 0; ?>
         <div class="row">
             <?php foreach ($items as $item): ?>
-
                 <div class="col-md-4 cegg-gridbox"> 
                     <a rel="nofollow" target="_blank" href="<?php echo esc_url($item['url']) ?>">
 

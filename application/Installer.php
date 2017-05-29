@@ -111,13 +111,14 @@ class Installer {
     public static function upgrade()
     {
         $db_version = \get_option(Plugin::slug . '_db_version');
+
         if ((int) $db_version >= (int) self::dbVesrion())
             return;
         self::upgradeTables();
 
-        if ($db_version < 24)
+        if ($db_version < 33)
         {
-            self::upgrade_v24();
+            self::upgrade_v24_33();
         }
 
         \update_option(Plugin::slug . '_db_version', self::dbVesrion());
@@ -138,10 +139,12 @@ class Installer {
     }
 
     /**
-     * v 2.9.0
+     * v 2.9.0 & 3.6.3
+     * reinit schedule event
      */
-    private static function upgrade_v24()
+    private static function upgrade_v24_33()
     {
+        ModuleUpdateScheduler::clearScheduleEvent();
         ModuleUpdateScheduler::addScheduleEvent();
     }
 

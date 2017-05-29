@@ -25,7 +25,7 @@ class AmazonModule extends AffiliateParserModule {
         return array(
             'name' => 'Amazon',
             'api_agreement' => 'https://affiliate-program.amazon.com/gp/advertising/api/detail/agreement.html',
-            'description' => __('Adds goods from Amazon.', 'content-egg'),
+            'description' => __('Adds products from Amazon.', 'content-egg'),
         );
     }
 
@@ -69,9 +69,14 @@ class AmazonModule extends AffiliateParserModule {
             // Specifies the minimum price of the items to return. Prices are in 
             // terms of the lowest currency denomination, for example, pennies, 
             // for example, 3241 represents $32.41.
-            if ($this->config('minimum_price'))
+            if (!empty($query_params['minimum_price']))
+                $options['MinimumPrice'] = TextHelper::pricePenniesDenomination($query_params['minimum_price']);
+            elseif ($this->config('minimum_price'))
                 $options['MinimumPrice'] = TextHelper::pricePenniesDenomination($this->config('minimum_price'));
-            if ($this->config('maximum_price'))
+
+            if (!empty($query_params['maximum_price']))
+                $options['MaximumPrice'] = TextHelper::pricePenniesDenomination($query_params['maximum_price']);
+            elseif ($this->config('maximum_price'))
                 $options['MaximumPrice'] = TextHelper::pricePenniesDenomination($this->config('maximum_price'));
 
             // Specifies the minimum percentage off for the items to return.
@@ -128,6 +133,12 @@ class AmazonModule extends AffiliateParserModule {
 
         $pages_count = ceil($total / 10);
         $results = array();
+
+        // Is URL passed? Search by product URL
+        if (filter_var($keyword, FILTER_VALIDATE_URL) && $asin = AmazonModule::parseAsinFromUrl($keyword))
+        {
+            $keyword = $asin;
+        }
 
         // EAN or ASIN search
         if (TextHelper::isEan($keyword) && $search_index != 'All')
@@ -197,13 +208,13 @@ class AmazonModule extends AffiliateParserModule {
                 if ($item['extra']['locale'] == $locale)
                     $request[] = $item;
             }
-            
+
             // Your request contains too many values for ItemId. This parameter can have a maximum of 10 values.
             $pages_count = ceil(count($request) / 10);
             for ($i = 0; $i < $pages_count; $i++)
             {
                 $request10 = array_slice($request, $i * 10, 10);
-                $results = array_merge($results, $this->requestItems($request10, $locale));                
+                $results = array_merge($results, $this->requestItems($request10, $locale));
             }
         }
 
@@ -247,7 +258,7 @@ class AmazonModule extends AffiliateParserModule {
         $client->setAssociateTag($associate_tag);
 
         $results = $client->ItemLookup($item_ids, $options);
-        
+
         if (!isset($results['Items']))
             throw new \Exception('ItemLookup request error.');
 
@@ -285,7 +296,7 @@ class AmazonModule extends AffiliateParserModule {
                 $items[$key]['extra']['imageSet'][$set_key]['MediumImage'] = $this->rewriteSslImageUrl($set['MediumImage']);
                 $items[$key]['extra']['imageSet'][$set_key]['LargeImage'] = $this->rewriteSslImageUrl($set['LargeImage']);
             }
-            
+
             $return[$item['unique_id']] = $items[$key];
             $i++;
         }
@@ -525,7 +536,7 @@ class AmazonModule extends AffiliateParserModule {
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
         } else
             $content->price = 0;
-        
+
         $content->ean = $extra->itemAttributes->EAN;
 
         if ($return_array)
@@ -609,6 +620,11 @@ class AmazonModule extends AffiliateParserModule {
         $this->render('search_panel', array('module_id' => $this->getId()));
     }
 
+    public function renderUpdatePanel()
+    {
+        $this->render('update_panel', array('module_id' => $this->getId()));
+    }
+
     public static function fixUniqueIds(array $items)
     {
         // fix for old items
@@ -631,16 +647,25 @@ class AmazonModule extends AffiliateParserModule {
         }
         return $fixed;
     }
-    
+
     private static function pricePenniesDenomination($amount, $currency)
     {
         if (is_array($currency) && isset($currency['CurrencyCode']))
             $currency = $currency['CurrencyCode'];
-        
+
         if ($currency == 'JPY')
             return $amount;
         else
             return TextHelper::pricePenniesDenomination($amount, false);
+    }
+
+    private static function parseAsinFromUrl($url)
+    {
+        $regex = '~(?:www\.)?ama?zo?n\.(?:com|ca|co\.uk|co\.jp|de|fr|in|com\.mx)/(?:exec/obidos/ASIN/|o/|gp/product/|(?:(?:[^"\'/]*)/)?dp/|)(B[A-Z0-9]{9})(?:(?:/|\?|\#)(?:[^"\'\s]*))?~isx';
+        if (preg_match($regex, $url, $matches))
+            return $matches[1];
+        else
+            return '';
     }
 
 }

@@ -14,8 +14,8 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '3.6.2';
-    const db_version = 31;
+    const version = '3.7.0';
+    const db_version = 33;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
     const api_base = 'http://www.keywordrush.com/api/v1';
@@ -54,6 +54,7 @@ class Plugin {
             ProductSearchWidget::initAction();
             PriceAlert::getInstance()->init();
             AutoblogScheduler::initAction();
+            ModuleUpdateScheduler::initAction();
         }
     }
 

@@ -13,7 +13,7 @@ abstract class Scheduler implements iScheduler {
 
     public static function initAction()
     {
-        \add_action('cegg_autoblog_cron', array(get_called_class(), 'run'));
+        \add_action(static::getCronTag(), array(get_called_class(), 'run'));
     }
 
     public static function addScheduleEvent($recurrence = 'hourly', $timestamp = null)

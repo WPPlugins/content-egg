@@ -56,6 +56,16 @@ jQuery(document).ready(function($) {
         jQuery('#ajaxBusy').hide();
         
     });
+    
+jQuery(function() {
+    jQuery('#keyword_source').change(function(){
+        if(jQuery('#keyword_source').val() == '_custom_field') {
+            jQuery('#custom_field').show(); 
+        } else {
+            jQuery('#custom_field').hide(); 
+        } 
+    });
+});    
 
     // Ajax activity indicator bound
     // to ajax start/stop document events
@@ -92,12 +102,14 @@ function prefill() {
     var keyword_count = jQuery("#keyword_count").val();
     var minus_words = jQuery("#minus_words").val();
     var autoupdate = jQuery("#autoupdate").is(':checked');
+    var custom_field = jQuery("#custom_field").val();
 
     prefill_url += '&module_id=' + module_id;
     prefill_url += '&keyword_source=' + keyword_source;
     prefill_url += '&keyword_count=' + keyword_count;
     prefill_url += '&autoupdate=' + autoupdate;
-    prefill_url += '&minus_words=' + minus_words;
+    prefill_url += '&minus_words=' + encodeURIComponent(minus_words);
+    prefill_url += '&custom_field=' + encodeURIComponent(custom_field);
     prefill_url += '&nonce=' + content_egg_prefill.nonce;
 
     cegg_xxx = jQuery.ajax({

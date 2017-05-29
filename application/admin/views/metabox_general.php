@@ -10,21 +10,18 @@
             </div>
         </div>
     </div>
-    <div class="col-sm-1">
-    </div>
 
-    <div class="col-sm-5">
+    <div class="col-sm-6">
         <?php
         $tpl_manager = ContentEgg\application\components\BlockTemplateManager::getInstance();
         $templates = $tpl_manager->getTemplatesList(true);
         ?>
 
         <div class="row">
-            <div class="col-sm-6">
+            <div class="col-sm-7">
                 <input ng-model="blockShortcode" select-on-click readonly type="text" class="form-control input-sm" />                
             </div>
-            <div class="col-sm-6" ng-init="selectedBlockTemplate = '<?php echo key($templates); ?>';
-                    buildBlockShortcode();">
+            <div class="col-sm-5" ng-init="selectedBlockTemplate = '<?php echo key($templates); ?>'; buildBlockShortcode();">
                 <select ng-model="selectedBlockTemplate" ng-change="buildBlockShortcode();">
                     <?php foreach ($templates as $id => $name): ?>
                         <option value="<?php echo esc_attr($id); ?>"><?php echo esc_html($name); ?></option>

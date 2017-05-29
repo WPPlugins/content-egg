@@ -99,7 +99,7 @@ class AdmitadProductsConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                 ),
-                'section' => 'default',
+                'metaboxInit' => true,
             ),
             'price_to' => array(
                 'title' => __('Maximal price', 'content-egg'),
@@ -109,7 +109,7 @@ class AdmitadProductsConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                 ),
-                'section' => 'default',
+                'metaboxInit' => true,
             ),
             'save_img' => array(
                 'title' => __('Save images', 'content-egg'),

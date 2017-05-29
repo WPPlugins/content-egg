@@ -1,6 +1,7 @@
 <div ng-controllerTMP="<?php echo $module_id; ?>Controller">
     <input type="hidden" name="cegg_data[<?php echo $module_id; ?>]" ng-value="models.<?php echo $module_id; ?>.added | json" /> 
     <input type="hidden" name="cegg_updateKeywords[<?php echo $module_id; ?>]" ng-value="updateKeywords.<?php echo $module_id; ?>" /> 
+    <input type="hidden" name="cegg_updateParams[<?php echo $module_id; ?>]" ng-value="updateParams.<?php echo $module_id; ?>| json" /> 
 
     <tabset>
         <tab active="activeResultTabs.<?php echo $module_id; ?>">
@@ -32,13 +33,16 @@
                     </div>
 
                     <?php if ($module->isAffiliateParser()): ?>
-                        <div class="col-md-3">
-                            <input id="updateKeyword_<?php echo $module_id; ?>" type="text" ng-model="updateKeywords.<?php echo $module_id; ?>" class="form-control" placeholder="<?php _e('Keyword for the automatic update', 'content-egg'); ?>" />
+                        <div class="col-sm-2">
+                            <input id="updateKeyword_<?php echo $module_id; ?>" type="text" ng-model="updateKeywords.<?php echo $module_id; ?>" class="form-control input-sm" placeholder="<?php _e('Keyword for update', 'content-egg'); ?>" title="<?php _e('Keyword for automatic update', 'content-egg'); ?>" />
+                        </div>
+                        <div class="col-sm-3">
+                        <?php $module->renderUpdatePanel(); ?>
                         </div>
                     <?php endif; ?>
                     <div class="col-sm-<?php
                     if ($module->isAffiliateParser())
-                        echo 3;
+                        echo 1;
                     else
                         echo 6;
                     ?> text-right">

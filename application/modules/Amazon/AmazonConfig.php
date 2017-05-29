@@ -169,7 +169,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                 ),
-                'section' => 'default',
+                'metaboxInit' => true,
             ),
             'maximum_price' => array(
                 'title' => __('Maximal price', 'content-egg'),
@@ -179,7 +179,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                 ),
-                'section' => 'default',
+                'metaboxInit' => true,
             ),
             'min_percentage_off' => array(
                 'title' => __('Minimal discount', 'content-egg'),
@@ -214,15 +214,6 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'default' => false,
                 'section' => 'default',
             ),
-            /*
-              'customer_reviews_iframe' => array(
-              'title' => __('Отзывы в iframe.', 'content-egg'),
-              'description' => __('Показывать отзывы покупателей в iframe с amazon (отключение этой опции, возможно, нарушает правила партнерской программы amazon).', 'content-egg'),
-              'callback' => array($this, 'render_checkbox'),
-              'default' => true,
-              'section' => 'default',
-              ),
-             */
             'truncate_reviews_at' => array(
                 'title' => __('Cut reviews', 'content-egg'),
                 'description' => __('Number of characters for one review. 0 - the maximal length of the text.', 'content-egg'),
@@ -234,20 +225,6 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
-            /*
-              'review_products_number' => array(
-              'title' => __('Товар с отзывами', 'content-egg'),
-              'description' => __('Отзывы только для заданного количества товаров.', 'content-egg'),
-              'callback' => array($this, 'render_input'),
-              'default' => 1,
-              'validator' => array(
-              'trim',
-              'absint',
-              ),
-              'section' => 'default',
-              ),
-             * 
-             */
             'editorial_reviews' => array(
                 'title' => __('Parse description', 'content-egg'),
                 'description' => __('Parse description of products from seller', 'content-egg'),
@@ -316,7 +293,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
 
     public static function getLocalesList()
     {
-        return array('us' => 'US', 'uk' => 'UK', 'de' => 'DE', 'jp' => 'JP', 'cn' => 'CN', 'fr' => 'FR', 'it' => 'IT', 'es' => 'ES', 'ca' => 'CA', 'br' => 'BR', 'in' => 'IN');
+        return array('us' => 'US', 'uk' => 'UK', 'de' => 'DE', 'jp' => 'JP', 'cn' => 'CN', 'fr' => 'FR', 'it' => 'IT', 'es' => 'ES', 'ca' => 'CA', 'br' => 'BR', 'in' => 'IN', 'mx' => 'MX');
     }
 
     public static function getDefaultLocale()
@@ -366,6 +343,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             'ca' => 'amazon.ca',
             'br' => 'amazon.br',
             'in' => 'amazon.in',
+            'mx' => 'amazon.com.mx',
         );
         if (isset($domains[$locale]))
             return $domains[$locale];
