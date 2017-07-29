@@ -191,7 +191,7 @@ class AutoblogController {
                         if (is_array($val))
                             $item[$key] = unserialize($item[$key]);
                     }
-                    $item['id'] = 0;
+                    $item['id'] = null;
                 } else
                     $item = $default;
             } else

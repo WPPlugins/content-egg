@@ -116,6 +116,8 @@ abstract class Config {
         // reinit options for later plugin binding
         $this->options = $this->options();
 
+        $sections = array();
+
         foreach ($this->options as $id => $field)
         {
             if (empty($field['title']))
@@ -139,6 +141,19 @@ abstract class Config {
                 $params['render_after'] = $field['render_after'];
             if (empty($field['section']))
                 $field['section'] = 'default';
+
+            // section
+            if (!isset($sections[$field['section']]))
+            {
+                if ($field['section'] == 'default')
+                    $section_title = '';
+                else
+                    $section_title = $field['section'];
+
+                \add_settings_section(sanitize_text_field($field['section']), $section_title, null, $this->page_slug);
+                $sections[$field['section']] = $field['section'];
+            }
+
             \add_settings_field(
                     $id, $field['title'], $field['callback'], $this->page_slug, // menu slug
                     $field['section'], $params

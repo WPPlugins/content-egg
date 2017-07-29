@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '3.7.0';
+    const version = '3.9.0';
     const db_version = 33;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
@@ -33,7 +33,7 @@ class Plugin {
 
         return self::$instance;
     }
-
+	
     private function __construct()
     {
         $this->loadTextdomain();
@@ -55,6 +55,7 @@ class Plugin {
             PriceAlert::getInstance()->init();
             AutoblogScheduler::initAction();
             ModuleUpdateScheduler::initAction();
+            WooIntegrator::initAction();            
         }
     }
 

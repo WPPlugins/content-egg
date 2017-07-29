@@ -8,6 +8,7 @@ use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\components\ExtraData;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * AmazonModule class file
@@ -91,7 +92,7 @@ class AmazonModule extends AffiliateParserModule {
         if ($this->config('merchant_id'))
             $options['MerchantId'] = "Amazon";
 
-        $options['ResponseGroup'] = 'ItemIds,Offers,ItemAttributes,Images';
+        $options['ResponseGroup'] = 'ItemIds,Offers,ItemAttributes,Images,VariationOffers';
 
         // Customer Reviews
         if ($this->config('customer_reviews'))
@@ -155,7 +156,6 @@ class AmazonModule extends AffiliateParserModule {
             $ItemLookup = true;
         } else
             $ItemLookup = false;
-
         for ($i = 0; $i < $pages_count; $i++)
         {
             $options['ItemPage'] = $i + 1;
@@ -238,7 +238,7 @@ class AmazonModule extends AffiliateParserModule {
             $item_ids[] = $item['extra']['ASIN'];
         }
 
-        $options['ResponseGroup'] = 'Offers';
+        $options['ResponseGroup'] = 'Offers,VariationOffers';
 
         // update iframe url  for customer reviews
         //if ($this->config('customer_reviews') && $this->config('customer_reviews_iframe'))
@@ -360,6 +360,39 @@ class AmazonModule extends AffiliateParserModule {
             if (isset($r['ItemAttributes']['Author']))
                 $extra->author = $r['ItemAttributes']['Author'];
 
+            foreach ($r['ItemAttributes'] as $attr_name => $attr_value)
+            {
+                if (!$attr_value || in_array($attr_name, array('Feature', 'ListPrice')))
+                    continue;
+
+                if (is_array($attr_value))
+                {
+                    $tmp_attr_value = reset($attr_value);
+                    if (isset($attr_value[0]) && !is_array($attr_value[0]))
+                        $attr_value = join('; ', $attr_value);
+                    elseif (is_array($tmp_attr_value) && isset($tmp_attr_value[0]) && !is_array($tmp_attr_value[0]))
+                        $attr_value = join('; ', $tmp_attr_value);
+                    else
+                    {
+                        if (is_array(reset($attr_value)))
+                            $attr_value = reset($attr_value);                        
+                        if (isset($attr_value[0]))
+                            continue;
+                        $tmp_attr_value = array();
+                        foreach ($attr_value as $kk => $vv)
+                        {
+                            $tmp_attr_value[] = TemplateHelper::splitAttributeName($kk) . ': ' . $vv;
+                        }
+                        $attr_value = join('; ', $tmp_attr_value);
+                    }
+                }
+                $feature = array(
+                    'name' => TemplateHelper::splitAttributeName($attr_name),
+                    'value' => $attr_value,
+                );
+                $content->features[] = $feature;
+            }
+
             // Offers
             self::fillOfferVars($r, $content, $extra);
 
@@ -394,7 +427,7 @@ class AmazonModule extends AffiliateParserModule {
 
             // Заполняем стандартные поля: title, description, url, price
             // все остальные данные в extra
-            $content->url = urldecode($r['DetailPageURL']); // urldecode???
+            $content->url = self::formatProductUrl(rawurldecode($r['DetailPageURL'])); // urldecode???
 
             if (isset($r['ItemAttributes']['Title']))
                 $content->title = $r['ItemAttributes']['Title'];
@@ -467,6 +500,29 @@ class AmazonModule extends AffiliateParserModule {
             $extra = json_decode(json_encode($extra), FALSE);
         }
 
+        // Parent ASIN do not have offers. Return first(???) Offer From Item Variations
+        // @link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/ItemsThatDoNotHaveOffers.html
+        /*
+          if (!isset($r['Offers']['Offer']) && isset($r['Variations']) && isset($r['Variations']['Item']))
+          {
+          if (!isset($r['Variations']['Item'][0]) && isset($r['Variations']['Item']['ASIN']))
+          $r['Variations']['Item'] = array($r['Variations']['Item']);
+          $r['Offers'] = $r['Variations']['Item'][0]['Offers'];
+          // $r['OfferSummary'] = $r['VariationSummary'];
+          }
+         * 
+         */
+
+        // VariationSummary only for parent products
+        if (!$content->price && isset($r['VariationSummary']))
+        {
+            if (isset($r['VariationSummary']['LowestSalePrice']))
+                $r['Price'] = $r['VariationSummary']['LowestSalePrice'];
+            elseif (isset($r['VariationSummary']['LowestPrice']))
+                $r['Price'] = $r['VariationSummary']['LowestPrice'];
+        }
+
+
         // OfferSummary
         if (isset($r['OfferSummary']))
         {
@@ -485,9 +541,7 @@ class AmazonModule extends AffiliateParserModule {
         }
 
         // Offers
-        if (isset($r['Offers']) &&
-                isset($r['Offers']['Offer']) &&
-                isset($r['Offers']['Offer']['OfferListing']))
+        if (isset($r['Offers']) && isset($r['Offers']['Offer']) && isset($r['Offers']['Offer']['OfferListing']))
         {
             // SalePrice for amazon de?
             if (isset($r['Offers']['Offer']['OfferListing']['SalePrice']))
@@ -502,7 +556,7 @@ class AmazonModule extends AffiliateParserModule {
                     $content->percentageSaved = $r['Offers']['Offer']['OfferListing']['PercentageSaved'];
             }
 
-            //@link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/AvailabilityValues.html
+            // @link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/AvailabilityValues.html
             if (isset($r['Offers']['Offer']['OfferListing']['Availability']))
             {
                 $extra->availability = $r['Offers']['Offer']['OfferListing']['Availability'];
@@ -661,11 +715,27 @@ class AmazonModule extends AffiliateParserModule {
 
     private static function parseAsinFromUrl($url)
     {
-        $regex = '~(?:www\.)?ama?zo?n\.(?:com|ca|co\.uk|co\.jp|de|fr|in|com\.mx)/(?:exec/obidos/ASIN/|o/|gp/product/|(?:(?:[^"\'/]*)/)?dp/|)(B[A-Z0-9]{9})(?:(?:/|\?|\#)(?:[^"\'\s]*))?~isx';
+        //$regex = '~(?:www\.)?ama?zo?n\.(?:com|ca|co\.uk|co\.jp|de|fr|in|com\.mx)/(?:exec/obidos/ASIN/|o/|gp/product/|(?:(?:[^"\'/]*)/)?dp/|)(B[A-Z0-9]{9})(?:(?:/|\?|\#)(?:[^"\'\s]*))?~isx';
+        $regex = '~(?:www\.)?ama?zo?n\.(?:com|ca|co\.uk|co\.jp|de|fr|in|com\.mx)/(?:exec/obidos/ASIN/|o/|gp/product/|(?:(?:[^"\'/]*)/)?dp/|)(B[0-9]{2}[0-9A-Z]{7}|[0-9]{9}(X|0-9]))(?:(?:/|\?|\#)(?:[^"\'\s]*))?~isx';
+
         if (preg_match($regex, $url, $matches))
             return $matches[1];
         else
             return '';
+    }
+
+    private static function formatProductUrl($url)
+    {
+        if (!strstr($url, '%'))
+            return $url;
+
+        if (!$parts = parse_url($url))
+            return $urls;
+
+        // fix % in url: https://www.amazon.in/Optimum-Nutrition-100%-Whey-Standard/dp/B002DYJ00C
+        $parts['path'] = str_replace('%', '', $parts['path']);
+        $result = $parts['scheme'] . '://' . $parts['host'] . $parts['path'] . '?' . $parts['query'];
+        return $result;
     }
 
 }

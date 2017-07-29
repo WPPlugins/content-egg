@@ -7,7 +7,7 @@ namespace ContentEgg\application\components;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2017 keywordrush.com
  */
 class ContentProduct extends Content {
 
@@ -30,5 +30,8 @@ class ContentProduct extends Content {
     public $upc;
     public $sku;
     public $isbn;
+    public $woo_sync;
+    public $woo_attr;
+    public $features = array();
 
 }

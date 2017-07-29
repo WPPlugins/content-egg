@@ -7,7 +7,7 @@ use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\FeaturedImage;
 use ContentEgg\application\helpers\TemplateHelper;
-use ContentEgg\application\helpers\ArrayHelper;
+use ContentEgg\application\admin\GeneralConfig;
 
 /**
  * AutoblogModel class file
@@ -101,7 +101,7 @@ class AutoblogModel extends Model {
 
         if (!$item['id'])
         {
-            $item['id'] = 0;
+            $item['id'] = null;
             $item['create_date'] = \current_time('mysql');
             $this->getDb()->insert($this->tableName(), $item);
             return $this->getDb()->insert_id;
@@ -167,7 +167,6 @@ class AutoblogModel extends Model {
             if ($post_id)
             {
                 $autoblog['post_count'] ++;
-                \do_action('cegg_autoblog_post_create', $post_id);
             }
             $autoblog['keywords'][$keyword_id] = self::markKeywordInactive($keyword);
             $keyword_id = self::getNextKeywordId($autoblog['keywords']);
@@ -294,13 +293,30 @@ class AutoblogModel extends Model {
         }
 
         // main product
-        $main_product = $this->getMainProduct($modules_data, $autoblog['main_product']);
+        $main_product = ContentManager::getMainProduct($modules_data, $autoblog['main_product']);
 
-        $title = $this->buildTemplate($autoblog['template_title'], $modules_data, $keyword, $module_keywords, $main_product);
+        // set main product for woo sync
+        $product_sync = GeneralConfig::getInstance()->option('woocommerce_product_sync');
+        $woocommerce_modules = GeneralConfig::getInstance()->option('woocommerce_modules');
+        
+        if ($autoblog['post_type'] == 'product' && ($product_sync == 'manually' || !array_intersect_key($modules_data, $woocommerce_modules)) && $main_product)
+        {
+            foreach ($modules_data[$main_product['module_id']] as $i => $product)
+            {
+                if ($product->unique_id == $main_product['unique_id'] && $product instanceof \ContentEgg\application\components\ContentProduct)
+                {
+                    $modules_data[$main_product['module_id']][$i]->woo_sync = true;
+                    $modules_data[$main_product['module_id']][$i]->woo_attr = true;
+                    break;
+                }
+            }
+        }
+
+        $title = AutoblogModel::buildTemplate($autoblog['template_title'], $modules_data, $keyword, $module_keywords, $main_product);
         $title = \wp_strip_all_tags($title);
         if (!$title)
             $title = $keyword;
-        $body = $this->buildTemplate($autoblog['template_body'], $modules_data, $keyword, $module_keywords, $main_product);
+        $body = AutoblogModel::buildTemplate($autoblog['template_body'], $modules_data, $keyword, $module_keywords, $main_product);
         if ((bool) $autoblog['post_status'])
             $post_status = 'publish';
         else
@@ -316,7 +332,7 @@ class AutoblogModel extends Model {
                 if (\is_serialized($cf_value))
                     $cf_value = @unserialize($cf_value);
                 else
-                    $cf_value = $this->buildTemplate($cf_value, $modules_data, $keyword, $module_keywords, $main_product);
+                    $cf_value = AutoblogModel::buildTemplate($cf_value, $modules_data, $keyword, $module_keywords, $main_product);
 
                 $meta_input[$custom_field] = $cf_value;
             }
@@ -324,7 +340,7 @@ class AutoblogModel extends Model {
 
         //tags
         if ($autoblog['tags'])
-            $tags_input = $this->buildTemplate($autoblog['tags'], $modules_data, $keyword, $module_keywords, $main_product);
+            $tags_input = AutoblogModel::buildTemplate($autoblog['tags'], $modules_data, $keyword, $module_keywords, $main_product);
         else
             $tags_input = '';
 
@@ -339,6 +355,7 @@ class AutoblogModel extends Model {
             $categ_id = $autoblog['category'];
         if (!$categ_id)
             $categ_id = $autoblog['category'];
+        $categ_id = (int) $categ_id;
 
         // create post
         $post = array(
@@ -353,26 +370,40 @@ class AutoblogModel extends Model {
             'tags_input' => $tags_input,
                 //'tax_input' => '',
         );
-        // @todo:
-        // You can set the page template for a non-page by calling update_post_meta() with a key of ‘_wp_page_template’.
 
         $post_id = \wp_insert_post($post);
-
         if (!$post_id)
             throw new \Exception(sprintf(__('Post can\'t be created. Unknown error.', 'content-egg'), $autoblog['min_modules_count']));
 
+        // woocommerce product
+        if (\get_post_type($post_id) == 'product')
+        {
+            // external by default
+            \wp_set_object_terms($post_id, 'external', 'product_type');
+
+            if (\term_exists($categ_id, 'product_cat'))
+                \wp_set_object_terms($post_id, (int) $categ_id, 'product_cat');
+        }
+
+
         // save modules data & keyword for autoupdate
+        $i = 0;
         foreach ($modules_data as $module_id => $data)
         {
+            $i++;
             $autoupdate_keyword = \sanitize_text_field($module_keywords[$module_id]);
-            ContentManager::saveData($data, $module_id, $post_id);
+            if ($i == count($modules_data))
+                $last_iteration = true;
+            else
+                $last_iteration = false;
+            ContentManager::saveData($data, $module_id, $post_id, $last_iteration);
             if (in_array($module_id, $autoblog['autoupdate_modules']) && $autoupdate_keyword)
             {
                 \update_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, $autoupdate_keyword);
             }
         }
 
-        \do_action('content_egg_autoblog_create_post', $post_id);
+        \do_action('cegg_autoblog_post_create', $post_id);
 
         // set featured image
         $fi = new FeaturedImage();
@@ -381,24 +412,36 @@ class AutoblogModel extends Model {
         return $post_id;
     }
 
-    private function buildTemplate($template, array $modules_data, $keyword, $module_keywords = array(), $main_product = null)
+    public static function buildTemplate($template, array $modules_data, $keyword, $module_keywords = array(), $main_product = null)
     {
         if (!$template)
             return $template;
 
         $template = TextHelper::spin($template);
-        if (!preg_match_all('/%[a-zA-Z0-9_\.]+%/', $template, $matches))
+        if (!preg_match_all('/%[a-zA-Z0-9_\.\,\(\)]+%/', $template, $matches))
             return $template;
 
         $replace = array();
         foreach ($matches[0] as $pattern)
         {
             // keyword
+            if (stristr($pattern, '%RANDOM'))
+            {
+                preg_match('/%RANDOM\((\d+),(\d+)\)%/', $pattern, $rmatches);
+                if ($matches)
+                    $replace[$pattern] = rand((int) $rmatches[1], (int) $rmatches[2]);
+                else
+                    $replace[$pattern] = rand(0, 9999999);
+                continue;
+            }
+
+            // keyword
             if (stristr($pattern, '%KEYWORD%'))
             {
                 $replace[$pattern] = $keyword;
                 continue;
             }
+
 
             // module keyword
             if (stristr($pattern, '%KEYWORD.'))
@@ -495,35 +538,6 @@ class AutoblogModel extends Model {
             return true;
         else
             return false;
-    }
-
-    private function getMainProduct($modules_data, $autoblog_main_product)
-    {
-        $all_items = array();
-        foreach ($modules_data as $module_id => $items)
-        {
-            foreach ($items as $item)
-            {
-                $item = ArrayHelper::object2Array($item);
-                /*
-                  if (empty($item['price']))
-                  continue;
-                 * 
-                 */
-                $all_items[] = $item;
-            }
-        }
-
-        if (!$all_items)
-            return null;
-
-        if ($autoblog_main_product == 'random')
-            return $all_items[array_rand($all_items)];
-
-        if ($autoblog_main_product == 'max_price')
-            return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price', true)];
-        else
-            return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price', true)];
     }
 
     static public function createNestedCategories(array $categoryPath)

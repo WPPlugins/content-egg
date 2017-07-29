@@ -1,6 +1,7 @@
 <?php
 
 use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\admin\GeneralConfig;
 ?>
 
 <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
@@ -67,11 +68,55 @@ use ContentEgg\application\components\ModuleManager;
                     <input id="minus_words" type="text" class="regular-text">
                     <p class="description"><?php _e('Remove these words from keyword. You can set several minus words/phrases with commas.', 'content-egg'); ?></p>
                 </td>
-            </tr>              
+            </tr>       
+
+            <tr>
+                <th scope="row"><label for="post_type"><?php _e('Post type', 'content-egg'); ?></label></th>
+                <td>
+                    <select id="post_type" multiple="multiple">
+                        <?php foreach (GeneralConfig::getInstance()->option('post_types') as $post_type): ?>
+                            <option value="<?php echo \esc_attr($post_type); ?>" selected="selected"><?php echo \esc_attr($post_type); ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="description"><?php _e('You can set all supported post types in General settings -> Post Types.', 'content-egg'); ?></p>
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row"><label for="post_status"><?php _e('Post status', 'content-egg'); ?></label></th>
+                <td>
+                    <?php
+                    $post_statuses = array_merge(get_post_statuses(), array('future' => __('Future')));
+                    $selected_post_statuses = array('publish', 'future');
+                    ?>
+                    <select id="post_status" multiple="multiple" size="5">
+                        <?php foreach ($post_statuses as $post_status_value => $post_status_name): ?>
+                            <option value="<?php echo \esc_attr($post_status_value); ?>" 
+                                    <?php if (in_array($post_status_value, $selected_post_statuses)): ?>selected="selected"<?php endif; ?>>
+                                        <?php echo \esc_attr($post_status_name); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                    <p class="description"><?php _e('You can set all supported post types in General settings -> Post Types.', 'content-egg'); ?></p>
+                </td>
+            </tr>  
+
+            <tr>
+                <th scope="row"><label for="custom_fields"><?php _e('Add custom fields', 'content-egg'); ?></label></th>
+                <td>
+                    <?php for ($i = 0; $i < 5; $i++): ?>
+                        <input type="text" name="custom_field_names[]" placeholder="<?php echo sprintf(__('Custom Field %d', 'content-egg'), $i + 1); ?>" id="custom_fields" class="regular-text" />
+                        <input type="text" name="custom_field_values[]" placeholder="<?php echo sprintf(__('Value %d', 'content-egg'), $i + 1); ?>" class="regular-text" /><br>
+                    <?php endfor; ?>
+                    <?php $tags = '%KEYWORD%, %RANDOM(10,50)%, %PRODUCT.title%, %PRODUCT.price%, ...'; ?>
+                    <p class="description"><?php echo sprintf(__('You can use tags: %s.', 'content-egg'), $tags); ?></p>
+                </td>
+            </tr>             
 
         </table>        
 
         <div id="progressbar" name="progressbar"></div>
+        <div><?php _e('Total posts', 'content-egg'); ?>: <b><span id="post_ids_total"></span></b></div>
 
         <div>
             <br>

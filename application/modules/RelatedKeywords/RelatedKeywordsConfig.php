@@ -18,7 +18,7 @@ class RelatedKeywordsConfig extends ParserModuleConfig {
         $optiosn = array(
             'subscription_key' => array(
                 'title' => 'Subscription Key <span class="cegg_required">*</span>',
-                'description' => __('Key access to Bing Autosuggest API. You can get <a href="https://www.microsoft.com/cognitive-services/en-us/subscriptions">here</a>.', 'content-egg') .
+                'description' => __('Key access to Bing Autosuggest API. You can get <a href="https://azure.microsoft.com/en-us/try/cognitive-services/?api=autosuggest-api">here</a>.', 'content-egg') .
                 __('You can set several Subscription Keys with commas.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
@@ -76,12 +76,11 @@ class RelatedKeywordsConfig extends ParserModuleConfig {
         unset($parent['featured_image']);
         return array_merge($parent, $optiosn);
     }
-    
+
     static public function marketCodes()
     {
         $codes = array('es-AR', 'en-AU', 'de-AT', 'nl-BE', 'fr-BE', 'pt-BR', 'en-CA', 'fr-CA', 'es-CL', 'da-DK', 'fi-FI', 'fr-FR', 'de-DE', 'zh-HK', 'en-IN', 'en-ID', 'en-IE', 'it-IT', 'ja-JP', 'ko-KR', 'en-MY', 'es-MX', 'nl-NL', 'en-NZ', 'no-NO', 'zh-CN', 'pl-PL', 'pt-PT', 'en-PH', 'ru-RU', 'ar-SA', 'en-ZA', 'es-ES', 'sv-SE', 'fr-CH', 'de-CH', 'zh-TW', 'tr-TR', 'en-GB', 'en-US', 'es-US');
         return array_combine($codes, $codes);
     }
-    
 
 }

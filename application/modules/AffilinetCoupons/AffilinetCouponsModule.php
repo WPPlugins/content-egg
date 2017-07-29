@@ -52,19 +52,26 @@ class AffilinetCouponsModule extends AffiliateParserModule {
 
 
         if (isset($query_params['VoucherType']))
-            $options['VoucherType'] = $query_params['VoucherType'];
+            $options['VoucherType'] = (int)$query_params['VoucherType'];
         else
-            $options['VoucherType'] = $this->config('VoucherType');
+            $options['VoucherType'] = (int)$this->config('VoucherType');
         if (isset($query_params['VoucherCodeContent']))
-            $options['VoucherCodeContent'] = $query_params['VoucherCodeContent'];
+            $options['VoucherCodeContent'] = (int)$query_params['VoucherCodeContent'];
         else
-            $options['VoucherCodeContent'] = $this->config('VoucherCodeContent');
+            $options['VoucherCodeContent'] = (int)$this->config('VoucherCodeContent');
 
-        $fields = array('ProgramId', 'MinimumOrderValue', 'CustomerRestriction', 'OrderBy', 'SortDesc');
+        $fields = array('ProgramId', 'MinimumOrderValue', 'SortDesc');
         foreach ($fields as $field)
         {
             $options[$field] = $this->config($field);
         }
+        $fields = array('OrderBy', 'CustomerRestriction');
+        foreach ($fields as $field)
+        {
+            $options[$field] = (int) $this->config($field);
+        }
+
+
         $options['ExclusivesOnly'] = var_export((bool) $this->config('ExclusivesOnly'), true);
 
         // 0 = NoRestriction, 1 = Accepted, Waiting, DeclinedOrDeleted, NoPartnership
@@ -110,6 +117,8 @@ class AffilinetCouponsModule extends AffiliateParserModule {
             if ($links = $doc->getElementsByTagName('a'))
             {
                 $content->url = trim($links->item(0)->getAttribute('href'));
+                if (\is_ssl())
+                    $content->url = preg_replace('/^http/', 'https', $content->url);
             }
 
             $content->extra = new ExtraDataAffilinetCoupons;

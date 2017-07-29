@@ -7,6 +7,7 @@ use ContentEgg\application\libs\admitad\AdmitadProducts;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\components\LinkHandler;
 
 /**
  * AdmitadProductsModule class file
@@ -21,7 +22,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
     {
         return array(
             'name' => 'Admitad Products',
-            'description' => __('Add products from <a href="https://www.admitad.com/ru/promo/?ref=770f943d83">Admitad</a>.', 'content-egg') . ' ' . __('You must get approve for each program separately.', 'content-egg')
+            'description' => __('Add products from <a href="http://www.keywordrush.com/go/admitad">Admitad</a>.', 'content-egg') . ' ' . __('You must get approve for each program separately.', 'content-egg')
             . '<br>' . __('Used API the <a href="https://www.admitadgoods.ru/en.html" target="_blank">Admitad Goods</a> WP plugin.', 'content-egg')
         );
     }
@@ -56,12 +57,12 @@ class AdmitadProductsModule extends AffiliateParserModule {
         if ($this->config('only_sale'))
             $options['only_sale'] = 1;
 
-        
+
         if (!empty($query_params['price_from']))
             $options['price_from'] = $query_params['price_from'];
         elseif ($this->config('price_from'))
             $options['price_from'] = (int) $this->config('price_from');
-        
+
         if (!empty($query_params['price_to']))
             $options['price_to'] = $query_params['price_to'];
         elseif ($this->config('price_to'))
@@ -96,8 +97,11 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->price = (float) $r['price'];
             $content->img = $r['picture'];
             $content->manufacturer = $r['vendor'];
-            $content->orig_url = $this->parseUrl($r['url']);
-            $content->domain = TextHelper::parseDomain($content->orig_url, 'ulp');
+
+            if (!$orig_url = TextHelper::parseOriginalUrl($r['url'], 'ulp'))
+                continue;
+            $content->orig_url = $orig_url;
+            $content->domain = TextHelper::parseDomain($r['url'], 'ulp');
 
             $content->url = $this->createAffUrl($content->orig_url);
             $content->description = $r['description'];
@@ -108,6 +112,15 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->extra->offer_id = $offer_id;
             $content->extra->id_item = $r['id_item'];
             ExtraDataAdmitadProducts::fillAttributes($content->extra, $r);
+
+            foreach ($content->extra->param as $f_name => $f_value)
+            {
+                $feature = array(
+                    'name' => $f_name,
+                    'value' => $f_value,
+                );
+                $content->features[] = $feature;
+            }
 
             $data[] = $content;
         }
@@ -156,28 +169,25 @@ class AdmitadProductsModule extends AffiliateParserModule {
         PluginAdmin::render('_metabox_search_results', array('module_id' => $this->getId()));
     }
 
-    private function parseUrl($url)
+    public function viewDataPrepare($data)
     {
-        $query = parse_url($url, PHP_URL_QUERY);
-        parse_str($query, $params);
-        if (empty($params['ulp']))
-            throw new \Exception('Invalid product URI');
-        return $params['ulp'];
+        $deeplink = $this->config('deeplink');
+        foreach ($data as $key => $d)
+        {
+            /**
+             * &i=13 подставить
+             * это метка адмитада чтоб понимать что с плагина действия
+             */
+            if ($deeplink && $d['orig_url'])
+                $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, 'i=13');
+        }
+
+        return parent::viewDataPrepare($data);
     }
 
-    private function createAffUrl($orig_url)
-    {
-        /**
-         * &i=13 подставить
-         * это метка адмитада чтоб понимать что с плагина действия
-         */
-        return $this->config('deeplink') . urlencode($orig_url) . '&i=13';
-    }
-    
     public function renderSearchPanel()
     {
         $this->render('search_panel', array('module_id' => $this->getId()));
     }
-    
 
 }

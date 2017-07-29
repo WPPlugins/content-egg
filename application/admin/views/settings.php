@@ -54,7 +54,8 @@
                             <form action="options.php" method="POST">
                                 <?php settings_fields($page_slug); ?>
                                 <table class="form-table">
-                                    <?php do_settings_fields($page_slug, 'default'); ?>
+                                    <?php //do_settings_fields($page_slug, 'default'); ?>
+									<?php do_settings_sections($page_slug); ?> 									
                                 </table>        
                                 <?php submit_button(); ?>
                             </form>

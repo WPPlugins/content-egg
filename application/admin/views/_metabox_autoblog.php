@@ -305,13 +305,25 @@ use ContentEgg\application\components\ModuleManager;
             <td>
                 <?php
                 $opt = array('name' => 'item[category]', 'id' => 'category', 'selected' => $item['category'], 'hide_empty' => false);
-                if ($batch)
-                {
-                    $opt['show_option_none'] = __('Create Automatically', 'content-egg'); // -1
-                    $opt['selected'] = -1;
-                }
-                \wp_dropdown_categories($opt);
+                //\wp_dropdown_categories($opt);
+                // categs + product categs
+                $cat_args = array('taxonomy' => array('category', 'product_cat'), 'orderby' => 'name', 'order' => 'asc', 'hide_empty' => false);
+                $categories = \get_terms($cat_args);
                 ?>
+
+                <select name="item[category]" id="category">
+                    <?php if ($batch): ?>
+                        <option value="-1" <?php \selected($item['category'], -1); ?>>[ <?php _e('Create Automatically', 'content-egg');?> ]</option>
+                    <?php endif; ?>
+                    <?php foreach ($categories as $category): ?>
+                        <option value="<?php echo \esc_attr($category->term_id); ?>" <?php \selected($item['category'], $category->term_id); ?>>
+                            <?php echo \esc_attr($category->name); ?>
+                            <?php if ($category->taxonomy == 'product_cat'):?> [product]<?php endif; ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+
+
                 <p class="description">
                     <?php _e('Default category for posts.', 'content-egg'); ?>
                     <?php if ($batch): ?>
@@ -320,7 +332,7 @@ use ContentEgg\application\components\ModuleManager;
                 </p>
             </td>
         </tr>      
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="dynamic_categories"><?php _e('Dynamic categories', 'content-egg'); ?></label>
@@ -345,7 +357,7 @@ use ContentEgg\application\components\ModuleManager;
                 <p class="description"><?php _e('Post will not be published if no content for such number of modules.', 'content-egg'); ?></p>                
             </td>
         </tr>      
-        
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="min_comment_count"><?php _e('Minimum reviews required', 'content-egg'); ?></label>
@@ -432,12 +444,12 @@ use ContentEgg\application\components\ModuleManager;
             <td>
                 <div style="width: 50%;float:left;">
                     <?php for ($i = 0; $i < count($item['custom_field_names']); $i++): ?>
-                        <input type="text" value="<?php echo esc_attr($item['custom_field_names'][$i]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> <?php echo $i + 1;?>" id="custom_fields" /> 
+                        <input type="text" value="<?php echo esc_attr($item['custom_field_names'][$i]); ?>" name="item[custom_field_names][]" placeholder="<?php _e('Custom Field', 'content-egg'); ?> <?php echo $i + 1; ?>" id="custom_fields" /> 
                     <?php endfor; ?>
                 </div>
                 <div style="width: 50%;float:left;">
                     <?php for ($i = 0; $i < count($item['custom_field_values']); $i++): ?>
-                        <input value="<?php echo esc_attr($item['custom_field_values'][$i]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> <?php echo $i + 1;?>" />
+                        <input value="<?php echo esc_attr($item['custom_field_values'][$i]); ?>" type="text" name="item[custom_field_values][]" placeholder="<?php _e('Value', 'content-egg'); ?> <?php echo $i + 1; ?>" />
                     <?php endfor; ?>
                 </div>
                 <p class="description">

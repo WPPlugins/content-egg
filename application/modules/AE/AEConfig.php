@@ -30,7 +30,7 @@ class AEConfig extends AffiliateParserModuleConfig {
                 'title' => __('Results', 'content-egg'),
                 'description' => __('Number of results for one search query.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
-                'default' => 9,
+                'default' => 5,
                 'validator' => array(
                     'trim',
                     'absint',

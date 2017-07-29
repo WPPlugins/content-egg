@@ -214,14 +214,13 @@ class CurrencyHelper {
                 'name' => 'Mexican peso',
             ),
             'MDL' => array(
-                'currency_symbol' => 'MDL',
-                'currency_pos' => 'right',
+                'currency_symbol' => 'lei',
+                'currency_pos' => 'right_space',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
                 'num_decimals' => 2,
                 'name' => 'Moldovan leu',
             ),
-            
         );
     }
 
@@ -304,6 +303,38 @@ class CurrencyHelper {
     public static function getCurrenciesList()
     {
         return array_keys(self::currencies());
+    }
+
+    public static function queryCurrencyRate($from, $to)
+    {
+        $yql_base_url = "http://query.yahooapis.com/v1/public/yql";
+        $yql_query = 'select * from yahoo.finance.xchange where pair in ("' . $from . $to . '")';
+        $yql_query_url = $yql_base_url . "?q=" . urlencode($yql_query);
+        $yql_query_url .= "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
+
+        $response = \wp_remote_get($yql_query_url);
+        if (\is_wp_error($response))
+            return 0;
+
+        if (!$result = json_decode(\wp_remote_retrieve_body($response), true))
+            return 0;
+
+        if (!isset($result['query']['results']['rate']['Rate']))
+            return 0;
+
+        return (float) $result['query']['results']['rate']['Rate'];
+    }
+
+    public static function getCurrencyRate($from, $to)
+    {
+        $transient_name = 'currency-rate-' . $from . $to;
+        $rate = \get_transient($transient_name);
+        if ($rate === false)
+        {
+            $rate = self::queryCurrencyRate($from, $to);
+            \set_transient($transient_name, $rate, 6 * 3600);
+        }
+        return $rate;
     }
 
 }

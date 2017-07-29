@@ -71,5 +71,22 @@ class PriceAlertModel extends Model {
         $sql = 'DELETE FROM ' . $this->tableName() . ' WHERE email = %s AND status != %d';
         $this->getDb()->query($this->getDb()->prepare($sql, $email, self::STATUS_DELETED));
     }
+    
+    public static function getStatus($id)
+    {
+        $statuses = self::getStatuses();
+        if (isset($statuses[$id]))
+            return $statuses[$id];
+        else
+            return null;
+    }
+    public static function getStatuses()
+    {
+        return array(
+            self::STATUS_INACTIVE => 'INACTIVE',
+            self::STATUS_ACTIVE => 'ACTIVE',
+            self::STATUS_DELETED => 'DELETED',
+        );
+    }
 
 }

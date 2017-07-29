@@ -35,7 +35,7 @@ class AdmitadProductsConfig extends AffiliateParserModuleConfig {
             'deeplink' => array(
                 'title' => 'Deeplink' . ' ' . '<span class="cegg_required">*</span>',
                 'description' => __('Deeplink of offer.', 'content-egg')
-                . ' ' . __('<a target="_blank" href="http://www.keywordrush.com/manuals/affegg_manual.en.pdf">Manual</a> for deeplink settings for different CPA-networks.', 'content-egg'),
+                . ' ' . __('<a target="_blank" href="http://www.keywordrush.com/en/docs/content-egg/DeeplinkSettings.html">Manual</a> for deeplink settings for different CPA-networks.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(

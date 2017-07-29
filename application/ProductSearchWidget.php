@@ -90,7 +90,7 @@ class ProductSearchWidget extends \WP_Widget {
             if (\get_option('permalink_structure'))
                 $form = preg_replace('/action=["\'].+?["\']/', 'action="' . self::getSearchFormUri() . '"', $form);
             else
-                $form = preg_replace('/<\/form>/', '<input type="hidden" name="pagename" value="' . \esc_attr(ProductSearch::PAGE_SLUG) . '"></form>', $form);
+                $form = preg_replace('/<\/form>/', '<input type="hidden" name="pagename" value="' . \esc_attr(ProductSearch::getPageSlug()) . '"></form>', $form);
 
             $form = preg_replace('/placeholder=".+?"/', 'placeholder="' . esc_attr(__('Product Search...', 'content-egg-tpl')) . '"', $form);
         }
@@ -100,7 +100,7 @@ class ProductSearchWidget extends \WP_Widget {
     public static function getSearchFormUri()
     {
         if (\get_option('permalink_structure'))
-            return \esc_url(\home_url(ProductSearch::PAGE_SLUG));
+            return \esc_url(\home_url(ProductSearch::getPageSlug()));
         else
             return \esc_url(\home_url('/'));
     }

@@ -25,11 +25,11 @@ class ContentManager {
 
     private static $_view_data = array();
 
-    public static function saveData(array $data, $module_id, $post_id)
+    public static function saveData(array $data, $module_id, $post_id, $is_last_iteration = true)
     {
         if (!$data)
         {
-            self::deleteData($module_id, $post_id);
+            self::deleteData($module_id, $post_id, $is_last_iteration);
             return;
         }
 
@@ -69,7 +69,9 @@ class ContentManager {
                 PriceAlert::getInstance()->sendAlerts($data, $module_id, $post_id);
         }
 
-        \do_action('content_egg_save_data', $data, $module_id, $post_id);
+        self::resetViewDataCache($module_id, $post_id);
+
+        \do_action('content_egg_save_data', $data, $module_id, $post_id, $is_last_iteration);
     }
 
     public static function dataPresavePrepare(array $data, $module_id, $post_id)
@@ -87,19 +89,24 @@ class ContentManager {
         return $data;
     }
 
-    public static function deleteData($module_id, $post_id)
+    public static function deleteData($module_id, $post_id, $is_last_iteration = true)
     {
         $data = ContentManager::getData($post_id, $module_id);
         if (!$data)
+        {
+            // last chance to fire last_iteration hook
+            \do_action('content_egg_save_data', array(), $module_id, $post_id, $is_last_iteration);
             return;
+        }
 
         \delete_post_meta($post_id, self::META_PREFIX_DATA . $module_id);
         \delete_post_meta($post_id, self::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module_id);
         \delete_post_meta($post_id, self::META_PREFIX_LAST_ITEMS_UPDATE . $module_id);
 
         self::clearData($data);
+        self::resetViewDataCache($module_id, $post_id);
 
-        \do_action('content_egg_save_data', array(), $module_id, $post_id);
+        \do_action('content_egg_save_data', array(), $module_id, $post_id, $is_last_iteration);
     }
 
     private static function clearData($data)
@@ -196,7 +203,30 @@ class ContentManager {
             $data = self::dataPreviewPrepare($data, $module_id, $post_id, $params);
             self::$_view_data[$data_id] = $data;
         }
-        return self::$_view_data[$data_id];
+
+        // locale fix...
+        $data = self::$_view_data[$data_id];
+        if (!empty($params['locale']))
+        {
+            foreach ($data as $key => $d)
+            {
+                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                    unset($data[$key]);
+            }
+        }
+
+        return $data;
+    }
+
+    public static function resetViewDataCache($module_id = null, $post_id = null)
+    {
+        if ($module_id && $post_id)
+        {
+            $data_id = $post_id . '-' . $module_id;
+            if (isset(self::$_view_data[$data_id]))
+                unset(self::$_view_data[$data_id]);
+        } else
+            self::$_view_data = array();
     }
 
     public static function dataPreviewPrepare(array $data, $module_id, $post_id, $params = array())
@@ -214,13 +244,6 @@ class ContentManager {
                 $data[$key]['extra']['logo'] = $d['logo'];
             elseif (empty($d['logo']) && isset($d['extra']['logo']))
                 $data[$key]['logo'] = $d['extra']['logo'];
-
-            // locale fix...
-            if (!empty($params['locale']))
-            {
-                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
-                    unset($data[$key]);
-            }
 
             // https fix for local images
             if ($is_ssl && strstr($d['img'], $http_home_url))
@@ -250,7 +273,7 @@ class ContentManager {
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, true);
         if (!$keyword)
             return;
-        
+
         $updateParams = \get_post_meta($post_id, ContentManager::META_PREFIX_UPDATE_PARAMS . $module_id, true);
 
         $module = ModuleManager::getInstance()->factory($module_id);
@@ -282,7 +305,7 @@ class ContentManager {
             return;
 
         $items = ContentManager::getData($post_id, $module_id);
-		
+
         if (!$items)
             return;
 
@@ -335,7 +358,7 @@ class ContentManager {
         {
             if (is_object($item))
                 $item = ContentManager::object2Array($item);
-            
+
             // AE modules
             if (!empty($item['extra']['comments']))
             {
@@ -415,13 +438,18 @@ class ContentManager {
             'comment_approved' => 1,
         );
 
-        $is_rehub_theme = (basename(get_template_directory()) == 'rehub') ? true : false;
-        $rehub_post_type = get_post_meta($post_id, 'rehub_framework_post_type', true);
-        
+        $is_rehub_theme = (basename(\get_template_directory()) == 'rehub') ? true : false;
+        $rehub_post_type = \get_post_meta($post_id, 'rehub_framework_post_type', true);
+
         if ($rehub_post_type && $rehub_post_type == 'review')
             $is_review_post_type = true;
         else
             $is_review_post_type = false;
+
+        if (\get_post_type($post_id) == 'product')
+            $is_woo_product = true;
+        else
+            $is_woo_product = false;
 
         foreach ($normalized_comments as $comment)
         {
@@ -464,7 +492,48 @@ class ContentManager {
                 if (function_exists('add_comment_rates'))
                     \add_comment_rates($comment_id);
             }
+
+            if ($is_woo_product && !empty($comment['rating']) && $comment['rating'] > 0 && $comment['rating'] <= 5)
+            {
+                \add_comment_meta($comment_id, 'rating', $comment['rating'], true);
+            }
+        }
+
+        if ($is_woo_product && class_exists('\WC_Comments'))
+        {
+            // Ensure product average rating and review count is kept up to date.
+            \WC_Comments::clear_transients($post_id);
         }
     }
+    
+    public static function getMainProduct($modules_data, $main_product_selector = 'min_price')
+    {
+        $all_items = array();
+        foreach ($modules_data as $module_id => $items)
+        {
+            foreach ($items as $item)
+            {
+                $item = ArrayHelper::object2Array($item);
+                $item['module_id'] = $module_id;
+                /*
+                  if (empty($item['price']))
+                  continue;
+                 * 
+                 */
+                $all_items[] = $item;
+            }
+        }
+
+        if (!$all_items)
+            return null;
+
+        if ($main_product_selector == 'random')
+            return $all_items[array_rand($all_items)];
+
+        if ($main_product_selector == 'max_price')
+            return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price', true)];
+        else
+            return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price', true)];
+    }    
 
 }

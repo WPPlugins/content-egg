@@ -251,14 +251,20 @@ class EggMetabox {
         if (!is_array($content))
             return;
 
+        $i = 0;
         foreach ($content as $module_id => $data)
         {
+            $i++;            
             if (!ModuleManager::getInstance()->moduleExists($module_id) || !ModuleManager::getInstance()->isModuleActive($module_id))
                 continue;
 
             $data = json_decode($data, true);
             $data = $this->dataPrepare($data);
-            ContentManager::saveData($data, $module_id, $post_id);
+            if ($i == count($content))
+                $last_iteration = true;
+            else
+                $last_iteration = false;
+            ContentManager::saveData($data, $module_id, $post_id, $last_iteration);
         }
     }
 

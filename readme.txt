@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,wpsoul
-Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker
+Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink
 Requires at least: 4.2.2
-Tested up to: 4.7.2
-Stable tag: 3.7.0
+Tested up to: 4.8
+Stable tag: 3.9.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -18,6 +18,8 @@ Easily adding auto updating products from affiliate systems and additional conte
 * Autoblogging - monetizing and content auto pilot.
 * Multilanguage: make site on any language.
 * Automatic updating prices and offers.
+* WooCommerce products synchronization.
+* WooCommerce autoblogging.
 * Option to generate auto updating price comparison lists of actual offers by keyword.
 * Options to set search filters for modules (price range, discount, categories, best offers, CC license, etc).
 * Automatically adds your partner ID to links.
@@ -43,7 +45,7 @@ Easily adding auto updating products from affiliate systems and additional conte
 >
 >Modules of free version: Amazon, Pixabay, Google Images, Youtube, Commission Junction Links, Freebase, Affili.net Coupons, Related Keywords, RSS Fetcher, Admitad Products, Offer.
 >
->Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Affilitewindow, Flipkart, Optimisemedia, Tradedoubler, Tradetracker, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
+>Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Flipkart, Optimisemedia, Tradedoubler, Tradetracker, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Viglink, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
@@ -80,7 +82,7 @@ This section describes how to install the plugin and get it working.
 1. Upload `content-egg` folder to the `/wp-content/plugins/` directory
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. Configure plugin settings 
-1. You can find manual how to configure each module - [Content Egg Manual](http://www.keywordrush.com/manuals/content_egg_manual.en.pdf)
+1. You can find manual how to configure each module - [Content Egg User Guide](http://www.keywordrush.com/en/docs/content-egg/)
 
 == Frequently Asked Questions ==
 
@@ -107,6 +109,26 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 3.9.0 =
+* New: WooCommerce products synchronization.
+* New: WooCommerce attributes synchronization (global and custom).
+* New: WooCommerce autoblogging.
+* New: Curency converter for WooCommerce synchronization.
+* New: Latin slugs for WooCommerce attributes.
+* New: WooCommerce reviews rating for AE modules.
+* New: WooCommerce attributes filter (auto/blacklist/whitelist).
+* New: Post type for Fill utility.
+* New: Post status for Fill utility.
+* New: Сustom fields for Fill utility.
+* New: Replacement tags: %RANDOM%, %RANDOM(10,50)%
+* New: Subscribers CSV export.
+* Improvement: Amazon: Getting price for parent products.
+* Improvement: Affilinet: https affilite links support.
+* Improvement: 'product-search' filter for Frontend search.
+* Improvement: User Guide - http://www.keywordrush.com/en/docs/content-egg/
+* Fix: Keywords parser.
+* Fix: Subscribers CSV export.
 
 = 3.7.0 =
 * New: Price filter in search form.

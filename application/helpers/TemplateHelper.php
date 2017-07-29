@@ -168,7 +168,7 @@ class TemplateHelper {
 
     public static function splitAttributeName($attribute)
     {
-        return trim(preg_replace('/([A-Z])/', ' $1', $attribute));
+        return trim(preg_replace('/([A-Z])([a-z])/', ' $1$2', $attribute));
     }
 
     public static function getAmazonLink(array $itemLinks, $description)
@@ -193,6 +193,28 @@ class TemplateHelper {
             $res = time();
         return $res;
     }
+    
+    
+    public static function getLastUpdateFormattedAmazon(array $data, $time = true)
+    {
+        if (!isset($data['Amazon']))
+            return false;
+        
+        $item = current($data['Amazon']);
+        if (empty($item['last_update']))
+            return false;
+        
+        $last_update = $item['last_update'];
+        
+        $format = \get_option('date_format');
+        if ($time)
+            $format .= ' ' . \get_option('time_format');
+
+        // last update date stored in gmt, convert into local time
+        $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
+
+        return \date_i18n($format, $last_update);
+    }    
 
     public static function getLastUpdateFormatted($module_id, $post_id = null, $time = true)
     {

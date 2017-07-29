@@ -33,7 +33,6 @@ class ModuleViewer {
 
     private function __construct()
     {
-        
     }
 
     public function init()

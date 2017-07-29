@@ -52,6 +52,7 @@ class PluginAdmin {
             new FeaturedImage;
             new PrefillController;
             new AutoblogController;
+            new ToolsController;
             AeIntegrationConfig::getInstance()->adminInit();
         }
         if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))

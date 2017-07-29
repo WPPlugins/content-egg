@@ -80,4 +80,12 @@ usort($all_items, function($a, $b) {
             </div>
         <?php endforeach; ?>
     </div>
+    <?php if ($amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data)): ?>
+        <div class="row">
+            <div class="text-muted text-right">
+                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo $amazon_last_updated; ?></small>
+            </div>
+        </div>        
+    <?php endif; ?>                                                         
+
 </div>

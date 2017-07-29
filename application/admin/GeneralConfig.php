@@ -17,7 +17,7 @@ use ContentEgg\application\components\ModuleManager;
  */
 class GeneralConfig extends Config {
 
-    private static $search_midules;
+    private static $affiliate_modules;
 
     public function page_slug()
     {
@@ -94,6 +94,8 @@ class GeneralConfig extends Config {
         $sent_price_alerts = PriceAlertModel::model()->count('status = ' . PriceAlertModel::STATUS_DELETED
                 . ' AND TIMESTAMPDIFF( DAY, complet_date, "' . \current_time('mysql') . '") <= ' . PriceAlertModel::CLEAN_DELETED_DAYS);
 
+        $export_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-tools&action=subscribers-export');
+
         return array(
             'lang' => array(
                 'title' => __('Website language', 'content-egg'),
@@ -135,16 +137,18 @@ class GeneralConfig extends Config {
                         'message' => sprintf(__('The field "%s" can\'t be more than %d.', 'content-egg'), __('Price history', 'content-egg'), 362),
                     ),
                 ),
+                'section' => __('Price alerts', 'content-egg'),
             ),
             'price_alert_enabled' => array(
                 'title' => 'Price alert',
                 'description' => __('Allow members to subscribe for price drop alert on email.', 'content-egg') .
                 '<p class="description">' . sprintf(__('Active subscriptions now: <b>%d</b>', 'content-egg'), $total_price_alerts) .
-                '. ' . sprintf(__('Messages are sent for last %d days: <b>%d</b>', 'content-egg'), PriceAlertModel::CLEAN_DELETED_DAYS, $sent_price_alerts) . '.</p>' .
+                '. ' . sprintf(__('Messages are sent for last %d days: <b>%d</b>', 'content-egg'), PriceAlertModel::CLEAN_DELETED_DAYS, $sent_price_alerts) . '.' .
+                ' ' . sprintf(__('Export: [ <a href="%s">All</a> | <a href="%s">Active</a> ]', 'content-egg'), $export_url, $export_url . '&active_only=true') . '</p>' .
                 '<p class="description">' . __('This option requires "Price history" option (must be enabled) to work.', 'content-egg') . '</p>',
                 'callback' => array($this, 'render_checkbox'),
                 'default' => true,
-                'section' => 'default',
+                'section' => __('Price alerts', 'content-egg'),
             ),
             'button_color' => array(
                 'title' => __('Button color', 'content-egg'),
@@ -162,16 +166,16 @@ class GeneralConfig extends Config {
                 'default' => '',
                 'validator' => array(
                     'strip_tags',
-                ),                
+                ),
             ),
             'btn_text_coupon' => array(
                 'title' => __('Coupon button text', 'content-egg'),
                 'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Shop Sale', 'content-egg-tpl')),
                 'callback' => array($this, 'render_input'),
-                'default' =>'',
+                'default' => '',
                 'validator' => array(
                     'strip_tags',
-                ),                
+                ),
             ),
             'redirect_prefix' => array(
                 'title' => __('Redirect prefix', 'content-egg'),
@@ -196,6 +200,7 @@ class GeneralConfig extends Config {
                     'trim',
                     'allow_empty',
                 ),
+                'section' => __('Price alerts', 'content-egg'),
             ),
             'from_email' => array(
                 'title' => __('From Email', 'content-egg'),
@@ -210,6 +215,7 @@ class GeneralConfig extends Config {
                         'message' => sprintf(__('Field "%s" filled with wrong data.', 'content-egg'), 'Email'),
                     ),
                 ),
+                'section' => __('Price alerts', 'content-egg'),
             ),
             'search_modules' => array(
                 'title' => __('Search modules', 'content-egg'),
@@ -217,9 +223,10 @@ class GeneralConfig extends Config {
                 __('Do not select more than 1-2 modules.', 'content-egg') . '<br>' .
                 __('Please note, AE modules work slowly and are not recommended for use as search modules.', 'content-egg') . '<br>' .
                 __('Do not forget to add search widget or shorcode [content-egg-search-form].', 'content-egg'),
-                'checkbox_options' => self::getSearchModuleIds(),
+                'checkbox_options' => self::getAffiliteModulesList(),
                 'callback' => array($this, 'render_checkbox_list'),
                 'default' => array(),
+                'section' => __('Frontend search', 'content-egg'),
             ),
             'search_page_tpl' => array(
                 'title' => __('Search page template', 'content-egg'),
@@ -227,6 +234,47 @@ class GeneralConfig extends Config {
                 __('You can use shortcodes, for example: [content-egg module=Amazon template=grid]', 'content-egg'),
                 'callback' => array($this, 'render_textarea'),
                 'default' => '',
+                'section' => __('Frontend search', 'content-egg'),
+            ),
+            'woocommerce_modules' => array(
+                'title' => __('Modules for synchronization', 'content-egg'),
+                'description' => __('Select modules for automatic synchronization with WooCommerce.', 'content-egg'),
+                'checkbox_options' => self::getAffiliteModulesList(),
+                'callback' => array($this, 'render_checkbox_list'),
+                'default' => array(),
+                'section' => __('WooCommerce synchronization', 'content-egg'),
+            ),
+            'woocommerce_product_sync' => array(
+                'title' => __('Automatic synchronization', 'content-egg'),
+                'description' => __('How to choose product for automatic synchronization with WooCommerce.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'min_price' => __('Minimum price', 'content-egg'),
+                    'max_price' => __('Maximum price', 'content-egg'),
+                    'random' => __('Random', 'content-egg'),
+                    'manually' => __('Manually only', 'content-egg'),
+                ),
+                'default' => 'min_price',
+                'section' => __('WooCommerce synchronization', 'content-egg'),
+            ),
+            'woocommerce_attributes_filter' => array(
+                'title' => __('Global attributes filter', 'content-egg'),
+                'description' => __('How to create wocommerce attributes when synchronizing. Please, read documentation about them in our docs.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    '' => __('Default filter', 'content-egg'),
+                    'whitelist' => __('Whitelist attribute names', 'content-egg'),
+                    'blacklist' => __('Blacklist attribute names', 'content-egg'),
+                ),
+                'default' => '',
+                'section' => __('WooCommerce synchronization', 'content-egg'),
+            ),
+            'woocommerce_attributes_list' => array(
+                'title' => __('Attributes list', 'content-egg'),
+                'description' => __('Black / white list of woocommerce global (filterable) attributes. Enter a comma separated list.', 'content-egg'),
+                'callback' => array($this, 'render_textarea'),
+                'default' => '',
+                'section' => __('WooCommerce synchronization', 'content-egg'),
             ),
         );
     }
@@ -246,20 +294,13 @@ class GeneralConfig extends Config {
         PluginAdmin::render('settings', array('page_slug' => $this->page_slug()));
     }
 
-    private static function getSearchModuleIds()
+    private static function getAffiliteModulesList()
     {
-        if (self::$search_midules === null)
+        if (self::$affiliate_modules === null)
         {
-            $modules = ModuleManager::getInstance()->getAffiliateParsers(false);
-            foreach ($modules as $module_id => $module)
-            {
-                // AE module?
-                //if ($module_id != $module->getMyShortId())
-                //    continue;
-                self::$search_midules[$module_id] = $module->getName();
-            }
+            self::$affiliate_modules = ModuleManager::getInstance()->getAffiliteModulesList(false);
         }
-        return self::$search_midules;
+        return self::$affiliate_modules;
     }
 
 }

@@ -213,7 +213,7 @@ jQuery.namespace = function () {
 vjoObj = jQuery.namespace("vjo.darwin.domain.finding.autofill.AutoFill");
 vjoObj._do = function (data) {
     sug_ebay_callback(data);
-}
+};
 
 
 function sug_ebay(query) {
@@ -320,13 +320,15 @@ function trend_google() {
     else
         zone = 'com';
 
-    var url = "https://query.yahooapis.com/v1/public/yql?q=select%20*%20from%20html%20where%20url%3D'https%3A%2F%2Fwww.google." + zone + "%2Ftrends%2Fhottrends%2Fatom%2Fhourly'%20and%20xpath%3D'.%2F%2Fa'&format=json&diagnostics=true&callback=";
+    var site = "https://www.google." + zone + "/trends/hottrends/atom/hourly";
+    var yql = "select * from htmlstring where url='" + site + "' AND xpath='.//a/text()'";
+    var url = "http://query.yahooapis.com/v1/public/yql?q=" + encodeURIComponent(yql) + "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
+
     jQuery.getJSON(url, function () {
     }).done(function (data) {
         var keywords = {};
-        var keyword;
-        jQuery.each(data.query.results.a, function (i, row) {
-            var keyword = row.content;
+        list = data.query.results.result.split("\n");
+        jQuery.each(list, function (i, keyword) {
             keywords[keyword] = keyword;
             jQuery('#trend_keywords')
                     .append(jQuery("<option></option>")
@@ -339,15 +341,17 @@ function amazon_trends() {
 
     var category_id = jQuery('#amazon_categ').val();
     var amazon_section = jQuery('#amazon_section').val();
-    var aurl = 'http://www.amazon.com/gp/rss/' + amazon_section + '/' + category_id + '/';
-    var url = "https://query.yahooapis.com/v1/public/yql?q=select%20*%20from%20html%20where%20url%3D'" + encodeURI(aurl) + "%2F'%20and%20xpath%3D'.%2F%2Fspan%2Fa'&format=json&callback=";
+
+    var site = 'http://www.amazon.com/gp/rss/' + amazon_section + '/' + category_id + '/';
+    var yql = "select * from htmlstring where url='" + site + "' AND xpath='.//span/a/text()'";
+    var url = "http://query.yahooapis.com/v1/public/yql?q=" + encodeURIComponent(yql) + "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
+
     jQuery('#goods_keywords').empty();
     jQuery.getJSON(url, function () {
     }).done(function (data) {
         var keywords = {};
-        var keyword;
-        jQuery.each(data.query.results.a, function (i, row) {
-            var keyword = row.content;
+        list = data.query.results.result.split("\n");
+        jQuery.each(list, function (i, keyword) {
             keywords[keyword] = keyword;
             jQuery('#goods_keywords')
                     .append(jQuery("<option></option>")

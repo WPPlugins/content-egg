@@ -168,6 +168,16 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         $scope.blockShortcode = '[content-egg-block template=' + $scope.selectedBlockTemplate + ']';
     };
 
+    $scope.wooRadioChange = function (unique_id, param_name) {
+        angular.forEach($scope.models, function (service, module_id) {
+            for (var i = 0, len = $scope.models[module_id].added.length; i < len; i++) {
+                if ($scope.models[module_id].added[i].unique_id != unique_id) {
+                    $scope.models[module_id].added[i][param_name] = false;
+                }
+            }
+        });
+    };
+
 });
 
 contentEgg.config(function ($sceDelegateProvider) {

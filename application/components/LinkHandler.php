@@ -28,23 +28,29 @@ class LinkHandler {
     {
         if (!$deeplink)
         {
-            return $url;
+            $result = $url;
         } elseif (strstr($deeplink, '{{') && strstr($deeplink, '}}'))
         {
-            // teplate deeplink
-            return self::getUrlTemplate($url, $deeplink);
+            // template deeplink
+            $result = self::getUrlTemplate($url, $deeplink);
         } elseif (!preg_match('/^https?:\/\//i', $deeplink))
         {
             // url with tail
-            return self::getUrlWithTail($url, $deeplink);
+            $result = self::getUrlWithTail($url, $deeplink);
         } else
         {
             // deeplink
             // @todo: subid
             //if ($subid)
             //$deeplink = Cpa::deeplinkSetSubid($deeplink, $subid);
-            return $deeplink . urlencode($url);
+            $result = $deeplink . urlencode($url);
         }
+        if ($subid)
+        {
+            $result = self::getUrlWithTail($result, $subid);            
+        }
+            
+        return $result;
     }
 
     public static function getUrlWithTail($url, $tail)

@@ -181,7 +181,17 @@ class AEModule extends AffiliateParserModule {
             $content->extra = new ExtraDataAE;
             if (isset($r['extra']['features']))
             {
-                $content->extra->features = $r['extra']['features'];
+                //$content->extra->features = $r['extra']['features'];
+                
+                foreach ($r['extra']['features'] as $f)
+                {
+                    $feature = array(
+                        'name' => $f['name'],
+                        'value' => $f['value'],
+                    );
+                    $content->features[] = $feature;
+                }
+
                 unset($r['extra']['features']);
             }
             if (isset($r['extra']['comments']))

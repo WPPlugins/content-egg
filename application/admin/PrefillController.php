@@ -8,6 +8,7 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\helpers\InputHelper;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\libs\KeywordDensity;
+use ContentEgg\application\models\AutoblogModel;
 
 /**
  * PrefillController class file
@@ -31,14 +32,26 @@ class PrefillController {
             \wp_enqueue_script('jquery-ui-progressbar', array('jquery-ui-core'));
             \wp_enqueue_style('contentegg-admin-ui-css', '//ajax.googleapis.com/ajax/libs/jqueryui/1.8.21/themes/smoothness/jquery-ui.css', false, Plugin::version, false);
 
+            $post_statuses = array_merge(get_post_statuses(), array('future' => __('Future')));
+            $post_ids = \get_posts(array(
+                'post_type' => GeneralConfig::getInstance()->option('post_types'),
+                'numberposts' => -1,
+                'post_status' => array_keys($post_statuses),
+                'fields' => 'ids',
+            ));
+
+            $posts = array();
+            foreach ($post_ids as $post_id)
+            {
+                $post = array();
+                $post['id'] = $post_id;                
+                $post['post_type'] = \get_post_field('post_type', $post_id);
+                $post['post_status'] = \get_post_field('post_status', $post_id);
+                $posts[] = $post;
+            }
+
             \wp_localize_script('contentegg-prefill', 'content_egg_prefill', array(
-                'post_ids' =>
-                \get_posts(array(
-                    'post_type' => GeneralConfig::getInstance()->option('post_types'),
-                    'numberposts' => -1,
-                    'post_status' => array('publish', 'future'),
-                    'fields' => 'ids',
-                )),
+                'posts' => $posts,
                 'nonce' => \wp_create_nonce('contentegg-prefill')
             ));
         }
@@ -68,21 +81,24 @@ class PrefillController {
 
         \check_ajax_referer('contentegg-prefill', 'nonce');
 
-        if (empty($_GET['module_id']))
+        if (empty($_POST['module_id']))
             throw new \Exception("Module is undefined.");
-        if (empty($_GET['post_id']))
+        if (empty($_POST['post_id']))
             throw new \Exception("Post ID is undefined.");
 
-        $module_id = TextHelper::clear($_GET['module_id']);
-        $post_id = (int) $_GET['post_id'];
-        $keyword_source = InputHelper::get('keyword_source');
-        $autoupdate = InputHelper::get('autoupdate', false);
+        $module_id = TextHelper::clear($_POST['module_id']);
+        $post_id = (int) $_POST['post_id'];
+        $keyword_source = InputHelper::post('keyword_source');
+        $autoupdate = InputHelper::post('autoupdate', false);
         $autoupdate = filter_var($autoupdate, FILTER_VALIDATE_BOOLEAN);
-        $keyword_count = (int) InputHelper::get('keyword_count');
-        $minus_words = TextHelper::commaList(InputHelper::get('minus_words'));
+        $keyword_count = (int) InputHelper::post('keyword_count');
+        $minus_words = TextHelper::commaList(InputHelper::post('minus_words'));
+        $custom_field_names = InputHelper::post('custom_field_names', array());
+        $custom_field_values = InputHelper::post('custom_field_values', array());
+        
         if ($minus_words)
             $minus_words = explode(',', $minus_words);
-        $custom_field = InputHelper::get('custom_field', '');
+        $custom_field = InputHelper::post('custom_field', '');
         $custom_field = TextHelper::clear($custom_field);
 
         $parser = ModuleManager::getInstance()->parserFactory($module_id);
@@ -124,7 +140,7 @@ class PrefillController {
 
             // save & exit...
             \update_post_meta($post->ID, ContentManager::META_PREFIX_KEYWORD . $parser->getId(), $keyword);
-            $this->printResult($log . ' - ' . __('Keyword for autoupdate was saved.', 'content-egg'));
+            //$this->printResult($log . ' - ' . __('Keyword for autoupdate was saved.', 'content-egg'));
         }
 
         try
@@ -147,6 +163,28 @@ class PrefillController {
         // save
         ContentManager::saveData($data, $parser->getId(), $post->ID);
         $log .= ' - ' . __('Data saved:', 'content-egg') . ' ' . count($data) . '.';
+
+        // add custom fields
+        $meta_input = array();
+        if ($custom_field_names && is_array($custom_field_names))
+        {
+            foreach ($custom_field_names as $i => $cf_name)
+            {
+                if (!$cf_name || empty($custom_field_values[$i]))
+                    continue;
+                $cf_value = $custom_field_values[$i];
+                if (\is_serialized($cf_value))
+                    $cf_value = @unserialize($cf_value);
+                else
+                {
+                    $modules_data = array($parser->getId() => $data);
+                    $main_product = AutoblogModel::getMainProduct($modules_data, 'min_price');
+                    $cf_value = AutoblogModel::buildTemplate($cf_value, $modules_data, $keyword, array(), $main_product);
+                }
+                \update_post_meta($post->ID, $cf_name, $cf_value);
+            }
+        }
+
         $this->printResult($log);
     }
 
@@ -176,11 +214,10 @@ class PrefillController {
             $popular = $kd->getPopularWords($keyword_count);
             $keyword = join(' ', $popular);
         } elseif ($keyword_source == '_custom_field')
-        {            
+        {
             if (!$meta_name)
                 return '';
             $keyword = \get_post_meta($post_id, $meta_name, true);
-            
         } elseif (ModuleManager::getInstance()->moduleExists($keyword_source))
         {
             $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $keyword_source, true);

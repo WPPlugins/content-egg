@@ -54,8 +54,14 @@ class ProductSearch extends VirtualPage {
 
     public function getSlug()
     {
-        return self::PAGE_SLUG;
+        return \apply_filters('cegg_product_search_slug', self::PAGE_SLUG);
     }
+    
+    public static function getPageSlug()
+    {
+        return \apply_filters('cegg_product_search_slug', self::PAGE_SLUG);
+    }
+    
 
     public function getBody()
     {

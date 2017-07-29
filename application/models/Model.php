@@ -200,7 +200,7 @@ abstract class Model {
         $item['id'] = (int) $item['id'];
         if (!$item['id'])
         {
-            $item['id'] = 0;
+            $item['id'] = null;
             $this->getDb()->insert($this->tableName(), $item);
             return $this->getDb()->insert_id;
         } else

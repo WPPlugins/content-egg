@@ -54,10 +54,10 @@ class ModuleManager {
     public function highlightAdminMenu($parent_file)
     {
         global $plugin_page;
-        
+
         if (substr($plugin_page, 0, strlen(Plugin::slug())) !== Plugin::slug())
             return $parent_file;
-        
+
         if (!$parent_file)
             $plugin_page = Plugin::slug;
         return $parent_file;
@@ -82,14 +82,13 @@ class ModuleManager {
             // create module
             self::factory($module_id);
         }
-        
+
         // fill active modules
         foreach (self::$modules as $module)
         {
             if ($module->isActive())
                 self::$active_modules[$module->getId()] = $module;
         }
-        
     }
 
     private function scanForModules($path = null)
@@ -339,4 +338,16 @@ class ModuleManager {
         }
         return $result;
     }
+
+    public function getAffiliteModulesList($only_active = true)
+    {
+        $results = array();
+        $modules = ModuleManager::getInstance()->getAffiliateParsers($only_active);
+        foreach ($modules as $module_id => $module)
+        {
+            $results[$module_id] = $module->getName();
+        }
+        return $results;
+    }
+
 }

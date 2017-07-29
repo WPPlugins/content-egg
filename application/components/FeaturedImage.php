@@ -73,26 +73,14 @@ class FeaturedImage {
             $img_file = self::getImgFile($d);
             if (!$img_file)
                 continue;
-            $filetype = \wp_check_filetype(basename($img_file), null);
-            $attachment = array(
-                'guid' => $img_file,
-                'post_mime_type' => $filetype['type'],
-                'post_title' => $d['title'],
-                'post_content' => '',
-                'post_status' => 'inherit'
-            );
-            $attach_id = \wp_insert_attachment($attachment, $img_file, $post_id);
-            $attach_data = \wp_generate_attachment_metadata($attach_id, $img_file);
-            \wp_update_attachment_metadata($attach_id, $attach_data);
-            \set_post_thumbnail($post_id, $attach_id);
-
-            return true;
+            
+            return self::attachThumbnail($img_file, $post_id, $d['title']);
         } //data foreach
 
         return false;
     }
 
-    private static function getImgFile($item)
+    public static function getImgFile($item)
     {
         if (empty($item['img']))
             return false;
@@ -124,6 +112,22 @@ class FeaturedImage {
         }
 
         return $img_file;
+    }
+
+    public static function attachThumbnail($img_file, $post_id, $title = '')
+    {
+        $filetype = \wp_check_filetype(basename($img_file), null);
+        $attachment = array(
+            'guid' => $img_file,
+            'post_mime_type' => $filetype['type'],
+            'post_title' => $title,
+            'post_content' => '',
+            'post_status' => 'inherit'
+        );
+        $attach_id = \wp_insert_attachment($attachment, $img_file, $post_id);
+        $attach_data = \wp_generate_attachment_metadata($attach_id, $img_file);
+        \wp_update_attachment_metadata($attach_id, $attach_data);
+        return \set_post_thumbnail($post_id, $attach_id);
     }
 
 }
