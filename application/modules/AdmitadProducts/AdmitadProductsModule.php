@@ -103,7 +103,8 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->orig_url = $orig_url;
             $content->domain = TextHelper::parseDomain($r['url'], 'ulp');
 
-            $content->url = $this->createAffUrl($content->orig_url);
+            $content->url = LinkHandler::createAffUrl($content->orig_url, $this->config('deeplink'), 'i=13');
+            
             $content->description = $r['description'];
             if ($max_size = $this->config('description_size'))
                 $content->description = TextHelper::truncate($content->description, $max_size);
@@ -151,7 +152,6 @@ class AdmitadProductsModule extends AffiliateParserModule {
                 {
                     $items[$key]['priceOld'] = (float) $r['oldprice'];
                     $items[$key]['price'] = (float) $r['price'];
-                    //$items[$key]['url'] = $this->createAffUrl($r['orig_url']);
                     break;
                 }
             }

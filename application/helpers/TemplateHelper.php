@@ -327,7 +327,7 @@ class TemplateHelper {
             'order' => 'date DESC'
         );
         $prices = PriceHistoryModel::model()->findAll($params);
-
+        
         $data = array(
             'chartType' => 'Area',
             'data' => $prices,

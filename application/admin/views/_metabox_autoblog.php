@@ -307,7 +307,10 @@ use ContentEgg\application\components\ModuleManager;
                 $opt = array('name' => 'item[category]', 'id' => 'category', 'selected' => $item['category'], 'hide_empty' => false);
                 //\wp_dropdown_categories($opt);
                 // categs + product categs
-                $cat_args = array('taxonomy' => array('category', 'product_cat'), 'orderby' => 'name', 'order' => 'asc', 'hide_empty' => false);
+                $taxonomy = array('category');
+                if (taxonomy_exists('product_cat'))
+                    $taxonomy[] = 'product_cat';
+                $cat_args = array('taxonomy' => $taxonomy, 'orderby' => 'name', 'order' => 'asc', 'hide_empty' => false);
                 $categories = \get_terms($cat_args);
                 ?>
 

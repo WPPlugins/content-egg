@@ -4,6 +4,9 @@ namespace ContentEgg\application\admin;
 
 use ContentEgg\application\models\PriceAlertModel;
 use ContentEgg\application\helpers\FileHelper;
+use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\components\ContentManager;
+use ContentEgg\application\components\ModuleManager;
 
 /**
  * ToolsController class file
@@ -32,6 +35,11 @@ class ToolsController {
         if (!empty($_GET['action']) && $_GET['action'] == 'subscribers-export')
         {
             $this->actionSubscribersExport();
+        }
+
+        if (!empty($_GET['action']) && $_GET['action'] == 'offer-urls-export')
+        {
+            $this->actionOfferUrlsExport();
         }
     }
 
@@ -62,6 +70,50 @@ class ToolsController {
             $csv_arr[] = $csv_line;
         }
         $filename = 'subscribers-' . date('d-m-Y') . '.csv';
+        FileHelper::sendDownloadHeaders($filename);
+        echo FileHelper::array2Csv($csv_arr);
+        exit;
+    }
+
+    public function actionOfferUrlsExport()
+    {
+        if (!\current_user_can('administrator'))
+            die('You do not have permission to view this page.');
+
+        if (isset($_GET['module']))
+            $module_id = TextHelper::clear($_GET['module']);
+        else
+            die('Module param can not be empty.');
+
+        if (!ModuleManager::getInstance()->moduleExists($module_id))
+            die('The module does not exist.');
+
+        global $wpdb;
+
+        $sql = $wpdb->prepare('SELECT * FROM ' . $wpdb->postmeta . ' WHERE meta_key LIKE "%s"', ContentManager::META_PREFIX_DATA . $module_id);
+        $results = $wpdb->get_results($sql, \ARRAY_A);
+
+        $csv_arr = array();
+        foreach ($results as $result)
+        {
+            if (!$data = unserialize($result['meta_value']))
+                continue;
+
+            $csv_line = array();
+            $csv_line['post_id'] = $result['post_id'];
+            foreach ($data as $d)
+            {
+                $csv_line['title'] = $d['title'];
+                $csv_line['price'] = $d['price'];
+                $csv_line['priceOld'] = $d['priceOld'];
+                $csv_line['currencyCode'] = $d['currencyCode'];
+                $csv_line['url'] = $d['url'];
+                $csv_line['orig_url'] = $d['orig_url'];
+                $csv_line['img'] = $d['img'];
+                $csv_arr[] = $csv_line;
+            }
+        }
+        $filename = $module_id . '-data-' . date('d-m-Y') . '.csv';
         FileHelper::sendDownloadHeaders($filename);
         echo FileHelper::array2Csv($csv_arr);
         exit;

@@ -97,7 +97,6 @@ use ContentEgg\application\admin\GeneralConfig;
                             </option>
                         <?php endforeach; ?>
                     </select>
-                    <p class="description"><?php _e('You can set all supported post types in General settings -> Post Types.', 'content-egg'); ?></p>
                 </td>
             </tr>  
 

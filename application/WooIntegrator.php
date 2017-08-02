@@ -27,7 +27,15 @@ class WooIntegrator {
         if (!function_exists('\wc_get_product'))
             return;
 
+        \add_action('woocommerce_before_single_product', array(__CLASS__, 'touchEmptyPost'), 10);
         \add_action('content_egg_save_data', array(__CLASS__, 'wooHandler'), 13, 4);
+    }
+
+    public static function touchEmptyPost()
+    {
+        global $post;
+        if (!$post->post_content)
+            $post->post_content = apply_filters('the_content', $post->post_content);
     }
 
     public static function wooHandler($data, $module_id, $post_id, $is_last_iteration)
@@ -441,4 +449,5 @@ class WooIntegrator {
             $item['module_id'] = $module_id;
         return $item;
     }
+
 }

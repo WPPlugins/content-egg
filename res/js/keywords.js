@@ -322,7 +322,7 @@ function trend_google() {
 
     var site = "https://www.google." + zone + "/trends/hottrends/atom/hourly";
     var yql = "select * from htmlstring where url='" + site + "' AND xpath='.//a/text()'";
-    var url = "http://query.yahooapis.com/v1/public/yql?q=" + encodeURIComponent(yql) + "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
+    var url = "https://query.yahooapis.com/v1/public/yql?q=" + encodeURIComponent(yql) + "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
 
     jQuery.getJSON(url, function () {
     }).done(function (data) {
@@ -344,7 +344,7 @@ function amazon_trends() {
 
     var site = 'http://www.amazon.com/gp/rss/' + amazon_section + '/' + category_id + '/';
     var yql = "select * from htmlstring where url='" + site + "' AND xpath='.//span/a/text()'";
-    var url = "http://query.yahooapis.com/v1/public/yql?q=" + encodeURIComponent(yql) + "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
+    var url = "https://query.yahooapis.com/v1/public/yql?q=" + encodeURIComponent(yql) + "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
 
     jQuery('#goods_keywords').empty();
     jQuery.getJSON(url, function () {
