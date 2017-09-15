@@ -52,7 +52,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>     
                     <?php if (!empty($item['domain'])): ?>
                         <div class="cegg-mb5">
-                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="text-muted"><?php echo $item['domain']; ?></small>
+                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="text-muted title-case"><?php echo $item['domain']; ?></small>
                         </div>
                     <?php endif; ?>
 

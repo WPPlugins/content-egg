@@ -44,7 +44,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
                                     <?php if (!empty($item['domain'])): ?>
                                         <div class="cegg-mb5">
-                                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="text-muted"><?php echo $item['domain']; ?></small>
+                                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="text-muted title-case"><?php echo $item['domain']; ?></small>
                                         </div>
                                     <?php endif; ?>
                                 </div>

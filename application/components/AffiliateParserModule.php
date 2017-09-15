@@ -31,7 +31,6 @@ abstract class AffiliateParserModule extends ParserModule {
     public function presavePrepare($data, $post_id)
     {
         $data = parent::presavePrepare($data, $post_id);
-
         foreach ($data as $key => $item)
         {
             $data[$key]['percentageSaved'] = 0;
@@ -46,7 +45,7 @@ abstract class AffiliateParserModule extends ParserModule {
             {
                 $data[$key]['percentageSaved'] = floor(((float) $data[$key]['priceOld'] - (float) $data[$key]['price']) / (float) $data[$key]['priceOld'] * 100);
             }
-        }
+        }        
         return $data;
     }
 

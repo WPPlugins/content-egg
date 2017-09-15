@@ -446,7 +446,7 @@ class TemplateHelper {
     public static function getMerhantIconUrl(array $item, $blank_on_error = false)
     {
         $prefix = 'icon_';
-        if (empty($item['domain']))
+        if (empty($item['domain']) || preg_match('/^amazon\./', $item['domain']))
             return $blank_on_error ? self::getBlankImg() : false;
         $remote_url = 'https://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);

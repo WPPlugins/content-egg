@@ -88,13 +88,12 @@ class LocalRedirect {
             $parser = ModuleManager::getInstance()->parserFactory($module_id);
             if (!$parser->config('set_local_redirect'))
                 continue;
-            
+
             $item = ContentManager::getProductbyUniqueId($unique_id, $module_id, $post_id);
             if ($item)
                 return $item['aff_url'];
             else
                 continue;
-
         }
 
         return false;

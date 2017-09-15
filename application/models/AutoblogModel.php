@@ -542,6 +542,11 @@ class AutoblogModel extends Model {
 
     static public function createNestedCategories(array $categoryPath)
     {
+		// exists?
+		$last = end($categoryPath);
+		if ($eid = get_cat_ID($last))
+			return $eid;
+	
         $parent = 0;
         foreach ($categoryPath as $category)
         {

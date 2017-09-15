@@ -221,6 +221,14 @@ class CurrencyHelper {
                 'num_decimals' => 2,
                 'name' => 'Moldovan leu',
             ),
+            'KRW' => array(
+                'currency_symbol' => '₩',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 0,
+                'name' => 'South Korean won',
+            ),
         );
     }
 

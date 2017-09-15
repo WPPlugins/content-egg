@@ -6,7 +6,7 @@
         <?php settings_errors(); ?>
 
         <p>
-            <?php _e('You can activate parsers of <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a> as modules of Content Egg.', 'content-egg'); ?>
+            <?php _e('You <a href="http://www.keywordrush.com/en/docs/content-egg/AffiliateEggIntegration.html">can activate</a> parsers of <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a> as modules of Content Egg.', 'content-egg'); ?>
             <?php _e('For search by keyword, plugin will use search of original site.', 'content-egg'); ?>
         </p>
 
@@ -17,11 +17,11 @@
         
             <p>
                 <b><?php _e('For first step make next actions:', 'content-egg'); ?></b>
-            <ul>
+            <ol>
                 <li><?php _e('Set and activate <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
-                <li><?php _e('Version of Affiliate Egg must be great than', 'content-egg'); ?> <?php echo ContentEgg\application\admin\AeIntegrationConfig::MIN_AE_VERSION; ?>
+                <li><?php _e('Version of Affiliate Egg must be greater than', 'content-egg'); ?> <?php echo ContentEgg\application\admin\AeIntegrationConfig::MIN_AE_VERSION; ?>
                 </li>
-            </ul>
+            </ol>
             </p>
         <?php else: ?>
             <form action="options.php" method="POST">

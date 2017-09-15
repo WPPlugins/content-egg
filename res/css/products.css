@@ -52,6 +52,7 @@ span.rating_small{white-space:nowrap}
 .egg-container .cegg-mr10{margin-right: 10px}
 .egg-container .cegg-mr5{margin-right: 5px}
 .egg-container .btn.cegg-btn-big{padding: 13px 60px;line-height: 1;font-size: 20px;font-weight: bold;}
+.egg-container .title-case {text-transform: capitalize;}
 .cegg-couponcode{text-align: center; background: #efffda;padding: 8px;display: block;text-decoration: none;border: 2px dashed #5cb85c; margin-bottom: 12px}
 .cegg-bordered-box{border: 2px solid #ededed; padding: 25px}
 .cegg-price-tracker-panel .col-md-5{text-align: right;}

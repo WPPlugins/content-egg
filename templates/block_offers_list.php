@@ -53,7 +53,7 @@ usort($all_items, function($a, $b) {
                     </h4>
                     <?php if (!empty($item['domain'])): ?>
                         <div class="cegg-mb5">
-                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="text-muted"><?php echo esc_html($item['domain']); ?></small>
+                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="text-muted title-case"><?php echo esc_html($item['domain']); ?></small>
                         </div>
                     <?php endif; ?>                    
                 </div>

@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '3.9.1';
+    const version = '4.0.3';
     const db_version = 33;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';

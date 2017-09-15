@@ -9,7 +9,7 @@ use ContentEgg\application\libs\RestClient;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @copyright Copyright &copy; 2017 keywordrush.com  
  * 
  * @link: http://cjsupport.custhelp.com/app/answers/detail/a_id/1552/kw/api
  *

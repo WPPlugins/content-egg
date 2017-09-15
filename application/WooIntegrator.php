@@ -146,7 +146,7 @@ class WooIntegrator {
         if (!$product->get_image_id() && $img_file = FeaturedImage::getImgFile($item))
             FeaturedImage::attachThumbnail($img_file, $post_id);
 
-        if ($product->get_type() == 'external')
+        if ($product->get_type() == 'external' && \apply_filters('cegg_sync_woo_url_allowed', true))
             $product->set_product_url($item['url']);
 
         // update meta

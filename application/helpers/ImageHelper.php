@@ -38,13 +38,9 @@ class ImageHelper {
 
         if ($file_ext === null)
         {
-            if ($ext = pathinfo(basename($img_uri), PATHINFO_EXTENSION))
-            {
-                // image url params
-                $ext_parts = explode('?', $ext);
-                $file_ext = $ext_parts[0];
-            }
-            else
+            $img_path = parse_url($img_uri, PHP_URL_PATH);
+            $file_ext = pathinfo(basename($img_path), PATHINFO_EXTENSION);
+            if (!$file_ext)
             {
                 $headers = \wp_remote_retrieve_headers($response);
                 if (empty($headers['content-type']))

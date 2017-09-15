@@ -56,7 +56,10 @@ class AeIntegrationConfig extends Config {
 
     public static function isAEIntegrationPosible()
     {
-        if (!class_exists('\Keywordrush\AffiliateEgg\ShopManager'))
+        if (!in_array('affiliate-egg/affiliate-egg.php', \apply_filters('active_plugins', \get_option('active_plugins'))))
+            return false;
+        
+        if (!class_exists('\Keywordrush\AffiliateEgg\ShopManager') || !\Keywordrush\AffiliateEgg\LicConfig::getInstance()->option('license_key'))
             return false;
 
         $v = \Keywordrush\AffiliateEgg\AffiliateEgg::version();

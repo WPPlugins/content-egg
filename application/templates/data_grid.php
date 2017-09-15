@@ -31,7 +31,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <div class="producttitle">
                             <?php if (!empty($item['domain'])): ?>
                                 <div class="cegg-mb10">    
-                                    <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small><?php echo $item['domain']; ?></small>
+                                    <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="title-case"><?php echo $item['domain']; ?></small>
                                 </div>
                             <?php endif; ?>
                             <?php echo esc_html(TemplateHelper::truncate($item['title'], 80)); ?>                 

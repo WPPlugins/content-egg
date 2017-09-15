@@ -67,6 +67,11 @@ class AEModule extends AffiliateParserModule {
     {
         return true;
     }
+    
+    public function isUrlSearchAllowed()
+    {
+        return true;
+    }    
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
@@ -237,8 +242,6 @@ class AEModule extends AffiliateParserModule {
             {
                 $r = ParserManager::getInstance()->parseProduct($item['orig_url']);
 
-                // update url if deeplink changed
-                $items[$i]['url'] = LinkHandler::createAffUrl($r['orig_url'], $this->config('deeplink'));
                 $items[$i]['price'] = $r['price'];
                 $items[$i]['priceOld'] = $r['old_price'];
                 $items[$i]['currencyCode'] = $r['currency'];
@@ -247,6 +250,10 @@ class AEModule extends AffiliateParserModule {
 
                 if (!$items[$i]['availability'])
                     $items[$i]['price'] = 0;
+					
+                // update url if deeplink changed
+                $items[$i]['url'] = LinkHandler::createAffUrl($r['orig_url'], $this->config('deeplink'), $item);
+					
             } catch (\Exception $e)
             {
                 continue;
@@ -281,7 +288,7 @@ class AEModule extends AffiliateParserModule {
         $deeplink = $this->config('deeplink');
         foreach ($data as $key => $d)
         {
-            $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink);
+            $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d);
         }
 
         return parent::viewDataPrepare($data);

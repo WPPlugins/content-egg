@@ -390,6 +390,17 @@ class TextHelper {
         return (float) str_replace(',', '.', $removedThousendSeparator);
     }
 
+    public static function parseCurrencyCode($money)
+    {
+        $currencies = array('$' => 'USD', '£' => 'GBP', 'EUR' => 'EUR', '₹' => 'INR', '€' => 'EUR', 'руб' => 'RUR', 'грн' => 'UAH');
+        foreach ($currencies as $symbol => $code)
+        {
+            if (strstr($money, $symbol))
+                return $code;
+        }
+        return null;
+    }
+
     public static function randomPassword($len = 8)
     {
         $alphabet = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890';

@@ -247,9 +247,9 @@ class ContentManager {
 
             // https fix for local images
             if ($is_ssl && strstr($d['img'], $http_home_url))
-            {
                 $data[$key]['img'] = str_replace('http://', '//', $d['img']);
-            }
+
+            $data[$key]['post_id'] = $post_id;
         }
         // local redirect & other
         $module = ModuleManager::getInstance()->factory($module_id);
@@ -351,6 +351,7 @@ class ContentManager {
             'pros' => '',
             'cons' => '',
             'review' => '',
+            'parent_id' => '',
         );
 
         $reviews = array();
@@ -378,6 +379,9 @@ class ContentManager {
                         $review['pros'] = $r['pros'];
                     if (!empty($r['cons']))
                         $review['cons'] = $r['cons'];
+                    if (isset($r['parent_id']))
+                        $review['parent_id'] = (int) $r['parent_id'];
+
                     $reviews[] = $review;
                 }
             }
@@ -451,7 +455,9 @@ class ContentManager {
         else
             $is_woo_product = false;
 
-        foreach ($normalized_comments as $comment)
+        $comments_keys_map = array();
+
+        foreach ($normalized_comments as $i => $comment)
         {
             $comment_pros = '';
             $comment_cons = '';
@@ -466,14 +472,19 @@ class ContentManager {
             $comment_data['comment_content'] = \wp_kses($comment_content, 'default');
             if (!empty($comment['name']))
                 $comment_data['comment_author'] = $comment['name'];
-            else
-                $comment_data['comment_author'] = $comment['User'];
 
             if (!empty($comment['date']))
                 $comment_data['comment_date'] = date('Y-m-d H:i:s', $comment['date']);
 
+            if (isset($comment['parent_id']) && is_numeric($comment['parent_id']) && isset($comments_keys_map[$comment['parent_id']]))
+                $comment_data['comment_parent'] = $comments_keys_map[$comment['parent_id']];
+            else
+                $comment_data['comment_parent'] = 0;
+
             $comment_id = \wp_insert_comment($comment_data);
+
             //$comment_id = \wp_new_comment($comment_data);
+            $comments_keys_map[$i] = $comment_id;
 
             if ($is_rehub_theme && $is_review_post_type)
             {
@@ -505,7 +516,7 @@ class ContentManager {
             \WC_Comments::clear_transients($post_id);
         }
     }
-    
+
     public static function getMainProduct($modules_data, $main_product_selector = 'min_price')
     {
         $all_items = array();
@@ -534,6 +545,6 @@ class ContentManager {
             return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price', true)];
         else
             return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price', true)];
-    }    
+    }
 
 }

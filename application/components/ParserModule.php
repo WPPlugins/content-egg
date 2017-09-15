@@ -43,10 +43,14 @@ abstract class ParserModule extends Module {
         return true;
     }
 
+    public function isUrlSearchAllowed()
+    {
+        return false;
+    }
+
     public function presavePrepare($data, $post_id)
     {
         global $post;
-
         $data = parent::presavePrepare($data, $post_id);
 
         // do not save images for revisions & search results

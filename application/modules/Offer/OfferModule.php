@@ -102,7 +102,7 @@ class OfferModule extends AffiliateParserModule {
                 continue;
 
             if ($item['extra']['deeplink'])
-                $item['url'] = LinkHandler::createAffUrl($item['orig_url'], $item['extra']['deeplink']);
+                $item['url'] = LinkHandler::createAffUrl($item['orig_url'], $item['extra']['deeplink'], $item);
             else
                 $item['url'] = $item['orig_url'];
             $return[$key] = $item;

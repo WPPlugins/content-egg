@@ -22,7 +22,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
     {
         return array(
             'name' => 'Admitad Products',
-            'description' => __('Add products from <a href="http://www.keywordrush.com/go/admitad">Admitad</a>.', 'content-egg') . ' ' . __('You must get approve for each program separately.', 'content-egg')
+            'description' => sprintf(__('Add products from %s.', 'content-egg'), '<a href="http://www.keywordrush.com/go/admitad">Admitad</a>') . ' ' . __('You must get approve for each program separately.', 'content-egg')
             . '<br>' . __('Used API the <a href="https://www.admitadgoods.ru/en.html" target="_blank">Admitad Goods</a> WP plugin.', 'content-egg')
         );
     }
@@ -103,7 +103,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->orig_url = $orig_url;
             $content->domain = TextHelper::parseDomain($r['url'], 'ulp');
 
-            $content->url = LinkHandler::createAffUrl($content->orig_url, $this->config('deeplink'), 'i=13');
+            $content->url = LinkHandler::createAffUrl($content->orig_url, $this->config('deeplink'), null, 'i=13');
             
             $content->description = $r['description'];
             if ($max_size = $this->config('description_size'))
@@ -114,6 +114,9 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->extra->id_item = $r['id_item'];
             ExtraDataAdmitadProducts::fillAttributes($content->extra, $r);
 
+			if (!$content->extra->param)
+				$content->extra->param = array();
+				
             foreach ($content->extra->param as $f_name => $f_value)
             {
                 $feature = array(
@@ -179,7 +182,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
              * это метка адмитада чтоб понимать что с плагина действия
              */
             if ($deeplink && $d['orig_url'])
-                $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, 'i=13');
+                $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d, 'i=13');
         }
 
         return parent::viewDataPrepare($data);

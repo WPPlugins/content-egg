@@ -24,7 +24,7 @@ class LinkHandler {
     /**
      * Deeplink & more...
      */
-    public static function createAffUrl($url, $deeplink, $subid = '')
+    public static function createAffUrl($url, $deeplink, $item = array(), $subid = '')
     {
         if (!$deeplink)
         {
@@ -32,7 +32,7 @@ class LinkHandler {
         } elseif (strstr($deeplink, '{{') && strstr($deeplink, '}}'))
         {
             // template deeplink
-            $result = self::getUrlTemplate($url, $deeplink);
+            $result = self::getUrlTemplate($url, $deeplink, $item);
         } elseif (!preg_match('/^https?:\/\//i', $deeplink))
         {
             // url with tail
@@ -47,9 +47,9 @@ class LinkHandler {
         }
         if ($subid)
         {
-            $result = self::getUrlWithTail($result, $subid);            
+            $result = self::getUrlWithTail($result, $subid);
         }
-            
+
         return $result;
     }
 
@@ -68,10 +68,17 @@ class LinkHandler {
         return $url;
     }
 
-    public static function getUrlTemplate($url, $template)
+    public static function getUrlTemplate($url, $template, $item = array())
     {
         $template = str_replace('{{url}}', $url, $template);
         $template = str_replace('{{url_encoded}}', urlencode($url), $template);
+        if ($item)
+        {
+            if (!empty($item['post_id']))
+                $template = str_replace('{{post_id}}', urlencode($item['post_id']), $template);
+            if (!empty($item['unique_id']))
+                $template = str_replace('{{item_unique_id}}', urlencode($item['unique_id']), $template);
+        }
         return $template;
     }
 

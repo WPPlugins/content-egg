@@ -37,7 +37,7 @@
                             <input id="updateKeyword_<?php echo $module_id; ?>" type="text" ng-model="updateKeywords.<?php echo $module_id; ?>" class="form-control input-sm" placeholder="<?php _e('Keyword for update', 'content-egg'); ?>" title="<?php _e('Keyword for automatic update', 'content-egg'); ?>" />
                         </div>
                         <div class="col-sm-3">
-                        <?php $module->renderUpdatePanel(); ?>
+                            <?php $module->renderUpdatePanel(); ?>
                         </div>
                     <?php endif; ?>
                     <div class="col-sm-<?php
@@ -61,7 +61,8 @@
                     <div class="col-md-5">
 
                         <div class="input-group" ng-show="!models.<?php echo $module_id; ?>.processing">
-                            <input type="text" select-on-click ng-model="keywords.<?php echo $module_id; ?>" on-enter="find('<?php echo $module_id; ?>')" class="form-control col-md-6" placeholder="<?php _e('Keyword for search', 'content-egg'); ?>" />
+                            <?php $module->isUrlSearchAllowed() ? $placeholder = __('Keyword or Product URL', 'content-egg') : $placeholder = __('Keyword to search', 'content-egg'); ?>
+                            <input type="text" select-on-click ng-model="keywords.<?php echo $module_id; ?>" on-enter="find('<?php echo $module_id; ?>')" class="form-control col-md-6" placeholder="<?php echo \esc_attr($placeholder); ?>" />
                             <div class="input-group-btn">
                                 <button ng-disabled="!keywords.<?php echo $module_id; ?>" ng-click="find('<?php echo $module_id; ?>')" type="button" class="btn btn-info"><?php _e('Find', 'content-egg'); ?></button>
                                 <?php if ($module->isAffiliateParser()): ?>

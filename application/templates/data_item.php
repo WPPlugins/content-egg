@@ -20,8 +20,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>
                 </div>
                 <div class="col-md-6">
-                    <h2 class="cegg-no-top-margin"><?php echo $item['title']; ?></h2>
-                    <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
+                    <h2 class="cegg-no-top-margin"><?php echo $item['title'];  ?></h2>
+                    <?php  if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-mb10">
                             <span class="rating"><?php
                                 echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
@@ -55,7 +55,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <div class="cegg-btn-row cegg-mb20">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success cegg-btn-big cegg-mb5"><?php TemplateHelper::buyNowBtnText(); ?></a>
                         <br/>
-                        <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small><?php echo esc_html($item['domain']); ?></small>
+                        <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="title-case"><?php echo esc_html($item['domain']); ?></small>
                     </div>
                     <div class="cegg-last-update-row cegg-mb15">
                         <span class="text-muted">

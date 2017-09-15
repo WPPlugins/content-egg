@@ -56,7 +56,7 @@ use ContentEgg\application\helpers\TextHelper;
                             <strong class="text-success small cegg-mb10"><?php _e('Free shipping', 'content-egg-tpl'); ?></strong>
                         <?php endif; ?>    
                         <?php if (!empty($item['domain'])): ?>
-                            <small class="text-muted"><?php echo esc_html($item['domain']); ?></small>
+                            <small class="text-muted title-case"><?php echo esc_html($item['domain']); ?></small>
                         <?php endif; ?>                                                                             
                     </div>
                 </div>

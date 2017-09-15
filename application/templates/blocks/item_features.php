@@ -1,19 +1,20 @@
-<?php if (!empty($item['features'])): ?>
-    <div class="cegg-features-box">
-        <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
-        <ul class="cegg-feature-list">
-            <?php foreach ($item['features'] as $feature): ?>
-                <li><?php echo '<strong>' . esc_html($feature['name']) . '</strong>' . ': ' . esc_html($feature['value']); ?></li>
-            <?php endforeach; ?>
-        </ul>
-    </div>
-<?php elseif (!empty($item['extra']['itemAttributes']['Feature'])): ?>
+<?php if (!empty($item['extra']['itemAttributes']['Feature'])): ?>
     <div class="cegg-features-box">
         <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
         <ul class="cegg-feature-list">
             <?php foreach ($item['extra']['itemAttributes']['Feature'] as $k => $feature): ?>
                 <li><?php echo $feature; ?></li>
                 <?php if ($k >= 4) break; ?>                                    
+            <?php endforeach; ?>
+        </ul>
+    </div>
+
+<?php elseif (!empty($item['features'])): ?>
+    <div class="cegg-features-box">
+        <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
+        <ul class="cegg-feature-list">
+            <?php foreach ($item['features'] as $feature): ?>
+                <li><?php echo '<strong>' . esc_html($feature['name']) . '</strong>' . ': ' . esc_html($feature['value']); ?></li>
             <?php endforeach; ?>
         </ul>
     </div>

@@ -232,7 +232,7 @@ class PriceAlert {
             jQuery(window).load(function()
             {
                 jQuery("body").append("<div id=\"cegg-price-alert-tickbox\"><p>' . \esc_js($this->tickbox_message) . '<div style=\"text-align:center; padding-top: 30px;padding-right: 20px;\"><input value=\"' . esc_js(__('  Ok  ', 'content-egg-tpl')) . '\" type=\"button\" onclick=\"javascript:tb_remove()\"></div></p></div>");
-                tb_show("' . esc_js($this->tickbox_subject) . '", "#TB_inline?height=200&amp;width=400&amp;inlineId=cegg-price-alert-tickbox", false);
+                tb_show("' . esc_js($this->tickbox_subject) . '", "#TB_inline?height=200&amp;width=300&amp;inlineId=cegg-price-alert-tickbox", false);
             });</script>';
     }
 
