@@ -5,7 +5,6 @@
 __('Price tracker & alert', 'content-egg-tpl');
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 
 <div class="egg-container cegg-price-tracker-item">
@@ -22,14 +21,14 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <h3 class="media-heading" id="<?php echo esc_attr($item['unique_id']); ?>"><?php echo $item['title']; ?><?php if ($item['manufacturer']): ?>, <?php echo esc_html($item['manufacturer']); ?><?php endif; ?></h3>
                     <?php if (!empty($item['extra']['data']['rating'])): ?>
                         <span class="rating"><?php
-                            echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
-                            echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
-                            ?></span>
-                    <?php endif; ?>                
+                        echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
+                        echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
+                        ?></span>
+                        <?php endif; ?>                
 
                     <div class="panel panel-default cegg-price-tracker-panel">
                         <div class="panel-body">
-                            <div class="row" style="margin-bottom: 0px;">
+                            <div class="row cegg-no-bottom-margin">
                                 <div class="col-md-7 col-sm-7 col-xs-12 cegg-mb15">
 
                                     <?php if ($item['price']): ?>
@@ -53,7 +52,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </div>
                     </div>
 
-                    <?php $this->renderBlock('price_alert_inline', array('item' => $item)); ?>
+                    <?php $this->renderBlock('price_alert_inline', array('item' => $item, 'input_class' => 'input-sm', 'btn_class' => 'btn-sm')); ?>
 
                 </div>                
                 <div class="col-md-4">
@@ -67,19 +66,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </div>
 
             </div>
-
-            <div class="row">
-                <div class="col-md-12">
-
-                    <?php $this->renderBlock('price_history', array('item' => $item)); ?>
-
-
-                    <?php if ($item['description']): ?>
-                        <p><?php echo $item['description']; ?></p>
-                    <?php endif; ?>
-
-                </div>
-            </div>
+            <?php $this->renderBlock('price_history', array('item' => $item)); ?>
         <?php endforeach; ?>
     </div>
 </div>

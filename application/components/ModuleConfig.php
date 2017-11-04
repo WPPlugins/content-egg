@@ -65,6 +65,7 @@ abstract class ModuleConfig extends Config {
             'header' => $this->getModuleName() . ' ' . __('settings', 'content-egg'),
             'api_agreement' => $this->getModuleInstance()->getApiAgreement(),
             'description' => $this->getModuleInstance()->getDescription(),
+            'module' => $this->getModuleInstance(),
         ));
     }
 

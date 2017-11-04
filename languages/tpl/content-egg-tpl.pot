@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 3.9.0\n"
+"Project-Id-Version: Content Egg 4.1.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2017-07-28 14:34:55+00:00\n"
+"POT-Creation-Date: 2017-10-17 14:20:22+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -108,7 +108,8 @@ msgstr ""
 #: application/modules/Amazon/templates/data_compare.php:120
 #: application/modules/Ozon/templates/data_compare.php:77
 #: application/templates/data_item.php:62
-#: application/templates/data_price_tracker_alert.php:39
+#: application/templates/data_price_tracker_alert.php:38
+#: templates/block_offers_list.php:72 templates/block_offers_logo.php:72
 msgid "as of"
 msgstr ""
 
@@ -140,13 +141,17 @@ msgstr ""
 msgid "Product Search..."
 msgstr ""
 
+#: application/WooIntegrator.php:477
+msgid "Last updated on %s"
+msgstr ""
+
 #: application/admin/GeneralConfig.php:164
-#: application/helpers/TemplateHelper.php:540
-msgid "Buy This Item"
+#: application/helpers/TemplateHelper.php:569
+msgid "Buy Now"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:173
-#: application/helpers/TemplateHelper.php:545
+#: application/helpers/TemplateHelper.php:574
 msgid "Shop Sale"
 msgstr ""
 
@@ -155,21 +160,21 @@ msgstr ""
 msgid "Future"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:31
+#: application/admin/views/_metabox_results.php:61
 msgid "Last update:"
 msgstr ""
 
-#: application/components/ContentManager.php:407
+#: application/components/ContentManager.php:411
 #: application/modules/Market/templates/data_item.php:127
 msgid "Pros:"
 msgstr ""
 
-#: application/components/ContentManager.php:409
+#: application/components/ContentManager.php:413
 #: application/modules/Market/templates/data_item.php:128
 msgid "Cons:"
 msgstr ""
 
-#: application/components/ContentManager.php:488
+#: application/components/ContentManager.php:499
 msgid "Rating"
 msgstr ""
 
@@ -197,10 +202,10 @@ msgstr ""
 msgid "m"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:336
+#: application/helpers/TemplateHelper.php:346
 #: application/modules/Amazon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:67
-#: application/templates/data_price_tracker_alert.php:37
+#: application/templates/data_price_tracker_alert.php:36
 msgid "Price"
 msgstr ""
 
@@ -210,6 +215,7 @@ msgstr ""
 #: application/modules/AffilinetProducts/templates/data_grid.php:7
 #: application/modules/Aliexpress/templates/data_grid.php:7
 #: application/modules/Amazon/templates/data_grid.php:9
+#: application/modules/Bolcom/templates/data_grid.php:7
 #: application/modules/CityadsProducts/templates/data_grid.php:7
 #: application/modules/CjProducts/templates/data_grid.php:7
 #: application/modules/Ebay/templates/data_grid.php:7
@@ -227,6 +233,7 @@ msgstr ""
 #: application/modules/TradetrackerProducts/templates/data_grid.php:7
 #: application/modules/Udemy/templates/data_grid.php:7
 #: application/modules/Viglink/templates/data_grid.php:7
+#: application/modules/Walmart/templates/data_grid.php:7
 #: application/modules/Zanox/templates/data_grid.php:7
 msgid "Grid"
 msgstr ""
@@ -237,6 +244,7 @@ msgstr ""
 #: application/modules/AffilinetProducts/templates/data_item.php:7
 #: application/modules/Aliexpress/templates/data_item.php:7
 #: application/modules/Amazon/templates/data_item.php:7
+#: application/modules/Bolcom/templates/data_item.php:7
 #: application/modules/CityadsProducts/templates/data_item.php:7
 #: application/modules/CjProducts/templates/data_item.php:7
 #: application/modules/Ebay/templates/data_item.php:6
@@ -256,6 +264,7 @@ msgstr ""
 #: application/modules/TradetrackerProducts/templates/data_item.php:7
 #: application/modules/Udemy/templates/data_item.php:7
 #: application/modules/Viglink/templates/data_item.php:7
+#: application/modules/Walmart/templates/data_item.php:7
 #: application/modules/Zanox/templates/data_item.php:7
 msgid "Product card"
 msgstr ""
@@ -266,6 +275,7 @@ msgstr ""
 #: application/modules/AffilinetProducts/templates/data_list.php:6
 #: application/modules/Aliexpress/templates/data_list.php:6
 #: application/modules/Amazon/templates/data_list.php:6
+#: application/modules/Bolcom/templates/data_list.php:6
 #: application/modules/CityadsProducts/templates/data_list.php:6
 #: application/modules/CjProducts/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
@@ -285,6 +295,7 @@ msgstr ""
 #: application/modules/TradetrackerProducts/templates/data_list.php:6
 #: application/modules/Udemy/templates/data_list.php:6
 #: application/modules/Viglink/templates/data_list.php:6
+#: application/modules/Walmart/templates/data_list.php:6
 #: application/modules/Zanox/templates/data_list.php:6
 msgid "List"
 msgstr ""
@@ -295,6 +306,7 @@ msgstr ""
 #: application/modules/AffilinetProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/Aliexpress/templates/data_price_tracker_alert.php:7
 #: application/modules/Amazon/templates/data_price_tracker_alert.php:7
+#: application/modules/Bolcom/templates/data_price_tracker_alert.php:7
 #: application/modules/CjProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/Flipkart/templates/data_price_tracker_alert.php:7
 #: application/modules/GdeSlon/templates/data_price_tracker_alert.php:7
@@ -309,6 +321,7 @@ msgstr ""
 #: application/modules/TradedoublerProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/TradetrackerProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/Viglink/templates/data_price_tracker_alert.php:7
+#: application/modules/Walmart/templates/data_price_tracker_alert.php:7
 #: application/modules/Zanox/templates/data_price_tracker_alert.php:7
 #: application/templates/data_price_tracker_alert.php:5
 msgid "Price tracker & alert"
@@ -316,6 +329,8 @@ msgstr ""
 
 #: application/modules/AdmitadCoupons/templates/data_coupons.php:6
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:6
+#: application/modules/Coupon/templates/data_coupons.php:6
+#: application/modules/SkimlinksCoupons/templates/data_coupons.php:6
 #: application/modules/TradedoublerCoupons/templates/data_coupons.php:6
 #: application/modules/TradetrackerCoupons/templates/data_coupons.php:6
 msgid "Coupons"
@@ -344,22 +359,23 @@ msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:99
 #: application/templates/data_item.php:49
-#: application/templates/data_list.php:68 templates/block_offers_list.php:69
-#: templates/block_offers_logo.php:47
+#: application/templates/data_list.php:45 templates/block_offers_list.php:48
+#: templates/block_offers_logo.php:48
 msgid "Too low to display"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:102
 #: application/modules/Ebay/templates/data_item.php:81
 #: application/templates/blocks/item_after_price_row.php:20
-#: application/templates/data_list.php:75 templates/block_offers_list.php:77
-#: templates/block_offers_logo.php:56
+#: application/templates/data_list.php:82 templates/block_offers_list.php:89
+#: templates/block_offers_logo.php:82
 msgid "Free shipping"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:108
 #: application/templates/blocks/item_after_price_row.php:9
-#: application/templates/data_list.php:40
+#: application/templates/data_list.php:54 templates/block_offers_list.php:57
+#: templates/block_offers_logo.php:57 templates/block_price_comparison.php:42
 msgid "new"
 msgstr ""
 
@@ -367,14 +383,18 @@ msgstr ""
 #: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:11
 #: application/templates/blocks/item_after_price_row.php:16
-#: application/templates/data_list.php:42
-#: application/templates/data_list.php:49
+#: application/templates/data_list.php:56
+#: application/templates/data_list.php:63 templates/block_offers_list.php:59
+#: templates/block_offers_list.php:66 templates/block_offers_logo.php:59
+#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:44
+#: templates/block_price_comparison.php:51
 msgid "from"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:16
-#: application/templates/data_list.php:49
+#: application/templates/data_list.php:63 templates/block_offers_list.php:66
+#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:51
 msgid "used"
 msgstr ""
 
@@ -387,12 +407,12 @@ msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:141
 #: application/templates/blocks/item_features.php:3
-#: application/templates/blocks/item_features.php:12
-#: application/templates/blocks/item_features.php:22
-#: application/templates/blocks/item_features.php:31
-#: application/templates/blocks/item_features.php:40
-#: application/templates/blocks/item_features.php:49
-#: application/templates/blocks/item_features.php:58
+#: application/templates/blocks/item_features.php:14
+#: application/templates/blocks/item_features.php:23
+#: application/templates/blocks/item_features.php:32
+#: application/templates/blocks/item_features.php:41
+#: application/templates/blocks/item_features.php:50
+#: application/templates/blocks/item_features.php:59
 msgid "Features"
 msgstr ""
 
@@ -432,7 +452,6 @@ msgid "Universal"
 msgstr ""
 
 #: application/modules/CjLinks/templates/data_universal.php:38
-#: application/templates/data_coupon.php:37
 msgid "Ends:"
 msgstr ""
 
@@ -447,6 +466,11 @@ msgstr ""
 msgid "Simple"
 msgstr ""
 
+#: application/modules/Coupon/views/metabox_module.php:110
+#: application/modules/Offer/views/metabox_module.php:99
+msgid "Last update: "
+msgstr ""
+
 #: application/modules/Ebay/templates/data_item.php:39
 msgid "Buy It Now"
 msgstr ""
@@ -456,7 +480,7 @@ msgid "VIEW THIS ITEM"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:58
-#: application/templates/data_grid.php:66
+#: application/templates/data_grid.php:67
 msgid "Bids:"
 msgstr ""
 
@@ -554,10 +578,6 @@ msgstr ""
 msgid "All reviews on Yandex.Market"
 msgstr ""
 
-#: application/modules/Offer/views/metabox_module.php:100
-msgid "Last update: "
-msgstr ""
-
 #: application/modules/Ozon/templates/data_compare.php:56
 msgid "Reviews:"
 msgstr ""
@@ -574,7 +594,7 @@ msgstr ""
 msgid "Tile"
 msgstr ""
 
-#: application/templates/blocks/item_features.php:68
+#: application/templates/blocks/item_features.php:69
 msgid "Specifications"
 msgstr ""
 
@@ -590,53 +610,53 @@ msgstr ""
 msgid "View all reviews"
 msgstr ""
 
-#: application/templates/blocks/price_alert_inline.php:8
+#: application/templates/blocks/price_alert_inline.php:23
 msgid "Wait For A Price Drop"
 msgstr ""
 
-#: application/templates/blocks/price_alert_inline.php:14
-#: application/templates/blocks/price_alert_inline.php:15
+#: application/templates/blocks/price_alert_inline.php:31
+#: application/templates/blocks/price_alert_inline.php:32
 msgid "Your Email"
 msgstr ""
 
-#: application/templates/blocks/price_alert_inline.php:18
-#: application/templates/blocks/price_alert_inline.php:24
+#: application/templates/blocks/price_alert_inline.php:35
+#: application/templates/blocks/price_alert_inline.php:41
 msgid "Desired Price"
 msgstr ""
 
-#: application/templates/blocks/price_alert_inline.php:30
+#: application/templates/blocks/price_alert_inline.php:46
 msgid "SET ALERT"
 msgstr ""
 
-#: application/templates/blocks/price_alert_inline.php:35
+#: application/templates/blocks/price_alert_inline.php:52
 msgid "You will receive a notification when the price drops."
 msgstr ""
 
-#: application/templates/blocks/price_history.php:5
+#: application/templates/blocks/price_history.php:9
 msgid "Price History"
 msgstr ""
 
-#: application/templates/blocks/price_history.php:14
+#: application/templates/blocks/price_history.php:18
 msgid "Statistics"
 msgstr ""
 
-#: application/templates/blocks/price_history.php:17
+#: application/templates/blocks/price_history.php:21
 msgid "Current Price"
 msgstr ""
 
-#: application/templates/blocks/price_history.php:29
+#: application/templates/blocks/price_history.php:33
 msgid "Highest Price"
 msgstr ""
 
-#: application/templates/blocks/price_history.php:35
+#: application/templates/blocks/price_history.php:39
 msgid "Lowest Price"
 msgstr ""
 
-#: application/templates/blocks/price_history.php:41
+#: application/templates/blocks/price_history.php:45
 msgid "Since"
 msgstr ""
 
-#: application/templates/blocks/price_history.php:44
+#: application/templates/blocks/price_history.php:48
 msgid "Last price changes"
 msgstr ""
 
@@ -645,18 +665,57 @@ msgstr ""
 msgid "OFF"
 msgstr ""
 
-#: application/templates/data_grid.php:84
-#: application/templates/data_list.php:85 templates/block_offers_list.php:86
-#: templates/block_offers_logo.php:69
+#: application/templates/data_coupon.php:37
+msgid "Start date:"
+msgstr ""
+
+#: application/templates/data_coupon.php:40
+msgid "End date:"
+msgstr ""
+
+#: application/templates/data_grid.php:85
+#: application/templates/data_list.php:93
 msgid "Last updated on"
 msgstr ""
 
 #: templates/block_offers_list.php:9
-msgid "All offers list"
+msgid "Sorted offers list with product images"
 msgstr ""
 
 #: templates/block_offers_logo.php:9
-msgid "All offers list with logos"
+msgid "Sorted offers list with store logos"
+msgstr ""
+
+#: templates/block_offers_tile.php:9
+msgid "Grid without price (4 column)"
+msgstr ""
+
+#: templates/block_price_alert.php:9
+msgid "Price alert for lowest price product"
+msgstr ""
+
+#: templates/block_price_alert.php:20
+msgid "Set Alert for"
+msgstr ""
+
+#: templates/block_price_alert.php:25
+msgid "Create Your Free Price Drop Alert!"
+msgstr ""
+
+#: templates/block_price_comparison.php:9
+msgid "Price comparison widget"
+msgstr ""
+
+#: templates/block_price_comparison.php:71
+msgid "Last Amazon price update was:"
+msgstr ""
+
+#: templates/block_price_history.php:9
+msgid "Price history for lowest price product"
+msgstr ""
+
+#: templates/block_price_history.php:20
+msgid "Price History for"
 msgstr ""
 
 #: templates/block_price_statistics.php:10

@@ -8,6 +8,7 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\helpers\CurrencyHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * WooIntegrator class file
@@ -29,6 +30,9 @@ class WooIntegrator {
 
         \add_action('woocommerce_before_single_product', array(__CLASS__, 'touchEmptyPost'), 10);
         \add_action('content_egg_save_data', array(__CLASS__, 'wooHandler'), 13, 4);
+
+        if (GeneralConfig::getInstance()->option('woocommerce_echo_update_date'))
+            \add_action('woocommerce_single_product_summary', array(__CLASS__, 'echoUpdateDate'), 25);
     }
 
     public static function touchEmptyPost()
@@ -97,7 +101,7 @@ class WooIntegrator {
             self::wooSync($item, $item['module_id'], $post_id);
 
             // also sync attr if not exist
-            if (!$product->get_attributes())
+            if (!$product->get_attributes() && GeneralConfig::getInstance()->option('woocommerce_attributes_sync'))
                 self::wooCreateAttr($item, $item['module_id'], $post_id);
         }
     }
@@ -110,7 +114,6 @@ class WooIntegrator {
         // set price
         if (!empty($item['price']))
         {
-
             $currency_rate = 1;
             $woo_currency = \get_woocommerce_currency();
             if ($item['currencyCode'] && $item['currencyCode'] != $woo_currency)
@@ -448,6 +451,31 @@ class WooIntegrator {
         if ($item)
             $item['module_id'] = $module_id;
         return $item;
+    }
+
+    public static function echoUpdateDate()
+    {
+        global $post;
+
+        if (!$echo_update_date = GeneralConfig::getInstance()->option('woocommerce_echo_update_date'))
+            return;
+
+        if (\is_product() && $post->ID)
+        {
+            if (!$item = self::getSyncItem($post->ID))
+                return;
+
+            if ($echo_update_date == 'amazon' && ($item['module_id'] != 'Amazon' && !strstr($item['module_id'], 'AE__amazon')))
+                    return;
+            
+            if (empty($item['last_update']))
+                return;
+            
+            
+            $date = TemplateHelper::dateFormatFromGmt($item['last_update'], true);
+
+            echo '<span class="price_updated">' . sprintf(__('Last updated on %s', 'content-egg-tpl'), $date) . '</span>';
+        }
     }
 
 }

@@ -43,7 +43,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                             echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
                             echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                             ?></span>
-                            <?php if(!empty($item['reviewsCount'])): ?><small>(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
+                            <?php if(!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif;?>
+                            
                             </div>
                         <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                             <div class="cegg-title-rating">

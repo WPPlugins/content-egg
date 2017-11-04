@@ -298,7 +298,7 @@ class AutoblogModel extends Model {
         // set main product for woo sync
         $product_sync = GeneralConfig::getInstance()->option('woocommerce_product_sync');
         $woocommerce_modules = GeneralConfig::getInstance()->option('woocommerce_modules');
-        
+
         if ($autoblog['post_type'] == 'product' && ($product_sync == 'manually' || !array_intersect_key($modules_data, $woocommerce_modules)) && $main_product)
         {
             foreach ($modules_data[$main_product['module_id']] as $i => $product)
@@ -306,7 +306,8 @@ class AutoblogModel extends Model {
                 if ($product->unique_id == $main_product['unique_id'] && $product instanceof \ContentEgg\application\components\ContentProduct)
                 {
                     $modules_data[$main_product['module_id']][$i]->woo_sync = true;
-                    $modules_data[$main_product['module_id']][$i]->woo_attr = true;
+                    if (GeneralConfig::getInstance()->option('woocommerce_attributes_sync'))
+                        $modules_data[$main_product['module_id']][$i]->woo_attr = true;
                     break;
                 }
             }
@@ -424,7 +425,7 @@ class AutoblogModel extends Model {
         $replace = array();
         foreach ($matches[0] as $pattern)
         {
-            // keyword
+            // random
             if (stristr($pattern, '%RANDOM'))
             {
                 preg_match('/%RANDOM\((\d+),(\d+)\)%/', $pattern, $rmatches);
@@ -542,11 +543,11 @@ class AutoblogModel extends Model {
 
     static public function createNestedCategories(array $categoryPath)
     {
-		// exists?
-		$last = end($categoryPath);
-		if ($eid = get_cat_ID($last))
-			return $eid;
-	
+        // exists?
+        $last = end($categoryPath);
+        if ($eid = get_cat_ID($last))
+            return $eid;
+
         $parent = 0;
         foreach ($categoryPath as $category)
         {

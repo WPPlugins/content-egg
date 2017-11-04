@@ -27,6 +27,11 @@ class AdmitadProductsModule extends AffiliateParserModule {
         );
     }
 
+    public function isDeprecated()
+    {
+        return true;
+    }     
+    
     public function getParserType()
     {
         return self::PARSER_TYPE_PRODUCT;
@@ -49,6 +54,8 @@ class AdmitadProductsModule extends AffiliateParserModule {
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
+        throw new \Exception('This module is deprecated. Admitad API was closed.');
+        
         $options = array();
 
         $offer_id = (int) $this->config('offer_id');
@@ -133,6 +140,8 @@ class AdmitadProductsModule extends AffiliateParserModule {
 
     public function doRequestItems(array $items)
     {
+        throw new \Exception('This module is deprecated. Admitad API was closed.');
+        
         $productsToUpdate = array();
         foreach ($items as $item)
         {

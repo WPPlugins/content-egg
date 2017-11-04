@@ -203,7 +203,7 @@ class ContentManager {
             $data = self::dataPreviewPrepare($data, $module_id, $post_id, $params);
             self::$_view_data[$data_id] = $data;
         }
-
+        
         // locale fix...
         $data = self::$_view_data[$data_id];
         if (!empty($params['locale']))
@@ -360,7 +360,7 @@ class ContentManager {
             if (is_object($item))
                 $item = ContentManager::object2Array($item);
 
-            // AE modules
+            // AE modules & walmart
             if (!empty($item['extra']['comments']))
             {
                 foreach ($item['extra']['comments'] as $r)

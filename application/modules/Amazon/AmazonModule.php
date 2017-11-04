@@ -49,7 +49,7 @@ class AmazonModule extends AffiliateParserModule {
     {
         return true;
     }
-    
+
     public function isUrlSearchAllowed()
     {
         return true;
@@ -163,6 +163,12 @@ class AmazonModule extends AffiliateParserModule {
             $ItemLookup = false;
         for ($i = 0; $i < $pages_count; $i++)
         {
+            /**
+             * If your application is submitting requests faster than once per second per IP address, you may receive error messages from the Product Advertising API until you decrease the rate of your requests. 
+             */
+            if ($i > 0)
+                sleep(1); // ???
+
             $options['ItemPage'] = $i + 1;
             if ($ItemLookup)
                 $data = $client->ItemLookup($keyword, $options); // EAN or ASIN search
@@ -218,6 +224,12 @@ class AmazonModule extends AffiliateParserModule {
             $pages_count = ceil(count($request) / 10);
             for ($i = 0; $i < $pages_count; $i++)
             {
+                /**
+                 * If your application is submitting requests faster than once per second per IP address, you may receive error messages from the Product Advertising API until you decrease the rate of your requests. 
+                 */
+                if ($i > 0)
+                    sleep(1); // ???
+
                 $request10 = array_slice($request, $i * 10, 10);
                 $results = array_merge($results, $this->requestItems($request10, $locale));
             }
@@ -380,7 +392,7 @@ class AmazonModule extends AffiliateParserModule {
                     else
                     {
                         if (is_array(reset($attr_value)))
-                            $attr_value = reset($attr_value);                        
+                            $attr_value = reset($attr_value);
                         if (isset($attr_value[0]))
                             continue;
                         $tmp_attr_value = array();
@@ -472,8 +484,9 @@ class AmazonModule extends AffiliateParserModule {
 
             $content->extra = $extra;
             $content->unique_id = $locale . '-' . $extra->ASIN;
-            $content->merchant = 'Amazon';
+
             $content->domain = AmazonConfig::getDomainByLocale($locale);
+            $content->merchant = ucfirst($content->domain);
 
             $data[] = $content;
         }
@@ -740,6 +753,16 @@ class AmazonModule extends AffiliateParserModule {
         $parts['path'] = str_replace('%', '', $parts['path']);
         $result = $parts['scheme'] . '://' . $parts['host'] . $parts['path'] . '?' . $parts['query'];
         return $result;
+    }
+
+    public function viewDataPrepare($data)
+    {
+        foreach ($data as $key => $d)
+        {
+            $data[$key]['merchant'] = ucfirst($d['domain']);
+        }
+
+        return parent::viewDataPrepare($data);
     }
 
 }

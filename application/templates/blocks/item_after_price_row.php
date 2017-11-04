@@ -8,7 +8,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php echo $item['extra']['totalNew']; ?>
             <?php _e('new', 'content-egg-tpl'); ?> 
             <?php if ($item['extra']['lowestNewPrice']): ?>
-                <?php _e('from', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currency']); ?>
+                <?php _e('from', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currencyCode']); ?>
             <?php endif; ?>
         <?php endif; ?>
         <?php if (!empty($item['extra']['totalUsed'])): ?>

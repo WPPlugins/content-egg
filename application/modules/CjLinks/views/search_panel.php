@@ -1,5 +1,4 @@
-<div class="col-sm-4">
-    <select class="form-control input-sm" ng-model="query_params.<?php echo $module_id; ?>.promotion_type">
+    <select class="col-md-4 input-sm" ng-model="query_params.<?php echo $module_id; ?>.promotion_type">
         <option value="">Any promotion type</option>
         <option value="coupon">Coupon</option>
         <option value="sweepstakes">Sweepstakes</option>
@@ -8,9 +7,7 @@
         <option value="free shipping">Free shipping</option>
         <option value="seasonal link">Seasonal link</option>
     </select>
-</div>
-<div class="col-sm-4">
-    <select class="form-control input-sm" ng-model="query_params.<?php echo $module_id; ?>.link_type">
+    <select class="col-md-4 input-sm" ng-model="query_params.<?php echo $module_id; ?>.link_type">
         <option value="">Any link type</option>
         <option value="Text Link">Text Link</option>
         <option value="Banner">Banner</option>
@@ -18,4 +15,3 @@
         <option value="Advanced Link">Advanced Link</option>
         <option value="Flash Link">Flash Link</option>
     </select>
-</div>

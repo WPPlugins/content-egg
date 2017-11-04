@@ -29,9 +29,9 @@ abstract class TemplateManager {
         if ($this->templates === null)
         {
             $templates = array();
-            foreach ($this->getCustomTempateDirs() as $dir)
+            foreach ($this->getCustomTempateDirs() as $custom_name => $dir)
             {
-                $templates = array_merge($templates, $this->scanTemplates($dir, $prefix, true));
+                $templates = array_merge($templates, $this->scanTemplates($dir, $prefix, $custom_name));
             }
             $templates = array_merge($templates, $this->scanTemplates($this->getTempateDir(), $prefix, false));
             $this->templates = $templates;
@@ -59,9 +59,9 @@ abstract class TemplateManager {
         return $this->templates;
     }
 
-    private function scanTemplates($path, $prefix, $custom = false)
+    private function scanTemplates($path, $prefix, $custom_name = false)
     {
-        if ($custom && !is_dir($path))
+        if ($custom_name && !is_dir($path))
             return array();
 
         $tpl_files = glob($path . '/' . $prefix . '*.php');
@@ -72,7 +72,7 @@ abstract class TemplateManager {
         foreach ($tpl_files as $file)
         {
             $template_id = basename($file, '.php');
-            if ($custom)
+            if ($custom_name)
                 $template_id = 'custom/' . $template_id;
 
             $data = \get_file_data($file, array('name' => 'Name'));
@@ -80,8 +80,8 @@ abstract class TemplateManager {
                 $templates[$template_id] = strip_tags($data['name']);
             else
                 $templates[$template_id] = $template_id;
-            if ($custom)
-                $templates[$template_id] .= ' ' . __('[user]', 'content-egg');
+            if ($custom_name)
+                $templates[$template_id] .= ' [' . esc_attr(__($custom_name, 'content-egg')) . ']';
         }
         return $templates;
     }
@@ -149,7 +149,7 @@ abstract class TemplateManager {
         if (self::isCustomTemplate($view_name))
         {
             $view_name = substr($view_name, 7);
-            foreach ($this->getCustomTempateDirs() as $custom_dir)
+            foreach ($this->getCustomTempateDirs() as $custom_prefix => $custom_dir)
             {
                 $tpl_path = $custom_dir;
                 $file = $tpl_path . DIRECTORY_SEPARATOR . TextHelper::clear($view_name) . '.php';

@@ -85,11 +85,11 @@ class OfferModule extends AffiliateParserModule {
         $return = array();
         foreach ($data as $key => $item)
         {
-            $item['title'] = trim(strip_tags($item['title']));
+            $item['title'] = trim(\sanitize_text_field($item['title']));
             $item['description'] = trim(\wp_kses_post($item['description']));
-            $item['orig_url'] = trim($item['orig_url']);
-            $item['img'] = trim($item['img']);
-            $item['extra']['deeplink'] = trim($item['extra']['deeplink']);
+            $item['orig_url'] = trim(strip_tags($item['orig_url']));
+            $item['img'] = trim(strip_tags($item['img']));
+            $item['extra']['deeplink'] = trim(strip_tags($item['extra']['deeplink']));
             $item['price'] = (float) TextHelper::parsePriceAmount($item['price']);
             $item['priceOld'] = (float) TextHelper::parsePriceAmount($item['priceOld']);
             $item['rating'] = TextHelper::ratingPrepare($item['rating']);

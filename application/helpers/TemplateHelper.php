@@ -193,28 +193,31 @@ class TemplateHelper {
             $res = time();
         return $res;
     }
-    
-    
-    public static function getLastUpdateFormattedAmazon(array $data, $time = true)
+
+    public static function dateFormatFromGmt($timestamp, $time = true)
     {
-        if (!isset($data['Amazon']))
-            return false;
-        
-        $item = current($data['Amazon']);
-        if (empty($item['last_update']))
-            return false;
-        
-        $last_update = $item['last_update'];
-        
         $format = \get_option('date_format');
         if ($time)
             $format .= ' ' . \get_option('time_format');
 
-        // last update date stored in gmt, convert into local time
-        $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
+        // last update date stored in gmt, convert into local time        
+        $timestamp = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $timestamp)));
+        return \date_i18n($format, $timestamp);
+    }
 
-        return \date_i18n($format, $last_update);
-    }    
+    public static function getLastUpdateFormattedAmazon(array $data, $time = true)
+    {
+        if (!isset($data['Amazon']))
+            return false;
+
+        $item = current($data['Amazon']);
+        if (empty($item['last_update']))
+            return false;
+
+        $last_update = $item['last_update'];
+
+        return self::dateFormatFromGmt($last_update, $time);
+    }
 
     public static function getLastUpdateFormatted($module_id, $post_id = null, $time = true)
     {
@@ -224,15 +227,22 @@ class TemplateHelper {
             $post_id = $post->ID;
         }
 
-        $format = \get_option('date_format');
-        if ($time)
-            $format .= ' ' . \get_option('time_format');
-
         $last_update = self::getLastUpdate($module_id, $post_id);
-        // last update date stored in gmt, convert into local time
-        $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
+        return self::dateFormatFromGmt($last_update, $time);
 
-        return \date_i18n($format, $last_update);
+        /*
+
+          $format = \get_option('date_format');
+          if ($time)
+          $format .= ' ' . \get_option('time_format');
+
+          $last_update = self::getLastUpdate($module_id, $post_id);
+          // last update date stored in gmt, convert into local time
+          $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
+
+          return \date_i18n($format, $last_update);
+         * 
+         */
     }
 
     public static function filterDataByType($data, $type)
@@ -327,7 +337,7 @@ class TemplateHelper {
             'order' => 'date DESC'
         );
         $prices = PriceHistoryModel::model()->findAll($params);
-        
+
         $data = array(
             'chartType' => 'Area',
             'data' => $prices,
@@ -512,7 +522,12 @@ class TemplateHelper {
         foreach ($data as $d)
         {
             if (!isset($list[$d['domain']]))
-                $list[$d['domain']] = self::getNameFromDomain($d['domain']);
+            {
+                if (!empty($d['merchant']))
+                    $list[$d['domain']] = $d['merchant'];
+                else
+                    $list[$d['domain']] = self::getNameFromDomain($d['domain']);
+            }
         }
         return $list;
     }
@@ -535,16 +550,37 @@ class TemplateHelper {
         return $data;
     }
 
+    public static function sortAllByPrice(array $data)
+    {
+        $all_items = array();
+        foreach ($data as $module_id => $items)
+        {
+            foreach ($items as $item_ar)
+            {
+                $item_ar['module_id'] = $module_id;
+                $all_items[] = $item_ar;
+            }
+        }
+        return TemplateHelper::sortByPrice($all_items);
+    }
+
     public static function buyNowBtnText($print = true)
     {
-        return self::btnText('btn_text_buy_now', __('Buy This Item', 'content-egg-tpl'), $print);
+        return self::btnText('btn_text_buy_now', __('Buy Now', 'content-egg-tpl'), $print);
     }
-    
+
     public static function couponBtnText($print = true)
     {
         return self::btnText('btn_text_coupon', __('Shop Sale', 'content-egg-tpl'), $print);
     }
-    
+
+    public static function getCurrentUserEmail()
+    {
+        if (!$current_user = wp_get_current_user())
+            return '';
+        return $current_user->user_email;
+    }
+
     private static function btnText($option_name, $default, $print = true)
     {
         $text = GeneralConfig::getInstance()->option($option_name);
@@ -556,6 +592,6 @@ class TemplateHelper {
             return $text;
 
         echo $text;
-    } 
+    }
 
 }

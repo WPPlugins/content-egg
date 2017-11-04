@@ -91,7 +91,7 @@ class CurrencyHelper {
                 'currency_pos' => array(
                     'nl' => 'left',
                     'be' => 'left',
-                    'de' => 'left',
+                    'de' => 'right',
                     'es' => 'right',
                     'fr' => 'right',
                     'it' => 'right',
@@ -229,6 +229,22 @@ class CurrencyHelper {
                 'num_decimals' => 0,
                 'name' => 'South Korean won',
             ),
+            'THB' => array(
+                'currency_symbol' => '฿',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 0,
+                'name' => 'Thai baht',
+            ),
+            'RON' => array(
+                'currency_symbol' => 'Lei',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Romanian Leu',
+            ),      
         );
     }
 

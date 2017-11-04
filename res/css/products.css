@@ -1,9 +1,9 @@
 .egg-container img { max-width: 100%; height: auto; }
-.egg-container .rating > span {display: inline-block;position: relative;font-size: 30px;color: #337ACE;}
-.egg-container .rating_small > span {display: inline-block;position: relative;font-size: 16px;color: #337ACE;}     
-.egg-container .rating_default > span {display: inline-block;position: relative;font-size: 22px;color: #337ACE;}          
+.egg-container .rating > span {display: inline-block;position: relative;font-size: 30px;color: #4285F4;}
+.egg-container .rating_small > span {display: inline-block;position: relative;font-size: 16px;color: #4285F4;}     
+.egg-container .rating_default > span {display: inline-block;position: relative;font-size: 22px;color: #4285F4;}          
 span.rating_small{white-space:nowrap}
-.egg-item .cegg-price-row .cegg-price{font-size: 32px;line-height: 30px;white-space: nowrap;	font-weight: bold;margin-bottom: 15px;display: inline-block;}
+.egg-item .cegg-price-row .cegg-price{font-size: 32px;line-height: 30px;white-space: nowrap; font-weight: bold;margin-bottom: 15px;display: inline-block;}
 .egg-container .egg-item .cegg-price small{font-size: 22px;}
 .egg-item, .egg-list, .egg-grid{margin-bottom: 25px}
 .egg-container .cegg-price{font-weight: bold;white-space:nowrap}
@@ -30,7 +30,7 @@ span.rating_small{white-space:nowrap}
 .egg-container .egg-listcontainer .row:before, .egg-container .egg-listcontainer .row:after{ display: none;}
 .egg-container .egg-listcontainer {display: table; border-collapse: collapse; margin-bottom: 30px;width: 100%;}
 .egg-container .egg-listcontainer .row-products{display: table-row;}
-.egg-container .egg-listcontainer .row-products > div{ display: table-cell; float: none; vertical-align: middle; border-bottom: 1px solid #eee; padding: 20px 12px}
+.egg-container .egg-listcontainer .row-products > div{ display: table-cell; float: none; vertical-align: middle; border-bottom: 1px solid #eee; padding: 18px 10px}
 .egg-container .egg-listcontainer .row-products:last-child > div{ border: none }
 .egg-container .egg-listcontainer .row-products > div:first-child{padding-left:0;}
 .egg-container .egg-listcontainer .row-products > div:last-child{padding-right:0;}
@@ -41,6 +41,7 @@ span.rating_small{white-space:nowrap}
 .egg-container .cegg-image-cell{text-align:center}
 .cegg-image-container img{ vertical-align: top; max-width: 100%; height: auto; display: inline-block; }
 .egg-container .cegg-no-top-margin{margin-top:0 }
+.egg-container .cegg-no-bottom-margin{margin-bottom:0 }
 .egg-container .cegg-mb5{margin-bottom: 5px}
 .egg-container .cegg-mb10{margin-bottom: 10px}
 .egg-container .cegg-mb15{margin-bottom: 15px}
@@ -51,6 +52,7 @@ span.rating_small{white-space:nowrap}
 .egg-container .cegg-lineh-20{line-height: 20px}
 .egg-container .cegg-mr10{margin-right: 10px}
 .egg-container .cegg-mr5{margin-right: 5px}
+.egg-container .cegg-mt5{margin-top: 5px}
 .egg-container .btn.cegg-btn-big{padding: 13px 60px;line-height: 1;font-size: 20px;font-weight: bold;}
 .egg-container .title-case {text-transform: capitalize;}
 .cegg-couponcode{text-align: center; background: #efffda;padding: 8px;display: block;text-decoration: none;border: 2px dashed #5cb85c; margin-bottom: 12px}
@@ -59,18 +61,48 @@ span.rating_small{white-space:nowrap}
 .cegg-price-tracker-item .cegg-price{font-size: 22px; font-weight: bold;}
 .egg-list-coupons .btn{font-size: 16px; font-weight: bold; display: block;}
 .cegg-listlogo-title{ line-height: 18px; font-size: 15px }
-.egg-listcontainer .cegg-price, .cegg-list-withlogos .cegg-price{font-weight: bold; font-size: 20px; color: #5aaf0b}
+.egg-listcontainer .cegg-price, .cegg-list-withlogos .cegg-price{font-weight: bold; font-size: 20px; color: #00695C}
 .egg-container .cegg-list-withlogos .btn{font-weight: bold; font-size: 15px; padding: 8px 16px}
-.cegg-list-withlogos .cegg-btn-cell{text-align: right;}
-.cegg-list-withlogos .cegg-btn-cell .text-muted{}
+.egg-listcontainer .cegg-btn-cell{text-align: right;}
 .cegg-price-row strike{opacity: 0.42; font-size: 90%}
-.cegg-list-logo-title{font-weight: bold; font-size: 17px}
+.egg-listcontainer .cegg-list-logo-title a{text-decoration: none; box-shadow: none; color: #111;}
+.cegg-reviews-count {text-decoration: none; box-shadow: none; color: #111;}
 .cegg-hidden{opacity: 0; visibility: hidden; transition: all 0.3s ease;transform: translateY(10px);}
 .egg-container .cegg-gridbox:hover .cegg-hidden{opacity: 1; visibility: visible; transform: translateY(0);}
 .egg-container .cegg-btn-grid .btn{display: block; margin-bottom: 10px}
 #cegg_market .cegg-image-container img{max-height:350px}
 .cegg-review-block{padding: 20px; border: 1px solid #eee}
 .cegg-line-hr{clear: both; border-top: 1px solid #eee; height: 1px}
+.cegg-image-cell .cegg-merhant-logo {width: 80px !important;}
+.cegg-font60 {font-size: 60%;}
+.cegg-lineheight15 {line-height: 15px;}
+.cegg-price-tracker-item .price-alert-title {color: #111;font-weight:bold;line-height: 20px;}
+
+
+.cegg-price-comparison{
+    margin-bottom: 0px;
+}
+.cegg-price-comparison td a{
+    display: block; 
+}
+
+.cegg-price-comparison .cegg-buttons_col {
+    background-color: #2BBBAD !important;
+    text-align: center;
+    vertical-align: middle !important;
+}
+.cegg-price-comparison .cegg-buttons_col a {
+    color: #fff !important;
+}
+.cegg-price-comparison .cegg-price_col a{
+    text-decoration: none; box-shadow: none; color: #111; font-weight:bold;
+}
+.cegg-price-comparison .cegg-merhant_col {
+    vertical-align: middle !important;
+}
+.cegg-price-comparison .cegg-merhant_col a {
+    text-decoration: none; box-shadow: none; color: #111; vertical-align: middle !important;
+}
 
 @media (max-width: 768px) {
     .egg-container .egg-listcontainer, .egg-container .egg-listcontainer .row-products, .egg-container .egg-listcontainer .row-products > div{ display: block;}
@@ -85,5 +117,5 @@ span.rating_small{white-space:nowrap}
 }
 
 @media (min-width:768px){
-    .egg-container .cegg-image-cell img{max-height:125px}
+    .egg-container .cegg-image-cell img{max-height:100px}
 }

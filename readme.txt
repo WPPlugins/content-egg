@@ -2,8 +2,8 @@
 Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.2.2
-Tested up to: 4.8
-Stable tag: 4.0.3
+Tested up to: 4.8.2
+Stable tag: 4.2.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,22 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 4.2.0 =
+* New: Coupon module.
+* New: Show price update date for WooCommerce products.
+* New: Ability to edit product attributes.
+* New: Block template: Price comparison widget.
+* New: Block template: Grid without price (4 column).
+* New: Block template: Price history for lowest price product.
+* New: Block template: Price alert for lowest price product.
+* New: Regular expression in Deeplink settings: [regex][pattern][replacement].
+* New: Profitshare link builder. Syntax for Deeplink: [profitshare][api_user][api_key]
+* Improvement: Synchronize attributes automatically for synchronized product.
+* Improvement: Prepopulate user email for exist user in price alert form.
+* Improvement: Module templates.
+* Fix: Redirect links with post_id param in shortcode.
+* Deprecated: Admitad Products module.
 
 = 4.0.0 =
 * New: Skimlinks Coupons module.

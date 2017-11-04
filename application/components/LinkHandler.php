@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+use ContentEgg\application\helpers\TextHelper;
+
 /**
  * LinkHandler class file
  *
@@ -26,9 +28,21 @@ class LinkHandler {
      */
     public static function createAffUrl($url, $deeplink, $item = array(), $subid = '')
     {
+        // profitshare fix. return if url already created
+        if (!empty($item['url']) && strstr($item['url'], '/l.profitshare.ro/'))
+            return $item['url'];
+
         if (!$deeplink)
         {
             $result = $url;
+        } elseif (substr(trim($deeplink), 0, 7) == '[regex]')
+        {
+            // regex preg_replace
+            $result = self::getRegexReplace($url, $deeplink);
+        } elseif (substr(trim($deeplink), 0, 13) == '[profitshare]')
+        {
+            // ProfitShare link creator
+            $result = self::getProfitshareLink($url, $deeplink, $item);
         } elseif (strstr($deeplink, '{{') && strstr($deeplink, '}}'))
         {
             // template deeplink
@@ -80,6 +94,84 @@ class LinkHandler {
                 $template = str_replace('{{item_unique_id}}', urlencode($item['unique_id']), $template);
         }
         return $template;
+    }
+
+    public static function getRegexReplace($url, $regex)
+    {
+        $regex = trim($regex);
+
+        $parts = explode('][', $regex);
+        if (count($parts) != 3)
+            return $url;
+
+        $pattern = $parts[1];
+        $replacement = rtrim($parts[2], ']');
+
+        // null character allows a premature regex end and "/../e" injection
+        if (strpos($pattern, 0) !== false || !trim($pattern))
+            return $url;
+
+        if ($result = @preg_replace($pattern, $replacement, $url))
+            return $result;
+        else
+            return $url;
+    }
+
+    public static function getProfitshareLink($url, $regex, $item = array())
+    {
+        $regex = trim($regex);
+        $parts = explode('][', $regex);
+        if (count($parts) != 3)
+            return $url;
+
+        $api_user = $parts[1];
+        $api_key = rtrim($parts[2], ']');
+
+        $api_url = 'http://api.profitshare.ro/affiliate-links/?';
+        $query_string = '';
+
+        $spider = curl_init();
+        curl_setopt($spider, CURLOPT_HEADER, false);
+        curl_setopt($spider, CURLOPT_URL, $api_url . $query_string);
+        curl_setopt($spider, CURLOPT_CONNECTTIMEOUT, 60);
+        curl_setopt($spider, CURLOPT_TIMEOUT, 30);
+        curl_setopt($spider, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($spider, CURLOPT_HTTPAUTH, CURLAUTH_ANY);
+        curl_setopt($spider, CURLOPT_USERAGENT, 'Content Egg WP Plugin (http://www.keywordrush.com/en/contentegg)');
+
+        $data = array();
+		$name = 'CE:' . TextHelper::getHostName($url);
+		if (!empty($item['title']))
+			$name .= ' ' . $item['title'];
+        $data[] = array(
+            'name' => $name,
+            'url' => $url
+        );
+
+        curl_setopt($spider, CURLOPT_POST, true);
+        curl_setopt($spider, CURLOPT_POSTFIELDS, http_build_query($data));
+
+        $profitshare_login = array('api_user' => $api_user, 'api_key' => $api_key,);
+        $date = gmdate('D, d M Y H:i:s T', time());
+        $signature_string = 'POSTaffiliate-links/?' . $query_string . '/' . $profitshare_login['api_user'] . $date;
+        $auth = hash_hmac('sha1', $signature_string, $profitshare_login['api_key']);
+
+        $extra_headers = array("Date: {$date}", "X-PS-Client: {$profitshare_login['api_user']}", "X-PS-Accept: json", "X-PS-Auth: {$auth}");
+
+        curl_setopt($spider, CURLOPT_HTTPHEADER, $extra_headers);
+
+        $output = curl_exec($spider);
+        if (!$output)
+            return $url;
+
+        $result = json_decode($output, true);
+
+        if (!$result)
+            return $url;
+        if (isset($result['result'][0]['ps_url']))
+            return $result['result'][0]['ps_url'];
+        else
+            $url;
     }
 
 }

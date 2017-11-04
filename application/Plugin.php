@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '4.0.3';
+    const version = '4.2.1';
     const db_version = 33;
     const wp_requires = '4.2.2';
     const slug = 'content-egg';
@@ -175,13 +175,22 @@ class Plugin {
         //\load_plugin_textdomain('content-egg-tpl', false, dirname(\plugin_basename(\ContentEgg\PLUGIN_FILE)) . '/languages/tpl/');
     }
 
-    public static function pluginSiteUrl()
+    public static function getPluginDomain()
     {
         $url = 'http://www.keywordrush.com/';
         if (!in_array(\get_locale(), array('ru_RU', 'uk')))
             $url .= 'en/';
-        $url .= 'contentegg';
         return $url;
+    }
+    
+    public static function pluginSiteUrl()
+    {
+        return self::getPluginDomain() . 'contentegg';
+    }
+    
+    public static function pluginDocsUrl()
+    {
+        return self::getPluginDomain() . 'docs/content-egg/';
     }
 
     public function registerAmpStyles()

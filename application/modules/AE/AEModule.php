@@ -67,11 +67,11 @@ class AEModule extends AffiliateParserModule {
     {
         return true;
     }
-    
+
     public function isUrlSearchAllowed()
     {
         return true;
-    }    
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
@@ -98,7 +98,7 @@ class AEModule extends AffiliateParserModule {
             $entries_per_page = (int) $catalog_atts['limit'];
             $is_catalog_url_passed = true;
         }
-        
+
         // 1. Url passed?
         $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && $this->getShopHost() == TextHelper::getHostName($keyword);
         if ($is_url_passed)
@@ -162,8 +162,6 @@ class AEModule extends AffiliateParserModule {
             $content = new ContentProduct;
             $content->unique_id = md5($r['orig_url']);
 
-            // we have viewDataPrepare, but need url for theme synchronization
-            $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink);
             $content->orig_url = $r['orig_url'];
             $content->domain = TextHelper::getHostName($r['orig_url']);
             $content->merchant = TemplateHelper::getNameFromDomain($content->domain);
@@ -177,6 +175,9 @@ class AEModule extends AffiliateParserModule {
             $content->manufacturer = $r['manufacturer'];
             $content->availability = $r['in_stock'];
 
+            // we have viewDataPrepare, but need url for theme synchronization
+            $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink, (array) $content);
+
             if (!$content->availability)
                 $content->price = 0;
 
@@ -187,7 +188,7 @@ class AEModule extends AffiliateParserModule {
             if (isset($r['extra']['features']))
             {
                 //$content->extra->features = $r['extra']['features'];
-                
+
                 foreach ($r['extra']['features'] as $f)
                 {
                     $feature = array(
@@ -250,10 +251,9 @@ class AEModule extends AffiliateParserModule {
 
                 if (!$items[$i]['availability'])
                     $items[$i]['price'] = 0;
-					
+
                 // update url if deeplink changed
                 $items[$i]['url'] = LinkHandler::createAffUrl($r['orig_url'], $this->config('deeplink'), $item);
-					
             } catch (\Exception $e)
             {
                 continue;

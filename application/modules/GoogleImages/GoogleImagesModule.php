@@ -27,6 +27,11 @@ class GoogleImagesModule extends ParserModule {
         );
     }
 
+    public function isDeprecated()
+    {
+        return true;
+    }    
+    
     public function getParserType()
     {
         return self::PARSER_TYPE_IMAGE;

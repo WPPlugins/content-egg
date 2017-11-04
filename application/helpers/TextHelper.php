@@ -441,17 +441,6 @@ class TextHelper {
         if (!$url = TextHelper::parseOriginalUrl($url, $go_param))
             return '';
         return TextHelper::getHostName($url);
-
-        /*
-          if (!$query = parse_url($url, PHP_URL_QUERY))
-          return '';
-          parse_str($query, $arr);
-          if (isset($arr[$go_param]))
-          return TextHelper::getHostName($arr[$go_param]);
-          else
-          return '';
-         * 
-         */
     }
 
     public static function getDomainWithoutSubdomain($domain)

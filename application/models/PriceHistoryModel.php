@@ -25,7 +25,7 @@ class PriceHistoryModel extends Model {
                     unique_id varchar(255) NOT NULL,
                     module_id varchar(255) NOT NULL,
                     create_date datetime NOT NULL,
-                    price float(9,2) NOT NULL,                    
+                    price float(12,2) NOT NULL,                    
                     post_id bigint(20) unsigned DEFAULT NULL,
                     KEY uid (unique_id(80),module_id(30)),
                     KEY create_date (create_date)

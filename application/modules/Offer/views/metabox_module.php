@@ -1,29 +1,27 @@
 <div ng-controllerTMP="<?php echo $module_id; ?>Controller">
+
     <input type="hidden" name="cegg_data[<?php echo $module_id; ?>]" ng-value="models.<?php echo $module_id; ?>.added | json" /> 
     <input type="hidden" name="cegg_updateKeywords[<?php echo $module_id; ?>]" ng-value="updateKeywords.<?php echo $module_id; ?>" /> 
 
-    <tabset>
-        <tab active="activeResultTabs.<?php echo $module_id; ?>">
-            <tab-heading>
+    <uib-tabset active='0'>
+        <uib-tab>
+            <uib-tab-heading>
                 <strong><?php echo $module->getName(); ?></strong> 
                 <span ng-show="models.<?php echo $module_id; ?>.added.length" class="label" ng-class="{'label-danger':models.<?php echo $module_id; ?>.added_changed, 'label-default':!models.<?php echo $module_id; ?>.added_changed}">{{models.<?php echo $module_id; ?>.added.length}}</span>
-            </tab-heading>
+            </uib-tab-heading>
 
             <div class="data_panel">
 
                 <div clas="row">
-                    <div class="col-sm-3">
-                        <input ng-model="shortcodes.<?php echo $module_id; ?>" select-on-click readonly type="text" class="form-control input-sm" />
-                    </div>
-
-                    <div class="col-sm-3">
+                    <div class="col-md-6 col-lg-6">
+                        <input class="input-sm col-sm-6 shortcode-input" ng-model="shortcodes.<?php echo $module_id; ?>" select-on-click readonly type="text" />
                         <?php
                         $tpl_manager = ContentEgg\application\components\ModuleTemplateManager::getInstance($module_id);
                         $templates = $tpl_manager->getTemplatesList(true);
                         ?>
                         <?php if ($templates): ?>
-                            <select ng-model="selectedTemplate_<?php echo $module_id; ?>" ng-change="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>);">
-                                <option value="">- <?php _e('Output Template for shortcode', 'content-egg'); ?> -</option>
+                            <select class="input-sm col-sm-6" ng-model="selectedTemplate_<?php echo $module_id; ?>" ng-change="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>);">
+                                <option value="">&larr; <?php _e('Shortcode Template', 'content-egg'); ?></option>
                                 <?php foreach ($templates as $id => $name): ?>
                                     <option value="<?php echo esc_attr($id); ?>"><?php echo esc_html($name); ?></option>
                                 <?php endforeach; ?>
@@ -31,9 +29,9 @@
                         <?php endif; ?>
                     </div>
 
-                    <div class="col-sm-<?php echo 6; ?> text-right">
-                        <a class='btn btn-default btn-sm' ng-click="addBlank('<?php echo $module_id; ?>')">[+] <?php _e('Add offer', 'content-egg'); ?></a>
-                        <a class='btn btn-default btn-sm' ng-click="deleteAll('<?php echo $module_id; ?>')" ng-confirm-click="<?php _e('Are you sure you want to delete all results?', 'content-egg'); ?>" ng-disabled='!models.<?php echo $module_id; ?>.added.length'><?php _e('Delete all', 'content-egg'); ?></a>
+                    <div class="col-md-6 col-lg-6 text-right">
+                        <a class='btn btn-default btn-sm' ng-click="addBlank('<?php echo $module_id; ?>')"><i class="glyphicon glyphicon-plus"></i> <?php _e('Add offer', 'content-egg'); ?></a>
+                        <a class='btn btn-default btn-sm' ng-click="deleteAll('<?php echo $module_id; ?>')" ng-confirm-click="<?php _e('Are you sure you want to delete all results?', 'content-egg'); ?>" ng-disabled='!models.<?php echo $module_id; ?>.added.length'><?php _e('Remove all', 'content-egg'); ?></a>
                     </div>
                 </div>
             </div>
@@ -96,14 +94,15 @@
                         </div>
                         <div class="col-md-2">
                             <span ng-if="data.orig_url"><a href="{{data.orig_url}}" target="_blank"><?php _e('Go to ', 'content-egg'); ?></a><br><br></span>
-                            <a ng-click="delete(data, '<?php echo $module_id; ?>')"><?php _e('Delete', 'content-egg'); ?></a>                                
+                            <div style="padding:0xp;margin:0px;padding-top:10px;"><a style="color:#D03300;" ng-click="delete(data, '<?php echo $module_id; ?>')"><i class="glyphicon glyphicon-remove"></i> <?php _e('Remove', 'content-egg'); ?></a></div>
+                            
                             <span ng-show="data.last_update"><?php _e('Last update: '); ?>{{data.last_update * 1000 | date:'shortDate'}}</span>
                         </div>  
                     </div>
                 </div>
             </div>
             <?php // [/RESULTS] ?>
-        </tab>        
-    </tabset>
+        </uib-tab>        
+    </uib-tabset>
 
 </div>

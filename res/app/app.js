@@ -20,7 +20,7 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         $scope.models[module_id] = new ModuleService(module_id);
         $scope.keywords[module_id] = '';
         $scope.updateKeywords[module_id] = '';
-        $scope.updateParams[module_id] = '';
+        $scope.updateParams[module_id] = {};
         $scope.shortcodes[module_id] = '[content-egg module=' + module_id + ']';
 
         // init modules options
@@ -49,7 +49,7 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         {
             $scope.updateParams[module_id] = contentegg_params.initUpdateParams[module_id];
         }
-        
+
     });
 
     $scope.find = function (module_id) {
@@ -78,9 +78,11 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         $scope.models[module_id].added_changed = true;
     };
 
-    $scope.addBlank = function (module_id)
+    $scope.addBlank = function (module_id, type = 'contentProduct')
     {
-        var contentProduct = angular.copy(contentegg_params.contentProduct);
+        if (type != 'contentProduct' && type != 'contentCoupon')
+            return;
+        var contentProduct = angular.copy(contentegg_params[type]);
         contentProduct.unique_id = Math.random().toString(36).slice(2);
         $scope.models[module_id].added.push(contentProduct);
         $scope.models[module_id].added_changed = true;
@@ -177,6 +179,7 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
             }
         });
     };
+
 
 });
 
@@ -293,3 +296,4 @@ contentEgg.directive('convertToNumber', function () {
         }
     };
 });
+

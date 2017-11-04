@@ -45,9 +45,9 @@ class BlockTemplateManager extends TemplateManager {
     public function getCustomTempateDirs()
     {
         return array(
-            \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, //child theme		
-            \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, // theme
-            \ABSPATH . 'wp-content/' . self::CUSTOM_TEMPLATE_DIR,
+            'child-theme' => \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, //child theme		
+            'theme' => \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, // theme
+            'custom' => \ABSPATH . 'wp-content/' . self::CUSTOM_TEMPLATE_DIR,
         );
     }
 

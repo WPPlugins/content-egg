@@ -6,7 +6,6 @@ use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\cj\CjLinksRest;
 use ContentEgg\application\components\ContentCoupon;
 use ContentEgg\application\admin\PluginAdmin;
-use ContentEgg\application\helpers\TextHelper;
 
 /**
  * CjLinksModule class file

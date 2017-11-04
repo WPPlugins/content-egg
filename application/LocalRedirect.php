@@ -122,14 +122,22 @@ class LocalRedirect {
     {
         global $post;
 
+        if (!empty($item['post_id']))
+            $post_id = $item['post_id'];
+        elseif ($post && $post->ID)
+            $post_id = $post->ID;
+        else
+            $post_id = null;
+
         $prefix = self::getPrefix();
         if (\get_option('permalink_structure'))
             $path = urlencode($prefix) . '/';
         else
             $path = '?' . urlencode($prefix) . '=';
 
-        if ($post && $post->ID && !empty($item['unique_id']))
-            $path .= self::createShortRedirectPath($post->ID, $item['unique_id']); // url urlencoded
+        // post_id = -1 for search page
+        if ($post_id && $post_id > 0 && !empty($item['unique_id']))
+            $path .= self::createShortRedirectPath($post_id, $item['unique_id']); // url urlencoded
         elseif (!empty($item['url']))
             $path .= self::createLongRedirectPath($item['url']); // url urlencoded
         else

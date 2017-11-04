@@ -33,8 +33,11 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </span>
                     <?php endif; ?>
 
+                    <?php if ($item['startDate']): ?>
+                        <span class="text-muted small text-center"><em><?php _e('Start date:', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($item['startDate']); ?></em></span>
+                    <?php endif; ?>    
                     <?php if ($item['endDate']): ?>
-                        <span class="text-muted small text-center"><em><?php _e('Ends:', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($item['endDate']); ?></em></span>
+                        <span class="text-muted small text-center"><em><?php _e('End date:', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($item['endDate']); ?></em></span>
                     <?php endif; ?>    
                 </div>
                 <div class="col-md-3 col-sm-3 col-xs-12 offer_price cegg-price-cell">

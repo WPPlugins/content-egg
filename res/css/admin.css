@@ -124,20 +124,21 @@
     .cegg-box{ max-width: 1000px}
 }
 .cegg-imgcenter{ display: block; margin: 0 auto; max-width: 100%}
-.button-cegg-banner{background: #f18400;
-                    background: -moz-linear-gradient(top,  #f18400 0%, #e66600 100%);
-                    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f18400), color-stop(100%,#e66600));
-                    background: -webkit-linear-gradient(top,  #f18400 0%,#e66600 100%);
-                    background: -o-linear-gradient(top,  #f18400 0%,#e66600 100%);
-                    background: -ms-linear-gradient(top,  #f18400 0%,#e66600 100%);
-                    background: linear-gradient(to bottom,  #f18400 0%,#e66600 100%);
-                    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f18400', endColorstr='#e66600',GradientType=0 );
-                    color: #fff !important; text-shadow: 0 0 2px #e66600; display: inline-block;
-                    text-decoration: none;
-                    font-size: 15px;
-                    margin: 0;
-                    padding: 6px 10px;
-                    cursor: pointer;
+.button-cegg-banner{
+    background: #f18400;
+    background: -moz-linear-gradient(top,  #f18400 0%, #e66600 100%);
+    background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#f18400), color-stop(100%,#e66600));
+    background: -webkit-linear-gradient(top,  #f18400 0%,#e66600 100%);
+    background: -o-linear-gradient(top,  #f18400 0%,#e66600 100%);
+    background: -ms-linear-gradient(top,  #f18400 0%,#e66600 100%);
+    background: linear-gradient(to bottom,  #f18400 0%,#e66600 100%);
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#f18400', endColorstr='#e66600',GradientType=0 );
+    color: #fff !important; text-shadow: 0 0 2px #e66600; display: inline-block;
+    text-decoration: none;
+    font-size: 15px;
+    margin: 0;
+    padding: 6px 10px;
+    cursor: pointer;
 }
 .button-cegg-banner:hover{ color: #fff !important; opacity: 0.9}
 
@@ -155,10 +156,42 @@
 }  
 
 .egg-container .ui-sortable-helper {
-  cursor: move;
+    cursor: move;
 }
 
 .egg-prefill-log{
     overflow: auto;
     padding: 10px 0px;
+}
+
+.egg-container .features_wrap{
+    padding: 27px 0px;
+    border: 1px solid #e3e3e3;
+    margin: 20px 0px;
+    background: #f6f6f6;
+
+}
+
+.egg-container .features_wrap .col-md-12{
+    margin-bottom:8px
+}
+.egg-container .added_data:hover .features_wrap{
+    background-color:#fff
+}
+
+.egg-container .shortcode-input{
+    cursor:  pointer;
+}
+
+.cegg-warning {
+    display: inline-block;
+    line-height: 19px;
+    padding: 11px 15px;
+    font-size: 14px;
+    text-align: left;
+    margin: 25px 20px 0 2px;
+    background-color: #fff;
+    border-left: 4px solid red;
+    -webkit-box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
+    box-shadow: 0 1px 1px 0 rgba(0,0,0,.1);
 }

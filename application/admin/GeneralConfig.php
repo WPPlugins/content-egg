@@ -154,14 +154,14 @@ class GeneralConfig extends Config {
                 'title' => __('Button color', 'content-egg'),
                 'description' => __('Button color for standard templates.', 'content-egg'),
                 'callback' => array($this, 'render_color_picker'),
-                'default' => '#5cb85c',
+                'default' => '#2BBBAD',
                 'validator' => array(
                     'trim',
                 ),
             ),
             'btn_text_buy_now' => array(
                 'title' => __('Buy now button text', 'content-egg'),
-                'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Buy This Item', 'content-egg-tpl')),
+                'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Buy Now', 'content-egg-tpl')),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -257,6 +257,13 @@ class GeneralConfig extends Config {
                 'default' => 'min_price',
                 'section' => __('WooCommerce synchronization', 'content-egg'),
             ),
+            'woocommerce_attributes_sync' => array(
+                'title' => __('Attributes synchronization', 'content-egg'),
+                'description' => __('Also synchronize attributes automatically for synchronized product.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),                
+                'default' => false,
+                'section' => __('WooCommerce synchronization', 'content-egg'),
+            ),            
             'woocommerce_attributes_filter' => array(
                 'title' => __('Global attributes filter', 'content-egg'),
                 'description' => __('How to create wocommerce attributes when synchronizing. Please, read documentation about them in our docs.', 'content-egg'),
@@ -276,6 +283,18 @@ class GeneralConfig extends Config {
                 'default' => '',
                 'section' => __('WooCommerce synchronization', 'content-egg'),
             ),
+            'woocommerce_echo_update_date' => array(
+                'title' => __('Show update date', 'content-egg'),
+                'description' => __('Show price update date for WooCommerce products.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    '' => __('Disabled', 'content-egg'),
+                    'amazon' => __('Amazon only', 'content-egg'),
+                    'all' => __('All modules', 'content-egg'),
+                ),
+                'default' => 'amazon',
+                'section' => __('WooCommerce synchronization', 'content-egg'),            ),            
+            
         );
     }
 

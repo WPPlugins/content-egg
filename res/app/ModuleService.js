@@ -1,6 +1,6 @@
-contentEgg.factory('ModuleService', ['$http', '$timeout', function($http, $timeout) {
+contentEgg.factory('ModuleService', ['$http', '$timeout', function ($http, $timeout) {
 
-        var service = function(module_id) {
+        var service = function (module_id) {
             this.module_id = module_id;
             this.results = [];
             this.added = [];
@@ -10,10 +10,10 @@ contentEgg.factory('ModuleService', ['$http', '$timeout', function($http, $timeo
             this.error = '';
         };
 
-        service.prototype.find = function(query) {
+        service.prototype.find = function (query) {
             var self = this;
 
-            self.processing = true; 
+            self.processing = true;
 
             var params = {
                 'action': 'content-egg-module-api',
@@ -22,25 +22,32 @@ contentEgg.factory('ModuleService', ['$http', '$timeout', function($http, $timeo
                 '_contentegg_nonce': contentegg_params.nonce,
             };
 
-            return $http.get(ajaxurl, {params: params})
-                    .success(function(data) {
-                        if (!data.error)
-                        {
-                            self.results = data.results;
-                            self.error = '';                            
-                            self.loaded = true;
-                        } else {
-                            self.error = data.error;                            
-                        }
-                        $timeout( function(){ self.processing = false; }, 1000);                        
-                         
-                        return self.results;
-                    })
-                    .error(function(error) {
-                        self.processing = false;                        
-                        self.error = error;                        
-                        //console.error(module + ' error: ' + error);
-                    });
+            return $http({
+                method: 'GET',
+                url: ajaxurl,
+                params: params
+            }).then(function (response) {
+                var data = response.data;
+                if (!data.error)
+                {
+                    self.results = data.results;
+                    self.error = '';
+                    self.loaded = true;
+                } else {
+                    self.error = data.error;
+                }
+                $timeout(function () {
+                    self.processing = false;
+                }, 1000);
+
+                return self.results;
+            }, function (error) {
+                self.processing = false;
+                self.error = error;
+                //console.error(module + ' error: ' + error);
+            });
+
+
         };
         return service;
     }]);

@@ -91,6 +91,11 @@ abstract class Module {
         }
         return $this->is_custom;
     }
+    
+    public function isDeprecated()
+    {
+        return false;
+    }    
 
     public function isConfigurable()
     {
