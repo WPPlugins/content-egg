@@ -16,8 +16,8 @@ use ContentEgg\application\components\ModuleManager;
 class ModuleUpdateScheduler extends Scheduler {
 
     const CRON_TAG = 'cegg_module_updater_cron';
-    const BYKEYWORD_UPDATE_LIMIT_FOR_MODULE = 30;
-    const ITEMS_UPDATE_LIMIT_FOR_MODULE = 30;
+    const BYKEYWORD_UPDATE_LIMIT_FOR_MODULE = 50;
+    const ITEMS_UPDATE_LIMIT_FOR_MODULE = 50;
 
     public static function getCronTag()
     {

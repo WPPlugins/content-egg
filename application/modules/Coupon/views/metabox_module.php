@@ -60,7 +60,7 @@
                                     <input type="text" placeholder="<?php _e('Affiliate URL', 'content-egg'); ?> (<?php _e('required', 'content-egg'); ?>)" ng-model="data.url" class="form-control" style="margin-bottom: 5px;">
                                 </div>
                                 <div class="col-md-4" style="padding:0px;">
-                                    <input type="text" placeholder="<?php _e('Merhant domain', 'content-egg'); ?>" ng-model="data.domain" class="form-control" style="margin-bottom: 5px;">
+                                    <input type="text" placeholder="<?php _e('Merchant domain', 'content-egg'); ?>" ng-model="data.domain" class="form-control" style="margin-bottom: 5px;">
                                 </div>
                             </div>                            
 

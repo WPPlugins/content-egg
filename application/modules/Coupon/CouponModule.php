@@ -94,6 +94,24 @@ class CouponModule extends AffiliateParserModule {
         return $return;
     }
 
+    public function viewDataPrepare($data)
+    {
+        $hide_expired = $this->config('hide_expired');
+        $hide_future = $this->config('hide_future');
+        $results = array();
+        foreach ($data as $key => $d)
+        {
+            if ($hide_expired && $d['endDate'] && time() > $d['endDate'])
+                continue;
+            if ($hide_future && $d['startDate'] && $d['startDate'] > time())
+                continue;
+
+            $results[] = $d;
+        }
+
+        return parent::viewDataPrepare($results);
+    }
+
     public function renderResults()
     {
         PluginAdmin::render('_metabox_results', array('module_id' => $this->getId()));

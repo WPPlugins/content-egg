@@ -29,7 +29,9 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
                             <?php $merhant_ico = TemplateHelper::getMerhantIconUrl($item, true); ?>
                             <?php if ($merhant_ico): ?><img src="<?php echo esc_attr($merhant_ico); ?>" alt="<?php echo esc_attr($item['domain']); ?>" /><?php endif; ?>
-                            <span class="title-case"> <?php echo esc_html($item['domain']); ?></span>
+                            <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
+                                <span class="title-case"> <?php echo esc_html($merhant); ?></span>
+                            <?php endif; ?>
                         </a>
                     </td>
                     <td class="cegg-price_col text-center">

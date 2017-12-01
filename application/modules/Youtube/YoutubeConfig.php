@@ -18,7 +18,7 @@ class YoutubeConfig extends ParserModuleConfig {
         $optiosn = array(
             'api_key' => array(
                 'title' => 'API Key <span class="cegg_required">*</span>',
-                'description' => __('API access key. You can get it in Google <a href="http://code.google.com/apis/console">API console</a>.', 'content-egg'),
+                'description' => __('API access key. You can get in Google <a href="http://code.google.com/apis/console">API console</a>.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(

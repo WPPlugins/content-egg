@@ -55,7 +55,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <div class="cegg-btn-row cegg-mb20">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success cegg-btn-big cegg-mb5"><?php TemplateHelper::buyNowBtnText(); ?></a>
                         <br/>
-                        <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="title-case"><?php echo esc_html($item['domain']); ?></small>
+                        <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="title-case"><?php TemplateHelper::getMerhantName($item, true); ?></small>
                     </div>
                     <div class="cegg-last-update-row cegg-mb15">
                         <span class="text-muted">
@@ -67,11 +67,13 @@ use ContentEgg\application\helpers\TemplateHelper;
             <div class="row">
                 <div class="col-md-12">
                     <div class="cegg-mb25">
+                        <?php $this->renderPartialModule('_item_details_top', array('Flipkart'), array('item' => $item)); ?>                            
+                        
                         <?php $this->renderBlock('item_features', array('item' => $item)); ?>
                         <?php if ($item['description']): ?>
                             <p><?php echo $item['description']; ?></p>
                         <?php endif; ?>                    
-                        <?php $this->renderPartialModule('_item_details', 'Udemy', array('item' => $item)); ?>                            
+                        <?php $this->renderPartialModule('_item_details_bottom', array('Envato', 'Udemu'), array('item' => $item)); ?>                            
                         <?php $this->renderBlock('item_reviews', array('item' => $item)); ?>
                     </div>
                 </div>

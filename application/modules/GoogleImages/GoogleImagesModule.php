@@ -3,9 +3,8 @@
 namespace ContentEgg\application\modules\GoogleImages;
 
 use ContentEgg\application\components\ParserModule;
-use ContentEgg\application\libs\google\ImagesSearch;
+use ContentEgg\application\libs\google\CustomSearchApi;
 use ContentEgg\application\components\Content;
-use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\admin\GeneralConfig;
 
@@ -22,16 +21,15 @@ class GoogleImagesModule extends ParserModule {
     {
         return array(
             'name' => 'Google Images',
-            'description' => __('<span style="color:red;">This module is deprecated because of closing Google Image Search API. The module is left for compatibility with previous versions of the plugin</span>', 'content-egg'),
-                //'api_agreement' => 'https://developers.google.com/image-search/terms',
+            'description' => __('Google custom search for images.', 'content-egg'),
         );
     }
 
-    public function isDeprecated()
+    public function releaseVersion()
     {
-        return true;
-    }    
-    
+        return '4.3.0';
+    }
+
     public function getParserType()
     {
         return self::PARSER_TYPE_IMAGE;
@@ -49,76 +47,62 @@ class GoogleImagesModule extends ParserModule {
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
-
-        // The Google Image Search API has been officially deprecated as 
-        // of May 26, 2011. It will continue to work as per our deprecation 
-        // policy, but the number of requests you may make per day may be 
-        // limited. We encourage you to use the Custom Search API, which now 
-        // supports image search.
-
-        throw new \Exception('The Google Image Search API has been officially closed.');
+        if (!$this->config('cx') || !$this->config('key'))
+            throw new \Exception('You must set Search engine ID and API Key in the plugin settings.');
 
         $options = array();
-
         if ($is_autoupdate)
-            $options['rsz'] = $this->config('entries_per_page_update');
+            $options['num'] = $this->config('entries_per_page_update');
         else
-            $options['rsz'] = $this->config('entries_per_page');
+            $options['num'] = $this->config('entries_per_page');
 
-        if (isset($query_params['license']))
-            $options['as_rights'] = $query_params['license'];
-        elseif ($this->config('license'))
-            $options['as_rights'] = $this->config('license');
+        if (!empty($query_params['rights']))
+            $options['rights'] = $query_params['rights'];
+        elseif ($this->config('rights'))
+            $options['rights'] = $this->config('rights');
 
-        if (isset($query_params['imgsz']))
-            $options['imgsz'] = $query_params['imgsz'];
-        elseif ($this->config('imgsz'))
-            $options['imgsz'] = $this->config('imgsz');
+        if (!empty($query_params['imgSize']))
+            $options['imgSize'] = $query_params['imgSize'];
+        elseif ($this->config('imgSize'))
+            $options['imgSize'] = $this->config('imgSize');
 
         $options['hl'] = GeneralConfig::getInstance()->option('lang');
-        if (!empty($_SERVER['REMOTE_ADDR']))
-            $options['userip'] = $_SERVER['REMOTE_ADDR'];
 
-        $options_list = array('as_sitesearch', 'imgc', 'imgcolor', 'imgtype', 'safe', 'as_sitesearch');
+        $options_list = array('imgColorType', 'imgDominantColor', 'imgType', 'safe', 'siteSearch');
         foreach ($options_list as $o)
         {
             if ($this->config($o))
                 $options[$o] = $this->config($o);
         }
-        try
-        {
-            $api_client = new ImagesSearch();
-            $results = $api_client->search($keyword, $options);
-        } catch (Exception $e)
-        {
-            throw new \Exception(strip_tags($e->getMessage()));
-        }
+        $api_client = new CustomSearchApi($this->config('cx'), $this->config('key'));
+        $results = $api_client->images($keyword, $options);
 
-        if (empty($results['responseData']) || empty($results['responseData']['results']))
+        if (empty($results['items']) || !is_array($results['items']))
             return array();
 
-        return $this->prepareResults($results['responseData']['results']);
+        return $this->prepareResults($results['items']);
     }
 
     private function prepareResults($results)
     {
         $data = array();
-        foreach ($results as $key => $r)
+        foreach ($results as $r)
         {
+            if (!isset($r['image']))
+                continue;
             $content = new Content;
 
-            $content->unique_id = $r['imageId'];
-            $content->title = $r['titleNoFormatting'];
-            $content->description = trim($r['contentNoFormatting']);
-            if ($max_size = $this->config('description_size'))
-                $content->description = TextHelper::truncate($content->description, $max_size);
+            $content->title = trim(str_replace('...', '', strip_tags($r['title'])));
+            $content->img = $r['link'];
+            $content->unique_id = md5($r['link']);
+            $description = trim(str_replace('...', '', strip_tags($r['snippet'])));
+            if ($description != $content->title)
+                $content->description = $description;
+            $content->url = $r['image']['contextLink'];
 
-            $content->img = $r['url'];
-            $content->url = $r['originalContextUrl'];
-
-            $extra = new ExtraDataGoogleImages;
-            $extra->source = $r['visibleUrl'];
-            $content->extra = $extra;
+            $content->extra = new ExtraDataGoogleImages();
+            $content->extra->source = parse_url($content->url, PHP_URL_HOST);
+            ExtraDataGoogleImages::fillAttributes($content->extra, $r);
             $data[] = $content;
         }
         return $data;

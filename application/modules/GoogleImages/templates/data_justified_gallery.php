@@ -18,7 +18,7 @@ $rand = rand(0, 100000);
 
 <?php if ($title): ?>
     <h3><?php echo esc_html($title); ?></h3>
-<?php endif; ?>    
+<?php endif; ?>
 
 <div class="cegg-flickr-gallery">
     <?php foreach ($items as $item): ?>
@@ -27,7 +27,6 @@ $rand = rand(0, 100000);
         </a>
     <?php endforeach; ?>
 </div>
-
 <script>
     jQuery(document).ready(function() {
 

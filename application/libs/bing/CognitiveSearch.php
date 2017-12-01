@@ -19,7 +19,7 @@ require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATO
 
 class CognitiveSearch extends RestClient {
                           
-    const API_URI_BASE = 'https://api.cognitive.microsoft.com/bing/v5.0';
+    const API_URI_BASE = 'https://api.cognitive.microsoft.com/bing/v7.0';
 
     private $subscription_key = null;
     protected $_responseTypes = array(
@@ -48,7 +48,7 @@ class CognitiveSearch extends RestClient {
 
     /**
      * Image Search API
-     * @link: https://msdn.microsoft.com/en-us/library/dn760791.aspx
+     * @link: https://docs.microsoft.com/en-us/rest/api/cognitiveservices/bing-images-api-v7-reference
      */
     public function images($query, $params = array())
     {

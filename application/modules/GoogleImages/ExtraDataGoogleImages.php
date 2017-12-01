@@ -13,4 +13,6 @@ use ContentEgg\application\components\ExtraData;
  */
 class ExtraDataGoogleImages extends ExtraData {
     
+    public $mime;
+    public $image = array();
 }

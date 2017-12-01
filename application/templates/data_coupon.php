@@ -54,11 +54,12 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>         
                     <div class="cegg-btn-row cegg-mb10">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::couponBtnText(); ?></a> 
-                        <?php if (!empty($item['domain'])): ?>
+
+                        <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                             <div class="cegg-mb5">
-                                <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="text-muted title-case"><?php echo esc_html($item['domain']); ?></small>
+                                <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
                             </div>
-                        <?php endif; ?>                    
+                        <?php endif; ?>
 
                     </div> 
                 </div>

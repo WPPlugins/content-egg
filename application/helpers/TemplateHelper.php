@@ -333,10 +333,33 @@ class TemplateHelper {
         $params = array(
             'select' => 'date(create_date) as date, price as price',
             'where' => $where . ' AND TIMESTAMPDIFF( DAY, create_date, "' . current_time('mysql') . '") <= ' . $days,
-            'group' => 'date',
-            'order' => 'date DESC'
+            //'group' => 'date',
+            'order' => 'date ASC'
         );
-        $prices = PriceHistoryModel::model()->findAll($params);
+        $results = PriceHistoryModel::model()->findAll($params);
+        $results = array_reverse($results);
+        $prices = array();
+        /**
+         * php fix for selecting non-aggregate columns
+         * @see: https://stackoverflow.com/questions/1066453/mysql-group-by-and-order-by
+         */
+        foreach ($results as $key => $r)
+        {
+            if ($key > 0 && $results[$key - 1]['date'] == $r['date'])
+                continue;
+            $price = array(
+                'date' => $r['date'],
+                'price' => $r['price'],
+            );
+            $prices[] = $price;
+        }
+
+        //add last known price to the chart 
+        $price = array(
+            'date' => $r['date'],
+            'price' => $r['price'],
+        );
+        $prices[] = $price;
 
         $data = array(
             'chartType' => 'Area',
@@ -460,6 +483,21 @@ class TemplateHelper {
             return $blank_on_error ? self::getBlankImg() : false;
         $remote_url = 'https://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
+    }
+
+    public static function getMerhantName(array $item, $print = false)
+    {
+        if (!empty($item['domain']))
+            $name = ucwords($item['domain']);
+        elseif (!empty($item['merchant']))
+            $name = $item['merchant'];
+        else
+            $name = '';
+
+        if ($print)
+            echo \esc_html($name);
+        else
+            return $name;
     }
 
     public static function getMerchantLogoDir()

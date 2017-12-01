@@ -2,8 +2,6 @@
 
 namespace ContentEgg\application\components;
 
-use ContentEgg\application\Plugin;
-
 /**
  * Config class file
  *

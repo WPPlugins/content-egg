@@ -21,8 +21,20 @@ class CouponConfig extends AffiliateParserModuleConfig {
                 'description' => __('Save images on server', 'content-egg'),
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
-                'section' => 'default',
             ),
+            'hide_expired' => array(
+                'title' => __('Hide expired', 'content-egg'),
+                'description' => __('Hide expired coupons.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),
+                'default' => false,
+            ),            
+            'hide_future' => array(
+                'title' => __('Hide future', 'content-egg'),
+                'description' => __('Hide future coupons.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),
+                'default' => false,
+            ),
+            
         );
 
         $parent = parent::options();

@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 4.1.0\n"
+"Project-Id-Version: Content Egg 4.3.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2017-10-17 14:20:22+00:00\n"
+"POT-Creation-Date: 2017-11-22 18:14:16+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -141,17 +141,17 @@ msgstr ""
 msgid "Product Search..."
 msgstr ""
 
-#: application/WooIntegrator.php:477
+#: application/WooIntegrator.php:488
 msgid "Last updated on %s"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:164
-#: application/helpers/TemplateHelper.php:569
+#: application/helpers/TemplateHelper.php:584
 msgid "Buy Now"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:173
-#: application/helpers/TemplateHelper.php:574
+#: application/helpers/TemplateHelper.php:589
 msgid "Shop Sale"
 msgstr ""
 
@@ -224,6 +224,7 @@ msgstr ""
 #: application/modules/GdeSlon/templates/data_grid.php:7
 #: application/modules/Impactradius/templates/data_grid.php:7
 #: application/modules/Linkshare/templates/data_grid.php:7
+#: application/modules/LomadeeProducts/templates/data_grid.php:7
 #: application/modules/Offer/templates/data_grid.php:7
 #: application/modules/Optimisemedia/templates/data_grid.php:7
 #: application/modules/PayTM/templates/data_grid.php:7
@@ -253,6 +254,7 @@ msgstr ""
 #: application/modules/GdeSlon/templates/data_item.php:7
 #: application/modules/Impactradius/templates/data_item.php:7
 #: application/modules/Linkshare/templates/data_item.php:7
+#: application/modules/LomadeeProducts/templates/data_item.php:7
 #: application/modules/Market/templates/data_item.php:5
 #: application/modules/Offer/templates/data_item.php:7
 #: application/modules/Optimisemedia/templates/data_item.php:7
@@ -284,6 +286,7 @@ msgstr ""
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Impactradius/templates/data_list.php:6
 #: application/modules/Linkshare/templates/data_list.php:6
+#: application/modules/LomadeeProducts/templates/data_list.php:6
 #: application/modules/Offer/templates/data_list.php:6
 #: application/modules/Optimisemedia/templates/data_list.php:6
 #: application/modules/Ozon/templates/data_grid.php:7
@@ -312,6 +315,7 @@ msgstr ""
 #: application/modules/GdeSlon/templates/data_price_tracker_alert.php:7
 #: application/modules/Impactradius/templates/data_price_tracker_alert.php:7
 #: application/modules/Linkshare/templates/data_price_tracker_alert.php:7
+#: application/modules/LomadeeProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/Offer/templates/data_price_tracker_alert.php:7
 #: application/modules/Optimisemedia/templates/data_price_tracker_alert.php:7
 #: application/modules/Ozon/templates/data_price_tracker_alert.php:7
@@ -330,6 +334,7 @@ msgstr ""
 #: application/modules/AdmitadCoupons/templates/data_coupons.php:6
 #: application/modules/AffilinetCoupons/templates/data_coupons.php:6
 #: application/modules/Coupon/templates/data_coupons.php:6
+#: application/modules/LomadeeCoupons/templates/data_coupons.php:6
 #: application/modules/SkimlinksCoupons/templates/data_coupons.php:6
 #: application/modules/TradedoublerCoupons/templates/data_coupons.php:6
 #: application/modules/TradetrackerCoupons/templates/data_coupons.php:6
@@ -367,7 +372,7 @@ msgstr ""
 #: application/modules/Amazon/templates/data_compare.php:102
 #: application/modules/Ebay/templates/data_item.php:81
 #: application/templates/blocks/item_after_price_row.php:20
-#: application/templates/data_list.php:82 templates/block_offers_list.php:89
+#: application/templates/data_list.php:82 templates/block_offers_list.php:88
 #: templates/block_offers_logo.php:82
 msgid "Free shipping"
 msgstr ""
@@ -375,7 +380,7 @@ msgstr ""
 #: application/modules/Amazon/templates/data_compare.php:108
 #: application/templates/blocks/item_after_price_row.php:9
 #: application/templates/data_list.php:54 templates/block_offers_list.php:57
-#: templates/block_offers_logo.php:57 templates/block_price_comparison.php:42
+#: templates/block_offers_logo.php:57 templates/block_price_comparison.php:44
 msgid "new"
 msgstr ""
 
@@ -386,15 +391,15 @@ msgstr ""
 #: application/templates/data_list.php:56
 #: application/templates/data_list.php:63 templates/block_offers_list.php:59
 #: templates/block_offers_list.php:66 templates/block_offers_logo.php:59
-#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:44
-#: templates/block_price_comparison.php:51
+#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:46
+#: templates/block_price_comparison.php:53
 msgid "from"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:16
 #: application/templates/data_list.php:63 templates/block_offers_list.php:66
-#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:51
+#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:53
 msgid "used"
 msgstr ""
 
@@ -406,13 +411,13 @@ msgid "Shop Now"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_compare.php:141
-#: application/templates/blocks/item_features.php:3
-#: application/templates/blocks/item_features.php:14
-#: application/templates/blocks/item_features.php:23
+#: application/templates/blocks/item_features.php:22
 #: application/templates/blocks/item_features.php:32
-#: application/templates/blocks/item_features.php:41
-#: application/templates/blocks/item_features.php:50
-#: application/templates/blocks/item_features.php:59
+#: application/templates/blocks/item_features.php:44
+#: application/templates/blocks/item_features.php:56
+#: application/templates/blocks/item_features.php:68
+#: application/templates/blocks/item_features.php:81
+#: application/templates/blocks/item_features.php:90
 msgid "Features"
 msgstr ""
 
@@ -436,6 +441,7 @@ msgstr ""
 #: application/modules/BingImages/templates/data_image.php:5
 #: application/modules/GoogleImages/templates/data_image.php:5
 #: application/modules/Pixabay/templates/data_image.php:5
+#: application/modules/QwantImages/templates/data_image.php:5
 msgid "Image"
 msgstr ""
 
@@ -444,6 +450,7 @@ msgstr ""
 #: application/modules/GoogleImages/templates/data_justified_gallery.php:7
 #: application/modules/Ozon/templates/data_compare.php:179
 #: application/modules/Pixabay/templates/data_justified_gallery.php:7
+#: application/modules/QwantImages/templates/data_justified_gallery.php:7
 msgid "Gallery"
 msgstr ""
 
@@ -459,14 +466,13 @@ msgstr ""
 #: application/modules/Flickr/templates/data_simple.php:5
 #: application/modules/Freebase/templates/data_simple.php:5
 #: application/modules/GoogleBooks/templates/data_simple.php:5
-#: application/modules/GoogleImages/templates/data_simple.php:5
 #: application/modules/Twitter/templates/data_simple.php:5
 #: application/modules/VkNews/templates/data_simple.php:5
 #: application/modules/Youtube/templates/data_simple.php:5
 msgid "Simple"
 msgstr ""
 
-#: application/modules/Coupon/views/metabox_module.php:110
+#: application/modules/Coupon/views/metabox_module.php:112
 #: application/modules/Offer/views/metabox_module.php:99
 msgid "Last update: "
 msgstr ""
@@ -480,7 +486,7 @@ msgid "VIEW THIS ITEM"
 msgstr ""
 
 #: application/modules/Ebay/templates/data_item.php:58
-#: application/templates/data_grid.php:67
+#: application/templates/data_grid.php:66
 msgid "Bids:"
 msgstr ""
 
@@ -500,18 +506,18 @@ msgstr ""
 msgid "EEK:"
 msgstr ""
 
-#: application/modules/Envato/templates/_item_details.php:2
-#: application/modules/Udemy/templates/_item_details.php:2
+#: application/modules/Envato/templates/_item_details_bottom.php:2
+#: application/modules/Udemy/templates/_item_details_bottom.php:29
 msgid "What Will I Learn?"
 msgstr ""
 
-#: application/modules/Envato/templates/_item_details.php:10
-#: application/modules/Udemy/templates/_item_details.php:10
+#: application/modules/Envato/templates/_item_details_bottom.php:10
+#: application/modules/Udemy/templates/_item_details_bottom.php:37
 msgid "Requirements"
 msgstr ""
 
-#: application/modules/Envato/templates/_item_details.php:18
-#: application/modules/Udemy/templates/_item_details.php:18
+#: application/modules/Envato/templates/_item_details_bottom.php:18
+#: application/modules/Udemy/templates/_item_details_bottom.php:45
 msgid "Target audience"
 msgstr ""
 
@@ -521,6 +527,10 @@ msgstr ""
 
 #: application/modules/Flickr/templates/data_simple.php:20
 msgid "Photo %s on Flickr"
+msgstr ""
+
+#: application/modules/Flipkart/templates/_item_details_top.php:4
+msgid "Highlights"
 msgstr ""
 
 #: application/modules/Freebase/templates/data_simple.php:27
@@ -586,6 +596,22 @@ msgstr ""
 msgid "Description"
 msgstr ""
 
+#: application/modules/Udemy/templates/_item_details_bottom.php:8
+msgid "Created by"
+msgstr ""
+
+#: application/modules/Udemy/templates/_item_details_bottom.php:19
+msgid "Rating:"
+msgstr ""
+
+#: application/modules/Udemy/templates/_item_details_bottom.php:19
+msgid "reviews"
+msgstr ""
+
+#: application/modules/Udemy/templates/_item_details_bottom.php:23
+msgid "students enrolled"
+msgstr ""
+
 #: application/modules/Youtube/templates/data_responsive_embed.php:5
 msgid "Large"
 msgstr ""
@@ -594,7 +620,11 @@ msgstr ""
 msgid "Tile"
 msgstr ""
 
-#: application/templates/blocks/item_features.php:69
+#: application/templates/blocks/item_after_price_row.php:31
+msgid "offers"
+msgstr ""
+
+#: application/templates/blocks/item_features.php:3
 msgid "Specifications"
 msgstr ""
 
@@ -673,7 +703,7 @@ msgstr ""
 msgid "End date:"
 msgstr ""
 
-#: application/templates/data_grid.php:85
+#: application/templates/data_grid.php:84
 #: application/templates/data_list.php:93
 msgid "Last updated on"
 msgstr ""
@@ -706,7 +736,7 @@ msgstr ""
 msgid "Price comparison widget"
 msgstr ""
 
-#: templates/block_price_comparison.php:71
+#: templates/block_price_comparison.php:73
 msgid "Last Amazon price update was:"
 msgstr ""
 

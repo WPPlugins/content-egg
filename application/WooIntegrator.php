@@ -130,8 +130,19 @@ class WooIntegrator {
                 $product->set_sale_price($item['price'] * $currency_rate);
             } else
             {
-                $product->set_regular_price($item['price'] * $currency_rate);
-                $product->set_sale_price(null);
+                /*
+                 * If my initial import from LEGO filled in all the correct Retail values, 
+                 * I don’t want them touched.  Retail should never really be changed regardless 
+                 * of the new lowest price.
+                 */
+                if ($product->get_regular_price() && \apply_filters('cegg_dont_touch_retail_price', false))
+                {
+                    $product->set_sale_price($item['price'] * $currency_rate);
+                } else
+                {
+                    $product->set_regular_price($item['price'] * $currency_rate);
+                    $product->set_sale_price(null);
+                }
             }
         } else
         {
@@ -466,12 +477,12 @@ class WooIntegrator {
                 return;
 
             if ($echo_update_date == 'amazon' && ($item['module_id'] != 'Amazon' && !strstr($item['module_id'], 'AE__amazon')))
-                    return;
-            
+                return;
+
             if (empty($item['last_update']))
                 return;
-            
-            
+
+
             $date = TemplateHelper::dateFormatFromGmt($item['last_update'], true);
 
             echo '<span class="price_updated">' . sprintf(__('Last updated on %s', 'content-egg-tpl'), $date) . '</span>';

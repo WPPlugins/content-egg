@@ -183,7 +183,7 @@ class CurrencyHelper {
             ),
             'BRL' => array(
                 'currency_symbol' => 'R$',
-                'currency_pos' => 'left',
+                'currency_pos' => 'left_space',
                 'thousand_sep' => '.',
                 'decimal_sep' => ',',
                 'num_decimals' => 2,
@@ -244,7 +244,31 @@ class CurrencyHelper {
                 'decimal_sep' => ',',
                 'num_decimals' => 2,
                 'name' => 'Romanian Leu',
-            ),      
+            ),
+            'EGP' => array(
+                'currency_symbol' => 'جنيه',
+                'currency_pos' => 'left_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Egypt Pound',
+            ),
+            'KWD' => array(
+                'currency_symbol' => 'KD',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '',
+                'num_decimals' => 2,
+                'name' => 'Kuwaiti dinar',
+            ),
+            'TRY' => array(
+                'currency_symbol' => 'TL',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Turkish Lira',
+            ),
         );
     }
 

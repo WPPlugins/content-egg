@@ -1,7 +1,6 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 
 <div class="egg-container egg-grid">
@@ -29,9 +28,9 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </div>
 
                         <div class="producttitle">
-                            <?php if (!empty($item['domain'])): ?>
+                            <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                                 <div class="cegg-mb10">    
-                                    <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="title-case"><?php echo $item['domain']; ?></small>
+                                    <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="title-case"><?php echo esc_html($merhant); ?></small>
                                 </div>
                             <?php endif; ?>
                             <?php echo esc_html(TemplateHelper::truncate($item['title'], 80)); ?>                 
@@ -43,8 +42,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                             echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
                             echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                             ?></span>
-                            <?php if(!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif;?>
-                            
+                                    <?php if (!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
+
                             </div>
                         <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                             <div class="cegg-title-rating">

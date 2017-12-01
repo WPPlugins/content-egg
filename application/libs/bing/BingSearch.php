@@ -104,26 +104,6 @@ class BingSearch extends RestClient {
         }
 
         $add_url = '';
-        /*
-         * В новом API не удалось передать массив фильтров
-         * Работает только один фильтр
-         *
-          // fucking microsoft query format for filters
-          // ...&Image.Filters=Size:Small&Image.Filters=Color:Monochrome
-          if (isset($_query['ImageFilters']) && $_query['ImageFilters'])
-          {
-          foreach ($_query['ImageFilters'] as $name => $value)
-          {
-          if (!$add_url)
-          $add_url .= '?';
-          else
-          $add_url .= '&';
-          $add_url .= "ImageFilters=" . "'" . $name  . ':' . $value . "'";
-          }
-          unset($_query['ImageFilters']);
-          }
-         * 
-         */
 
         // Все параметры (кроме начинающихся с $) заключим в одинарные кавычки
         foreach ($_query as $k => $q)

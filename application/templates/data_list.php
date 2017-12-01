@@ -29,10 +29,10 @@ use ContentEgg\application\helpers\TextHelper;
                     <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-title-rating">
                             <span class="rating_default"><?php
-                        echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
-                        echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
-                        ?></span>
-                        <?php if(!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif;?>
+                                echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
+                                echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
+                                ?></span>
+                            <?php if (!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
                         </div>
                     <?php endif; ?>                    
                 </div>
@@ -71,12 +71,12 @@ use ContentEgg\application\helpers\TextHelper;
                     <div class="cegg-btn-row cegg-mb5">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
                     </div>  
-                    <?php if (!empty($item['domain'])): ?>
+
+                    <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                         <div class="cegg-mb5">
-                            <?php $merhant_ico = TemplateHelper::getMerhantIconUrl($item, true); ?>
-                            <?php if ($merhant_ico): ?><img src="<?php echo esc_attr($merhant_ico); ?>" /><?php endif; ?><small class="text-muted title-case"><?php echo esc_html($item['domain']); ?></small>
+                            <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
                         </div>
-                    <?php endif; ?>                    
+                    <?php endif; ?>
 
                     <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
                         <div class="text-success cegg-font60 cegg-lineheight15"><?php _e('Free shipping', 'content-egg-tpl'); ?></div>

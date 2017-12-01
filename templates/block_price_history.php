@@ -21,6 +21,6 @@ if (!$title)
 ?>
 
 <div class="egg-container">
-                <?php $this->renderBlock('price_history', array('item' => $item, 'module_id' => $module_id, 'title' => $title)); ?>
+    <?php $this->renderBlock('price_history', array('item' => $item, 'module_id' => $module_id, 'title' => $title)); ?>
 
 </div>

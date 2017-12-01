@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TextHelper;
 ?>
 <?php
 $all_items = TemplateHelper::sortAllByPrice($data);
-$amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data); 
+$amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
 ?>
 
 <div class="egg-container cegg-list-withlogos">
@@ -34,8 +34,8 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                 <div class="col-md-5 col-sm-5 col-xs-12 cegg-desc-cell">
                     <div class="cegg-no-top-margin cegg-list-logo-title">
                         <b><a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">
-                            <?php echo esc_html(TextHelper::truncate($item['title'], 100)); ?>
-                        </a></b>
+                                <?php echo esc_html(TextHelper::truncate($item['title'], 100)); ?>
+                            </a></b>
                     </div>
                 </div>
 
@@ -78,13 +78,12 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                     <div class="cegg-btn-row cegg-mb5">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
                     </div>  
-                    <?php if (!empty($item['domain'])): ?>
+                    <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                         <div class="cegg-mb5">
-                            <?php $merhant_ico = TemplateHelper::getMerhantIconUrl($item, true);?>
-                            <?php if ($merhant_ico): ?><img src="<?php echo esc_attr($merhant_ico); ?>" /><?php endif; ?><small class="text-muted title-case"><?php echo esc_html($item['domain']); ?></small>
+                            <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
                         </div>
-                    <?php endif; ?>                    
-                    
+                    <?php endif; ?>
+
                     <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
                         <div class="text-success cegg-font60 cegg-lineheight15"><?php _e('Free shipping', 'content-egg-tpl'); ?></div>
                     <?php endif; ?>    

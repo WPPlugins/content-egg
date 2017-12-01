@@ -13,8 +13,6 @@ use ContentEgg\application\components\AffiliateParserModuleConfig;
  */
 class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
 
-    //e2ca1aa65eed1cfd8d6297450f3558fd
-
     public function options()
     {
         $optiosn = array(
@@ -63,6 +61,22 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+            'siteId' => array(
+                'title' => 'Site ID <span class="cegg_required">*</span>',
+                'description' => __('You can find your SiteID <a target="_blank" href="https://hub.skimlinks.com/account">here</a>.', 'content-egg'),                
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'required'),
+                        'when' => 'is_active',
+                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Account ID'),
+                    ),
+                ),
+                'section' => 'default',
+            ),            
+            
             'entries_per_page' => array(
                 'title' => __('Results', 'content-egg'),
                 'description' => __('Number of results for one search query.', 'content-egg'),

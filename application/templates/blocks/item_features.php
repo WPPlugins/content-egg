@@ -1,4 +1,23 @@
-<?php if (!empty($item['extra']['itemAttributes']['Feature'])): ?>
+<?php if (!empty($item['extra']['specificationList'])): ?>
+
+    <h4 class="cegg-no-top-margin"><?php _e('Specifications', 'content-egg-tpl'); ?></h4>
+    <table class='table table-condensed cegg-features-table'>
+        <tbody>
+
+            <?php foreach ($item['extra']['specificationList'] as $specificationList): ?>
+                <?php
+                if (!empty($specificationList['key']))
+                    echo '<tr><td colspan="2"><b>' . esc_html($specificationList['key']) . '</b></td></tr>';
+                ?>
+                <?php foreach ($specificationList['values'] as $feature): ?>
+                    <tr>
+                        <td class='text-muted'><?php echo esc_html($feature['key']) ?></td><td><?php echo esc_html(join('; ', $feature['value'])); ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            <?php endforeach; ?>
+        </tbody>
+    </table>  
+<?php elseif (!empty($item['extra']['itemAttributes']['Feature'])): ?>
     <div class="cegg-features-box">
         <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
         <ul class="cegg-feature-list">
@@ -10,41 +29,53 @@
     </div>
 
 <?php elseif (!empty($item['features'])): ?>
-    <div class="cegg-features-box">
-        <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
-        <ul class="cegg-feature-list">
+    <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
+    <table class='table table-condensed cegg-features-table'>
+        <tbody>
             <?php foreach ($item['features'] as $feature): ?>
-                <li><?php echo '<strong>' . esc_html($feature['name']) . '</strong>' . ': ' . esc_html($feature['value']); ?></li>
+                <tr>
+                    <td class='text-muted'><?php echo esc_html($feature['name']) ?></td><td><?php echo esc_html($feature['value']); ?></td>
+                </tr>
             <?php endforeach; ?>
-        </ul>
-    </div>
+        </tbody>
+    </table>
 <?php elseif (!empty($item['extra']['param'])): ?>
-    <div class="cegg-features-box">
-        <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
-        <ul class="cegg-feature-list">
+
+    <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
+    <table class='table table-condensed cegg-features-table'>
+        <tbody>
             <?php foreach ($item['extra']['param'] as $fname => $fvalue): ?>
-                <li><?php echo '<strong>' . esc_html($fname) . '</strong>' . ': ' . esc_html($fvalue); ?></li>
+                <tr>
+                    <td class='text-muted'><?php echo esc_html($fname) ?></td><td><?php echo esc_html($fvalue); ?></td>
+                </tr>
             <?php endforeach; ?>
-        </ul>
-    </div> 
+        </tbody>
+    </table>        
 <?php elseif (!empty($item['extra']['features'])): ?>
-    <div class="cegg-features-box">
-        <h3 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h3>
-        <ul class="cegg-feature-list">
+
+    <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
+    <table class='table table-condensed cegg-features-table'>
+        <tbody>
             <?php foreach ($item['extra']['features'] as $feature): ?>
-                <li><?php echo '<strong>' . esc_html($feature['name']) . '</strong>' . ': ' . esc_html($feature['value']); ?></li>
+                <tr>
+                    <td class='text-muted'><?php echo esc_html($feature['name']) ?></td><td><?php echo esc_html($feature['value']); ?></td>
+                </tr>
             <?php endforeach; ?>
-        </ul>
-    </div>
+        </tbody>
+    </table>         
 <?php elseif (!empty($item['extra']['properties'])): ?>
-    <div class="cegg-features-box">
-        <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
-        <ul class="cegg-feature-list">
+
+    <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
+    <table class='table table-condensed cegg-features-table'>
+        <tbody>
             <?php foreach ($item['extra']['properties'] as $property): ?>
-                <li><?php echo '<strong>' . esc_html($property['name']) . '</strong>' . ': ' . esc_html($property['value']); ?></li>
+                <tr>
+                    <td class='text-muted'><?php echo esc_html($property['name']) ?></td><td><?php echo esc_html($property['value']); ?></td>
+                </tr>
             <?php endforeach; ?>
-        </ul>
-    </div> 
+        </tbody>
+    </table>          
+
 <?php elseif (!empty($item['extra']['keySpecs'])): ?>
     <div class="cegg-features-box">
         <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
@@ -55,34 +86,16 @@
         </ul>
     </div>
 <?php elseif (!empty($item['extra']['Detail'])): ?>
-    <div class="cegg-features-box">
-        <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
-        <ul class="cegg-feature-list">
+
+    <h4 class="cegg-no-top-margin"><?php _e('Features', 'content-egg-tpl'); ?></h4>
+    <table class='table table-condensed cegg-features-table'>
+        <tbody>
             <?php foreach ($item['extra']['Detail'] as $name => $value): ?>
-                <li><?php echo esc_html($name) ?>: <?php echo esc_html($value) ?></li>
+                <tr>
+                    <td class='text-muted'><?php echo esc_html($name) ?></td><td><?php echo esc_html($value); ?></td>
+                </tr>
             <?php endforeach; ?>
-        </ul>
-    </div>   
-<?php endif; ?>
-<?php if (!empty($item['extra']['specificationList'])): ?>
-    <div class="cegg-features-box">
-        <h4 class="cegg-no-top-margin"><?php _e('Specifications', 'content-egg-tpl'); ?></h4>
-        <ul class="cegg-feature-list">
-            <?php $i = 0; ?>
-            <?php foreach ($item['extra']['specificationList'] as $specificationList): ?>
-                <?php if (!empty($specificationList['key'])) echo '<b>' . esc_html($specificationList['key']) . '</b>'; ?>
-                <?php foreach ($specificationList['values'] as $feature): ?>
-                    <li><?php echo '<strong>' . esc_html($feature['key']) . '</strong>' . ': ' . esc_html(join('; ', $feature['value'])); ?></li>
-                    <?php $i++;
-                    if ($i >= 20)
-                        break;
-                    ?>
-                <?php endforeach; ?>
-                <?php $i++;
-                if ($i >= 20)
-                    break;
-                ?>
-    <?php endforeach; ?>
-        </ul>
-    </div>
+        </tbody>
+    </table>         
+
 <?php endif; ?>

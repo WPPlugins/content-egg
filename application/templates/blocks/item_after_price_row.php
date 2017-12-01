@@ -20,4 +20,15 @@ use ContentEgg\application\helpers\TemplateHelper;
             <br><small class="text-muted text-success"><?php _e('Free shipping', 'content-egg-tpl'); ?></small>
         <?php endif; ?>                            
     </span>
+    <?php if ($module_id == 'LomadeeProducts' && !empty($item['extra']['product']['hasOffer']) && $item['extra']['product']['hasOffer'] > 1): ?>
+
+        <span class="cegg-price">
+            <?php echo TemplateHelper::formatPriceCurrency($item['extra']['product']['priceMin'], $item['currencyCode'], '<span class="cegg-currency">', '</span>'); ?>
+            -
+            <?php echo TemplateHelper::formatPriceCurrency($item['extra']['product']['priceMax'], $item['currencyCode'], '<span class="cegg-currency">', '</span>'); ?>
+        </span>
+        (<a href="<?php echo esc_attr($item['extra']['product']['link']); ?>" target="_blank" rel="nofollow">
+            <?php echo \esc_html($item['extra']['product']['hasOffer']) ?> <?php echo _e('offers', 'content-egg-tpl'); ?>
+        </a>)
+    <?php endif; ?>    
 </div>

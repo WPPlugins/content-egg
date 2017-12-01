@@ -21,10 +21,10 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <h3 class="media-heading" id="<?php echo esc_attr($item['unique_id']); ?>"><?php echo $item['title']; ?><?php if ($item['manufacturer']): ?>, <?php echo esc_html($item['manufacturer']); ?><?php endif; ?></h3>
                     <?php if (!empty($item['extra']['data']['rating'])): ?>
                         <span class="rating"><?php
-                        echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
-                        echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
-                        ?></span>
-                        <?php endif; ?>                
+                            echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
+                            echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
+                            ?></span>
+                    <?php endif; ?>                
 
                     <div class="panel panel-default cegg-price-tracker-panel">
                         <div class="panel-body">
@@ -41,11 +41,13 @@ use ContentEgg\application\helpers\TemplateHelper;
                                 </div>
                                 <div class="col-md-5 col-sm-5 col-xs-12 text-muted">
                                     <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
-                                    <?php if (!empty($item['domain'])): ?>
+
+                                    <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                                         <div class="cegg-mb5">
-                                            <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <small class="text-muted title-case"><?php echo $item['domain']; ?></small>
+                                            <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
                                         </div>
                                     <?php endif; ?>
+
                                 </div>
                             </div>
 

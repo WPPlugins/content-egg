@@ -70,7 +70,11 @@ abstract class ParserModule extends Module {
                     $url = $item['url'];
 
                 if ($url)
-                    $data[$key]['domain'] = TextHelper::getHostName($url);
+                {
+                    $domain = TextHelper::getHostName($url);
+                    if (!in_array($domain, array('buscape.com.br')))
+                        $data[$key]['domain'] = TextHelper::getHostName($url);
+                }
             }
 
             // save img

@@ -23,7 +23,7 @@ class SkimlinksCouponsModule extends AffiliateParserModule {
         return array(
             'name' => 'Skimlinks Coupons',
             'description' => sprintf(__('Adds offers from %s.', 'content-egg'), '<a target="_blank" href="http://www.keywordrush.com/go/skimlinks">Skimlinks</a>') . ' ' .
-            __('You can search by keyword or merhant domain.', 'content-egg'),            
+            __('You can search by keyword or merchant domain.', 'content-egg'),
         );
     }
 
@@ -49,6 +49,9 @@ class SkimlinksCouponsModule extends AffiliateParserModule {
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
+        if (!$this->config('siteId'))
+            throw new \Exception('You must set Site ID option in the plugin settings.');
+
         $options = array();
 
         if ($is_autoupdate)
@@ -106,7 +109,7 @@ class SkimlinksCouponsModule extends AffiliateParserModule {
             else
                 continue;
 
-            $content->url = $r['url'];
+            $content->url = $this->creatAffiliateUrl($r['url']);
             $content->domain = $r['merchant_details']['domain'];
             $content->merchant = $r['merchant_details']['name'];
             if (!empty($r['merchant_details']['metadata']['logo']))
@@ -128,6 +131,20 @@ class SkimlinksCouponsModule extends AffiliateParserModule {
             $data[] = $content;
         }
         return $data;
+    }
+
+    /**
+     * @link: http://developers.skimlinks.com/link.html
+     */
+    private function creatAffiliateUrl($url)
+    {
+        if (!$this->config('siteId'))
+            return $url;
+
+        return 'http://go.redirectingat.com/?'
+                . 'url=' . urlencode($url)
+                . '&id=' . $this->config('siteId')
+                . '&xs=1';
     }
 
     private function getApiClient()

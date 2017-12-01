@@ -228,9 +228,12 @@ class PrefillController {
         $wordlist = array_unique($wordlist);
 
         // returns only words that have minimum 2 chars
+        /*
         $wordlist = array_filter($wordlist, function($val) {
             return mb_strlen($val, 'UTF-8') >= 2;
         });
+         * 
+         */
 
         $wordlist = array_slice($wordlist, 0, $keyword_count);
 

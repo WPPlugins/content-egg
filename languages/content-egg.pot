@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 4.1.0\n"
+"Project-Id-Version: Content Egg 4.3.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2017-10-17 14:20:25+00:00\n"
+"POT-Creation-Date: 2017-11-22 18:14:23+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -411,7 +411,7 @@ msgid "Show price update date for WooCommerce products."
 msgstr ""
 
 #: application/admin/GeneralConfig.php:291
-#: application/modules/GoogleImages/GoogleImagesConfig.php:136
+#: application/modules/GoogleImages/GoogleImagesConfig.php:164
 msgid "Disabled"
 msgstr ""
 
@@ -441,7 +441,7 @@ msgstr ""
 
 #: application/admin/LicConfig.php:33
 #: application/admin/views/lic_settings.php:3
-#: application/modules/BingImages/BingImagesConfig.php:85
+#: application/modules/BingImages/BingImagesConfig.php:86
 msgid "License"
 msgstr ""
 
@@ -898,7 +898,7 @@ msgid "Title"
 msgstr ""
 
 #: application/admin/views/_metabox_results.php:19
-#: application/modules/Coupon/views/metabox_module.php:102
+#: application/modules/Coupon/views/metabox_module.php:104
 #: application/modules/Offer/views/metabox_module.php:93
 msgid "Description"
 msgstr ""
@@ -918,13 +918,13 @@ msgstr ""
 
 #: application/admin/views/_metabox_results.php:52
 #: application/admin/views/_promo_box.php:42
-#: application/modules/Coupon/views/metabox_module.php:108
+#: application/modules/Coupon/views/metabox_module.php:110
 #: application/modules/Offer/views/metabox_module.php:96
 msgid "Go to "
 msgstr ""
 
 #: application/admin/views/_metabox_results.php:57
-#: application/modules/Coupon/views/metabox_module.php:109
+#: application/modules/Coupon/views/metabox_module.php:111
 #: application/modules/Offer/views/metabox_module.php:97
 msgid "Remove"
 msgstr ""
@@ -1127,7 +1127,7 @@ msgid "Are you sure you want to delete all results?"
 msgstr ""
 
 #: application/admin/views/metabox_module.php:49
-#: application/modules/GoogleImages/GoogleImagesConfig.php:160
+#: application/modules/GoogleImages/GoogleImagesConfig.php:170
 msgid "Search"
 msgstr ""
 
@@ -1461,22 +1461,27 @@ msgstr ""
 #: application/modules/Freebase/FreebaseConfig.php:35
 #: application/modules/GdeSlon/GdeSlonConfig.php:45
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:35
-#: application/modules/GoogleImages/GoogleImagesConfig.php:35
+#: application/modules/GoogleImages/GoogleImagesConfig.php:48
 #: application/modules/GoogleNews/GoogleNewsConfig.php:20
 #: application/modules/Impactradius/ImpactradiusConfig.php:48
 #: application/modules/Linkshare/LinkshareConfig.php:35
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:35
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:34
 #: application/modules/Market/MarketConfig.php:48
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:94
 #: application/modules/Ozon/OzonConfig.php:40
 #: application/modules/PayTM/PayTMConfig.php:30
 #: application/modules/Pepperjam/PepperjamConfig.php:56
 #: application/modules/Pixabay/PixabayConfig.php:35
+#: application/modules/QwantImages/QwantImagesConfig.php:20
+#: application/modules/QwantImages/QwantImagesConfig.php:30
+#: application/modules/QwantImages/QwantImagesConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:36
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:62
 #: application/modules/RssFetcher/RssFetcherConfig.php:35
 #: application/modules/Shareasale/ShareasaleConfig.php:65
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:67
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:81
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:35
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:35
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:92
@@ -1510,12 +1515,14 @@ msgstr ""
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Impactradius/ImpactradiusConfig.php:49
 #: application/modules/Linkshare/LinkshareConfig.php:36
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:36
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:35
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:95
 #: application/modules/Ozon/OzonConfig.php:41
 #: application/modules/PayTM/PayTMConfig.php:31
 #: application/modules/Pepperjam/PepperjamConfig.php:57
 #: application/modules/Shareasale/ShareasaleConfig.php:66
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:68
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:82
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:36
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:36
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:93
@@ -1547,7 +1554,6 @@ msgstr ""
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
 #: application/modules/Aliexpress/AliexpressConfig.php:71
 #: application/modules/Amazon/AmazonConfig.php:94
-#: application/modules/Bolcom/BolcomConfig.php:63
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:51
 #: application/modules/CjLinks/CjLinksConfig.php:61
 #: application/modules/CjProducts/CjProductsConfig.php:61
@@ -1593,12 +1599,14 @@ msgstr ""
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Impactradius/ImpactradiusConfig.php:64
 #: application/modules/Linkshare/LinkshareConfig.php:47
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:47
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:50
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:111
 #: application/modules/Ozon/OzonConfig.php:52
 #: application/modules/PayTM/PayTMConfig.php:42
 #: application/modules/Pepperjam/PepperjamConfig.php:72
 #: application/modules/Shareasale/ShareasaleConfig.php:77
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:79
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:93
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:47
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:47
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:104
@@ -1626,7 +1634,7 @@ msgstr ""
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
 #: application/modules/Aliexpress/AliexpressConfig.php:258
 #: application/modules/Amazon/AmazonConfig.php:267
-#: application/modules/BingImages/BingImagesConfig.php:202
+#: application/modules/BingImages/BingImagesConfig.php:205
 #: application/modules/Bolcom/BolcomConfig.php:173
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:215
 #: application/modules/CjProducts/CjProductsConfig.php:216
@@ -1638,10 +1646,11 @@ msgstr ""
 #: application/modules/Freebase/FreebaseConfig.php:67
 #: application/modules/GdeSlon/GdeSlonConfig.php:110
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:77
-#: application/modules/GoogleImages/GoogleImagesConfig.php:142
+#: application/modules/GoogleImages/GoogleImagesConfig.php:179
 #: application/modules/GoogleNews/GoogleNewsConfig.php:52
 #: application/modules/Impactradius/ImpactradiusConfig.php:114
 #: application/modules/Linkshare/LinkshareConfig.php:120
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:115
 #: application/modules/Market/MarketConfig.php:170
 #: application/modules/Offer/OfferConfig.php:20
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:163
@@ -1649,6 +1658,7 @@ msgstr ""
 #: application/modules/PayTM/PayTMConfig.php:103
 #: application/modules/Pepperjam/PepperjamConfig.php:140
 #: application/modules/Pixabay/PixabayConfig.php:165
+#: application/modules/QwantImages/QwantImagesConfig.php:62
 #: application/modules/Shareasale/ShareasaleConfig.php:107
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:157
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:168
@@ -1668,7 +1678,7 @@ msgstr ""
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
 #: application/modules/Aliexpress/AliexpressConfig.php:259
 #: application/modules/Amazon/AmazonConfig.php:268
-#: application/modules/BingImages/BingImagesConfig.php:203
+#: application/modules/BingImages/BingImagesConfig.php:206
 #: application/modules/Bolcom/BolcomConfig.php:174
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:216
 #: application/modules/CjProducts/CjProductsConfig.php:217
@@ -1680,16 +1690,18 @@ msgstr ""
 #: application/modules/Freebase/FreebaseConfig.php:68
 #: application/modules/GdeSlon/GdeSlonConfig.php:111
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:78
-#: application/modules/GoogleImages/GoogleImagesConfig.php:143
+#: application/modules/GoogleImages/GoogleImagesConfig.php:180
 #: application/modules/GoogleNews/GoogleNewsConfig.php:53
 #: application/modules/Impactradius/ImpactradiusConfig.php:115
 #: application/modules/Linkshare/LinkshareConfig.php:121
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:116
 #: application/modules/Market/MarketConfig.php:171
 #: application/modules/Offer/OfferConfig.php:21
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:164
 #: application/modules/Ozon/OzonConfig.php:179
 #: application/modules/PayTM/PayTMConfig.php:104
 #: application/modules/Pepperjam/PepperjamConfig.php:141
+#: application/modules/QwantImages/QwantImagesConfig.php:63
 #: application/modules/Shareasale/ShareasaleConfig.php:108
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:158
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:169
@@ -1819,7 +1831,6 @@ msgstr ""
 #: application/modules/Freebase/FreebaseConfig.php:74
 #: application/modules/GdeSlon/GdeSlonConfig.php:117
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:84
-#: application/modules/GoogleImages/GoogleImagesConfig.php:149
 #: application/modules/GoogleNews/GoogleNewsConfig.php:59
 #: application/modules/Impactradius/ImpactradiusConfig.php:121
 #: application/modules/Linkshare/LinkshareConfig.php:127
@@ -1850,7 +1861,6 @@ msgstr ""
 #: application/modules/Freebase/FreebaseConfig.php:75
 #: application/modules/GdeSlon/GdeSlonConfig.php:118
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:85
-#: application/modules/GoogleImages/GoogleImagesConfig.php:150
 #: application/modules/GoogleNews/GoogleNewsConfig.php:60
 #: application/modules/Impactradius/ImpactradiusConfig.php:122
 #: application/modules/Linkshare/LinkshareConfig.php:128
@@ -2130,7 +2140,7 @@ msgid "Commission from high to low"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:240
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:127
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:141
 #: application/modules/SkimlinksCoupons/views/search_panel.php:6
 msgid "Sales"
 msgstr ""
@@ -2292,6 +2302,7 @@ msgid "Choose products with discount. You must set category of product. Note, th
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:189
+#: application/modules/BingImages/BingImagesConfig.php:91
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:142
 #: application/modules/CjLinks/CjLinksConfig.php:86
 #: application/modules/CjLinks/CjLinksConfig.php:110
@@ -2299,6 +2310,9 @@ msgstr ""
 #: application/modules/Clickbank/ClickbankConfig.php:131
 #: application/modules/Envato/EnvatoConfig.php:122
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:110
+#: application/modules/GoogleImages/GoogleImagesConfig.php:114
+#: application/modules/GoogleImages/GoogleImagesConfig.php:127
+#: application/modules/GoogleImages/GoogleImagesConfig.php:147
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:71
 msgid "Any"
 msgstr ""
@@ -2465,6 +2479,7 @@ msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:37
 #: application/modules/Pixabay/PixabayConfig.php:36
+#: application/modules/QwantImages/QwantImagesConfig.php:21
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:37
 msgid "Number of results for a single query."
 msgstr ""
@@ -2475,10 +2490,16 @@ msgstr ""
 #: application/modules/Bolcom/BolcomConfig.php:73
 #: application/modules/Envato/EnvatoConfig.php:55
 #: application/modules/Envato/EnvatoConfig.php:70
+#: application/modules/GoogleImages/GoogleImagesConfig.php:59
+#: application/modules/GoogleImages/GoogleImagesConfig.php:73
 #: application/modules/Impactradius/ImpactradiusConfig.php:58
 #: application/modules/Impactradius/ImpactradiusConfig.php:73
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:44
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:59
 #: application/modules/Pepperjam/PepperjamConfig.php:66
 #: application/modules/Pepperjam/PepperjamConfig.php:81
+#: application/modules/QwantImages/QwantImagesConfig.php:30
+#: application/modules/QwantImages/QwantImagesConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:62
 #: application/modules/Udemy/UdemyConfig.php:74
@@ -2492,10 +2513,10 @@ msgstr ""
 #: application/modules/Flickr/FlickrConfig.php:46
 #: application/modules/Freebase/FreebaseConfig.php:51
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:51
-#: application/modules/GoogleImages/GoogleImagesConfig.php:51
 #: application/modules/GoogleNews/GoogleNewsConfig.php:36
 #: application/modules/Market/MarketConfig.php:64
 #: application/modules/Pixabay/PixabayConfig.php:51
+#: application/modules/QwantImages/QwantImagesConfig.php:36
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:52
 #: application/modules/RssFetcher/RssFetcherConfig.php:51
 #: application/modules/Twitter/TwitterConfig.php:96
@@ -2508,10 +2529,11 @@ msgstr ""
 #: application/modules/Flickr/FlickrConfig.php:47
 #: application/modules/Freebase/FreebaseConfig.php:52
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:52
-#: application/modules/GoogleImages/GoogleImagesConfig.php:52
+#: application/modules/GoogleImages/GoogleImagesConfig.php:64
 #: application/modules/GoogleNews/GoogleNewsConfig.php:37
 #: application/modules/Market/MarketConfig.php:65
 #: application/modules/Pixabay/PixabayConfig.php:52
+#: application/modules/QwantImages/QwantImagesConfig.php:37
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:53
 #: application/modules/RssFetcher/RssFetcherConfig.php:52
 #: application/modules/Twitter/TwitterConfig.php:97
@@ -2536,34 +2558,70 @@ msgid "(unspecified)"
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:75
-#: application/modules/GoogleImages/GoogleImagesConfig.php:130
+#: application/modules/GoogleImages/GoogleImagesConfig.php:158
 #: application/modules/Pixabay/PixabayConfig.php:146
+#: application/modules/QwantImages/QwantImagesConfig.php:52
 msgid "Safe search"
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:76
+#: application/modules/QwantImages/QwantImagesConfig.php:53
 msgid "Filter images for adult content."
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:79
+#: application/modules/QwantImages/QwantImagesConfig.php:56
 msgid "Return images with adult content"
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:80
+#: application/modules/QwantImages/QwantImagesConfig.php:57
 msgid "Do not return images with adult content"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:86
-msgid "Filter images by the type of license applied to the image."
+#: application/modules/BingImages/BingImagesConfig.php:87
+msgid "Filter images by the type of license applied to the image. <a target=\"_blank\" href=\"http://help.bing.microsoft.com/#apex/18/en-us/10006/0\">Read more</a>."
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:89
-#: application/modules/BingImages/BingImagesConfig.php:104
-#: application/modules/BingImages/BingImagesConfig.php:117
-#: application/modules/BingImages/BingImagesConfig.php:141
-#: application/modules/BingImages/BingImagesConfig.php:154
-#: application/modules/BingImages/BingImagesConfig.php:166
-#: application/modules/BingImages/BingImagesConfig.php:181
+#: application/modules/BingImages/BingImagesConfig.php:92
+#: application/modules/BingImages/views/search_panel.php:3
+msgid "Public"
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:93
+#: application/modules/BingImages/views/search_panel.php:4
+msgid "Share"
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:94
+msgid "Share commercially "
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:95
+#: application/modules/BingImages/views/search_panel.php:6
+msgid "Modify"
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:96
+#: application/modules/BingImages/BingImagesConfig.php:189
+#: application/modules/BingImages/views/search_panel.php:7
+msgid "Modify commercially"
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:102
+msgid "Aspect"
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:103
+msgid "Filter images by aspect ratio."
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:106
+#: application/modules/BingImages/BingImagesConfig.php:119
+#: application/modules/BingImages/BingImagesConfig.php:143
+#: application/modules/BingImages/BingImagesConfig.php:156
+#: application/modules/BingImages/BingImagesConfig.php:168
+#: application/modules/BingImages/BingImagesConfig.php:184
 #: application/modules/Bolcom/BolcomConfig.php:100
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:91
 #: application/modules/Envato/EnvatoConfig.php:79
@@ -2573,9 +2631,9 @@ msgstr ""
 #: application/modules/Pixabay/PixabayConfig.php:85
 #: application/modules/Pixabay/PixabayConfig.php:99
 #: application/modules/Pixabay/PixabayConfig.php:112
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:115
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:123
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:138
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:129
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:137
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:152
 #: application/modules/SkimlinksCoupons/views/search_panel.php:2
 #: application/modules/Udemy/UdemyConfig.php:157
 #: application/modules/Udemy/UdemyConfig.php:204
@@ -2583,243 +2641,216 @@ msgstr ""
 msgid "All"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:90
-#: application/modules/BingImages/views/search_panel.php:3
-msgid "Public"
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:91
-#: application/modules/BingImages/views/search_panel.php:4
-msgid "Share"
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:92
-msgid "Share commercially "
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:93
-#: application/modules/BingImages/views/search_panel.php:6
-msgid "Modify"
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:94
-#: application/modules/BingImages/BingImagesConfig.php:186
-#: application/modules/BingImages/views/search_panel.php:7
-msgid "Modify commercially"
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:100
-msgid "Aspect"
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:101
-msgid "Filter images by aspect ratio."
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:105
+#: application/modules/BingImages/BingImagesConfig.php:107
 msgid "Square"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:106
+#: application/modules/BingImages/BingImagesConfig.php:108
 msgid "Wide"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:107
+#: application/modules/BingImages/BingImagesConfig.php:109
 msgid "Tall"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:113
-#: application/modules/GoogleImages/GoogleImagesConfig.php:67
+#: application/modules/BingImages/BingImagesConfig.php:115
+#: application/modules/GoogleImages/GoogleImagesConfig.php:115
 msgid "Color"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:114
+#: application/modules/BingImages/BingImagesConfig.php:116
 msgid "Filter images by color."
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:118
+#: application/modules/BingImages/BingImagesConfig.php:120
 msgid "Color images"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:119
-#: application/modules/GoogleImages/GoogleImagesConfig.php:72
+#: application/modules/BingImages/BingImagesConfig.php:121
 msgid "Black and white"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:120
-#: application/modules/GoogleImages/GoogleImagesConfig.php:84
+#: application/modules/BingImages/BingImagesConfig.php:122
+#: application/modules/GoogleImages/GoogleImagesConfig.php:128
 msgid "Black"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:121
-#: application/modules/GoogleImages/GoogleImagesConfig.php:85
+#: application/modules/BingImages/BingImagesConfig.php:123
+#: application/modules/GoogleImages/GoogleImagesConfig.php:129
 msgid "Blue"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:122
-#: application/modules/GoogleImages/GoogleImagesConfig.php:86
+#: application/modules/BingImages/BingImagesConfig.php:124
+#: application/modules/GoogleImages/GoogleImagesConfig.php:130
 msgid "Brown"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:123
-#: application/modules/GoogleImages/GoogleImagesConfig.php:87
+#: application/modules/BingImages/BingImagesConfig.php:125
+#: application/modules/GoogleImages/GoogleImagesConfig.php:116
+#: application/modules/GoogleImages/GoogleImagesConfig.php:131
 msgid "Gray"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:124
-#: application/modules/GoogleImages/GoogleImagesConfig.php:88
+#: application/modules/BingImages/BingImagesConfig.php:126
+#: application/modules/GoogleImages/GoogleImagesConfig.php:132
 msgid "Green"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:125
-#: application/modules/GoogleImages/GoogleImagesConfig.php:89
+#: application/modules/BingImages/BingImagesConfig.php:127
 msgid "Orange"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:126
-#: application/modules/GoogleImages/GoogleImagesConfig.php:90
+#: application/modules/BingImages/BingImagesConfig.php:128
+#: application/modules/GoogleImages/GoogleImagesConfig.php:133
 msgid "Pink"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:127
-#: application/modules/GoogleImages/GoogleImagesConfig.php:91
+#: application/modules/BingImages/BingImagesConfig.php:129
+#: application/modules/GoogleImages/GoogleImagesConfig.php:134
 msgid "Purple"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:128
-#: application/modules/GoogleImages/GoogleImagesConfig.php:92
+#: application/modules/BingImages/BingImagesConfig.php:130
 msgid "Red"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:129
+#: application/modules/BingImages/BingImagesConfig.php:131
+#: application/modules/GoogleImages/GoogleImagesConfig.php:135
 msgid "Teal"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:130
-#: application/modules/GoogleImages/GoogleImagesConfig.php:94
+#: application/modules/BingImages/BingImagesConfig.php:132
+#: application/modules/GoogleImages/GoogleImagesConfig.php:136
 msgid "White"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:131
-#: application/modules/GoogleImages/GoogleImagesConfig.php:95
+#: application/modules/BingImages/BingImagesConfig.php:133
+#: application/modules/GoogleImages/GoogleImagesConfig.php:137
 msgid "Yellow"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:137
+#: application/modules/BingImages/BingImagesConfig.php:139
 msgid "Freshness"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:138
+#: application/modules/BingImages/BingImagesConfig.php:140
 msgid "Filter images by when Bing discovered the image."
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:142
+#: application/modules/BingImages/BingImagesConfig.php:144
 msgid "Last 24 hours"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:143
+#: application/modules/BingImages/BingImagesConfig.php:145
 msgid "Last 7 days"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:144
+#: application/modules/BingImages/BingImagesConfig.php:146
 msgid "Last 30 days"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:150
+#: application/modules/BingImages/BingImagesConfig.php:152
 msgid "Image content"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:151
+#: application/modules/BingImages/BingImagesConfig.php:153
 msgid "Filter images by content."
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:155
+#: application/modules/BingImages/BingImagesConfig.php:157
 msgid "Person's face"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:156
+#: application/modules/BingImages/BingImagesConfig.php:158
 msgid "Person's head and shoulders"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:162
+#: application/modules/BingImages/BingImagesConfig.php:164
 msgid "Image type"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:163
+#: application/modules/BingImages/BingImagesConfig.php:165
 msgid "Filter images by image type."
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:167
+#: application/modules/BingImages/BingImagesConfig.php:169
 msgid "Animated GIFs"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:168
+#: application/modules/BingImages/BingImagesConfig.php:170
 msgid "Clip art images"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:169
+#: application/modules/BingImages/BingImagesConfig.php:171
 msgid "Line drawings"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:170
+#: application/modules/BingImages/BingImagesConfig.php:172
 msgid "Photographs"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:171
+#: application/modules/BingImages/BingImagesConfig.php:173
 msgid "Shopping"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:177
+#: application/modules/BingImages/BingImagesConfig.php:174
+msgid "Transparent"
+msgstr ""
+
+#: application/modules/BingImages/BingImagesConfig.php:180
 #: application/modules/Flickr/FlickrConfig.php:86
-#: application/modules/GoogleImages/GoogleImagesConfig.php:101
+#: application/modules/GoogleImages/GoogleImagesConfig.php:93
 #: application/modules/Pixabay/PixabayConfig.php:67
 msgid "Size"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:178
+#: application/modules/BingImages/BingImagesConfig.php:181
 msgid "Filter images by size."
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:182
+#: application/modules/BingImages/BingImagesConfig.php:185
 msgid "Less than 200x200 pixels"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:183
+#: application/modules/BingImages/BingImagesConfig.php:186
 msgid "Greater than or equal to 200x200 but less than 500x500"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:184
+#: application/modules/BingImages/BingImagesConfig.php:187
 msgid "500x500 pixels or larger"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:185
+#: application/modules/BingImages/BingImagesConfig.php:188
 msgid "Wallpaper images"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:192
+#: application/modules/BingImages/BingImagesConfig.php:195
 msgid "Domain"
 msgstr ""
 
-#: application/modules/BingImages/BingImagesConfig.php:193
+#: application/modules/BingImages/BingImagesConfig.php:196
 msgid "Limit the search to only that domain. For example ask: wikimedia.org"
 msgstr ""
 
 #: application/modules/BingImages/templates/data_simple.php:5
+#: application/modules/GoogleImages/templates/data_simple.php:5
 #: application/modules/GoogleNews/templates/data_simple.php:5
+#: application/modules/QwantImages/templates/data_simple.php:5
 #: application/modules/RelatedKeywords/templates/data_simple.php:5
 #: application/modules/RssFetcher/templates/data_simple.php:5
 msgid "Simple"
 msgstr ""
 
 #: application/modules/BingImages/templates/data_simple.php:18
-#: application/modules/GoogleImages/templates/data_simple.php:20
+#: application/modules/GoogleImages/templates/data_simple.php:18
+#: application/modules/QwantImages/templates/data_simple.php:18
 msgid "Source: %s"
 msgstr ""
 
 #: application/modules/BingImages/views/search_panel.php:2
 #: application/modules/Flickr/FlickrConfig.php:75
 #: application/modules/Flickr/views/search_panel.php:2
-#: application/modules/GoogleImages/GoogleImagesConfig.php:24
+#: application/modules/GoogleImages/GoogleImagesConfig.php:82
 #: application/modules/GoogleImages/views/search_panel.php:2
 #: application/modules/Youtube/YoutubeConfig.php:76
 #: application/modules/Youtube/views/search_panel.php:2
@@ -2837,12 +2868,17 @@ msgstr ""
 #: application/modules/Bolcom/BolcomConfig.php:29
 #: application/modules/Bolcom/BolcomConfig.php:43
 #: application/modules/Envato/EnvatoConfig.php:29
+#: application/modules/GoogleImages/GoogleImagesConfig.php:29
+#: application/modules/GoogleImages/GoogleImagesConfig.php:43
 #: application/modules/Impactradius/ImpactradiusConfig.php:29
 #: application/modules/Impactradius/ImpactradiusConfig.php:43
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:29
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:29
 #: application/modules/Pepperjam/PepperjamConfig.php:30
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:33
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:47
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:61
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:31
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:45
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:59
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:74
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:31
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:45
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:60
@@ -2862,13 +2898,21 @@ msgstr ""
 msgid "<a target=\"_blank\" href=\"http://partnerprogramma.bol.com \">Sign up</a> for a partner program account. You can find your Bol.com site ID via <a target=\"_blank\" href=\"https://partnerprogramma.bol.com/partner/affiliate/account.do\">https://partnerprogramma.bol.com/partner/affiliate/account.do</a>."
 msgstr ""
 
+#: application/modules/Bolcom/BolcomConfig.php:63
+#: application/modules/GoogleImages/GoogleImagesConfig.php:63
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:46
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:49
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:92
+msgid "Results for updates"
+msgstr ""
+
 #: application/modules/Bolcom/BolcomConfig.php:79
 msgid "SubID is a parameter that allows for the tracking of sales separately."
 msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:87
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:67
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:104
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:118
 #: application/modules/Viglink/ViglinkConfig.php:70
 msgid "Country"
 msgstr ""
@@ -2887,13 +2931,14 @@ msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:97
 #: application/modules/Impactradius/ImpactradiusConfig.php:104
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:113
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:127
 #: application/modules/Udemy/UdemyConfig.php:119
 #: application/modules/Walmart/WalmartConfig.php:78
 msgid "Category"
 msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:143
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:105
 #: application/modules/Walmart/WalmartConfig.php:88
 msgid "Sort"
 msgstr ""
@@ -2944,7 +2989,7 @@ msgstr ""
 msgid "Rating descending"
 msgstr ""
 
-#: application/modules/Bolcom/BolcomModule.php:28
+#: application/modules/Bolcom/BolcomModule.php:26
 #: application/modules/Impactradius/ImpactradiusModule.php:27
 #: application/modules/Pepperjam/PepperjamModule.php:27
 #: application/modules/TradetrackerProducts/TradetrackerProductsModule.php:26
@@ -3116,7 +3161,7 @@ msgstr ""
 msgid "Advertisers"
 msgstr ""
 
-#: application/modules/CjLinks/CjLinksModule.php:27
+#: application/modules/CjLinks/CjLinksModule.php:26
 msgid "Adds text links, coupons, banners from CJ.com. You must have approval from each program separately."
 msgstr ""
 
@@ -3184,7 +3229,7 @@ msgid "Affiliate URL"
 msgstr ""
 
 #: application/modules/Coupon/views/metabox_module.php:63
-msgid "Merhant domain"
+msgid "Merchant domain"
 msgstr ""
 
 #: application/modules/Coupon/views/metabox_module.php:67
@@ -3195,11 +3240,11 @@ msgstr ""
 msgid "Start date (YYYY/MM/DD)"
 msgstr ""
 
-#: application/modules/Coupon/views/metabox_module.php:89
+#: application/modules/Coupon/views/metabox_module.php:90
 msgid "End date (YYYY/MM/DD)"
 msgstr ""
 
-#: application/modules/Coupon/views/metabox_module.php:110
+#: application/modules/Coupon/views/metabox_module.php:112
 #: application/modules/Offer/views/metabox_module.php:99
 msgid "Last update: "
 msgstr ""
@@ -3552,7 +3597,7 @@ msgid "First interesting"
 msgstr ""
 
 #: application/modules/Flickr/FlickrConfig.php:71
-#: application/modules/GoogleImages/GoogleImagesConfig.php:20
+#: application/modules/GoogleImages/GoogleImagesConfig.php:78
 #: application/modules/Youtube/YoutubeConfig.php:72
 msgid "Type of license"
 msgstr ""
@@ -3563,28 +3608,28 @@ msgstr ""
 
 #: application/modules/Flickr/FlickrConfig.php:76
 #: application/modules/Flickr/views/search_panel.php:3
-#: application/modules/GoogleImages/GoogleImagesConfig.php:25
+#: application/modules/GoogleImages/GoogleImagesConfig.php:83
 #: application/modules/GoogleImages/views/search_panel.php:3
 msgid "Any Creative Commons"
 msgstr ""
 
 #: application/modules/Flickr/FlickrConfig.php:77
 #: application/modules/Flickr/views/search_panel.php:4
-#: application/modules/GoogleImages/GoogleImagesConfig.php:26
+#: application/modules/GoogleImages/GoogleImagesConfig.php:84
 #: application/modules/GoogleImages/views/search_panel.php:4
 msgid "With Allow of commercial use"
 msgstr ""
 
 #: application/modules/Flickr/FlickrConfig.php:78
 #: application/modules/Flickr/views/search_panel.php:5
-#: application/modules/GoogleImages/GoogleImagesConfig.php:27
+#: application/modules/GoogleImages/GoogleImagesConfig.php:85
 #: application/modules/GoogleImages/views/search_panel.php:5
 msgid "Allowed change"
 msgstr ""
 
 #: application/modules/Flickr/FlickrConfig.php:79
 #: application/modules/Flickr/views/search_panel.php:6
-#: application/modules/GoogleImages/GoogleImagesConfig.php:28
+#: application/modules/GoogleImages/GoogleImagesConfig.php:86
 #: application/modules/GoogleImages/views/search_panel.php:6
 msgid "Commercial use and change"
 msgstr ""
@@ -3682,7 +3727,6 @@ msgstr ""
 
 #: application/modules/Freebase/FreebaseConfig.php:21
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:21
-#: application/modules/Youtube/YoutubeConfig.php:21
 msgid "API access key. You can get it in Google <a href=\"http://code.google.com/apis/console\">API console</a>."
 msgstr ""
 
@@ -3709,6 +3753,7 @@ msgid "Numeric or alphabet identificator for segment data about traffic. "
 msgstr ""
 
 #: application/modules/GdeSlon/GdeSlonConfig.php:82
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:110
 #: application/modules/Offer/views/metabox_module.php:75
 #: application/modules/Udemy/UdemyConfig.php:153
 #: application/modules/Walmart/WalmartConfig.php:93
@@ -3756,99 +3801,125 @@ msgid "Magazines"
 msgstr ""
 
 #: application/modules/GoogleImages/GoogleImagesConfig.php:21
-msgid "Searching of images, which you can use. More about, <a href=\"https://support.google.com/websearch/answer/29508\">here</a>."
+msgid "The custom <a target=\"_blank\" href=\"https://support.google.com/customsearch/answer/2649143\">search engine ID</a>. Don't forget to <a target=\"_blank\" href=\"https://support.google.com/customsearch/answer/2630972\">enable image search</a>."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:36
+#: application/modules/GoogleImages/GoogleImagesConfig.php:35
+#: application/modules/Youtube/YoutubeConfig.php:21
+msgid "API access key. You can get in Google <a href=\"http://code.google.com/apis/console\">API console</a>."
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:49
 msgid "Number of results for one query. Can not be more than 8."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:45
-msgid "The \"Results\" can not be more than 8."
-msgstr ""
-
-#: application/modules/GoogleImages/GoogleImagesConfig.php:61
-msgid "Field \"Results for autoblogging\" can not be more than 8."
-msgstr ""
-
-#: application/modules/GoogleImages/GoogleImagesConfig.php:71
-#: application/modules/GoogleImages/GoogleImagesConfig.php:83
-msgid "Any color"
-msgstr ""
-
-#: application/modules/GoogleImages/GoogleImagesConfig.php:73
-msgid "Colored"
-msgstr ""
-
 #: application/modules/GoogleImages/GoogleImagesConfig.php:79
-msgid "Predominance of the color"
+msgid "Filters based on licensing. (<a target=\"_blank\" href=\"https://support.google.com/websearch/answer/29508\">Read more</a>)."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:93
-msgid "Turquoise"
+#: application/modules/GoogleImages/GoogleImagesConfig.php:94
+msgid "Returns images of a specified size."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:105
-#: application/modules/GoogleImages/GoogleImagesConfig.php:120
-#: application/modules/GoogleImages/views/search_panel.php:9
+#: application/modules/GoogleImages/GoogleImagesConfig.php:97
 msgid "Any size"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:106
-#: application/modules/GoogleImages/views/search_panel.php:10
+#: application/modules/GoogleImages/GoogleImagesConfig.php:98
+msgid "Icon"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:99
 msgid "Small"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:107
-#: application/modules/GoogleImages/views/search_panel.php:11
+#: application/modules/GoogleImages/GoogleImagesConfig.php:100
 msgid "Medium"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:108
-#: application/modules/GoogleImages/views/search_panel.php:12
+#: application/modules/GoogleImages/GoogleImagesConfig.php:101
 msgid "Large"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:109
-#: application/modules/GoogleImages/views/search_panel.php:13
+#: application/modules/GoogleImages/GoogleImagesConfig.php:102
+msgid "XLarge"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:103
+msgid "XXLarge"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:104
 msgid "Huge"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:116
+#: application/modules/GoogleImages/GoogleImagesConfig.php:110
+msgid "Color type"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:111
+msgid "Returns black and white, grayscale, or color images."
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:117
+msgid "Mono"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:123
+msgid "Dominant color"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:124
+msgid "Returns images of a specific dominant color."
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:143
 #: application/modules/Ozon/OzonConfig.php:78
 msgid "Type"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:121
+#: application/modules/GoogleImages/GoogleImagesConfig.php:144
+msgid "Returns images of a type."
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:148
 msgid "Faces"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:122
+#: application/modules/GoogleImages/GoogleImagesConfig.php:149
 msgid "Photo"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:123
+#: application/modules/GoogleImages/GoogleImagesConfig.php:150
 msgid "Clip-art"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:124
+#: application/modules/GoogleImages/GoogleImagesConfig.php:151
 msgid "B/w pictures"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:134
-msgid "Included"
+#: application/modules/GoogleImages/GoogleImagesConfig.php:152
+msgid "News"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:135
-msgid "Moderation"
+#: application/modules/GoogleImages/GoogleImagesConfig.php:159
+msgid "Search safety level."
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesConfig.php:161
+#: application/modules/GoogleImages/GoogleImagesConfig.php:162
+msgid "Highest level"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:163
+msgid "Moderate"
+msgstr ""
+
+#: application/modules/GoogleImages/GoogleImagesConfig.php:171
 msgid "Limit search to only that domain. For example ask: photobucket.com"
 msgstr ""
 
-#: application/modules/GoogleImages/GoogleImagesModule.php:25
-msgid "<span style=\"color:red;\">This module is deprecated because of closing Google Image Search API. The module is left for compatibility with previous versions of the plugin</span>"
+#: application/modules/GoogleImages/GoogleImagesModule.php:24
+msgid "Google custom search for images."
 msgstr ""
 
 #: application/modules/Impactradius/ImpactradiusConfig.php:21
@@ -3909,6 +3980,54 @@ msgstr ""
 
 #: application/modules/Linkshare/LinkshareModule.php:26
 msgid "Adds products from Rakuten Linkshare. You must have approval from each program separately."
+msgstr ""
+
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:21
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:21
+msgid "You can find your Source ID <a target=\"_blank\" href=\"https://www.lomadee.com/dashboard/#/toolkit\">here</a>."
+msgstr ""
+
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:65
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:96
+msgid "Store ID"
+msgstr ""
+
+#: application/modules/LomadeeCoupons/LomadeeCouponsModule.php:26
+#: application/modules/TradetrackerCoupons/TradetrackerCouponsModule.php:26
+msgid "Adds coupons from %s."
+msgstr ""
+
+#: application/modules/LomadeeCoupons/LomadeeCouponsModule.php:26
+msgid "Lomadee affiliate network"
+msgstr ""
+
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:87
+msgid "Category ID"
+msgstr ""
+
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:106
+msgid "The way the offers are sorted."
+msgstr ""
+
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:109
+#: application/modules/Offer/views/metabox_module.php:55
+#: application/modules/Offer/views/metabox_module.php:56
+#: application/modules/Offer/views/metabox_module.php:57
+#: application/modules/Offer/views/metabox_module.php:58
+#: application/modules/Offer/views/metabox_module.php:59
+#: application/modules/Ozon/OzonConfig.php:172
+#: application/modules/Youtube/YoutubeConfig.php:62
+#: application/modules/Youtube/views/search_panel.php:8
+msgid "Rating"
+msgstr ""
+
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:130
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:138
+msgid "You can find it <a target=\"_blank\" href=\"%s\">here</a>."
+msgstr ""
+
+#: application/modules/LomadeeProducts/LomadeeProductsModule.php:26
+msgid "Lomadee.com affiliate network."
 msgstr ""
 
 #: application/modules/Market/MarketConfig.php:21
@@ -4003,17 +4122,6 @@ msgstr ""
 
 #: application/modules/Offer/views/metabox_module.php:33
 msgid "Add offer"
-msgstr ""
-
-#: application/modules/Offer/views/metabox_module.php:55
-#: application/modules/Offer/views/metabox_module.php:56
-#: application/modules/Offer/views/metabox_module.php:57
-#: application/modules/Offer/views/metabox_module.php:58
-#: application/modules/Offer/views/metabox_module.php:59
-#: application/modules/Ozon/OzonConfig.php:172
-#: application/modules/Youtube/YoutubeConfig.php:62
-#: application/modules/Youtube/views/search_panel.php:8
-msgid "Rating"
 msgstr ""
 
 #: application/modules/Offer/views/metabox_module.php:66
@@ -4351,118 +4459,118 @@ msgstr ""
 msgid "Adds products from Shareasale.com. You must have approval from each program separately."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:24
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:22
 msgid "You can apply for an API key by logging in to the %s and requesting approval under Tools -> APIs -> Merchant"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:25
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:23
 msgid "Once you are approved the same page will display your Public Key, Account Type and your Account Id."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:78
-msgid "Results for updates"
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:66
+msgid "You can find your SiteID <a target=\"_blank\" href=\"https://hub.skimlinks.com/account\">here</a>."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:89
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:103
 msgid "Merchant ID"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:90
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:104
 msgid "List offers from this merchant only."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:98
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:112
 msgid "Favourites"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:99
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:113
 msgid "Retrieve your favourites only."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:105
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:119
 msgid "Two character country code."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:120
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:134
 msgid "Offer type"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:124
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:138
 #: application/modules/SkimlinksCoupons/views/search_panel.php:3
 msgid "Coupon"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:125
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:139
 #: application/modules/SkimlinksCoupons/views/search_panel.php:4
 msgid "Sweepstake"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:126
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:140
 #: application/modules/SkimlinksCoupons/views/search_panel.php:5
 msgid "Hot product"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:128
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:142
 #: application/modules/SkimlinksCoupons/views/search_panel.php:7
 msgid "Free shipping"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:129
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:143
 #: application/modules/SkimlinksCoupons/views/search_panel.php:8
 msgid "Seasonal"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:135
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:149
 msgid "Period"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:139
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:153
 msgid "Upcoming"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:140
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:154
 msgid "Ongoing"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:141
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:155
 msgid "Finished"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:142
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:156
 msgid "Finishing Soon"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:143
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:157
 msgid "Not expired"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:148
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:162
 msgid "Sort by"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:151
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:165
 msgid "Date added"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:152
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:166
 msgid "Srart date"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:153
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:167
 msgid "End date"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:158
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:172
 #: application/modules/Viglink/ViglinkConfig.php:83
 msgid "Sort order"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:161
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:175
 #: application/modules/Walmart/WalmartConfig.php:106
 msgid "Asc"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:162
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:176
 #: application/modules/Walmart/WalmartConfig.php:107
 msgid "Desc"
 msgstr ""
@@ -4472,7 +4580,7 @@ msgid "Adds offers from %s."
 msgstr ""
 
 #: application/modules/SkimlinksCoupons/SkimlinksCouponsModule.php:26
-msgid "You can search by keyword or merhant domain."
+msgid "You can search by keyword or merchant domain."
 msgstr ""
 
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:21
@@ -4554,10 +4662,6 @@ msgstr ""
 
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:153
 msgid "Include unsubscribed campaigns."
-msgstr ""
-
-#: application/modules/TradetrackerCoupons/TradetrackerCouponsModule.php:26
-msgid "Adds coupons from %s."
 msgstr ""
 
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:123
