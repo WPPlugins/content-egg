@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+use ContentEgg\application\components\CEWidget;
+
 /**
  * ProductSearchWidget class file
  *
@@ -9,69 +11,51 @@ namespace ContentEgg\application;
  * @link http://www.keywordrush.com/
  * @copyright Copyright &copy; 2017 keywordrush.com
  */
-class ProductSearchWidget extends \WP_Widget {
+class ProductSearchWidget extends CEWidget {
 
-    public static function initAction()
+    public function slug()
     {
-        \add_action('widgets_init', function() {
-            \register_widget(__CLASS__);
-        });
+        return 'cegg_product_search';
     }
 
-    /**
-     * Register widget with WordPress.
-     */
-    public function __construct()
+    public function description()
     {
-        parent::__construct(
-                'cegg_product_search', \esc_html__('CE:Product Search', 'content-egg'), array('description' => \esc_html__('A search form for affiliate products.', 'content-egg'), 'classname' => 'widget widget_search')
+        return __('A search form for affiliate products.', 'content-egg');
+    }
+
+    protected function name()
+    {
+        return __('CE: Product Search', 'content-egg');
+    }
+
+    public function classname()
+    {
+        return 'widget widget_search';
+    }
+
+    public function settings()
+    {
+        return
+                array(
+                    'title' => array(
+                        'type' => 'text',
+                        'default' => '',
+                        'title' => __('Title', 'content-egg'),
+                    ),
         );
     }
 
     /**
      * Front-end display of widget.
-     *
      */
     public function widget($args, $instance)
     {
-        $title = \apply_filters('widget_title', empty($instance['title']) ? '' : $instance['title'], $instance, $this->id_base);
-
-        echo $args['before_widget'];
-        if ($title)
-        {
-            echo $args['before_title'] . $title . $args['after_title'];
-        }
+        $this->beforeWidget($args, $instance);
 
         // Use current theme search form if it exists
         echo self::getSearchForm();
 
-        echo $args['after_widget'];
-    }
-
-    /**
-     * Back-end widget form.
-     *
-     */
-    public function form($instance)
-    {
-        $title = !empty($instance['title']) ? $instance['title'] : '';
-        ?>
-        <p>
-            <label for="<?php echo \esc_attr($this->get_field_id('title')); ?>"><?php \esc_attr_e('Title:', 'content-egg'); ?></label> 
-            <input class="widefat" id="<?php echo \esc_attr($this->get_field_id('title')); ?>" name="<?php echo \esc_attr($this->get_field_name('title')); ?>" type="text" value="<?php echo \esc_attr($title); ?>">
-        </p>
-        <?php
-    }
-
-    /**
-     * Sanitize widget form values as they are saved.
-     */
-    public function update($new_instance, $old_instance)
-    {
-        $instance = array();
-        $instance['title'] = (!empty($new_instance['title']) ) ? sanitize_text_field($new_instance['title']) : '';
-
-        return $instance;
+        $this->afterWidget($args, $instance);
     }
 
     public static function getSearchForm()

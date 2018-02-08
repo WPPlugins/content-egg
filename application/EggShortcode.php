@@ -48,9 +48,9 @@ class EggShortcode {
             'locale' => '',
             'title' => '',
             'post_id' => 0,
-                //'order' => 'asc',
+            'cols' => 0,
+            'currency' => '',
                 ), $atts);
-        //$order_allowed = array('rand', 'title', 'price', 'manufacturer', 'in_stock', 'create_date', 'last_update', 'last_in_stock', 'shop_id');
 
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
@@ -59,6 +59,8 @@ class EggShortcode {
         $a['locale'] = TextHelper::clear($a['locale']);
         $a['title'] = \sanitize_text_field($a['title']);
         $a['post_id'] = (int) $a['post_id'];
+        $a['cols'] = (int) $a['cols'];
+        $a['currency'] = strtoupper(TextHelper::clear($a['currency']));
 
         if ($a['template'] && $a['module'])
         {

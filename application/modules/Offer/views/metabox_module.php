@@ -1,3 +1,4 @@
+<?php $is_woo = (\get_post_type($GLOBALS['post']->ID) == 'product') ? true : false; ?>
 <div ng-controllerTMP="<?php echo $module_id; ?>Controller">
 
     <input type="hidden" name="cegg_data[<?php echo $module_id; ?>]" ng-value="models.<?php echo $module_id; ?>.added | json" /> 
@@ -38,8 +39,8 @@
             <div class="clearfix"></div>
 
             <?php // [RESULTS] ?>
-            
-            <div ng-init="activeResultTabs['<?php echo $module_id; ?>']=true" ui-sortable="{ 'ui-floating': true }" ng-model="models.<?php echo $module_id; ?>.added" class="row">
+
+            <div ng-init="activeResultTabs['<?php echo $module_id; ?>'] = true" ui-sortable="{ 'ui-floating': true }" ng-model="models.<?php echo $module_id; ?>.added" class="row">
                 <div class="col-md-12 added_data" ng-repeat="data in models.<?php echo $module_id; ?>.added">
                     <div class="row" style="padding: 5px;">
                         <div class="col-md-1" ng-if="data.img">
@@ -52,15 +53,15 @@
                                 </div>
                                 <div class="col-md-2" style="padding-right:0px;">
                                     <select class="form-control" ng-model="data.rating" convert-to-number>
-                                        <option value="1"><?php _e('Rating', 'content-egg');?> - 1</option>
-                                        <option value="2"><?php _e('Rating', 'content-egg');?> - 2</option>
-                                        <option value="3"><?php _e('Rating', 'content-egg');?> - 3</option>
-                                        <option value="4"><?php _e('Rating', 'content-egg');?> - 4</option>
-                                        <option value="5"><?php _e('Rating', 'content-egg');?> - 5</option>
+                                        <option value="1"><?php _e('Rating', 'content-egg'); ?> - 1</option>
+                                        <option value="2"><?php _e('Rating', 'content-egg'); ?> - 2</option>
+                                        <option value="3"><?php _e('Rating', 'content-egg'); ?> - 3</option>
+                                        <option value="4"><?php _e('Rating', 'content-egg'); ?> - 4</option>
+                                        <option value="5"><?php _e('Rating', 'content-egg'); ?> - 5</option>
                                     </select>                                
                                 </div>
                             </div>                            
-                            
+
                             <div class="row" style="margin:0px;">
                                 <div class="col-md-6" style="padding:0px;">
                                     <input type="text" placeholder="<?php _e('Offer URL', 'content-egg'); ?> (<?php _e('required', 'content-egg'); ?>)" ng-model="data.orig_url" class="form-control" style="margin-bottom: 5px;">
@@ -79,9 +80,9 @@
                                 </div>
                                 <div class="col-md-1" style="padding-right:0px;">
                                     <select class="form-control" ng-model="data.currencyCode">
-                                    <?php foreach (\ContentEgg\application\helpers\CurrencyHelper::getCurrenciesList() as $currency): ?>
-                                        <option value="<?php echo esc_attr($currency);?>"><?php echo esc_html($currency);?></option>
-                                    <?php endforeach; ?>
+                                        <?php foreach (\ContentEgg\application\helpers\CurrencyHelper::getCurrenciesList() as $currency): ?>
+                                            <option value="<?php echo esc_attr($currency); ?>"><?php echo esc_html($currency); ?></option>
+                                        <?php endforeach; ?>
                                     </select>                                
                                 </div>
                                 <div class="col-md-5" style="padding-right:0px;">
@@ -91,12 +92,16 @@
                             </div>                               
 
                             <textarea type="text" placeholder="<?php _e('Description', 'content-egg'); ?>" rows="1" ng-model="data.description" class="col-sm-12" style="margin-top: 5px;"></textarea>
+                            <?php if ($is_woo && $module->isAffiliateParser()): ?>
+                                <label><input ng-true-value="'true'" type="checkbox" ng-model="data.woo_sync" name="woo_sync" ng-change="wooRadioChange(data.unique_id, 'woo_sync')"> <?php _e('Woo synchronization', 'content-egg'); ?></label>
+                            <?php endif; ?>
+                           
                         </div>
                         <div class="col-md-2">
                             <span ng-if="data.orig_url"><a href="{{data.orig_url}}" target="_blank"><?php _e('Go to ', 'content-egg'); ?></a><br><br></span>
                             <div style="padding:0xp;margin:0px;padding-top:10px;"><a style="color:#D03300;" ng-click="delete(data, '<?php echo $module_id; ?>')"><i class="glyphicon glyphicon-remove"></i> <?php _e('Remove', 'content-egg'); ?></a></div>
-                            
-                            <span ng-show="data.last_update"><?php _e('Last update: '); ?>{{data.last_update * 1000 | date:'shortDate'}}</span>
+
+                            <span ng-show="data.last_update"><?php _e('Last update: '); ?>{{data.last_update * 1000| date:'shortDate'}}</span>
                         </div>  
                     </div>
                 </div>

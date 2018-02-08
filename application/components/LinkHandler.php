@@ -28,6 +28,11 @@ class LinkHandler {
      */
     public static function createAffUrl($url, $deeplink, $item = array(), $subid = '')
     {
+        // custom filter
+        $filtered = \apply_filters('cegg_create_affiliate_link', $url, $deeplink);
+        if ($filtered != $url)
+            return $url;
+                
         // profitshare fix. return if url already created
         if (!empty($item['url']) && strstr($item['url'], '/l.profitshare.ro/'))
             return $item['url'];

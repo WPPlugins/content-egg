@@ -139,6 +139,27 @@ class GeneralConfig extends Config {
                 ),
                 'section' => __('Price alerts', 'content-egg'),
             ),
+            'price_drops_days' => array(
+                'title' => __('Price drops period', 'content-egg'),
+                'description' => __('Used for Price Movers widget.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    '1.' => __('The last 1 day', 'content-egg'),
+                    '2.' => sprintf(__('The last %d days', 'content-egg'), 2),
+                    '3.' => sprintf(__('The last %d days', 'content-egg'), 3),
+                    '4.' => sprintf(__('The last %d days', 'content-egg'), 4),
+                    '5.' => sprintf(__('The last %d days', 'content-egg'), 5),
+                    '6.' => sprintf(__('The last %d days', 'content-egg'), 6),
+                    '7.' => sprintf(__('The last %d days', 'content-egg'), 7),
+                    '21.' => sprintf(__('The last %d days', 'content-egg'), 21),
+                    '30.' => sprintf(__('The last %d days', 'content-egg'), 30),
+                    '90.' => sprintf(__('The last %d days', 'content-egg'), 90),
+                    '180.' => sprintf(__('The last %d days', 'content-egg'), 180),
+                    '360.' => sprintf(__('The last %d days', 'content-egg'), 360),
+                ),
+                'default' => '30.',
+                'section' => __('Price alerts', 'content-egg'),
+            ),
             'price_alert_enabled' => array(
                 'title' => 'Price alert',
                 'description' => __('Allow members to subscribe for price drop alert on email.', 'content-egg') .
@@ -260,10 +281,10 @@ class GeneralConfig extends Config {
             'woocommerce_attributes_sync' => array(
                 'title' => __('Attributes synchronization', 'content-egg'),
                 'description' => __('Also synchronize attributes automatically for synchronized product.', 'content-egg'),
-                'callback' => array($this, 'render_checkbox'),                
+                'callback' => array($this, 'render_checkbox'),
                 'default' => false,
                 'section' => __('WooCommerce synchronization', 'content-egg'),
-            ),            
+            ),
             'woocommerce_attributes_filter' => array(
                 'title' => __('Global attributes filter', 'content-egg'),
                 'description' => __('How to create wocommerce attributes when synchronizing. Please, read documentation about them in our docs.', 'content-egg'),
@@ -293,8 +314,7 @@ class GeneralConfig extends Config {
                     'all' => __('All modules', 'content-egg'),
                 ),
                 'default' => 'amazon',
-                'section' => __('WooCommerce synchronization', 'content-egg'),            ),            
-            
+                'section' => __('WooCommerce synchronization', 'content-egg'),),
         );
     }
 

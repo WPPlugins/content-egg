@@ -80,7 +80,7 @@ class Cpa {
             'epnclick.ru' => 'to',
             'alipromo.com' => 'to', //epn.bz
             //'click.linksynergy.com' => 'murl',
-            'click.linksynergy.com' => 'RD_PARM1',
+            //'click.linksynergy.com' => 'RD_PARM1',
         );
 
         $p = parse_url($deeplink);

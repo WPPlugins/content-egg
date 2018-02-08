@@ -30,7 +30,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <div class="producttitle">
                             <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                                 <div class="cegg-mb10">    
-                                    <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="title-case"><?php echo esc_html($merhant); ?></small>
+                                    <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <?php endif; ?><small class="title-case"><?php echo esc_html($merhant); ?></small>
                                 </div>
                             <?php endif; ?>
                             <?php echo esc_html(TemplateHelper::truncate($item['title'], 80)); ?>                 
@@ -81,7 +81,10 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php endforeach; ?>  
             <?php if ($module_id == 'Amazon'): ?>
                 <div class="text-muted text-right">
-                    <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?></small>
+                    <small>
+                        <?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?>
+                        <?php TemplateHelper::printAmazonDisclaimer(); ?>                        
+                    </small>
                 </div>
             <?php endif; ?>
 

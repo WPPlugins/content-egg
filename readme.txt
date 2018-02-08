@@ -1,9 +1,9 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
-Requires at least: 4.2.2
-Tested up to: 4.9
-Stable tag: 4.3.0
+Requires at least: 4.6.0
+Tested up to: 4.9.2
+Stable tag: 4.4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,18 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 4.4.3 =
+* New: Price Movers widget.
+* New: Price Movers shortcode: [content-egg-price-movers].
+* New: Currency shortcode parameter to convert all prices to one currency: [content-egg-block template=offers_grid currency=EUR]
+* New: Block template:: Grid with prices (3 column).
+* New: Sort order (asc/desc) for block shortcodes: [content-egg-block template=offers_list order=desc].
+* New: Amazon price disclaimer.
+* New: Amazon module: Show small logos option.
+* New: Woocommerce synchronization for Offer module.
+* New: Сurrency converter for order products by price.
+* New: Ability to edit Domain field for products.
 
 = 4.3.0 =
 * New: Google Images module.

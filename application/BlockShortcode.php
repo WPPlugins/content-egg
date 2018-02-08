@@ -4,6 +4,7 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\BlockTemplateManager;
+use ContentEgg\application\helpers\TextHelper;
 
 /**
  * BlockShortcode class file
@@ -40,12 +41,27 @@ class BlockShortcode {
             'offset' => 0,
             'next' => 0,
             'title' => '',
+            'cols' => 0,
+            'sort' => '',
+            'order' => '',
+            'currency' => '',
                 ), $atts);
 
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
         $a['offset'] = (int) $a['offset'];
+        $a['cols'] = (int) $a['cols'];
         $a['title'] = \sanitize_text_field($a['title']);
+        $a['currency'] = strtoupper(TextHelper::clear($a['currency']));
+
+        $allowed_sort = array('price');
+        $allowed_order = array('asc', 'desc');
+        $a['sort'] = strtolower($a['sort']);
+        $a['order'] = strtolower($a['order']);
+        if (!in_array($a['sort'], $allowed_sort))
+            $a['sort'] = '';
+        if (!in_array($a['order'], $allowed_order))
+            $a['order'] = '';
 
         if ($a['modules'])
         {
@@ -66,7 +82,6 @@ class BlockShortcode {
             $a['template'] = BlockTemplateManager::getInstance()->prepareShortcodeTempate($a['template']);
         }
         $a['post_id'] = (int) $a['post_id'];
-
         return $a;
     }
 

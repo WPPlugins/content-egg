@@ -44,7 +44,7 @@ class PrefillController {
             foreach ($post_ids as $post_id)
             {
                 $post = array();
-                $post['id'] = $post_id;                
+                $post['id'] = $post_id;
                 $post['post_type'] = \get_post_field('post_type', $post_id);
                 $post['post_status'] = \get_post_field('post_status', $post_id);
                 $posts[] = $post;
@@ -95,7 +95,7 @@ class PrefillController {
         $minus_words = TextHelper::commaList(InputHelper::post('minus_words'));
         $custom_field_names = InputHelper::post('custom_field_names', array());
         $custom_field_values = InputHelper::post('custom_field_values', array());
-        
+
         if ($minus_words)
             $minus_words = explode(',', $minus_words);
         $custom_field = InputHelper::post('custom_field', '');
@@ -223,21 +223,16 @@ class PrefillController {
             $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $keyword_source, true);
         }
 
-        // split into words
-        $wordlist = preg_split('/\W/u', $keyword, 0, PREG_SPLIT_NO_EMPTY);
-        $wordlist = array_unique($wordlist);
+        if (!filter_var($keyword, FILTER_VALIDATE_URL))
+        {
+            // split into words
+            $wordlist = preg_split('/\W/u', $keyword, 0, PREG_SPLIT_NO_EMPTY);
+            $wordlist = array_unique($wordlist);
+            $wordlist = array_slice($wordlist, 0, $keyword_count);
+            $keyword = join(' ', $wordlist);
+        }
 
-        // returns only words that have minimum 2 chars
-        /*
-        $wordlist = array_filter($wordlist, function($val) {
-            return mb_strlen($val, 'UTF-8') >= 2;
-        });
-         * 
-         */
-
-        $wordlist = array_slice($wordlist, 0, $keyword_count);
-
-        return join(' ', $wordlist);
+        return $keyword;
     }
 
     private function getDensText($post_id)

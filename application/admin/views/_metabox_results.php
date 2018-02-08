@@ -15,7 +15,8 @@ $is_woo = (\get_post_type($GLOBALS['post']->ID) == 'product') ? true : false;
                     <small ng-show="data.price"><b>{{data.currencyCode}} {{data.price}}</b></small>
                 </div>
                 <div ng-class="data.img ? 'col-md-9' : 'col-md-10'">
-                    <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?>" ng-model="data.title" class="form-control" style="margin-bottom: 5px;">
+                    <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?>" ng-model="data.title" class="col-md-10" style="margin-bottom: 5px;">
+                    <input type="text" placeholder="<?php _e('Domain', 'content-egg'); ?>" ng-model="data.domain" class="col-md-2" style="margin-bottom: 5px;">
                     <textarea type="text" placeholder="<?php _e('Description', 'content-egg'); ?>" rows="1" ng-model="data.description" class="col-sm-12"></textarea>
 
                     <?php if ($is_woo && $module->isAffiliateParser()): ?>

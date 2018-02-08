@@ -16,6 +16,7 @@ class CurrencyHelper {
     protected $currencies = array();
     protected $locales = array();
     private static $instance = null;
+    private static $currencyRates = array();
 
     public static function getInstance($locale = null)
     {
@@ -269,6 +270,14 @@ class CurrencyHelper {
                 'num_decimals' => 2,
                 'name' => 'Turkish Lira',
             ),
+            'IDR' => array(
+                'currency_symbol' => 'Rp',
+                'currency_pos' => 'left_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Indonesian Rupiah',
+            ),
         );
     }
 
@@ -353,36 +362,70 @@ class CurrencyHelper {
         return array_keys(self::currencies());
     }
 
+    /**
+     * @link: http://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html#dev
+     */
+    public static function queryCurrencyRateEcb($from, $to, $force = false)
+    {
+        $transient_name = 'cegg-currency-rates-ecb';
+        $rates = \get_transient($transient_name);
+        if ($rates === false || $force)
+        {
+            $url = 'http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
+            $params = array(
+                'timeout' => 15,
+                'user-agent' => 'Content Egg WP Plugin (http://www.keywordrush.com/en/contentegg)'
+            );
+            $response = \wp_remote_get($url, $params);
+            $rates = array();
+            if ($response && !\is_wp_error($response))
+            {
+                $results = TextHelper::unserialize_xml(\wp_remote_retrieve_body($response));
+                if (!isset($results['Cube']['Cube']['Cube']))
+                    return 0;
+                foreach ($results['Cube']['Cube']['Cube'] as $r)
+                {
+                    $rates[$r['@attributes']['currency']] = (float) $r['@attributes']['rate'];
+                }
+            }
+            \set_transient($transient_name, $rates, 6 * 3600);
+        }
+
+        if ($from == 'EUR' && isset($rates[$to]))
+        {
+            return $rates[$to];
+        } elseif (isset($rates[$from]) && isset($rates[$to]))
+        {
+            $rate = $rates[$to] / $rates[$from];
+            return $rate;
+        } else
+            return 0;
+    }
+
     public static function queryCurrencyRate($from, $to)
     {
-        $yql_base_url = "http://query.yahooapis.com/v1/public/yql";
-        $yql_query = 'select * from yahoo.finance.xchange where pair in ("' . $from . $to . '")';
-        $yql_query_url = $yql_base_url . "?q=" . urlencode($yql_query);
-        $yql_query_url .= "&format=json&env=store%3A%2F%2Fdatatables.org%2Falltableswithkeys";
-
-        $response = \wp_remote_get($yql_query_url);
-        if (\is_wp_error($response))
-            return 0;
-
-        if (!$result = json_decode(\wp_remote_retrieve_body($response), true))
-            return 0;
-
-        if (!isset($result['query']['results']['rate']['Rate']))
-            return 0;
-
-        return (float) $result['query']['results']['rate']['Rate'];
+        return self::queryCurrencyRateEcb($from, $to);
     }
 
     public static function getCurrencyRate($from, $to)
     {
+        if ($from == 'RUR')
+            $from = 'RUB';
+        if ($to == 'RUR')
+            $to = 'RUB';
+
         $transient_name = 'currency-rate-' . $from . $to;
-        $rate = \get_transient($transient_name);
-        if ($rate === false)
+        if (!isset(self::$currencyRates[$transient_name]))
         {
-            $rate = self::queryCurrencyRate($from, $to);
-            \set_transient($transient_name, $rate, 6 * 3600);
+            $rate = \get_transient($transient_name);
+            if ($rate === false)
+            {
+                $rate = self::queryCurrencyRate($from, $to);
+                \set_transient($transient_name, $rate, 24 * 3600);
+            }
+            self::$currencyRates[$transient_name] = $rate;
         }
-        return $rate;
+        return self::$currencyRates[$transient_name];
     }
 
 }

@@ -11,6 +11,7 @@ use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\components\ContentManager;
 use \Keywordrush\AffiliateEgg\ParserManager;
 use ContentEgg\application\helpers\TemplateHelper;
+use ContentEgg\application\helpers\FormValidator;
 
 /**
  * AEModule class file
@@ -45,6 +46,7 @@ class AEModule extends AffiliateParserModule {
         $uri = str_replace('http://', '', $uri);
         $uri = str_replace('https://', '', $uri);
         $uri = str_replace('www.', '', $uri);
+        $uri = strtolower($uri);
         return $uri;
     }
 

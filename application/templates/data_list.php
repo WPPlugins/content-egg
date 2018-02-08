@@ -74,7 +74,7 @@ use ContentEgg\application\helpers\TextHelper;
 
                     <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                         <div class="cegg-mb5">
-                            <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
+                            <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
                         </div>
                     <?php endif; ?>
 
@@ -90,7 +90,10 @@ use ContentEgg\application\helpers\TextHelper;
     <?php if ($module_id == 'Amazon'): ?>
         <div class="row">
             <div class="col-md-12 text-right text-muted">
-                <small><?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?></small>
+                <small>
+                    <?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?>
+                    <?php TemplateHelper::printAmazonDisclaimer(); ?>                    
+                </small>
             </div>
         </div>        
     <?php endif; ?>

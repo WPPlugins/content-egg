@@ -14,9 +14,9 @@ use ContentEgg\application\helpers\CurrencyHelper;
  */
 class Plugin {
 
-    const version = '4.3.0';
-    const db_version = 33;
-    const wp_requires = '4.2.2';
+    const version = '4.4.3';
+    const db_version = 36;
+    const wp_requires = '4.6.0';
     const slug = 'content-egg';
     const api_base = 'http://www.keywordrush.com/api/v1';
     const api_base2 = 'http://67.225.139.212/~srvrush/api/v1';
@@ -51,11 +51,12 @@ class Plugin {
                 CurrencyHelper::getInstance(GeneralConfig::getInstance()->option('lang'));
                 ProductSearch::initAction();
             }
-            ProductSearchWidget::initAction();
             PriceAlert::getInstance()->init();
             AutoblogScheduler::initAction();
             ModuleUpdateScheduler::initAction();
-            WooIntegrator::initAction();            
+            WooIntegrator::initAction();
+            new ProductSearchWidget;
+            new PriceMoversWidget;            
         }
     }
 
@@ -64,9 +65,9 @@ class Plugin {
         \wp_register_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
         \wp_register_script('bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/js/bootstrap.min.js', array('jquery'), null, false);
         \wp_register_style('egg-products', \ContentEgg\PLUGIN_RES . '/css/products.css');
-        \wp_register_script('raphaeljs', \ContentEgg\PLUGIN_RES . '/js/morris.js/raphael.min.js', array('jquery'));
-        \wp_register_script('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morris.js/morris.min.js', array('raphaeljs'));
-        \wp_register_style('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morris.js/morris.min.css');
+        \wp_register_script('raphaeljs', \ContentEgg\PLUGIN_RES . '/js/morrisjs/raphael.min.js', array('jquery'));
+        \wp_register_script('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morrisjs/morris.min.js', array('raphaeljs'));
+        \wp_register_style('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morrisjs/morris.min.css');
     }
 
     static public function version()

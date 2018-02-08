@@ -33,6 +33,7 @@ class ModuleViewer {
 
     private function __construct()
     {
+        
     }
 
     public function init()
@@ -155,7 +156,13 @@ class ModuleViewer {
             $title = $params['title'];
         else
             $title = $module->config('tpl_title');
-        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id));
+
+        if (!empty($params['cols']))
+            $cols = $params['cols'];
+        else
+            $cols = 0;
+
+        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols));
     }
 
     public function viewBlockData(array $module_ids, $post_id = null, $params = array())
@@ -217,7 +224,12 @@ class ModuleViewer {
         else
             $title = '';
 
-        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'title' => $title));
+        if (!empty($params['cols']))
+            $cols = $params['cols'];
+        else
+            $cols = 0;
+
+        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order']));
     }
 
     private function spliceBlockData($data, $offset, $length)

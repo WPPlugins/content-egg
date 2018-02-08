@@ -127,11 +127,12 @@ class WooIntegrator {
             if ($item['priceOld'])
             {
                 $product->set_regular_price($item['priceOld'] * $currency_rate);
-                $product->set_sale_price($item['price'] * $currency_rate);
+                if (!\apply_filters('cegg_dont_touch_sale_price', false))
+                    $product->set_sale_price($item['price'] * $currency_rate);
             } else
             {
                 /*
-                 * If my initial import from LEGO filled in all the correct Retail values, 
+                 * If my initial import from Products filled in all the correct Retail values, 
                  * I don’t want them touched.  Retail should never really be changed regardless 
                  * of the new lowest price.
                  */
@@ -141,7 +142,8 @@ class WooIntegrator {
                 } else
                 {
                     $product->set_regular_price($item['price'] * $currency_rate);
-                    $product->set_sale_price(null);
+                    if (!\apply_filters('cegg_dont_touch_sale_price', false))
+                        $product->set_sale_price(null);
                 }
             }
         } else
@@ -152,7 +154,10 @@ class WooIntegrator {
         }
 
         if ($item['description'] && !$product->get_short_description())
-            $product->set_short_description($item['description']);
+        {
+            if (!\apply_filters('cegg_dont_touch_short_description', false))            
+                $product->set_short_description($item['description']);
+        }
 
         $product->set_date_modified(time());
 
@@ -324,6 +329,13 @@ class WooIntegrator {
 
     public static function modifyAttribute($name, $value, $slug = '')
     {
+        $ignore_names = array('model', 'wifi', 'version');
+        foreach ($ignore_names as $in)
+        {
+            if (mb_stristr($name, $in, true, 'utf-8') !== false)
+                return array('name' => $name, 'value' => $value);
+        }
+
         /**
          * Modifiers
          */

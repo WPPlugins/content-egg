@@ -12,7 +12,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 ?>
 
 <?php
-$all_items = TemplateHelper::sortAllByPrice($data);
+$all_items = TemplateHelper::sortAllByPrice($data, $order);
 $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
 ?>
 

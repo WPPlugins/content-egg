@@ -1,6 +1,8 @@
 <?php
 
 use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\helpers\AdminHelper;
+
 ?>
 <table cellspacing="2" cellpadding="5" style="width: 100%;" class="form-table">
     <tbody>
@@ -303,25 +305,15 @@ use ContentEgg\application\components\ModuleManager;
                 <label for="category"><?php _e('Category ', 'content-egg'); ?></label>
             </th>
             <td>
-                <?php
-                $opt = array('name' => 'item[category]', 'id' => 'category', 'selected' => $item['category'], 'hide_empty' => false);
-                //\wp_dropdown_categories($opt);
-                // categs + product categs
-                $taxonomy = array('category');
-                if (taxonomy_exists('product_cat'))
-                    $taxonomy[] = 'product_cat';
-                $cat_args = array('taxonomy' => $taxonomy, 'orderby' => 'name', 'order' => 'asc', 'hide_empty' => false);
-                $categories = \get_terms($cat_args);
-                ?>
+                <?php $categories = AdminHelper::getCategoryList(); ?>
 
                 <select name="item[category]" id="category">
                     <?php if ($batch): ?>
                         <option value="-1" <?php \selected($item['category'], -1); ?>>[ <?php _e('Create Automatically', 'content-egg');?> ]</option>
                     <?php endif; ?>
-                    <?php foreach ($categories as $category): ?>
-                        <option value="<?php echo \esc_attr($category->term_id); ?>" <?php \selected($item['category'], $category->term_id); ?>>
-                            <?php echo \esc_attr($category->name); ?>
-                            <?php if ($category->taxonomy == 'product_cat'):?> [product]<?php endif; ?>
+                    <?php foreach ($categories as $c_id => $c_name): ?>
+                        <option value="<?php echo \esc_attr($c_id); ?>" <?php \selected($item['category'], $c_id); ?>>
+                            <?php echo \esc_attr($c_name); ?>
                         </option>
                     <?php endforeach; ?>
                 </select>

@@ -240,6 +240,9 @@ class AmazonModule extends AffiliateParserModule {
         {
             if (isset($results[$item['unique_id']]))
                 $items[$key] = $results[$item['unique_id']];
+            
+            //@DEBUG
+            //$items[$key]['price'] = $items[$key]['price'] - rand(1, 10);
         }
 
         return $items;
@@ -258,7 +261,6 @@ class AmazonModule extends AffiliateParserModule {
         $options['ResponseGroup'] = 'Offers,VariationOffers';
 
         // update iframe url  for customer reviews
-        //if ($this->config('customer_reviews') && $this->config('customer_reviews_iframe'))
         if ($this->config('customer_reviews'))
         {
             $options['ResponseGroup'] .= ',Reviews';
@@ -294,7 +296,9 @@ class AmazonModule extends AffiliateParserModule {
             {
                 $items[$key]['extra']['customerReviews'] = (array) new ExtraAmazonCustomerReviews;
                 $items[$key]['extra']['customerReviews'] = ExtraData::fillAttributes($items[$key]['extra']['customerReviews'], $results[$i]['CustomerReviews']);
-            }
+            } else
+                $items[$key]['extra']['customerReviews'] = array();
+            
             $items[$key]['domain'] = AmazonConfig::getDomainByLocale($locale);
 
             if (!$this->config('save_img'))
@@ -417,7 +421,8 @@ class AmazonModule extends AffiliateParserModule {
             {
                 $extra->customerReviews = new ExtraAmazonCustomerReviews;
                 ExtraData::fillAttributes($extra->customerReviews, $r['CustomerReviews']);
-            }
+            } else
+                $extra->customerReviews = array();
 
             // Editorial Reviews
             if (isset($r['EditorialReviews']['EditorialReview']))
@@ -641,9 +646,11 @@ class AmazonModule extends AffiliateParserModule {
             case 'ca':
                 return 'http://www.amazon.ca';
             case 'br':
-                return 'http://www.amazon.br';
+                return 'http://www.amazon.com.br';
             case 'in':
                 return 'http://www.amazon.in';
+            case 'mx':
+                return 'http://www.amazon.com.mx';
             default: //'us'
                 return 'http://www.amazon.com';
         }

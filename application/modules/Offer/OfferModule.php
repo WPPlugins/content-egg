@@ -69,10 +69,17 @@ class OfferModule extends AffiliateParserModule {
             else
                 continue;
 
-            $parser->setUrl($url);
-            $price = $parser->xpathScalar($item['extra']['priceXpath']);
-            if (!$price)
+            try
+            {
+                $parser->setUrl($url);
+                $price = $parser->xpathScalar($item['extra']['priceXpath']);
+                if (!$price)
+                    continue;
+            } catch (\Exception $e)
+            {
                 continue;
+            }
+
             // assign new price        
             $items[$key]['price'] = (float) TextHelper::parsePriceAmount($price);
         }
@@ -117,7 +124,7 @@ class OfferModule extends AffiliateParserModule {
 
     public function renderMetaboxModule()
     {
-        $this->render('metabox_module', array('module_id' => $this->getId(), 'module' => $this));
+        $this->render('metabox_module', array('module_id' => $this->getId(), 'module' => $this ));
     }
 
 }

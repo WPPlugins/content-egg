@@ -257,7 +257,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             'https_img' => array(
-                'title' => __('Use images with https (use it if you also have https site)', 'content-egg'),
+                'title' => __('Use images with https', 'content-egg'),
                 'description' => __('Rewrite url of images with https. Use it if you have SSL on your domain', 'content-egg'),
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
@@ -270,6 +270,14 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'default' => false,
                 'section' => 'default',
             ),
+            'show_small_logos' => array(
+                'title' => __('Small logos', 'content-egg'),
+                'description' => __('Show small logos', 'content-egg') . '<p class="description">' . sprintf(__('Read more: <a target="_blank" href="%s">Amazon brand usage guidelines</a>.', 'content-egg'), 'https://advertising.amazon.com/ad-specs/en/policy/brand-usage') . '</p>',
+                'callback' => array($this, 'render_checkbox'),
+                'default' => false,
+                'section' => 'default',
+            ),
+            
         );
 
         foreach (self::getLocalesList() as $locale_id => $locale_name)
@@ -341,7 +349,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             'it' => 'amazon.it',
             'es' => 'amazon.es',
             'ca' => 'amazon.ca',
-            'br' => 'amazon.br',
+            'br' => 'amazon.com.br',
             'in' => 'amazon.in',
             'mx' => 'amazon.com.mx',
         );

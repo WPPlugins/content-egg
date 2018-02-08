@@ -6,6 +6,7 @@ use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\components\ModuleManager;
 
 /**
  * TemplateHelper class file
@@ -332,7 +333,7 @@ class TemplateHelper {
                 (array('unique_id = %s AND module_id = %s', array($unique_id, $module_id))), false);
         $params = array(
             'select' => 'date(create_date) as date, price as price',
-            'where' => $where . ' AND TIMESTAMPDIFF( DAY, create_date, "' . current_time('mysql') . '") <= ' . $days,
+            'where' => $where . ' AND TIMESTAMPDIFF( DAY, create_date, "' . \current_time('mysql') . '") <= ' . $days,
             //'group' => 'date',
             'order' => 'date ASC'
         );
@@ -354,13 +355,15 @@ class TemplateHelper {
             $prices[] = $price;
         }
 
-        //add last known price to the chart 
-        $price = array(
-            'date' => $r['date'],
-            'price' => $r['price'],
-        );
-        $prices[] = $price;
-
+        //add last known price to the chart     
+        /*
+          $price = array(
+          'date' => $r['date'],
+          'price' => $r['price'],
+          );
+          $prices[] = $price;
+         * 
+         */
         $data = array(
             'chartType' => 'Area',
             'data' => $prices,
@@ -479,8 +482,18 @@ class TemplateHelper {
     public static function getMerhantIconUrl(array $item, $blank_on_error = false)
     {
         $prefix = 'icon_';
-        if (empty($item['domain']) || preg_match('/^amazon\./', $item['domain']))
-            return $blank_on_error ? self::getBlankImg() : false;
+
+        if (!empty($item['module_id']) && $item['module_id'] == 'Amazon')
+        {
+            $show_small_logos = ModuleManager::getInstance()->parserFactory($item['module_id'])->config('show_small_logos');
+            if (!$show_small_logos)
+                return $blank_on_error ? self::getBlankImg() : false;
+        }
+        /*
+          if (empty($item['domain']) || preg_match('/^amazon\./', $item['domain']))
+          return $blank_on_error ? self::getBlankImg() : false;
+         * 
+         */
         $remote_url = 'https://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
     }
@@ -576,19 +589,61 @@ class TemplateHelper {
         return ucfirst($parts[0]);
     }
 
-    public static function sortByPrice(array $data)
+    public static function sortByPrice(array $data, $order = 'asc')
     {
-        usort($data, function($a, $b) {
-            if (!$a['price'])
-                return 1;
-            if (!$b['price'])
-                return -1;
-            return ($a['price'] < $b['price']) ? -1 : 1;
-        });
+        if (!$order)
+            $order = 'asc';
+        if (!in_array($order, array('asc', 'desc')))
+            $order = 'asc';
+        // convert all prices to one currency
+        $currency_codes = array();
+        foreach ($data as $d)
+        {
+            if (empty($d['currencyCode']))
+                continue;
+
+            if (!isset($currency_codes[$d['currencyCode']]))
+                $currency_codes[$d['currencyCode']] = 1;
+            else
+                $currency_codes[$d['currencyCode']] ++;
+        }
+        arsort($currency_codes);
+        $base_currency = key($currency_codes);
+        foreach ($data as $key => $d)
+        {
+            if (!empty($d['currencyCode']) && $d['currencyCode'] != $base_currency)
+            {
+                $rate = CurrencyHelper::getCurrencyRate($d['currencyCode'], $base_currency);
+                if (!$rate)
+                    $rate = 1;
+                $data[$key]['converted_price'] = $d['price'] * $rate;
+            } else
+                $data[$key]['converted_price'] = $d['price'];
+        }
+
+        if ($order == 'asc')
+        {
+            usort($data, function($a, $b) {
+                if (!$a['converted_price'])
+                    return 1;
+                if (!$b['converted_price'])
+                    return -1;
+                return ($a['converted_price'] < $b['converted_price']) ? -1 : 1;
+            });
+        } else
+        {
+            usort($data, function($a, $b) {
+                if (!$a['converted_price'])
+                    return 1;
+                if (!$b['converted_price'])
+                    return -1;
+                return ($a['converted_price'] < $b['converted_price']) ? 1 : -1;
+            });
+        }
         return $data;
     }
 
-    public static function sortAllByPrice(array $data)
+    public static function sortAllByPrice(array $data, $order = 'asc')
     {
         $all_items = array();
         foreach ($data as $module_id => $items)
@@ -599,7 +654,7 @@ class TemplateHelper {
                 $all_items[] = $item_ar;
             }
         }
-        return TemplateHelper::sortByPrice($all_items);
+        return TemplateHelper::sortByPrice($all_items, $order);
     }
 
     public static function buyNowBtnText($print = true)
@@ -617,6 +672,32 @@ class TemplateHelper {
         if (!$current_user = wp_get_current_user())
             return '';
         return $current_user->user_email;
+    }
+
+    public static function getDaysAgo($ptime)
+    {
+        $etime = current_time('timestamp') - $ptime;
+        if ($etime < 1)
+            return '';
+        $d = $etime / (24 * 60 * 60);
+        if ($d < 1)
+            return __('today', 'content-egg-tpl');
+        $d = ceil($d);
+
+        if ($d > 1)
+            return sprintf(__('%d days ago', 'content-egg-tpl'), array($d));
+        else
+            return sprintf(__('%d day ago', 'content-egg-tpl'), array($d));
+    }
+
+    public static function getAmazonDisclaimer()
+    {
+        return __('Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.', 'content-egg-tpl');
+    }
+
+    public static function printAmazonDisclaimer()
+    {
+        echo '<i class="fa fa-question-circle-o" title="' . \esc_attr(self::getAmazonDisclaimer()) . '"></i>';
     }
 
     private static function btnText($option_name, $default, $print = true)

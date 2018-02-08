@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TextHelper;
 ?>
 
 <?php
-$all_items = TemplateHelper::sortAllByPrice($data);
+$all_items = TemplateHelper::sortAllByPrice($data, $order);
 $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data); 
 ?>
 
@@ -69,7 +69,10 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                         <?php endif; ?>
 
                         <?php if ($item['module_id'] == 'Amazon' && $amazon_last_updated): ?>
-                            <div class="cegg-font60 cegg-lineheight15"><?php _e('as of', 'content-egg-tpl'); ?> <?php echo $amazon_last_updated; ?></div>
+                            <div class="cegg-font60 cegg-lineheight15">
+                                <?php _e('as of', 'content-egg-tpl'); ?> <?php echo $amazon_last_updated; ?>
+                                <?php TemplateHelper::printAmazonDisclaimer(); ?>                                
+                            </div>
                         <?php endif; ?>
 
                     </div> 

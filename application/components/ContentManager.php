@@ -7,6 +7,7 @@ use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\PriceAlert;
+use ContentEgg\application\helpers\CurrencyHelper;
 
 /**
  * ContentManager class file
@@ -203,9 +204,10 @@ class ContentManager {
             $data = self::dataPreviewPrepare($data, $module_id, $post_id, $params);
             self::$_view_data[$data_id] = $data;
         }
-        
-        // locale fix...
+
         $data = self::$_view_data[$data_id];
+
+        // locale fix...
         if (!empty($params['locale']))
         {
             foreach ($data as $key => $d)
@@ -215,6 +217,26 @@ class ContentManager {
             }
         }
 
+        // convert all prices to one currency
+        if (!empty($params['currency']))
+        {
+            foreach ($data as $key => $d)
+            {
+                $rate = CurrencyHelper::getCurrencyRate($d['currencyCode'], $params['currency']);
+                if (!$rate)
+                    continue;
+
+                if (!empty($d['price']))
+                {
+                    $data[$key]['price'] = $d['price'] * $rate;
+                    $data[$key]['currencyCode'] = $params['currency'];
+                }
+                if (!empty($d['priceOld']))
+                {
+                    $data[$key]['priceOld'] = $d['priceOld'] * $rate;
+                }
+            }
+        }
         return $data;
     }
 
@@ -233,8 +255,13 @@ class ContentManager {
     {
         $is_ssl = \is_ssl();
         $http_home_url = str_replace('https://', 'http://', \home_url('/'));
+        //$base_currency = GeneralConfig::getInstance()->option('base_currency');
+
         foreach ($data as $key => $d)
         {
+            if (empty($data[$key]['extra']) || !is_array($data[$key]['extra']))
+                $data[$key]['extra'] = array();
+
             // domain fix && logo
             if (empty($d['extra']['domain']) && isset($d['domain']))
                 $data[$key]['extra']['domain'] = $d['domain'];
@@ -250,6 +277,7 @@ class ContentManager {
                 $data[$key]['img'] = str_replace('http://', '//', $d['img']);
 
             $data[$key]['post_id'] = $post_id;
+            $data[$key]['module_id'] = $module_id;
         }
         // local redirect & other
         $module = ModuleManager::getInstance()->factory($module_id);
@@ -259,9 +287,9 @@ class ContentManager {
         return $data;
     }
 
-    public static function getProductbyUniqueId($unique_id, $module_id, $post_id)
+    public static function getProductbyUniqueId($unique_id, $module_id, $post_id, $params = array())
     {
-        $data = self::getViewData($module_id, $post_id);
+        $data = self::getViewData($module_id, $post_id, $params);
         if ($data && isset($data[$unique_id]))
             return $data[$unique_id];
         else

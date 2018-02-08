@@ -57,7 +57,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
                         <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                             <div class="cegg-mb5">
-                                <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, false)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
+                                <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
                             </div>
                         <?php endif; ?>
 
