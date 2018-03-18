@@ -278,6 +278,15 @@ class CurrencyHelper {
                 'num_decimals' => 2,
                 'name' => 'Indonesian Rupiah',
             ),
+            'PKR' => array(
+                'currency_symbol' => 'PKR.',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Pakistani Rupee',
+            ),            
+            
         );
     }
 
@@ -369,6 +378,7 @@ class CurrencyHelper {
     {
         $transient_name = 'cegg-currency-rates-ecb';
         $rates = \get_transient($transient_name);
+        
         if ($rates === false || $force)
         {
             $url = 'http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
@@ -392,13 +402,12 @@ class CurrencyHelper {
         }
 
         if ($from == 'EUR' && isset($rates[$to]))
-        {
             return $rates[$to];
-        } elseif (isset($rates[$from]) && isset($rates[$to]))
-        {
-            $rate = $rates[$to] / $rates[$from];
-            return $rate;
-        } else
+        elseif ($to == 'EUR' && isset($rates[$from]))
+            return 1 / $rates[$from];
+        elseif (isset($rates[$from]) && isset($rates[$to]))
+            return $rates[$to] / $rates[$from];
+        else
             return 0;
     }
 

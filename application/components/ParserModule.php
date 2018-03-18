@@ -57,6 +57,8 @@ abstract class ParserModule extends Module {
         if (($post && wp_is_post_revision($post_id)) || $post_id < 0)
             return $data;
 
+        $old_data = ContentManager::getData($post_id, $this->getId());
+
         foreach ($data as $key => $item)
         {
             // fill domain
@@ -80,8 +82,13 @@ abstract class ParserModule extends Module {
             // save img
             if ($this->config('save_img') && !wp_is_post_revision($post_id))
             {
-                // check old_data also. need for fix behavior with "preview changes" button
-                if ($item['img'] && empty($item['img_file']) && empty($old_data[$key]['img_file']))
+                // check old_data also. need for fix behavior with "preview changes" button and by keyword update
+                if (isset($old_data[$key]) && !empty($old_data[$key]['img_file']) && file_exists(ImageHelper::getFullImgPath($old_data[$key]['img_file'])))
+                {
+                    // image exists
+                    $item['img'] = $old_data[$key]['img'];
+                    $item['img_file'] = $old_data[$key]['img_file'];
+                } elseif ($item['img'] && empty($item['img_file']))
                 {
                     $local_img_name = ImageHelper::saveImgLocaly($item['img'], $item['title']);
                     if ($local_img_name)
@@ -90,8 +97,8 @@ abstract class ParserModule extends Module {
                         $item['img'] = $uploads['url'] . '/' . $local_img_name;
                         $item['img_file'] = ltrim(trailingslashit($uploads['subdir']), '\/') . $local_img_name;
                     }
-                    $data[$key] = $item;
                 }
+                $data[$key] = $item;                
             }
         }
         return $data;

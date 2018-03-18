@@ -2,8 +2,8 @@
 Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.0
-Tested up to: 4.9.2
-Stable tag: 4.4.3
+Tested up to: 4.9.4
+Stable tag: 4.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,9 +43,9 @@ Easily adding auto updating products from affiliate systems and additional conte
 > <strong>PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
 >
->Modules of free version: Amazon, Pixabay, Youtube, Commission Junction Links, Skimlinks Coupons, Affili.net Coupons, Related Keywords, RSS Fetcher, Admitad Products, Offer.
+>Modules of free version: Amazon, Pixabay, Youtube, Commission Junction Links, Skimlinks Coupons, Affili.net Coupons, Related Keywords, RSS Fetcher, Admitad Products, GdeSlon, Offer.
 >
->Additional modules of PRO version: Ebay, Zanox, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Flipkart, Optimisemedia, Tradedoubler, Tradetracker, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Viglink, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
+>Additional modules of PRO version: Ebay, Zanox, Kelkoo, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Lomadee, Walmart, Bolcom, Flipkart, Optimisemedia, Tradedoubler, Tradetracker, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Viglink, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
@@ -109,6 +109,12 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 4.5.0 =
+* New: GdeSlon module.
+* New: Price alert subscription report: added delete URL and unsubscribe URL.
+* Fix: Dublicate images during update by keyword.
+* Fix: Currency converter to EUR.
 
 = 4.4.3 =
 * New: Price Movers widget.

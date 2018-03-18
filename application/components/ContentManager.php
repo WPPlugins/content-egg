@@ -118,6 +118,7 @@ class ContentManager {
             if (empty($d['img_file']))
                 continue;
             $img_file = ImageHelper::getFullImgPath($d['img_file']);
+            
             if (is_file($img_file))
                 @unlink($img_file);
         }

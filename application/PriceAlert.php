@@ -33,6 +33,7 @@ class PriceAlert {
 
     private function __construct()
     {
+        
     }
 
     public function init()
@@ -177,6 +178,9 @@ class PriceAlert {
             case 'unsubscribe':
                 $this->actionUnsubscribeAll();
                 return;
+            case 'delete':
+                $this->actionDeleteSubscription();
+                return;
             default:
                 return;
         }
@@ -218,6 +222,24 @@ class PriceAlert {
         $this->openTickbox(__('You are now unsubscribed from our Price Alerts via email.', 'content-egg-tpl'), __('Unsubscribed!', 'content-egg-tpl'));
     }
 
+    private function actionDeleteSubscription()
+    {
+        $email = strtolower(TextHelper::clearId(InputHelper::get('email', null)));
+        $key = TextHelper::clear(InputHelper::get('key', null));
+
+        $where = array(
+            'email = %s AND activkey = %s',
+            array($email, $key)
+        );
+        $alert = PriceAlertModel::model()->find(array('where' => $where));
+        if (!$alert)
+            return;
+        // save
+        PriceAlertModel::model()->delete($alert['id']);
+        // tickbox
+        $this->openTickbox(__('Your subscription has been deleted from our database.', 'content-egg-tpl'), __('Success!', 'content-egg-tpl'));
+    }
+
     public function openTickbox($message, $subject = "")
     {
         $this->tickbox_message = strip_tags($message);
@@ -242,10 +264,10 @@ class PriceAlert {
         if (GeneralConfig::getInstance()->option('from_email'))
             \add_filter('wp_mail_from', array(__CLASS__, 'setMailFrom'));
         if (GeneralConfig::getInstance()->option('from_name'))
-            \add_filter('wp_mail_from_name', array(__CLASS__, 'setMailFromName'));		
-		
+            \add_filter('wp_mail_from_name', array(__CLASS__, 'setMailFromName'));
+
         \wp_mail($to, $subject, $message, $headers, $attachments);
-		
+
         \remove_filter('wp_mail_content_type', 'setMailContentType');
         \remove_filter('wp_mail_from', 'setMailFrom');
         \remove_filter('wp_mail_from_name', 'setMailFromName');
@@ -255,7 +277,7 @@ class PriceAlert {
     {
         return 'text/html';
     }
-    
+
     public static function setMailFrom()
     {
         return GeneralConfig::getInstance()->option('from_email');

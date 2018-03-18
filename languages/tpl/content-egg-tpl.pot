@@ -1,10 +1,10 @@
-# Copyright (C) 2018 Content Egg
-# This file is distributed under the same license as the Content Egg package.
+# Copyright (C) 2018 Content Egg<stripfree> Pro</stripfree>
+# This file is distributed under the same license as the Content Egg<stripfree> Pro</stripfree> package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 4.4.3\n"
+"Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 4.5.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2018-01-21 19:46:33+00:00\n"
+"POT-Creation-Date: 2018-03-15 14:24:22+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -12,99 +12,103 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: application/PriceAlert.php:87
+#: application/PriceAlert.php:88
 msgid "All fields are required."
 msgstr ""
 
-#: application/PriceAlert.php:90
+#: application/PriceAlert.php:91
 msgid "Your email address is invalid."
 msgstr ""
 
-#: application/PriceAlert.php:93
+#: application/PriceAlert.php:94
 msgid "The price has already been reached."
 msgstr ""
 
-#: application/PriceAlert.php:101
+#: application/PriceAlert.php:102
 msgid "You already tracking this product."
 msgstr ""
 
-#: application/PriceAlert.php:119
+#: application/PriceAlert.php:120
 msgid "We are now tracking this product for you. Please verify your email address to be notified of price drops."
 msgstr ""
 
-#: application/PriceAlert.php:121
+#: application/PriceAlert.php:122
 msgid "Internal Error. Please notify the administrator."
 msgstr ""
 
-#: application/PriceAlert.php:127
+#: application/PriceAlert.php:128
 msgid "Welcome to %s"
 msgstr ""
 
-#: application/PriceAlert.php:137
+#: application/PriceAlert.php:138
 msgid "Hello,"
 msgstr ""
 
-#: application/PriceAlert.php:138
+#: application/PriceAlert.php:139
 msgid "You have successfully set a price drop alert for %s."
 msgstr ""
 
-#: application/PriceAlert.php:139
+#: application/PriceAlert.php:140
 msgid "We will not send you any price alerts until you verified your email address."
 msgstr ""
 
-#: application/PriceAlert.php:140
+#: application/PriceAlert.php:141
 msgid "Please open this link to validate your email address:<br> <a href=\"%s\">%s</a>"
 msgstr ""
 
-#: application/PriceAlert.php:148
+#: application/PriceAlert.php:149
 msgid "Thank You,\\r\\n Team %s"
 msgstr ""
 
-#: application/PriceAlert.php:201
+#: application/PriceAlert.php:205
 msgid "Your email has been verified. We will let you know by email when the Price Drops."
 msgstr ""
 
-#: application/PriceAlert.php:201
+#: application/PriceAlert.php:205 application/PriceAlert.php:240
 msgid "Success!"
 msgstr ""
 
-#: application/PriceAlert.php:218
+#: application/PriceAlert.php:222
 msgid "You are now unsubscribed from our Price Alerts via email."
 msgstr ""
 
-#: application/PriceAlert.php:218
+#: application/PriceAlert.php:222
 msgid "Unsubscribed!"
 msgstr ""
 
-#: application/PriceAlert.php:234
+#: application/PriceAlert.php:240
+msgid "Your subscription has been deleted from our database."
+msgstr ""
+
+#: application/PriceAlert.php:256
 msgid "  Ok  "
 msgstr ""
 
-#: application/PriceAlert.php:306
+#: application/PriceAlert.php:328
 msgid "Price alert: \"%s\""
 msgstr ""
 
-#: application/PriceAlert.php:322
+#: application/PriceAlert.php:344
 msgid "Good news!"
 msgstr ""
 
-#: application/PriceAlert.php:323
+#: application/PriceAlert.php:345
 msgid "The price target you set for the item has been reached."
 msgstr ""
 
-#: application/PriceAlert.php:324
+#: application/PriceAlert.php:346
 msgid "<a href=\"%s\">Save %s (%s%%) on %s</a>"
 msgstr ""
 
-#: application/PriceAlert.php:326
+#: application/PriceAlert.php:348
 msgid "Desired Price: %s"
 msgstr ""
 
-#: application/PriceAlert.php:327
+#: application/PriceAlert.php:349
 msgid "Current Price: <strong>%s</strong>"
 msgstr ""
 
-#: application/PriceAlert.php:328
+#: application/PriceAlert.php:350
 #: application/modules/Amazon/templates/data_compare.php:120
 #: application/modules/Ozon/templates/data_compare.php:77
 #: application/templates/data_item.php:63
@@ -117,19 +121,19 @@ msgstr ""
 msgid "as of"
 msgstr ""
 
-#: application/PriceAlert.php:329
+#: application/PriceAlert.php:351
 msgid "Price dropped from %s to %s"
 msgstr ""
 
-#: application/PriceAlert.php:331
+#: application/PriceAlert.php:353
 msgid "<a href=\"%s\">More info...</a>"
 msgstr ""
 
-#: application/PriceAlert.php:334
+#: application/PriceAlert.php:356
 msgid "This present alert has now expired. You may <a href=\"%s\">create a new alert</a> for this item."
 msgstr ""
 
-#: application/PriceAlert.php:335
+#: application/PriceAlert.php:357
 msgid "If you don't want to receive any price alerts from us in the future, <a href=\"%s\">please click here</a>."
 msgstr ""
 
@@ -149,7 +153,7 @@ msgstr ""
 msgid "Product Search..."
 msgstr ""
 
-#: application/WooIntegrator.php:495
+#: application/WooIntegrator.php:500
 msgid "Last updated on %s"
 msgstr ""
 
@@ -172,17 +176,17 @@ msgstr ""
 msgid "Last update:"
 msgstr ""
 
-#: application/components/ContentManager.php:439
+#: application/components/ContentManager.php:440
 #: application/modules/Market/templates/data_item.php:127
 msgid "Pros:"
 msgstr ""
 
-#: application/components/ContentManager.php:441
+#: application/components/ContentManager.php:442
 #: application/modules/Market/templates/data_item.php:128
 msgid "Cons:"
 msgstr ""
 
-#: application/components/ContentManager.php:527
+#: application/components/ContentManager.php:528
 msgid "Rating"
 msgstr ""
 
@@ -247,6 +251,7 @@ msgstr ""
 #: application/modules/Flipkart/templates/data_grid.php:7
 #: application/modules/GdeSlon/templates/data_grid.php:7
 #: application/modules/Impactradius/templates/data_grid.php:7
+#: application/modules/Kelkoo/templates/data_grid.php:7
 #: application/modules/Linkshare/templates/data_grid.php:7
 #: application/modules/LomadeeProducts/templates/data_grid.php:7
 #: application/modules/Offer/templates/data_grid.php:7
@@ -278,6 +283,7 @@ msgstr ""
 #: application/modules/Flipkart/templates/data_item.php:7
 #: application/modules/GdeSlon/templates/data_item.php:7
 #: application/modules/Impactradius/templates/data_item.php:7
+#: application/modules/Kelkoo/templates/data_item.php:7
 #: application/modules/Linkshare/templates/data_item.php:7
 #: application/modules/LomadeeProducts/templates/data_item.php:7
 #: application/modules/Market/templates/data_item.php:5
@@ -310,6 +316,7 @@ msgstr ""
 #: application/modules/Flipkart/templates/data_list.php:6
 #: application/modules/GdeSlon/templates/data_list.php:6
 #: application/modules/Impactradius/templates/data_list.php:6
+#: application/modules/Kelkoo/templates/data_list.php:6
 #: application/modules/Linkshare/templates/data_list.php:6
 #: application/modules/LomadeeProducts/templates/data_list.php:6
 #: application/modules/Offer/templates/data_list.php:6
@@ -340,6 +347,7 @@ msgstr ""
 #: application/modules/Flipkart/templates/data_price_tracker_alert.php:7
 #: application/modules/GdeSlon/templates/data_price_tracker_alert.php:7
 #: application/modules/Impactradius/templates/data_price_tracker_alert.php:7
+#: application/modules/Kelkoo/templates/data_price_tracker_alert.php:7
 #: application/modules/Linkshare/templates/data_price_tracker_alert.php:7
 #: application/modules/LomadeeProducts/templates/data_price_tracker_alert.php:7
 #: application/modules/Offer/templates/data_price_tracker_alert.php:7
@@ -565,6 +573,14 @@ msgstr ""
 
 #: application/modules/Freebase/templates/data_simple.php:27
 msgid "Source:"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:21
+msgid "Before you can use it you must obtain a Tracking Id from <a target=\"_blank\" href=\"https://partner.kelkoo.com/protected/ecommerceServices\">Kelkoo</a>."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:35
+msgid "Before you can use it you must obtain a Affiliate Key from <a target=\"_blank\" href=\"https://partner.kelkoo.com/protected/ecommerceServices\">Kelkoo</a>."
 msgstr ""
 
 #: application/modules/Market/templates/data_item.php:33
@@ -811,7 +827,7 @@ msgstr ""
 msgid "List (for shortcode)"
 msgstr ""
 #. Plugin Name of the plugin/theme
-msgid "Content Egg"
+msgid "Content Egg<stripfree> Pro</stripfree>"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
@@ -819,7 +835,7 @@ msgid "http://www.keywordrush.com/contentegg"
 msgstr ""
 
 #. Description of the plugin/theme
-msgid "Easily adding auto updating products from affiliate systems and additional content to posts. [ATTENTION: before update PRO version of plugin, activate plugin!]"
+msgid "Easily adding auto updating products from affiliate systems and additional content to posts.<stripfree> [ATTENTION: before update PRO version of plugin, activate plugin!]</stripfree>"
 msgstr ""
 
 #. Author of the plugin/theme

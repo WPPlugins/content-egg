@@ -308,7 +308,11 @@ class TextHelper {
         if ($to_int)
             $p = number_format($p, 2, '', '');
         else
+        {
+            if (strlen($p) == 2) // Under $1
+                $p = '00' . $p;
             $p = number_format(preg_replace("/(\d+)(\d{2}$)/msi", '${1}.${2}', $p), 2, '.', '');
+        }
 
         return $p;
     }
@@ -392,7 +396,7 @@ class TextHelper {
 
     public static function parseCurrencyCode($money)
     {
-        $currencies = array('$' => 'USD', '£' => 'GBP', 'EUR' => 'EUR', '₹' => 'INR', '€' => 'EUR', 'руб' => 'RUR', 'грн' => 'UAH');
+        $currencies = array('$' => 'USD', '£' => 'GBP', 'EUR' => 'EUR', '₹' => 'INR', 'Rs.' => 'INR', '€' => 'EUR', 'руб' => 'RUR', 'грн' => 'UAH');
         foreach ($currencies as $symbol => $code)
         {
             if (strstr($money, $symbol))

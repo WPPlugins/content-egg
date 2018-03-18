@@ -384,6 +384,9 @@ class AutoblogModel extends Model {
 
             if (\term_exists($categ_id, 'product_cat'))
                 \wp_set_object_terms($post_id, (int) $categ_id, 'product_cat');
+            
+            if ($tags_input)
+                \wp_set_object_terms($post_id, explode(',', $tags_input), 'product_tag');            
         }
 
 

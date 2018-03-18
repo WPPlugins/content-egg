@@ -11,7 +11,6 @@ use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\components\ContentManager;
 use \Keywordrush\AffiliateEgg\ParserManager;
 use ContentEgg\application\helpers\TemplateHelper;
-use ContentEgg\application\helpers\FormValidator;
 
 /**
  * AEModule class file
@@ -34,6 +33,9 @@ class AEModule extends AffiliateParserModule {
     {
         $name = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getShopName($this->getMyShortId());
         $uri = $this->getShopHost();
+        $shop = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getItem($this->getMyShortId());
+        if (method_exists($shop, 'isDeprecated') && $shop->isDeprecated())
+            $name .= ' (deprecated)';
         return array(
             'name' => 'AE:' . $name,
             'description' => sprintf(__('Affiliate Egg parser for %s', 'content-egg'), $uri),

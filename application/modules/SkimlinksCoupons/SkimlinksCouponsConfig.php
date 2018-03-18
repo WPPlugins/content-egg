@@ -63,7 +63,7 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
             ),
             'siteId' => array(
                 'title' => 'Site ID <span class="cegg_required">*</span>',
-                'description' => __('You can find your SiteID <a target="_blank" href="https://hub.skimlinks.com/account">here</a>.', 'content-egg'),                
+                'description' => __('You can find your SiteID <a target="_blank" href="https://hub.skimlinks.com/settings/sites">here</a>.', 'content-egg'),                
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -85,6 +85,12 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                     'absint',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
+                        'arg' => 200,
+                        'message' => sprintf(__('The field "%s" can not be more than %d.', 'content-egg'), 'Results', 200),
+                    ),
+					
                 ),
                 'section' => 'default',
             ),
@@ -96,6 +102,11 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                 'validator' => array(
                     'trim',
                     'absint',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
+                        'arg' => 200,
+                        'message' => sprintf(__('The field "%s" can not be more than %d.', 'content-egg'), 'Results', 200),
+                    ),					
                 ),
                 'section' => 'default',
             ),

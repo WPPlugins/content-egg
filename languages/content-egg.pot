@@ -1,10 +1,10 @@
-# Copyright (C) 2018 Content Egg
-# This file is distributed under the same license as the Content Egg package.
+# Copyright (C) 2018 Content Egg<stripfree> Pro</stripfree>
+# This file is distributed under the same license as the Content Egg<stripfree> Pro</stripfree> package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg 4.4.3\n"
+"Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 4.5.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2018-01-21 19:46:35+00:00\n"
+"POT-Creation-Date: 2018-03-15 14:24:19+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -264,6 +264,7 @@ msgid "How long save price history. 0 - deactivate price history."
 msgstr ""
 
 #: application/admin/GeneralConfig.php:137
+#: application/modules/Kelkoo/KelkooConfig.php:255
 msgid "The field \"%s\" can't be more than %d."
 msgstr ""
 
@@ -875,7 +876,7 @@ msgstr ""
 #: application/modules/Pepperjam/PepperjamConfig.php:96
 #: application/modules/Pixabay/PixabayConfig.php:108
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:57
-#: application/modules/Viglink/ViglinkConfig.php:76
+#: application/modules/Viglink/ViglinkConfig.php:86
 msgid "Category "
 msgstr ""
 
@@ -1368,6 +1369,7 @@ msgid "Lifetime of cache in seconds, after this period products will be updated 
 msgstr ""
 
 #: application/components/AffiliateParserModuleConfig.php:33
+#: application/modules/Kelkoo/KelkooConfig.php:255
 msgid "Price update"
 msgstr ""
 
@@ -1546,6 +1548,7 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:48
 #: application/modules/GoogleNews/GoogleNewsConfig.php:20
 #: application/modules/Impactradius/ImpactradiusConfig.php:48
+#: application/modules/Kelkoo/KelkooConfig.php:86
 #: application/modules/Linkshare/LinkshareConfig.php:35
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:35
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:34
@@ -1596,6 +1599,7 @@ msgstr ""
 #: application/modules/Flipkart/FlipkartConfig.php:61
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Impactradius/ImpactradiusConfig.php:49
+#: application/modules/Kelkoo/KelkooConfig.php:87
 #: application/modules/Linkshare/LinkshareConfig.php:36
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:36
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:35
@@ -1680,6 +1684,7 @@ msgstr ""
 #: application/modules/Flipkart/FlipkartConfig.php:77
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Impactradius/ImpactradiusConfig.php:64
+#: application/modules/Kelkoo/KelkooConfig.php:102
 #: application/modules/Linkshare/LinkshareConfig.php:47
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:47
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:50
@@ -1688,7 +1693,7 @@ msgstr ""
 #: application/modules/PayTM/PayTMConfig.php:42
 #: application/modules/Pepperjam/PepperjamConfig.php:72
 #: application/modules/Shareasale/ShareasaleConfig.php:77
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:93
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:99
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:47
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:47
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:105
@@ -1731,6 +1736,7 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:179
 #: application/modules/GoogleNews/GoogleNewsConfig.php:52
 #: application/modules/Impactradius/ImpactradiusConfig.php:114
+#: application/modules/Kelkoo/KelkooConfig.php:235
 #: application/modules/Linkshare/LinkshareConfig.php:120
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:115
 #: application/modules/Market/MarketConfig.php:170
@@ -1747,7 +1753,7 @@ msgstr ""
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:169
 #: application/modules/Twitter/TwitterConfig.php:125
 #: application/modules/Udemy/UdemyConfig.php:212
-#: application/modules/Viglink/ViglinkConfig.php:123
+#: application/modules/Viglink/ViglinkConfig.php:139
 #: application/modules/VkNews/VkNewsConfig.php:42
 #: application/modules/Walmart/WalmartConfig.php:157
 #: application/modules/Zanox/ZanoxConfig.php:152
@@ -1775,6 +1781,7 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:180
 #: application/modules/GoogleNews/GoogleNewsConfig.php:53
 #: application/modules/Impactradius/ImpactradiusConfig.php:115
+#: application/modules/Kelkoo/KelkooConfig.php:236
 #: application/modules/Linkshare/LinkshareConfig.php:121
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:116
 #: application/modules/Market/MarketConfig.php:171
@@ -1790,14 +1797,14 @@ msgstr ""
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:170
 #: application/modules/Twitter/TwitterConfig.php:126
 #: application/modules/Udemy/UdemyConfig.php:213
-#: application/modules/Viglink/ViglinkConfig.php:124
+#: application/modules/Viglink/ViglinkConfig.php:140
 #: application/modules/VkNews/VkNewsConfig.php:43
 #: application/modules/Walmart/WalmartConfig.php:158
 #: application/modules/Zanox/ZanoxConfig.php:153
 msgid "Save images on server"
 msgstr ""
 
-#: application/modules/AE/AEModule.php:39
+#: application/modules/AE/AEModule.php:41
 msgid "Affiliate Egg parser for %s"
 msgstr ""
 
@@ -1879,6 +1886,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:96
 #: application/modules/Ebay/EbayConfig.php:301
 #: application/modules/Impactradius/ImpactradiusConfig.php:84
+#: application/modules/Kelkoo/KelkooConfig.php:161
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:136
 #: application/modules/PayTM/PayTMConfig.php:69
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:103
@@ -1893,6 +1901,7 @@ msgstr ""
 #: application/modules/CjProducts/CjProductsConfig.php:106
 #: application/modules/Ebay/EbayConfig.php:291
 #: application/modules/Impactradius/ImpactradiusConfig.php:94
+#: application/modules/Kelkoo/KelkooConfig.php:171
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:146
 #: application/modules/PayTM/PayTMConfig.php:79
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:113
@@ -1915,6 +1924,7 @@ msgstr ""
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:84
 #: application/modules/GoogleNews/GoogleNewsConfig.php:59
 #: application/modules/Impactradius/ImpactradiusConfig.php:121
+#: application/modules/Kelkoo/KelkooConfig.php:224
 #: application/modules/Linkshare/LinkshareConfig.php:127
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:170
 #: application/modules/Ozon/OzonConfig.php:185
@@ -1945,6 +1955,7 @@ msgstr ""
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:85
 #: application/modules/GoogleNews/GoogleNewsConfig.php:60
 #: application/modules/Impactradius/ImpactradiusConfig.php:122
+#: application/modules/Kelkoo/KelkooConfig.php:225
 #: application/modules/Linkshare/LinkshareConfig.php:128
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:171
 #: application/modules/Ozon/OzonConfig.php:186
@@ -1989,6 +2000,8 @@ msgstr ""
 #: application/modules/Ebay/views/search_panel.php:1
 #: application/modules/Ebay/views/update_panel.php:1
 #: application/modules/Impactradius/views/search_panel.php:1
+#: application/modules/Kelkoo/views/search_panel.php:1
+#: application/modules/Kelkoo/views/update_panel.php:1
 #: application/modules/Optimisemedia/views/search_panel.php:1
 #: application/modules/PayTM/views/search_panel.php:1
 #: application/modules/TradedoublerProducts/views/search_panel.php:1
@@ -2012,6 +2025,8 @@ msgstr ""
 #: application/modules/Ebay/views/search_panel.php:2
 #: application/modules/Ebay/views/update_panel.php:2
 #: application/modules/Impactradius/views/search_panel.php:2
+#: application/modules/Kelkoo/views/search_panel.php:2
+#: application/modules/Kelkoo/views/update_panel.php:2
 #: application/modules/Optimisemedia/views/search_panel.php:2
 #: application/modules/PayTM/views/search_panel.php:2
 #: application/modules/TradedoublerProducts/views/search_panel.php:2
@@ -2048,6 +2063,7 @@ msgstr ""
 #: application/modules/Flickr/FlickrConfig.php:57
 #: application/modules/GdeSlon/GdeSlonConfig.php:77
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:95
+#: application/modules/Kelkoo/KelkooConfig.php:116
 #: application/modules/Linkshare/LinkshareConfig.php:79
 #: application/modules/Ozon/OzonConfig.php:62
 #: application/modules/PayTM/PayTMConfig.php:89
@@ -2066,6 +2082,7 @@ msgstr ""
 #: application/modules/Envato/EnvatoConfig.php:144
 #: application/modules/Envato/EnvatoConfig.php:162
 #: application/modules/GdeSlon/GdeSlonConfig.php:81
+#: application/modules/Kelkoo/KelkooConfig.php:132
 #: application/modules/Linkshare/LinkshareConfig.php:83
 #: application/modules/PayTM/PayTMConfig.php:93
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:147
@@ -2199,12 +2216,12 @@ msgid "Max number of partner sales for last month. Example, 456"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:235
-#: application/modules/Viglink/ViglinkConfig.php:87
+#: application/modules/Viglink/ViglinkConfig.php:97
 msgid "Price low to high"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:236
-#: application/modules/Viglink/ViglinkConfig.php:88
+#: application/modules/Viglink/ViglinkConfig.php:98
 msgid "Price high to low"
 msgstr ""
 
@@ -2222,7 +2239,7 @@ msgid "Commission from high to low"
 msgstr ""
 
 #: application/modules/Aliexpress/AliexpressConfig.php:240
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:141
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:152
 #: application/modules/SkimlinksCoupons/views/search_panel.php:6
 msgid "Sales"
 msgstr ""
@@ -2247,6 +2264,7 @@ msgstr ""
 #: application/modules/Amazon/views/update_panel.php:1
 #: application/modules/Bolcom/views/update_panel.php:1
 #: application/modules/Ebay/views/update_panel.php:1
+#: application/modules/Kelkoo/views/update_panel.php:1
 #: application/modules/Viglink/views/update_panel.php:1
 #: application/modules/Walmart/views/update_panel.php:1
 msgid "Min. price for automatic update"
@@ -2256,6 +2274,7 @@ msgstr ""
 #: application/modules/Amazon/views/update_panel.php:2
 #: application/modules/Bolcom/views/update_panel.php:2
 #: application/modules/Ebay/views/update_panel.php:2
+#: application/modules/Kelkoo/views/update_panel.php:2
 #: application/modules/Viglink/views/update_panel.php:2
 #: application/modules/Walmart/views/update_panel.php:2
 msgid "Max. price for automatic update"
@@ -2368,10 +2387,12 @@ msgid "Select products that are selling by Amazon. Other sellers are excluded fr
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:166
+#: application/modules/Kelkoo/KelkooConfig.php:162
 msgid "Example, 8.99"
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:176
+#: application/modules/Kelkoo/KelkooConfig.php:172
 msgid "Example, 98.50"
 msgstr ""
 
@@ -2395,6 +2416,7 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:114
 #: application/modules/GoogleImages/GoogleImagesConfig.php:127
 #: application/modules/GoogleImages/GoogleImagesConfig.php:147
+#: application/modules/Kelkoo/KelkooConfig.php:185
 #: application/modules/TradedoublerCoupons/TradedoublerCouponsConfig.php:71
 msgid "Any"
 msgstr ""
@@ -2588,6 +2610,8 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:73
 #: application/modules/Impactradius/ImpactradiusConfig.php:58
 #: application/modules/Impactradius/ImpactradiusConfig.php:73
+#: application/modules/Kelkoo/KelkooConfig.php:96
+#: application/modules/Kelkoo/KelkooConfig.php:111
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:44
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:59
 #: application/modules/Pepperjam/PepperjamConfig.php:66
@@ -2596,6 +2620,8 @@ msgstr ""
 #: application/modules/QwantImages/QwantImagesConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:46
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:62
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:91
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:108
 #: application/modules/Udemy/UdemyConfig.php:74
 #: application/modules/Udemy/UdemyConfig.php:89
 #: application/modules/Walmart/WalmartConfig.php:58
@@ -2725,9 +2751,9 @@ msgstr ""
 #: application/modules/Pixabay/PixabayConfig.php:85
 #: application/modules/Pixabay/PixabayConfig.php:99
 #: application/modules/Pixabay/PixabayConfig.php:112
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:129
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:137
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:152
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:140
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:148
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:163
 #: application/modules/SkimlinksCoupons/views/search_panel.php:2
 #: application/modules/Udemy/UdemyConfig.php:157
 #: application/modules/Udemy/UdemyConfig.php:204
@@ -2962,6 +2988,9 @@ msgstr ""
 #: application/modules/GoogleImages/GoogleImagesConfig.php:43
 #: application/modules/Impactradius/ImpactradiusConfig.php:29
 #: application/modules/Impactradius/ImpactradiusConfig.php:43
+#: application/modules/Kelkoo/KelkooConfig.php:29
+#: application/modules/Kelkoo/KelkooConfig.php:43
+#: application/modules/Kelkoo/KelkooConfig.php:81
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:29
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:29
 #: application/modules/Pepperjam/PepperjamConfig.php:30
@@ -2990,9 +3019,10 @@ msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:63
 #: application/modules/GoogleImages/GoogleImagesConfig.php:63
+#: application/modules/Kelkoo/KelkooConfig.php:101
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:46
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:49
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:92
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:98
 msgid "Results for updates"
 msgstr ""
 
@@ -3002,8 +3032,8 @@ msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:87
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:67
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:118
-#: application/modules/Viglink/ViglinkConfig.php:70
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:129
+#: application/modules/Viglink/ViglinkConfig.php:80
 msgid "Country"
 msgstr ""
 
@@ -3021,7 +3051,7 @@ msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:97
 #: application/modules/Impactradius/ImpactradiusConfig.php:104
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:127
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:138
 #: application/modules/Udemy/UdemyConfig.php:119
 #: application/modules/Walmart/WalmartConfig.php:78
 msgid "Category"
@@ -3046,11 +3076,13 @@ msgid "Sales ranking descending"
 msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:150
+#: application/modules/Kelkoo/KelkooConfig.php:120
 #: application/modules/Ozon/OzonConfig.php:80
 msgid "Price ascending"
 msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:151
+#: application/modules/Kelkoo/KelkooConfig.php:121
 #: application/modules/Ozon/OzonConfig.php:81
 msgid "Price descending"
 msgstr ""
@@ -3080,7 +3112,9 @@ msgid "Rating descending"
 msgstr ""
 
 #: application/modules/Bolcom/BolcomModule.php:26
+#: application/modules/GdeSlon/GdeSlonModule.php:27
 #: application/modules/Impactradius/ImpactradiusModule.php:27
+#: application/modules/Kelkoo/KelkooModule.php:28
 #: application/modules/Pepperjam/PepperjamModule.php:27
 #: application/modules/TradetrackerProducts/TradetrackerProductsModule.php:26
 #: application/modules/Walmart/WalmartModule.php:28
@@ -3680,7 +3714,7 @@ msgstr ""
 #: application/modules/Flickr/views/search_panel.php:9
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:99
 #: application/modules/Ozon/OzonConfig.php:66
-#: application/modules/Viglink/ViglinkConfig.php:86
+#: application/modules/Viglink/ViglinkConfig.php:96
 #: application/modules/Walmart/WalmartConfig.php:92
 #: application/modules/Youtube/YoutubeConfig.php:63
 #: application/modules/Youtube/views/search_panel.php:9
@@ -3882,10 +3916,6 @@ msgstr ""
 msgid "Limit search by definite shop. You can find shop ID <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">here</a>. You can set multiple ID with comma."
 msgstr ""
 
-#: application/modules/GdeSlon/GdeSlonModule.php:27
-msgid "Adds goods from gdeslon.ru."
-msgstr ""
-
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:61
 msgid "Field \"Results for autoblogging\" can not be more than 40."
 msgstr ""
@@ -4046,6 +4076,99 @@ msgstr ""
 
 #: application/modules/Impactradius/ImpactradiusConfig.php:105
 msgid "The product category. A list of valid categories can be found here <a href=\"http://dev.impactradius.com/download/attachments/2720450/taxonomy.txt\">taxonomy.txt</a>"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:21
+msgid "Before you can use it you must obtain a Tracking Id from <a target=\"_blank\" href=\"https://partner.kelkoo.com/protected/ecommerceServices\">Kelkoo</a>."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:35
+msgid "Before you can use it you must obtain a Affiliate Key from <a target=\"_blank\" href=\"https://partner.kelkoo.com/protected/ecommerceServices\">Kelkoo</a>."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:48
+msgid "Region <span class=\"cegg_required\">*</span>"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:51
+msgid "- Choose your region -"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:119
+msgid "Ranking"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:122
+msgid "Total price ascending"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:123
+msgid "Total price descending"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:128
+msgid "Logical type"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:129
+msgid "For a query with several terms."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:133
+msgid "all the offers matching term 1 AND term 2"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:134
+msgid "all the offers matching term 1 OR term 2"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:139
+msgid "Automatic OR"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:140
+msgid "Automatic search with a OR instead of AND if there is no results with AND query"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:146
+msgid "Mobile friendly"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:147
+msgid "Response will return mobile compliant offers only"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:153
+msgid "Boost mobile results"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:154
+msgid "Response will return mobile friendly offers at the top of the resultset"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:155
+msgid "Offers from merchants that are not considered mobile friendly will also be returned but below those which are mobile friendly."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:181
+msgid "Rebate percentage"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:182
+msgid "When set to 30 for example, the response will return offers that have a sale price discounted by 30% or more."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:207
+msgid "The category to search in. It is the category ID."
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:215
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:114
+msgid "Merchant ID"
+msgstr ""
+
+#: application/modules/Kelkoo/KelkooConfig.php:216
+msgid "Limit the search to a specific merchant."
 msgstr ""
 
 #: application/modules/Linkshare/LinkshareConfig.php:21
@@ -4574,109 +4697,105 @@ msgid "Once you are approved the same page will display your Public Key, Account
 msgstr ""
 
 #: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:66
-msgid "You can find your SiteID <a target=\"_blank\" href=\"https://hub.skimlinks.com/account\">here</a>."
+msgid "You can find your SiteID <a target=\"_blank\" href=\"https://hub.skimlinks.com/settings/sites\">here</a>."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:103
-msgid "Merchant ID"
-msgstr ""
-
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:104
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:115
 msgid "List offers from this merchant only."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:112
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:123
 msgid "Favourites"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:113
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:124
 msgid "Retrieve your favourites only."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:119
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:130
 msgid "Two character country code."
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:134
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:145
 msgid "Offer type"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:138
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:149
 #: application/modules/SkimlinksCoupons/views/search_panel.php:3
 msgid "Coupon"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:139
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:150
 #: application/modules/SkimlinksCoupons/views/search_panel.php:4
 msgid "Sweepstake"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:140
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:151
 #: application/modules/SkimlinksCoupons/views/search_panel.php:5
 msgid "Hot product"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:142
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:153
 #: application/modules/SkimlinksCoupons/views/search_panel.php:7
 msgid "Free shipping"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:143
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:154
 #: application/modules/SkimlinksCoupons/views/search_panel.php:8
 msgid "Seasonal"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:149
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:160
 msgid "Period"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:153
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:164
 msgid "Upcoming"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:154
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:165
 msgid "Ongoing"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:155
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:166
 msgid "Finished"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:156
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:167
 msgid "Finishing Soon"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:157
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:168
 msgid "Not expired"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:162
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:173
 msgid "Sort by"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:165
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:176
 msgid "Date added"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:166
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:177
 msgid "Srart date"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:167
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:178
 msgid "End date"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:172
-#: application/modules/Viglink/ViglinkConfig.php:83
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:183
+#: application/modules/Viglink/ViglinkConfig.php:93
 msgid "Sort order"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:175
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:186
 #: application/modules/Walmart/WalmartConfig.php:106
 msgid "Asc"
 msgstr ""
 
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:176
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:187
 #: application/modules/Walmart/WalmartConfig.php:107
 msgid "Desc"
 msgstr ""
@@ -4775,12 +4894,12 @@ msgid "Feed Category Name"
 msgstr ""
 
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:151
-#: application/modules/Viglink/ViglinkConfig.php:93
+#: application/modules/Viglink/ViglinkConfig.php:103
 msgid "Price From"
 msgstr ""
 
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:160
-#: application/modules/Viglink/ViglinkConfig.php:102
+#: application/modules/Viglink/ViglinkConfig.php:112
 msgid "Price To"
 msgstr ""
 
@@ -4944,51 +5063,63 @@ msgid "When logged into your dashboard, go to Manage -> Account. Under the My Ca
 msgstr ""
 
 #: application/modules/Viglink/ViglinkConfig.php:71
+msgid "Used only for search by URL feature! Set <a target=\"_blank\" href=\"http://www.keywordrush.com/en/docs/content-egg/DeeplinkSettings.html\">Deeplink</a> for one of CPA-networks."
+msgstr ""
+
+#: application/modules/Viglink/ViglinkConfig.php:81
 msgid "Filter results to only include offers from a specific country. Please use ISO Alpha-2 country codes like \"us\" for United States. You can specify multiple countries separated by commas."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:77
+#: application/modules/Viglink/ViglinkConfig.php:87
 msgid "Filter your query by a specific category."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:111
+#: application/modules/Viglink/ViglinkConfig.php:121
 msgid "Merchant"
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:112
+#: application/modules/Viglink/ViglinkConfig.php:122
 msgid "Filter your query by a specific merchant. Currently this filter is case-sensitive. The best way to ensure that it will return accurate results is to filter with a value <a target=\"_blank\" href=\"%s\">already discovered</a>. You can specify multiple merchants separated by commas."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:117
+#: application/modules/Viglink/ViglinkConfig.php:127
 msgid "Images filter"
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:118
+#: application/modules/Viglink/ViglinkConfig.php:128
 msgid "Products with images"
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:118
+#: application/modules/Viglink/ViglinkConfig.php:128
 msgid "Some merchants do not supply an image in their feeds. As such, you have the option here to filter out items that do not have a merchant-supplied image, or correctly structured image URL."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:130
+#: application/modules/Viglink/ViglinkConfig.php:133
+msgid "Default currency"
+msgstr ""
+
+#: application/modules/Viglink/ViglinkConfig.php:134
+msgid "Expects the three-letter ISO 4217 currency code. Used only for search by URL feature."
+msgstr ""
+
+#: application/modules/Viglink/ViglinkConfig.php:146
 msgid "Please note: Price update is only available for products added by direct URL (not by keyword search)."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkConfig.php:137
+#: application/modules/Viglink/ViglinkConfig.php:153
 #: application/modules/Walmart/WalmartConfig.php:82
 msgid "[ All ]"
 msgstr ""
 
-#: application/modules/Viglink/ViglinkModule.php:26
+#: application/modules/Viglink/ViglinkModule.php:27
 msgid "Module adds products from <a target=\"_blank\" href=\"%s\">VigLink</a>."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkModule.php:27
+#: application/modules/Viglink/ViglinkModule.php:28
 msgid "Search for specific products from a vast catalog of over 350 million products."
 msgstr ""
 
-#: application/modules/Viglink/ViglinkModule.php:28
+#: application/modules/Viglink/ViglinkModule.php:29
 msgid "You can search by keyword or product URL."
 msgstr ""
 
@@ -5111,7 +5242,7 @@ msgstr ""
 msgid "Adds products from zanox.com. You must have approval from each program separately."
 msgstr ""
 #. Plugin Name of the plugin/theme
-msgid "Content Egg"
+msgid "Content Egg<stripfree> Pro</stripfree>"
 msgstr ""
 
 #. Plugin URI of the plugin/theme
@@ -5119,7 +5250,7 @@ msgid "http://www.keywordrush.com/contentegg"
 msgstr ""
 
 #. Description of the plugin/theme
-msgid "Easily adding auto updating products from affiliate systems and additional content to posts. [ATTENTION: before update PRO version of plugin, activate plugin!]"
+msgid "Easily adding auto updating products from affiliate systems and additional content to posts.<stripfree> [ATTENTION: before update PRO version of plugin, activate plugin!]</stripfree>"
 msgstr ""
 
 #. Author of the plugin/theme

@@ -73,7 +73,7 @@ class FeaturedImage {
             $img_file = self::getImgFile($d);
             if (!$img_file)
                 continue;
-            
+
             return self::attachThumbnail($img_file, $post_id, $d['title']);
         } //data foreach
 
@@ -116,6 +116,8 @@ class FeaturedImage {
 
     public static function attachThumbnail($img_file, $post_id, $title = '')
     {
+        require_once(ABSPATH . 'wp-admin/includes/image.php');
+
         $filetype = \wp_check_filetype(basename($img_file), null);
         $attachment = array(
             'guid' => $img_file,

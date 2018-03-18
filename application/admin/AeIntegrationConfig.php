@@ -36,7 +36,7 @@ class AeIntegrationConfig extends Config {
         if (!self::isAEIntegrationPosible())
             return array();
 
-        $aff_egg_modules = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getSearchableItemsList(true, false, true);
+        $aff_egg_modules = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getSearchableItemsList(true, false, false);
         return array(
             'modules' => array(
                 'title' => __('Activate modules', 'content-egg'),

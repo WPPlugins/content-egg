@@ -447,8 +447,6 @@ class AmazonModule extends AffiliateParserModule {
                 }
             }
 
-            // Заполняем стандартные поля: title, description, url, price
-            // все остальные данные в extra
             $content->url = self::formatProductUrl(rawurldecode($r['DetailPageURL'])); // urldecode???
 
             if (isset($r['ItemAttributes']['Title']))

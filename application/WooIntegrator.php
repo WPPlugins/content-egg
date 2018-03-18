@@ -25,7 +25,7 @@ class WooIntegrator {
 
     public static function initAction()
     {
-        if (!function_exists('\wc_get_product'))
+        if (!class_exists('\WooCommerce'))
             return;
 
         \add_action('woocommerce_before_single_product', array(__CLASS__, 'touchEmptyPost'), 10);
@@ -155,7 +155,7 @@ class WooIntegrator {
 
         if ($item['description'] && !$product->get_short_description())
         {
-            if (!\apply_filters('cegg_dont_touch_short_description', false))            
+            if (!\apply_filters('cegg_dont_touch_short_description', false))
                 $product->set_short_description($item['description']);
         }
 

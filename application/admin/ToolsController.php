@@ -67,6 +67,21 @@ class ToolsController {
                     continue;
                 $csv_line[$key] = $s;
             }
+            
+            $unsubscribe_all_url = \add_query_arg(array(
+                'ceggaction' => 'unsubscribe',
+                'email' => urlencode($subscriber['email']),
+                'key' => urlencode($subscriber['activkey']),
+                    ), \get_site_url());
+            $delete_url = \add_query_arg(array(
+                'ceggaction' => 'delete',
+                'email' => urlencode($subscriber['email']),
+                'key' => urlencode($subscriber['activkey']),
+                    ), \get_site_url());
+            
+            $csv_line['unsubscribe_url'] = $unsubscribe_all_url;
+            $csv_line['delete_url'] = $delete_url;
+            
             $csv_arr[] = $csv_line;
         }
         $filename = 'subscribers-' . date('d-m-Y') . '.csv';
