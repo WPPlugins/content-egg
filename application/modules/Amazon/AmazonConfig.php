@@ -65,6 +65,14 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
                 'metaboxInit' => true,
             ),
+            'forced_urls_update' => array(
+                'title' => __('Forced links update', 'content-egg'),
+                'description' => __('Override/update existing links with new Tracking ID.', 'content-egg'),
+                'callback' => array($this, 'render_checkbox'),
+                'default' => false,
+                'section' => 'default',
+            ),            
+            
             'locale' => array(
                 'title' => __('Default locale', 'content-egg'),
                 'description' => __('The branch/locale of Amazon. Each branch requires a separate registration in certain affiliate program.', 'content-egg'),
@@ -301,7 +309,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
 
     public static function getLocalesList()
     {
-        return array('us' => 'US', 'uk' => 'UK', 'de' => 'DE', 'jp' => 'JP', 'cn' => 'CN', 'fr' => 'FR', 'it' => 'IT', 'es' => 'ES', 'ca' => 'CA', 'br' => 'BR', 'in' => 'IN', 'mx' => 'MX');
+        return array('us' => 'US', 'uk' => 'UK', 'de' => 'DE', 'jp' => 'JP', 'cn' => 'CN', 'fr' => 'FR', 'it' => 'IT', 'es' => 'ES', 'ca' => 'CA', 'br' => 'BR', 'in' => 'IN', 'mx' => 'MX', 'au' => 'AU');
     }
 
     public static function getDefaultLocale()
@@ -352,6 +360,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             'br' => 'amazon.com.br',
             'in' => 'amazon.in',
             'mx' => 'amazon.com.mx',
+            'au' => 'amazon.com.au',
         );
         if (isset($domains[$locale]))
             return $domains[$locale];

@@ -169,9 +169,7 @@ class EggMetabox {
         \wp_enqueue_style('justified-gallery', \ContentEgg\PLUGIN_RES . '/justified_gallery/justifiedGallery.min.css');
 
         // Angular core
-        //\wp_enqueue_script('angularjs', '//ajax.googleapis.com/ajax/libs/angularjs/1.6.1/angular.min.js', array('jquery'), null);
-        \wp_enqueue_script('angularjs', 'https://code.angularjs.org/1.6.1/angular.min.js', array('jquery'), null);
-		
+        \wp_enqueue_script('angularjs', \ContentEgg\PLUGIN_RES . '/app/vendor/angular.min.js', array('jquery'), null);
 
         // ContentEgg angular application
         \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css');

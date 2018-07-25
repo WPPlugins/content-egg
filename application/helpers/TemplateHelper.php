@@ -489,6 +489,8 @@ class TemplateHelper {
             if (!$show_small_logos)
                 return $blank_on_error ? self::getBlankImg() : false;
         }
+        //\ContentEgg\prn($item['domain']);
+        
         /*
           if (empty($item['domain']) || preg_match('/^amazon\./', $item['domain']))
           return $blank_on_error ? self::getBlankImg() : false;
@@ -616,9 +618,9 @@ class TemplateHelper {
                 $rate = CurrencyHelper::getCurrencyRate($d['currencyCode'], $base_currency);
                 if (!$rate)
                     $rate = 1;
-                $data[$key]['converted_price'] = $d['price'] * $rate;
+                $data[$key]['converted_price'] = (float) $d['price'] * $rate;
             } else
-                $data[$key]['converted_price'] = $d['price'];
+                $data[$key]['converted_price'] = (float) $d['price'];
         }
 
         if ($order == 'asc')
@@ -680,14 +682,15 @@ class TemplateHelper {
         if ($etime < 1)
             return '';
         $d = $etime / (24 * 60 * 60);
+        
         if ($d < 1)
             return __('today', 'content-egg-tpl');
         $d = ceil($d);
 
         if ($d > 1)
-            return sprintf(__('%d days ago', 'content-egg-tpl'), array($d));
+            return sprintf(__('%d days ago', 'content-egg-tpl'), $d);
         else
-            return sprintf(__('%d day ago', 'content-egg-tpl'), array($d));
+            return sprintf(__('%d day ago', 'content-egg-tpl'), $d);
     }
 
     public static function getAmazonDisclaimer()

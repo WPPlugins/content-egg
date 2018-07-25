@@ -72,8 +72,8 @@ class AmazonModule extends AffiliateParserModule {
             if ((int) $this->config('brouse_node'))
                 $options['BrowseNode'] = (int) $this->config('brouse_node');
 
-            // Specifies the minimum price of the items to return. Prices are in 
-            // terms of the lowest currency denomination, for example, pennies, 
+            // Specifies the minimum price of the items to return. Prices are in
+            // terms of the lowest currency denomination, for example, pennies,
             // for example, 3241 represents $32.41.
             if (!empty($query_params['minimum_price']))
                 $options['MinimumPrice'] = TextHelper::pricePenniesDenomination($query_params['minimum_price']);
@@ -164,7 +164,7 @@ class AmazonModule extends AffiliateParserModule {
         for ($i = 0; $i < $pages_count; $i++)
         {
             /**
-             * If your application is submitting requests faster than once per second per IP address, you may receive error messages from the Product Advertising API until you decrease the rate of your requests. 
+             * If your application is submitting requests faster than once per second per IP address, you may receive error messages from the Product Advertising API until you decrease the rate of your requests.
              */
             if ($i > 0)
                 sleep(1); // ???
@@ -225,7 +225,7 @@ class AmazonModule extends AffiliateParserModule {
             for ($i = 0; $i < $pages_count; $i++)
             {
                 /**
-                 * If your application is submitting requests faster than once per second per IP address, you may receive error messages from the Product Advertising API until you decrease the rate of your requests. 
+                 * If your application is submitting requests faster than once per second per IP address, you may receive error messages from the Product Advertising API until you decrease the rate of your requests.
                  */
                 if ($i > 0)
                     sleep(1); // ???
@@ -240,7 +240,7 @@ class AmazonModule extends AffiliateParserModule {
         {
             if (isset($results[$item['unique_id']]))
                 $items[$key] = $results[$item['unique_id']];
-            
+
             //@DEBUG
             //$items[$key]['price'] = $items[$key]['price'] - rand(1, 10);
         }
@@ -259,7 +259,7 @@ class AmazonModule extends AffiliateParserModule {
         }
 
         $options['ResponseGroup'] = 'Offers,VariationOffers';
-
+        $options['ResponseGroup'] .= ',ItemAttributes'; //need for DetailPageURL response
         // update iframe url  for customer reviews
         if ($this->config('customer_reviews'))
         {
@@ -298,7 +298,7 @@ class AmazonModule extends AffiliateParserModule {
                 $items[$key]['extra']['customerReviews'] = ExtraData::fillAttributes($items[$key]['extra']['customerReviews'], $results[$i]['CustomerReviews']);
             } else
                 $items[$key]['extra']['customerReviews'] = array();
-            
+
             $items[$key]['domain'] = AmazonConfig::getDomainByLocale($locale);
 
             if (!$this->config('save_img'))
@@ -318,10 +318,21 @@ class AmazonModule extends AffiliateParserModule {
                 $items[$key]['extra']['imageSet'][$set_key]['LargeImage'] = $this->rewriteSslImageUrl($set['LargeImage']);
             }
 
+            // forced URL update
+            if ($this->config('forced_urls_update'))
+            {
+                $items[$key]['url'] = self::formatProductUrl(rawurldecode($results[$i]['DetailPageURL']));
+                $items[$key]['extra']['addToCartUrl'] = $this->generateAddToCartUrl($locale, $items[$key]['extra']['ASIN']);
+                if ($this->config('link_type') == 'add_to_cart')
+                {
+                    $items[$key]['orig_url'] = $items[$key]['url'];
+                    $items[$key]['url'] = $items[$key]['extra']['addToCartUrl'];
+                }
+            }
+
             $return[$item['unique_id']] = $items[$key];
             $i++;
         }
-
         return $return;
     }
 
@@ -376,6 +387,9 @@ class AmazonModule extends AffiliateParserModule {
 
             if (isset($r['ItemAttributes']['Category']))
                 $content->category = $r['ItemAttributes']['Category'];
+            elseif (isset($r['ItemAttributes']['ProductGroup']))
+                $content->category = $r['ItemAttributes']['ProductGroup'];
+
             if (isset($r['ItemAttributes']['Manufacturer']))
                 $content->manufacturer = $r['ItemAttributes']['Manufacturer'];
             if (isset($r['ItemAttributes']['Author']))
@@ -447,8 +461,6 @@ class AmazonModule extends AffiliateParserModule {
                 }
             }
 
-            $content->url = self::formatProductUrl(rawurldecode($r['DetailPageURL'])); // urldecode???
-
             if (isset($r['ItemAttributes']['Title']))
                 $content->title = $r['ItemAttributes']['Title'];
 
@@ -475,10 +487,8 @@ class AmazonModule extends AffiliateParserModule {
                 $content->img = $this->rewriteSslImageUrl($content->img);
             }
 
-            $extra->addToCartUrl = $this->getAmazonAddToCartUrl($locale) .
-                    '?ASIN.1=' . $extra->ASIN . '&Quantity.1=1' .
-                    '&AssociateTag=' . $this->getAssociateTagForLocale($locale);
-
+            $content->url = self::formatProductUrl(rawurldecode($r['DetailPageURL'])); // urldecode???
+            $extra->addToCartUrl = $this->generateAddToCartUrl($locale, $extra->ASIN);
             if ($this->config('link_type') == 'add_to_cart')
             {
                 $content->orig_url = $content->url;
@@ -504,7 +514,8 @@ class AmazonModule extends AffiliateParserModule {
             $secret_access_key = $this->config('secret_access_key');
             $associate_tag = $this->config('associate_tag');
             $this->api_client = new AmazonProduct($access_key_id, $secret_access_key, $associate_tag);
-            //$this->api_client->setLocale($this->config('locale'));
+            if ($timestamp = \apply_filters('cegg_amazon_set_timestamp', false))
+                $this->api_client->setTimestamp($timestamp);
         }
         return $this->api_client;
     }
@@ -531,7 +542,7 @@ class AmazonModule extends AffiliateParserModule {
           $r['Offers'] = $r['Variations']['Item'][0]['Offers'];
           // $r['OfferSummary'] = $r['VariationSummary'];
           }
-         * 
+         *
          */
 
         // VariationSummary only for parent products
@@ -746,6 +757,13 @@ class AmazonModule extends AffiliateParserModule {
             return '';
     }
 
+    private function generateAddToCartUrl($locale, $asin)
+    {
+        return $this->getAmazonAddToCartUrl($locale) .
+                '?ASIN.1=' . $asin . '&Quantity.1=1' .
+                '&AssociateTag=' . $this->getAssociateTagForLocale($locale);
+    }
+
     private static function formatProductUrl($url)
     {
         if (!strstr($url, '%'))
@@ -765,6 +783,16 @@ class AmazonModule extends AffiliateParserModule {
         foreach ($data as $key => $d)
         {
             $data[$key]['merchant'] = ucfirst($d['domain']);
+
+            // forced URL update
+            if ($this->config('forced_urls_update') && $this->config('link_type') != 'add_to_cart')
+            {
+                if ($d['extra']['locale'])
+                {
+                    $tag_id = $this->getAssociateTagForLocale($d['extra']['locale']);
+                    $data[$key]['url'] = TextHelper::addUrlParam($data[$key]['url'], 'tag', $tag_id);
+                }
+            }
         }
 
         return parent::viewDataPrepare($data);

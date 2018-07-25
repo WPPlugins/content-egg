@@ -20,7 +20,10 @@ if (!$min_price_item)
     return;
 $shops_list = TemplateHelper::getShopsList($data);
 
-$perc_difference = round(($max_price_item['price'] - $min_price_item['price']) * 100 / $max_price_item['price']);
+if ($max_price_item['price'])
+	$perc_difference = round(($max_price_item['price'] - $min_price_item['price']) * 100 / $max_price_item['price']);
+else
+	$perc_difference = 0;
 ?>
 
 <div class="egg-container">

@@ -80,8 +80,8 @@ class GdeSlonConfig extends AffiliateParserModuleConfig {
                 'dropdown_options' => array(
                     'default' => __('Default', 'content-egg'),
                     'price' => __('Price', 'content-egg'),
-                    'partner_benefit' => __('Convert', 'content-egg'),
-                    'newest' => __('New products', 'content-egg'),
+                    'partner_benefit' => __('Partner benefit', 'content-egg'),
+                    'newest' => __('Newests', 'content-egg'),
                 ),
                 'default' => 'default',
                 'section' => 'default',
@@ -106,6 +106,17 @@ class GdeSlonConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
+            'no_m' => array(
+                'title' => __('Exclude Shop ID', 'content-egg'),
+                'description' => __('Exclude merchant from search. You can find shop ID <a target="_blank" href="http://api.gdeslon.ru/merchants">here</a>. You can set multiple ID with comma.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
+                ),
+                'section' => 'default',
+            ),
+            
             'save_img' => array(
                 'title' => __('Save images', 'content-egg'),
                 'description' => __('Save images on server', 'content-egg'),
@@ -122,6 +133,13 @@ class GdeSlonConfig extends AffiliateParserModuleConfig {
                     'trim',
                     'absint',
                 ),
+                'section' => 'default',
+            ),
+            'parked_domain_name' => array(
+                'title' => __('Parked domain', 'content-egg'),
+                'description' => __('Parked domain name (eg, http://example.com)', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
                 'section' => 'default',
             ),
         );

@@ -20,6 +20,8 @@ class GdeSlonModule extends AffiliateParserModule {
     private $api_client;
     private $merchants;
 
+    const VENDOR_ID = '5fd4e7033b';
+
     public function info()
     {
         return array(
@@ -58,9 +60,13 @@ class GdeSlonModule extends AffiliateParserModule {
             $options['l'] = $this->config('entries_per_page');
 
         if ($m = $this->config('merchant_id'))
-            $options['m'] = self::prepareArrParam($m);
+            $options['m'] = TextHelper::commaList($m);
+        if ($no_m = $this->config('no_m'))
+            $options['no_m'] = TextHelper::commaList($no_m);
         if ($tid = $this->config('search_category'))
-            $options['tid'] = self::prepareArrParam($tid);
+            $options['tid'] = TextHelper::commaList($tid);
+        if ($parked_domain_name = $this->config('parked_domain_name'))
+            $options['parked_domain_name'] = $parked_domain_name;
 
         if ($this->config('order') && $this->config('order') != 'default')
             $options['order'] = $this->config('order');
@@ -102,9 +108,7 @@ class GdeSlonModule extends AffiliateParserModule {
             if ($max_size = $this->config('description_size'))
                 $content->description = TextHelper::truncate($content->description, $max_size);
 
-            $content->url = $r['url'];
-            if ($this->config('subid'))
-                $content->url .= '?sub_id=' . urlencode($this->config('subid'));
+            $content->url = self::generateAffiliateUrl($r['url']);
 
             $content->price = (float) $r['price'];
             if (!empty($r['oldprice']))
@@ -155,9 +159,9 @@ class GdeSlonModule extends AffiliateParserModule {
         $client = $this->getApiClient();
         $results = $client->product($product_ids);
 
-        if (!isset($results['shop']['offers']) || !isset($results['shop']['offers']['offer']))
+        if (!isset($results['offers']) || !isset($results['offers']['offer']))
             throw new \Exception('doRequestItems request error.');
-        $results = $results['shop']['offers']['offer'];
+        $results = $results['offers']['offer'];
         if (!isset($results[0]) && isset($results['name']))
             $results = array($results);
 
@@ -178,24 +182,9 @@ class GdeSlonModule extends AffiliateParserModule {
             if (!empty($r['oldprice']))
                 $items[$key]['priceOld'] = (float) $r['oldprice'];
             $items[$key]['availability'] = (bool) $r['@attributes']['available'];
+            $items[$key]['url'] = self::generateAffiliateUrl($r['url']);
         }
         return $items;
-    }
-
-    private static function prepareArrParam($value)
-    {
-        $m = explode(',', $value);
-
-        if (count($m) > 1)
-        {
-            $results = array();
-            foreach ($m as $mv)
-            {
-                $results[] = trim((int) $mv);
-            }
-            return $results;
-        } else
-            return $m[0];
     }
 
     private function fillMerchantInfo($content)
@@ -235,6 +224,31 @@ class GdeSlonModule extends AffiliateParserModule {
                     $content->domain = 'aliexpress.com';
             }
         }
+    }
+
+    private function generateAffiliateUrl($url)
+    {
+        $sub_id = $this->config('subid');
+        $url_parts = parse_url($url);
+
+        // add sub_id
+        if (isset($url_parts['query']))
+            $query = $url_parts['query'];
+        else
+            $query = '';
+        parse_str($query, $query_array);
+        if ($sub_id)
+            $query_array['sub_id'] = $sub_id;
+
+        // add vendor id
+        $path_array = explode('/', $url_parts['path']);
+        $path_array[1] = self::VENDOR_ID;
+        $path = join('/', $path_array);
+
+        $url = $url_parts['scheme'] . '://' . $url_parts['host'] . $path;
+        if ($query_array)
+            $url .= '?' . http_build_query($query_array);
+        return $url;
     }
 
     private function getApiClient()

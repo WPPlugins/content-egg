@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\TextHelper;
 
 <?php
 $all_items = TemplateHelper::sortAllByPrice($data, $order);
-$amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data); 
+$amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
 ?>
 
 <div class="egg-container">

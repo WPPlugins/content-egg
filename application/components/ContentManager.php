@@ -8,6 +8,7 @@ use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\PriceAlert;
 use ContentEgg\application\helpers\CurrencyHelper;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * ContentManager class file
@@ -118,7 +119,7 @@ class ContentManager {
             if (empty($d['img_file']))
                 continue;
             $img_file = ImageHelper::getFullImgPath($d['img_file']);
-            
+
             if (is_file($img_file))
                 @unlink($img_file);
         }
@@ -555,25 +556,22 @@ class ContentManager {
             {
                 $item = ArrayHelper::object2Array($item);
                 $item['module_id'] = $module_id;
-                /*
-                  if (empty($item['price']))
-                  continue;
-                 * 
-                 */
                 $all_items[] = $item;
             }
         }
 
         if (!$all_items)
             return null;
-
         if ($main_product_selector == 'random')
             return $all_items[array_rand($all_items)];
 
         if ($main_product_selector == 'max_price')
-            return $all_items[ArrayHelper::getMaxKeyAssoc($all_items, 'price', true)];
+            $order = 'desc';
         else
-            return $all_items[ArrayHelper::getMinKeyAssoc($all_items, 'price', true)];
+            $order = 'asc';
+
+        $sorted = TemplateHelper::sortByPrice($all_items, $order);
+        return $sorted[0];
     }
 
 }

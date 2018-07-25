@@ -18,7 +18,7 @@
             <p>
                 <b><?php _e('For first step make next actions:', 'content-egg'); ?></b>
             <ol>
-                <li><?php _e('Set and activate <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
+                <li><?php _e('Install and activate <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
                 <li><?php _e('Version of Affiliate Egg must be greater than', 'content-egg'); ?> <?php echo ContentEgg\application\admin\AeIntegrationConfig::MIN_AE_VERSION; ?>
                 </li>
             </ol>
@@ -27,7 +27,7 @@
             <form action="options.php" method="POST">
                 <?php settings_fields($page_slug); ?>
                 <table class="form-table">
-                    <?php do_settings_fields($page_slug, 'default'); ?>
+                    <?php \do_settings_fields($page_slug, 'default'); ?>
                 </table>
                 <?php submit_button(); ?>
             </form>   

@@ -29,7 +29,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
                         <div class="producttitle">
                             <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
-                                <div class="cegg-mb10">    
+                                <div class="cegg-mb10">
                                     <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <?php endif; ?><small class="title-case"><?php echo esc_html($merhant); ?></small>
                                 </div>
                             <?php endif; ?>

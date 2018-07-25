@@ -535,4 +535,22 @@ class TextHelper {
         return $string;
     }
 
+    public static function addUrlParam($url, $param_name, $param_value, $replace = true)
+    {
+        $url_parts = parse_url($url);
+        if (isset($url_parts['query']))
+            $query = $url_parts['query'];
+        else
+            $query = '';
+        parse_str($query, $query_array);
+        if (!isset($query_array[$param_name]) && !$replace)
+            return $url;
+        if (isset($query_array[$param_name]) && $query_array[$param_name] == $param_value)
+            return $url;
+
+        $query_array[$param_name] = $param_value;
+
+        return $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'] . '?' . http_build_query($query_array);
+    }
+
 }

@@ -43,7 +43,7 @@ span.rating_small{white-space:nowrap}
 .egg-list .row-products{margin-bottom:15px;margin-top:0}
 .egg-container .cegg-image-cell img { width: auto;}
 .egg-container .cegg-image-cell{text-align:center}
-.cegg-image-container img{ vertical-align: top; max-width: 100%; height: auto; display: inline-block; max-height: 500px; }
+.cegg-image-container img{ vertical-align: top; max-width: 100%; height: auto; display: inline-block; max-height: 350px; }
 .egg-container .cegg-no-top-margin{margin-top:0 }
 .egg-container .cegg-no-bottom-margin{margin-bottom:0 }
 .egg-container .cegg-mb5{margin-bottom: 5px}

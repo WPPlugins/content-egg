@@ -18,7 +18,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </a>
                     </h4>   
                     <?php if ($item['description']): ?>
-                        <div class="small text-muted cegg-lineh-20"><?php echo esc_html($item['description']); ?></div>
+                        <div class="small text-muted cegg-lineh-20"><?php echo $item['description']; ?></div>
                     <?php endif; ?>
                     <?php if (!empty($item['extra']['discount'])): ?>
                         <span class="label label-success">

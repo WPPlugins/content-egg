@@ -23,7 +23,6 @@ class AdmitadProductsModule extends AffiliateParserModule {
         return array(
             'name' => 'Admitad Products',
             'description' => sprintf(__('Add products from %s.', 'content-egg'), '<a href="http://www.keywordrush.com/go/admitad">Admitad</a>') . ' ' . __('You must get approve for each program separately.', 'content-egg')
-            . '<br>' . __('Used API the <a href="https://www.admitadgoods.ru/en.html" target="_blank">Admitad Goods</a> WP plugin.', 'content-egg')
         );
     }
 

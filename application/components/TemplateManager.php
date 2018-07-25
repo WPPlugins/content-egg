@@ -226,7 +226,7 @@ abstract class TemplateManager {
         \wp_enqueue_style('egg-products');
 
         $button_color = GeneralConfig::getInstance()->option('button_color');
-        $custom_css = ".egg-container .btn-success{background-color:" . \wp_strip_all_tags($button_color) . " !important;border-color:" . \wp_strip_all_tags($button_color) . " !important}";
+        $custom_css = ".egg-container .btn-success, .cegg-price-comparison .cegg-buttons_col{background-color:" . \wp_strip_all_tags($button_color) . " !important;} .egg-container .btn-success {border-color:" . \wp_strip_all_tags($button_color) . " !important;}";
         \wp_add_inline_style('egg-products', $custom_css);
     }
 

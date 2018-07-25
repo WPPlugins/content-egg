@@ -153,9 +153,11 @@ class WooIntegrator {
             $product->set_sale_price(null);
         }
 
-        if ($item['description'] && !$product->get_short_description())
+        if ($item['description'])
         {
-            if (!\apply_filters('cegg_dont_touch_short_description', false))
+            if (\apply_filters('cegg_sync_full_description', false))
+                $product->set_description($item['description']);
+            elseif (!$product->get_short_description() && !\apply_filters('cegg_dont_touch_short_description', false))
                 $product->set_short_description($item['description']);
         }
 
@@ -382,7 +384,7 @@ class WooIntegrator {
          * Default filter
          */
         // ignore names
-        $ignore_names = array('depth', 'height', 'weight', 'package', 'model', 'pack of', 'warranty', 'title', 'of items', 'ean', 'department', 'dimensions');
+        $ignore_names = array('depth', 'height', 'weight', 'package', 'model', 'pack of', 'warranty', 'title', 'of items', 'ean', 'department', 'dimensions', 'network type');
         foreach ($ignore_names as $in)
         {
             if (mb_stristr($name, $in, true, 'utf-8') !== false)

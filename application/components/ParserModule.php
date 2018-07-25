@@ -70,15 +70,14 @@ abstract class ParserModule extends Module {
                     $url = $item['img'];
                 else
                     $url = $item['url'];
-
+                
                 if ($url)
                 {
                     $domain = TextHelper::getHostName($url);
                     if (!in_array($domain, array('buscape.com.br')))
-                        $data[$key]['domain'] = TextHelper::getHostName($url);
+                        $data[$key]['domain'] = $item['domain'] = TextHelper::getHostName($url);
                 }
             }
-
             // save img
             if ($this->config('save_img') && !wp_is_post_revision($post_id))
             {

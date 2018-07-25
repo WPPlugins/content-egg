@@ -32,7 +32,7 @@ class ImageHelper {
 
     public static function downloadImg($img_uri, $save_dir, $file_name, $file_ext = null, $check_image_type = true)
     {
-        $response = \wp_remote_get($img_uri, array('timeout' => self::DOWNLOAD_TIMEOUT, 'redirection' => 1));
+        $response = \wp_remote_get($img_uri, array('timeout' => self::DOWNLOAD_TIMEOUT, 'redirection' => 1, 'sslverify' => false));
         if (\is_wp_error($response) || (int) \wp_remote_retrieve_response_code($response) !== 200)
             return false;
 

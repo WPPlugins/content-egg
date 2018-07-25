@@ -39,6 +39,11 @@ class FreebaseModule extends ParserModule {
     {
         return true;
     }
+    
+    public function isDeprecated()
+    {
+        return true;
+    }     
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {

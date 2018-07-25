@@ -110,6 +110,7 @@ class AmazonProduct extends RestClient {
             'br' => 'http://webservices.amazon.com.br/onca/xml',
             'in' => 'http://webservices.amazon.in/onca/xml',
             'mx' => 'http://webservices.amazon.com.mx/onca/xml',
+            'au' => 'http://webservices.amazon.com.au/onca/xml',
         );
         if (!isset($urls[$locale]))
         {

@@ -2,19 +2,20 @@
 Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.0
-Tested up to: 4.9.4
-Stable tag: 4.5.0
+Tested up to: 4.9.7
+Requires PHP: 5.4
+Stable tag: 4.8.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Easily adding auto updating products from affiliate systems and additional content to posts.
+All in one sollution for creating affiliate websites.
 
 == Description ==
 
 = Plugin features =
 
-* Search and add to post additional relevant content: videos, images, news, etc.
 * Easily adding offers from different affiliate systems by keyword.
+* Search and add to post additional relevant content: videos, images, news, etc.
 * Autoblogging - monetizing and content auto pilot.
 * Multilanguage: make site on any language.
 * Automatic updating prices and offers.
@@ -49,32 +50,18 @@ Easily adding auto updating products from affiliate systems and additional conte
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
->Visit us at [www.keywordrush.com/en/contentegg](http://www.keywordrush.com/en/contentegg "Content Egg Pro").
+>Visit us at [www.keywordrush.com/contentegg](https://www.keywordrush.com/contentegg "Content Egg Pro").
 
 = Autoblogging =
 
 Content Egg plugin can create sites on autopilot! Everything you need - it's just setup once autoblogging, type keywords and plugin will find products, images, videos and other content based on your schedule. 
 [youtube https://www.youtube.com/watch?v=i0vLXnLOB3I]
 
-= For what it is? =
-
-Content is a king. This was, is and will be true in all times. Good content posts with relevate images, videos, usefull information always get tons of traffic and easy for monetization. Such posts make your site useful for visitors and increase value in search engines.
-
-But how much time do you spend to add images, relevant videos, books, news, photos and affiliate products to post? You have to go on youtube, find videos, then on google images, flickr, amazon, twitter, google news, etc. Searching relevant additional content, formatting, adding to post takes too much time for each article. 
-
-And what about monetization? There are tons of affiliate systems with great partnership programs. All of them have it's own good and bad sides. But, what if you want to add products from several affiliate systems? Or, for example, you want to have comparison price list with auto updated prices and products.
-
-Good news, we solved this problem for our projects and we want to offer you the best, all in one instrument for adding additional content from open sources to your posts and best affiliate offers from different affiliate systems to make moneymaking process as easy as possible. All modules have many options to search only the best content. For example, you can enable searching only the best deals from Amazon or only products with definite price.
-
-It's very easy to use - just insert keyword, plugin will search all available content from modules, choose items which you want to insert. That's all. Plugin can insert blocks automatically in the end, begining of post or with shortcodes. So, you can mix content from different modules with default shortcodes of your theme. Also, plugin can store images from modules to your server and even set featured image to your post.
-
-Of course, plugin can update price and availability in affiliate modules like Amazon, etc. It's a great way to monetize your sites!
-
 == Installation ==
 
 **Requirements**
 
-* PHP 5.3+ (note, Wordpress without plugin needs PHP 5.2.4+).
+* PHP 5.4+ (note, Wordpress without plugin needs PHP 5.2.4+).
 * Wordpress 4.2.2+.
 
 This section describes how to install the plugin and get it working.
@@ -82,7 +69,7 @@ This section describes how to install the plugin and get it working.
 1. Upload `content-egg` folder to the `/wp-content/plugins/` directory
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. Configure plugin settings 
-1. You can find manual how to configure each module - [Content Egg User Guide](http://www.keywordrush.com/en/docs/content-egg/)
+1. You can find manual how to configure each module - [Content Egg User Guide](https://www.keywordrush.com/docs/content-egg/)
 
 == Frequently Asked Questions ==
 
@@ -109,6 +96,13 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 4.8.0 =
+* New: Forced links update for Amazon module.
+* New: Added support for Amazon Australia.
+* New: GdeSlon module options: Exclude Shop ID, Parked domain.
+* Improvement: Price conversion to one currency when product is selected for woo sync.
+* Fix: GdeSlon module multiple Shop ID filter.
 
 = 4.5.0 =
 * New: GdeSlon module.

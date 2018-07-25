@@ -178,7 +178,7 @@ class PrefillController {
                 else
                 {
                     $modules_data = array($parser->getId() => $data);
-                    $main_product = AutoblogModel::getMainProduct($modules_data, 'min_price');
+                    $main_product = ContentManager::getMainProduct($modules_data, 'min_price');
                     $cf_value = AutoblogModel::buildTemplate($cf_value, $modules_data, $keyword, array(), $main_product);
                 }
                 \update_post_meta($post->ID, $cf_name, $cf_value);

@@ -273,9 +273,9 @@ class CurrencyHelper {
             'IDR' => array(
                 'currency_symbol' => 'Rp',
                 'currency_pos' => 'left_space',
-                'thousand_sep' => ',',
-                'decimal_sep' => '.',
-                'num_decimals' => 2,
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
                 'name' => 'Indonesian Rupiah',
             ),
             'PKR' => array(
@@ -283,10 +283,49 @@ class CurrencyHelper {
                 'currency_pos' => 'left',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
-                'num_decimals' => 2,
+                'num_decimals' => 0,
                 'name' => 'Pakistani Rupee',
-            ),            
-            
+            ),
+            'HKD' => array(
+                'currency_symbol' => 'HKD$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Hong Kong dollar',
+            ),
+            'ILS' => array(
+                'currency_symbol' => '&#8362;',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Israeli Shekel',
+            ),
+            'AED' => array(
+                'currency_symbol' => 'AED',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'UAE Dirham',
+            ),
+            'SAR' => array(
+                'currency_symbol' => 'SAR',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Saudi Riyal',
+            ),
+            'HUF' => array(
+                'currency_symbol' => 'Ft',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+                'name' => 'Hungarian forint',
+            ),
         );
     }
 
@@ -378,7 +417,7 @@ class CurrencyHelper {
     {
         $transient_name = 'cegg-currency-rates-ecb';
         $rates = \get_transient($transient_name);
-        
+
         if ($rates === false || $force)
         {
             $url = 'http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
