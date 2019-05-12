@@ -19,7 +19,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
         $options = array(
             'access_key_id' => array(
                 'title' => 'Access Key ID <span class="cegg_required">*</span>',
-                'description' => __('Special key to access the Amazon API.', 'content-egg'),
+                'description' => __('Your Access Key ID which uniquely identifies you.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -34,7 +34,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             ),
             'secret_access_key' => array(
                 'title' => 'Secret Access Key <span class="cegg_required">*</span>',
-                'description' => __('Another special key to access the Amazon API.', 'content-egg'),
+                'description' => __('A key that is used in conjunction with the Access Key ID to cryptographically sign an API request. To retrieve your Access Key ID or Secret Access Key, refer to <a target="_blank" href="https://docs.aws.amazon.com/AWSECommerceService/latest/DG/becomingDev.html">Becoming Product Advertising API Developer</a>.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -48,10 +48,8 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             'associate_tag' => array(
-                'title' => __('Default Tracking ID', 'content-egg') . ' <span class="cegg_required">*</span>',
-                'description' => __('Connection with your account in the affiliate program. In order to receive a commission from sales, specify this option correctly.', 'content-egg') . ' ' .
-                __('Tracking ID must point to locale settings by default', 'content-egg') . ' ' .
-                __('You can set Tracking ID for other locales if you want to add products more than one locale.', 'content-egg'),
+                'title' => __('Default Associate Tag', 'content-egg') . ' <span class="cegg_required">*</span>',
+                'description' => __('An alphanumeric token that uniquely identifies you as an Associate. To obtain an Associate Tag, refer to <a target="_blank" href="https://docs.aws.amazon.com/AWSECommerceService/latest/DG/becomingAssociate.html">Becoming an Associate</a>.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -291,7 +289,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
         foreach (self::getLocalesList() as $locale_id => $locale_name)
         {
             $options['associate_tag_' . $locale_id] = array(
-                'title' => sprintf(__('Tracking ID for %s locale', 'content-egg'), $locale_name),
+                'title' => sprintf(__('Associate Tag for %s locale', 'content-egg'), $locale_name),
                 'description' => __('Type here your tracking ID for this locale if you need multiple locale parsing', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',

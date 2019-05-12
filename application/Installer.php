@@ -126,7 +126,7 @@ class Installer {
 
     private static function upgradeTables()
     {
-        $models = array('AutoblogModel', 'PriceHistoryModel', 'PriceAlertModel');
+        $models = array('AutoblogModel', 'PriceHistoryModel', 'PriceAlertModel', 'ProductModel');
         $sql = '';
         foreach ($models as $model)
         {
@@ -135,6 +135,7 @@ class Installer {
             $sql .= "\r\n";
         }
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+
         dbDelta($sql);
     }
 

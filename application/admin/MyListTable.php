@@ -22,21 +22,11 @@ class MyListTable extends \WP_List_Table {
 
     const per_page = 15;
 
-    private $numeric_search = true;
-    private $owner_check = false;
     private $model;
 
     function __construct(Model $model, array $config = array())
     {
         global $status, $page;
-
-        /*
-          if (isset($config['numeric_search']))
-          $this->numeric_search = (bool) $config['numeric_search'];
-          if (isset($config['owner_check']))
-          $this->owner_check = (bool) $config['owner_check'];
-         * 
-         */
 
         $this->model = $model;
         parent::__construct(array(
@@ -51,55 +41,40 @@ class MyListTable extends \WP_List_Table {
         return 'id';
     }
 
+    protected function getWhereFilters()
+    {
+        return '';
+    }
+
     function prepare_items()
     {
-        global $wp_version;
-        global $wpdb;
-
-        $user_id = get_current_user_id();
-        $columns = $this->get_columns();
-        $where = '';
-        $where_count = '';
-
-        if ($this->owner_check && !is_super_admin())
+        $doaction = $this->current_action();
+        if ($doaction)
         {
-            $where = 'user_id = ' . $user_id;
-            $where_count = "user_id = " . $user_id;
-        }
+            //@todo
+        } 
+        
+        $columns = $this->get_columns();
+        $where = $this->getWhereFilters();
 
         $hidden = array();
         $sortable = $this->get_sortable_columns();
         $this->_column_headers = array($columns, $hidden, $sortable);
         $this->process_bulk_action();
-        $total_items = $this->model->count($where_count);
 
-        if (!empty($_REQUEST['s']))
-        {
-            if ($this->numeric_search && is_numeric($_REQUEST['s']))
-            {
-                if ($where)
-                    $where .= ' AND ';
-                $where .= 'id = ' . (int) $_REQUEST['s'];
-            } else
-            {
-                if ($where)
-                    $where .= ' AND ';
-                $where = array($where);
-                $where[0] .= 'name LIKE %s';
-                $where[1] = array('%' . sanitize_text_field($_REQUEST['s']) . '%');
-            }
-        }
         $paged = isset($_REQUEST['paged']) ? max(0, intval($_REQUEST['paged']) - 1) : 0;
         $orderby = (isset($_REQUEST['orderby']) && in_array($_REQUEST['orderby'], array_keys($this->get_sortable_columns()))) ? $_REQUEST['orderby'] : $this->default_orderby();
         $order = (isset($_REQUEST['order']) && in_array($_REQUEST['order'], array('asc', 'desc'))) ? $_REQUEST['order'] : 'desc';
 
         $params = array(
+            'select' => 'SQL_CALC_FOUND_ROWS *',
             'where' => $where,
             'limit' => self::per_page,
             'offset' => $paged * self::per_page,
             'order' => $orderby . ' ' . $order,
         );
         $this->items = $this->model->findAll($params);
+        $total_items = (int) $this->model->getDb()->get_var('SELECT FOUND_ROWS();');
 
         $this->set_pagination_args(
                 array(
@@ -111,7 +86,7 @@ class MyListTable extends \WP_List_Table {
 
     function column_default($item, $column_name)
     {
-        return esc_html($item[$column_name]);
+        return \esc_html($item[$column_name]);
     }
 
     private function view_column_datetime($item, $col_name)
@@ -177,17 +152,6 @@ class MyListTable extends \WP_List_Table {
             foreach ($ids as $id)
             {
                 $id = (int) $id;
-                /*
-                  if ($this->owner_check && !is_super_admin())
-                  {
-                  $egg = EggModel::model()->findByPk($id);
-                  if (!$egg || $egg['user_id'] != get_current_user_id())
-                  {
-                  \wp_die(__('You do not have sufficient permissions to access this page.', 'default'));
-                  }
-                  }
-                 * 
-                 */
                 $this->model->delete($id);
             }
         }

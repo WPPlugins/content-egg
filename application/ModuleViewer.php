@@ -8,6 +8,8 @@ use ContentEgg\application\components\ModuleTemplateManager;
 use ContentEgg\application\components\Shortcoded;
 use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\components\BlockTemplateManager;
+use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\components\ContentProduct;
 
 /**
  * ModuleViewer class file
@@ -54,7 +56,22 @@ class ModuleViewer {
         if (isset($this->data[$post_id]) && isset($this->data[$post_id][$module_id]))
             return $this->data[$post_id][$module_id];
         else
-            return ContentManager::getViewData($module_id, $post_id, $params);
+        {
+            $data = ContentManager::getViewData($module_id, $post_id, $params);
+            $outofstock_product = GeneralConfig::getInstance()->option('outofstock_product');
+            if ($outofstock_product == 'hide_product')
+            {
+                foreach ($data as $key => $d)
+                {
+                    if (isset($d['stock_status']) && $d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                    {
+                        unset($data[$key]);
+                    }
+                }
+            }
+
+            return $data;
+        }
     }
 
     public function viewData($content)

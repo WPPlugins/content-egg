@@ -51,7 +51,7 @@ class LocalRedirect {
                 $goce = '';
         } else
             $goce = InputHelper::get(self::getPrefix());
-
+			
         if (!$goce)
             return;
 
@@ -83,6 +83,7 @@ class LocalRedirect {
             return false;
 
         $module_ids = ModuleManager::getInstance()->getParserModuleIdsByTypes('ALL', true);
+		
         foreach ($module_ids as $module_id)
         {
             $parser = ModuleManager::getInstance()->parserFactory($module_id);

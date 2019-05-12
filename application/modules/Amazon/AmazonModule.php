@@ -60,7 +60,6 @@ class AmazonModule extends AffiliateParserModule {
         $options = array();
         $keyword = trim($keyword);
         $search_index = $this->config('search_index');
-        // Если не задана категория для поиска, то все остальные опции фильтрации работать не будут!
         if ($search_index != 'All' && $search_index != 'Blended')
         {
             if ($this->config('title'))
@@ -92,7 +91,7 @@ class AmazonModule extends AffiliateParserModule {
             elseif ($this->config('min_percentage_off'))
                 $options['MinPercentageOff'] = (int) $this->config('min_percentage_off');
         } else
-            $options['Keywords'] = $keyword; // Для категории "All" работает только поиск по ключевому слову
+            $options['Keywords'] = $keyword;
 
         if ($this->config('merchant_id'))
             $options['MerchantId'] = "Amazon";
@@ -457,7 +456,11 @@ class AmazonModule extends AffiliateParserModule {
                     {
                         $editorialReview->Content = TextHelper::truncateHtml($editorialReview->Content, $this->config('editorial_reviews_size'));
                     }
-                    $extra->editorialReviews[] = $editorialReview;
+
+                    if ($editorialReview->Source == 'Product Description')
+                        $content->description = $editorialReview->Content;
+                    else
+                        $extra->editorialReviews[] = $editorialReview;
                 }
             }
 
@@ -554,7 +557,6 @@ class AmazonModule extends AffiliateParserModule {
                 $r['Price'] = $r['VariationSummary']['LowestPrice'];
         }
 
-
         // OfferSummary
         if (isset($r['OfferSummary']))
         {
@@ -625,6 +627,14 @@ class AmazonModule extends AffiliateParserModule {
 
         $content->ean = $extra->itemAttributes->EAN;
 
+        /*
+         * Determining Availability
+         * @link: https://docs.aws.amazon.com/AWSECommerceService/latest/DG/DeterminingAvailability.html
+         */
+        if (isset($r['Offers']['Offer']['OfferListing']['OfferListingId']))
+            $content->stock_status = ContentProduct::STOCK_STATUS_IN_STOCK;
+        else
+            $content->stock_status = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
         if ($return_array)
         {
             $content = json_decode(json_encode($content), true);
@@ -785,13 +795,17 @@ class AmazonModule extends AffiliateParserModule {
             $data[$key]['merchant'] = ucfirst($d['domain']);
 
             // forced URL update
-            if ($this->config('forced_urls_update') && $this->config('link_type') != 'add_to_cart')
+            if ($this->config('forced_urls_update'))
             {
                 if ($d['extra']['locale'])
-                {
                     $tag_id = $this->getAssociateTagForLocale($d['extra']['locale']);
+                else
+                    $tag_id = $this->getAssociateTagForLocale($this->config('locale'));
+
+                if (strstr($d['url'], 'AssociateTag='))
+                    $data[$key]['url'] = TextHelper::addUrlParam($data[$key]['url'], 'AssociateTag', $tag_id);
+                else
                     $data[$key]['url'] = TextHelper::addUrlParam($data[$key]['url'], 'tag', $tag_id);
-                }
             }
         }
 

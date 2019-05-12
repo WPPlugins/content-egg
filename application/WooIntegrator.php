@@ -9,6 +9,7 @@ use ContentEgg\application\helpers\CurrencyHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TemplateHelper;
+use ContentEgg\application\components\ContentProduct;
 
 /**
  * WooIntegrator class file
@@ -151,6 +152,15 @@ class WooIntegrator {
             $product->set_price(null);
             $product->set_regular_price(null);
             $product->set_sale_price(null);
+        }
+
+        // External products cannot be stock managed.
+        if ($product->get_type() == 'simple' && isset($item['stock_status']))
+        {
+            if ($item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                $product->set_stock_status('outofstock');
+            else
+                $product->set_stock_status('instock');
         }
 
         if ($item['description'])

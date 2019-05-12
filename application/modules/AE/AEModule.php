@@ -49,6 +49,7 @@ class AEModule extends AffiliateParserModule {
         $uri = str_replace('https://', '', $uri);
         $uri = str_replace('www.', '', $uri);
         $uri = strtolower($uri);
+        $uri = trim($uri, "/");
         return $uri;
     }
 
@@ -178,12 +179,12 @@ class AEModule extends AffiliateParserModule {
             $content->currency = TextHelper::currencyTyping($content->currencyCode);
             $content->manufacturer = $r['manufacturer'];
             $content->availability = $r['in_stock'];
+            if ($r['in_stock'])
+                $content->stock_status = ContentProduct::STOCK_STATUS_IN_STOCK;
+            else
+                $content->stock_status = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
 
-            // we have viewDataPrepare, but need url for theme synchronization
             $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink, (array) $content);
-
-            if (!$content->availability)
-                $content->price = 0;
 
             if (isset($r['rating']))
                 $content->rating = $r['rating'];
@@ -191,8 +192,6 @@ class AEModule extends AffiliateParserModule {
             $content->extra = new ExtraDataAE;
             if (isset($r['extra']['features']))
             {
-                //$content->extra->features = $r['extra']['features'];
-
                 foreach ($r['extra']['features'] as $f)
                 {
                     $feature = array(
@@ -201,7 +200,6 @@ class AEModule extends AffiliateParserModule {
                     );
                     $content->features[] = $feature;
                 }
-
                 unset($r['extra']['features']);
             }
             if (isset($r['extra']['comments']))
@@ -252,9 +250,16 @@ class AEModule extends AffiliateParserModule {
                 $items[$i]['currencyCode'] = $r['currency'];
                 $items[$i]['currency'] = TextHelper::currencyTyping($items[$i]['currencyCode']);
                 $items[$i]['availability'] = $r['in_stock'];
+                if ($r['in_stock'])
+                    $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
+                else
+                    $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
 
                 if (!$items[$i]['availability'])
                     $items[$i]['price'] = 0;
+
+                if (isset($r['rating']))
+                    $items[$i]['rating'] = $r['rating'];
 
                 // update url if deeplink changed
                 $items[$i]['url'] = LinkHandler::createAffUrl($r['orig_url'], $this->config('deeplink'), $item);

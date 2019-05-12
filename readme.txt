@@ -1,10 +1,10 @@
 ﻿=== Content Egg ===
 Contributors: keywordrush,wpsoul
 Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
-Requires at least: 4.6.0
-Tested up to: 4.9.7
+Requires at least: 4.6.1
+Tested up to: 5.2
 Requires PHP: 5.4
-Stable tag: 4.8.0
+Stable tag: 4.9.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,9 +44,9 @@ All in one sollution for creating affiliate websites.
 > <strong>PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
 >
->Modules of free version: Amazon, Pixabay, Youtube, Commission Junction Links, Skimlinks Coupons, Affili.net Coupons, Related Keywords, RSS Fetcher, Admitad Products, GdeSlon, Offer.
+>Modules of free version: Amazon, Pixabay, Youtube, Commission Junction Links, Skimlinks Coupons, Related Keywords, RSS Fetcher, GdeSlon, Offer.
 >
->Additional modules of PRO version: Ebay, Zanox, Kelkoo, Aliexpress, CJ Products, ClickBank, Admitad Coupons, Lomadee, Walmart, Bolcom, Flipkart, Optimisemedia, Tradedoubler, Tradetracker, Affili.net Products, Linkshare, Shareasale, Impactradius, Cityads, Ozon, Paytm, Pepperjam Network, Udemy, Viglink, Envato, Flickr, Bing Images, Google Books, Google News, Twitter, VK news, Yandex Market...
+>Additional modules of PRO version: Admitad (coupons only), Aliexpress (multicurrency), Amazon (all locales), Avantlink, Bol.com (NL,BE), CityAds.com, CJ.com (products & links), Clickbank, Ebay (all locales), Envato (Themeforest, Codecanyon,...), Flipkart, Impactradius, Kelkoogroup, Rakuten LinkShare, Linkwise, Lomadee.com (products and coupons), Optimisemedia, Ozon, Paytm.com, Pepperjam, Shareasale, Skimlinks (coupons only), Tradedoubler (products and coupons), Tradetracker (products and coupons), Udemy, Viglink (+search by URL feature), Walmart, Bing Images, Flickr Images, Google Books, Google Images, Google News, Qwant Images
 >
 >And we don't stop on these modules. All buyers of pro version can suggest us new module. 
 >
@@ -96,6 +96,17 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 4.9.8 =
+* New: Product management tool.
+* New: Option 'Out of Stock products' - how to deal with Out of Stock products.
+* New: Accept privacy policy checkbox for price drop alert.
+* New: Module priority is applied to price sorting.
+* New: "Buy Now" button tags: %MERCHANT%, %DOMAIN%, %PRICE%, %STOCK_STATUS%.
+* Improvement: Tracking availability of products.
+* Improvement: WooCommerce synchronization: stock status.
+* Improvement: Unsubscribe link in confirmation email.
+* Improvement: Ability to edit merchant name and domain.
 
 = 4.8.0 =
 * New: Forced links update for Amazon module.

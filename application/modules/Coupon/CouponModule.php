@@ -98,18 +98,15 @@ class CouponModule extends AffiliateParserModule {
     {
         $hide_expired = $this->config('hide_expired');
         $hide_future = $this->config('hide_future');
-        $results = array();
         foreach ($data as $key => $d)
         {
             if ($hide_expired && $d['endDate'] && time() > $d['endDate'])
-                continue;
-            if ($hide_future && $d['startDate'] && $d['startDate'] > time())
-                continue;
-
-            $results[] = $d;
+				unset($data[$key ]);
+            elseif ($hide_future && $d['startDate'] && $d['startDate'] > time())
+				unset($data[$key ]);
         }
 
-        return parent::viewDataPrepare($results);
+        return parent::viewDataPrepare($data);
     }
 
     public function renderResults()

@@ -8,6 +8,8 @@ use ContentEgg\application\components\WidgetTemplateManager;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\components\ContentProduct;
 
 /**
  * PriceMoversWidget class file
@@ -134,15 +136,19 @@ class PriceMoversWidget extends CEWidget {
         $items = $this->getCache($cache_key);
         if ($items === null)
         {
-            $products = PriceHistoryModel::model()->getPriceMovers($instance);
-            $active_parsers = array_keys(ModuleManager::getInstance()->getAffiliateParsers(true));
+            $products = PriceHistoryModel::model()->getPriceMovers($instance, true);
+            $active_parsers = array_keys(ModuleManager::getInstance()->getAffiliateParsers(true, true));
             $items = array();
+            $outofstock_product = GeneralConfig::getInstance()->option('outofstock_product');            
             foreach ($products as $product)
             {
                 if (!in_array($product['module_id'], $active_parsers))
                     continue;
                 $item = ContentManager::getProductbyUniqueId($product['unique_id'], $product['module_id'], $product['post_id'], $instance);
                 if (!$item)
+                    continue;
+                
+                if ($outofstock_product == 'hide_product' && isset($item['stock_status']) && $item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
                     continue;
 
                 $product['discount_percent'] = ceil(100 - ($product['price'] * 100) / $product['price_old']);
@@ -151,6 +157,9 @@ class PriceMoversWidget extends CEWidget {
                 $product['price_old_date'] = strtotime($product['price_old_date']);
                 $item['_price_movers'] = $product;
                 $items[] = $item;
+                
+                if (count($items) >= $instance['limit'])
+                    break;
             }
             $this->setCache($items, $cache_key, 3600);
         }

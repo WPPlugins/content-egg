@@ -42,11 +42,10 @@ abstract class AffiliateParserModule extends ParserModule {
             if (!isset($data[$key]['priceOld']))
                 $data[$key]['priceOld'] = 0;
             if ($data[$key]['priceOld'] && $data[$key]['price'] && $data[$key]['price'] < $data[$key]['priceOld'])
-            {
                 $data[$key]['percentageSaved'] = floor(((float) $data[$key]['priceOld'] - (float) $data[$key]['price']) / (float) $data[$key]['priceOld'] * 100);
-            }
         }        
         return $data;
+        
     }
 
     public function renderUpdatePanel()

@@ -60,7 +60,7 @@ class ExtraAmazonImageSet {
 
 }
 
-//параметры из AmazonProduct->parseCustomerReviews
+// AmazonProduct->parseCustomerReviews
 class ExtraAmazonCustomerReview {
 
     public $Content;

@@ -125,8 +125,11 @@ class GdeSlonModule extends AffiliateParserModule {
                 $content->img = $imgs[0];
             }
             $content->availability = (bool) $r['@attributes']['available'];
+            if ((bool) $r['@attributes']['available'])
+                $content->stock_status = ContentProduct::STOCK_STATUS_IN_STOCK;
+            else
+                $content->stock_status = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
             $content->manufacturer = $r['vendor'];
-
             $content->extra = new ExtraDataGdeSlon;
             $content->extra->productId = $r['@attributes']['id'];
             $content->extra->gsCategoryId = (isset($r['@attributes']['gs_category_id'])) ? (int) $r['@attributes']['gs_category_id'] : '';
@@ -182,6 +185,13 @@ class GdeSlonModule extends AffiliateParserModule {
             if (!empty($r['oldprice']))
                 $items[$key]['priceOld'] = (float) $r['oldprice'];
             $items[$key]['availability'] = (bool) $r['@attributes']['available'];
+
+            if ((bool) $r['@attributes']['available'])
+                $items[$key]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
+            else
+                $items[$key]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
+
+
             $items[$key]['url'] = self::generateAffiliateUrl($r['url']);
         }
         return $items;

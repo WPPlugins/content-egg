@@ -44,7 +44,7 @@ class PluginAdmin {
         if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()) || Plugin::isEnvato())
         {
             GeneralConfig::getInstance()->adminInit();
-            new ImportExportController;
+            new ProductController;
             ModuleManager::getInstance()->adminInit();
             AdminNotice::getInstance()->adminInit();
             new EggMetabox;
@@ -53,6 +53,7 @@ class PluginAdmin {
             new PrefillController;
             new AutoblogController;
             new ToolsController;
+            new ImportExportController;            
             AeIntegrationConfig::getInstance()->adminInit();
         }
         if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))

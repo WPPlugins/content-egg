@@ -232,14 +232,19 @@ class ModuleManager {
         return $parsers;
     }
 
-    public function getAffiliateParsers($only_active = false)
+    public function getAffiliateParsers($only_active = false, $only_product = false)
     {
         $modules = $this->getModules($only_active);
         $parsers = array();
         foreach ($modules as $module)
         {
-            if ($module->isAffiliateParser())
-                $parsers[$module->getId()] = $module;
+            if ($only_product && strstr($module->getId(), 'Coupons'))
+                continue;
+
+            if (!$module->isAffiliateParser())
+                continue;
+
+            $parsers[$module->getId()] = $module;
         }
         return $parsers;
     }

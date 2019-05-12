@@ -79,7 +79,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                             <?php endif; ?>
 
                             <div class="cegg-btn-grid cegg-hidden">
-                                <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
+                                <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a> 
                             </div>
                         </a>
                     </div>

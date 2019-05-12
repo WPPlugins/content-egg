@@ -295,7 +295,7 @@ abstract class Config {
 
         if (!is_array($this->input))
             return;
-        //$out = array();
+
         foreach ($this->input as $option => $value)
         {
             if (!$this->option_exists($option))
@@ -346,12 +346,8 @@ abstract class Config {
                             {
                                 \add_settings_error($option, $option, $v['message']);
                                 $value = $this->get_current($option);
-
                                 if (!empty($v['when']))
-                                {
-                                    $out[$v['when']] = $this->get_current($v['when']);
-                                }
-
+                                    $this->out[$v['when']] = $this->get_current($v['when']);
                                 break;
                             }
                         } // .validator

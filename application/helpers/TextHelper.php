@@ -553,4 +553,20 @@ class TextHelper {
         return $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'] . '?' . http_build_query($query_array);
     }
 
+    public static function removeUrlParam($url, $param_name)
+    {
+        $url_parts = parse_url($url);
+        if (isset($url_parts['query']))
+            $query = $url_parts['query'];
+        else
+            $query = '';
+        parse_str($query, $query_array);
+        if (!isset($query_array[$param_name]))
+            return $url;
+
+        unset($query_array[$param_name]);
+
+        return $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'] . '?' . http_build_query($query_array);
+    }
+
 }

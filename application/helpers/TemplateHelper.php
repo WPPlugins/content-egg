@@ -7,6 +7,7 @@ use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\components\ContentProduct;
 
 /**
  * TemplateHelper class file
@@ -230,20 +231,6 @@ class TemplateHelper {
 
         $last_update = self::getLastUpdate($module_id, $post_id);
         return self::dateFormatFromGmt($last_update, $time);
-
-        /*
-
-          $format = \get_option('date_format');
-          if ($time)
-          $format .= ' ' . \get_option('time_format');
-
-          $last_update = self::getLastUpdate($module_id, $post_id);
-          // last update date stored in gmt, convert into local time
-          $last_update = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $last_update)));
-
-          return \date_i18n($format, $last_update);
-         * 
-         */
     }
 
     public static function filterDataByType($data, $type)
@@ -473,8 +460,10 @@ class TemplateHelper {
         if (!empty($item['logo']))
             $remote_url = $item['logo'];
         elseif (!empty($item['domain']))
+        {
+            $item['domain'] = preg_replace('/^https:\/\//', '', $item['domain']);
             $remote_url = 'https://logo.clearbit.com/' . urlencode($item['domain']) . '?size=128';
-        else
+        } else
             $remote_url = '';
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
     }
@@ -489,13 +478,8 @@ class TemplateHelper {
             if (!$show_small_logos)
                 return $blank_on_error ? self::getBlankImg() : false;
         }
-        //\ContentEgg\prn($item['domain']);
-        
-        /*
-          if (empty($item['domain']) || preg_match('/^amazon\./', $item['domain']))
-          return $blank_on_error ? self::getBlankImg() : false;
-         * 
-         */
+
+        $item['domain'] = preg_replace('/^https:\/\//', '', $item['domain']);
         $remote_url = 'https://www.google.com/s2/favicons?domain=' . urlencode($item['domain']);
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
     }
@@ -588,7 +572,11 @@ class TemplateHelper {
     public static function getNameFromDomain($domain)
     {
         $parts = explode('.', $domain);
-        return ucfirst($parts[0]);
+        $merchant = $parts[0];
+        if ($merchant == 'ebay')
+            return 'eBay';
+
+        return ucfirst($merchant);
     }
 
     public static function sortByPrice(array $data, $order = 'asc')
@@ -613,7 +601,9 @@ class TemplateHelper {
         $base_currency = key($currency_codes);
         foreach ($data as $key => $d)
         {
-            if (!empty($d['currencyCode']) && $d['currencyCode'] != $base_currency)
+            if (isset($d['stock_status']) && $d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                $data[$key]['converted_price'] = 0;
+            elseif (!empty($d['currencyCode']) && $d['currencyCode'] != $base_currency)
             {
                 $rate = CurrencyHelper::getCurrencyRate($d['currencyCode'], $base_currency);
                 if (!$rate)
@@ -623,22 +613,50 @@ class TemplateHelper {
                 $data[$key]['converted_price'] = (float) $d['price'];
         }
 
+        // modules priority
+        $modules_priority = array();
+        foreach ($data as $d)
+        {
+            $module_id = $d['module_id'];
+
+            if (isset($modules_priority[$module_id]))
+                continue;
+            if (!ModuleManager::getInstance()->moduleExists($module_id))
+                continue;
+
+            $module = ModuleManager::getInstance()->factory($module_id);
+            $modules_priority[$module_id] = (int) $module->config('priority');
+        }
+        // sort by price and priority
         if ($order == 'asc')
         {
-            usort($data, function($a, $b) {
+            usort($data, function($a, $b) use($modules_priority) {
+                if (!$a['price'] && !$b['price'])
+                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+
                 if (!$a['converted_price'])
                     return 1;
                 if (!$b['converted_price'])
                     return -1;
+
+                if ($a['converted_price'] == $b['converted_price'])
+                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+
                 return ($a['converted_price'] < $b['converted_price']) ? -1 : 1;
             });
         } else
         {
-            usort($data, function($a, $b) {
+            usort($data, function($a, $b) use($modules_priority) {
+                if (!$a['price'] && !$b['price'])
+                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+
                 if (!$a['converted_price'])
                     return 1;
                 if (!$b['converted_price'])
                     return -1;
+                if ($a['converted_price'] == $b['converted_price'])
+                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+
                 return ($a['converted_price'] < $b['converted_price']) ? 1 : -1;
             });
         }
@@ -659,14 +677,14 @@ class TemplateHelper {
         return TemplateHelper::sortByPrice($all_items, $order);
     }
 
-    public static function buyNowBtnText($print = true)
+    public static function buyNowBtnText($print = true, array $item = array())
     {
-        return self::btnText('btn_text_buy_now', __('Buy Now', 'content-egg-tpl'), $print);
+        return self::btnText('btn_text_buy_now', __('Buy Now', 'content-egg-tpl'), $print, $item);
     }
 
-    public static function couponBtnText($print = true)
+    public static function couponBtnText($print = true, array $item = array())
     {
-        return self::btnText('btn_text_coupon', __('Shop Sale', 'content-egg-tpl'), $print);
+        return self::btnText('btn_text_coupon', __('Shop Sale', 'content-egg-tpl'), $print, $item);
     }
 
     public static function getCurrentUserEmail()
@@ -682,7 +700,7 @@ class TemplateHelper {
         if ($etime < 1)
             return '';
         $d = $etime / (24 * 60 * 60);
-        
+
         if ($d < 1)
             return __('today', 'content-egg-tpl');
         $d = ceil($d);
@@ -703,17 +721,97 @@ class TemplateHelper {
         echo '<i class="fa fa-question-circle-o" title="' . \esc_attr(self::getAmazonDisclaimer()) . '"></i>';
     }
 
-    private static function btnText($option_name, $default, $print = true)
+    private static function btnText($option_name, $default, $print = true, array $item = array())
     {
         $text = GeneralConfig::getInstance()->option($option_name);
         if (!$text)
             $text = $default;
-        $text = \esc_attr($text);
+        $text = \esc_attr(self::replacePatterns($text, $item));
 
         if (!$print)
             return $text;
 
         echo $text;
+    }
+
+    private static function replacePatterns($template, array $item)
+    {
+        if (!$item)
+            return $template;
+        if (!preg_match_all('/%[a-zA-Z0-9_\.\,\(\)]+%/', $template, $matches))
+            return $template;
+
+        $replace = array();
+        foreach ($matches[0] as $pattern)
+        {
+            if (stristr($pattern, '%PRICE%'))
+            {
+                if (!empty($item['price']) && $item['currencyCode'])
+                    $replace[$pattern] = TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']);
+                else
+                    $replace[$pattern] = '';
+                continue;
+            }
+            if (stristr($pattern, '%MERCHANT%'))
+            {
+                if ($merchant = TemplateHelper::getMerhantName($item))
+                    $replace[$pattern] = $merchant;
+                else
+                    $replace[$pattern] = '';
+                continue;
+            }
+            if (stristr($pattern, '%DOMAIN%'))
+            {
+                if (!empty($item['domain']))
+                    $replace[$pattern] = $item['domain'];
+                else
+                    $replace[$pattern] = TemplateHelper::getMerhantName($item);
+                continue;
+            }     
+            if (stristr($pattern, '%STOCK_STATUS%'))
+            {
+                $replace[$pattern] = TemplateHelper::getStockStatusStr($item);
+                continue;
+            }     
+            
+            
+        }
+        return str_ireplace(array_keys($replace), array_values($replace), $template);        
+    }
+
+    public static function getStockStatusClass(array $item)
+    {
+        if (!isset($item['stock_status']))
+            return '';
+
+        if ($item['stock_status'] == ContentProduct::STOCK_STATUS_IN_STOCK)
+            return 'instock';
+        elseif ($item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+            return 'outofstock';
+        elseif ($item['stock_status'] == ContentProduct::STOCK_STATUS_UNKNOWN)
+            return 'unknown';
+        else
+            return '';
+    }
+
+    public static function getStockStatusStr(array $item)
+    {
+        if (!isset($item['stock_status']))
+            return '';
+        if ($item['stock_status'] == ContentProduct::STOCK_STATUS_IN_STOCK)
+            return __('in stock', 'content-egg-tpl');
+        elseif ($item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+            return __('out of stock', 'content-egg-tpl');
+        else
+            return '';
+    }
+
+    public static function getPrivacyUrl()
+    {
+        if ($id = \get_option('wp_page_for_privacy_policy', ''))
+            return \get_permalink($id);
+        else
+            return '';
     }
 
 }

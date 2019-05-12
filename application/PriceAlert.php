@@ -71,6 +71,8 @@ class PriceAlert {
         $price = (float) TextHelper::parsePriceAmount(InputHelper::post('price', null));
         $post_id = (int) InputHelper::post('post_id', null);
         $email = strtolower(TextHelper::clearId(InputHelper::post('email', null)));
+        $accepted = (bool) InputHelper::post('accepted', null);
+        
         if (!$module_id || !$unique_id || !$post_id)
             die('Invalid params');
 
@@ -86,6 +88,9 @@ class PriceAlert {
 
         if (!$price || !$email)
             $this->jsonError(__('All fields are required.', 'content-egg-tpl'));
+        
+        if (TemplateHelper::getPrivacyUrl() && !$accepted)
+            $this->jsonError(__('Please indicate that you have read and agree to the Privacy Policy.', 'content-egg-tpl'));
 
         if (!\is_email($email))
             $this->jsonError(__('Your email address is invalid.', 'content-egg-tpl'));
@@ -128,6 +133,12 @@ class PriceAlert {
         $subject = sprintf(__('Welcome to %s', 'content-egg-tpl'), \esc_html(\get_bloginfo('name')));
         $product_title = \esc_html(TextHelper::truncate($product['title']));
 
+        $unsubscribe_url = \add_query_arg(array(
+            'ceggaction' => 'unsubscribe',
+            'email' => urlencode($email),
+            'key' => urlencode($alert['activkey']),
+                ), \get_site_url());
+
         $uri = \add_query_arg(array(
             'ceggaction' => 'validate',
             'email' => urlencode($email),
@@ -136,9 +147,11 @@ class PriceAlert {
         $uri .= '#' . urlencode($alert['unique_id']);
 
         $body = '<p>' . __('Hello,', 'content-egg-tpl') . '<br></p>';
-        $body .= '<p>' . sprintf(__('You have successfully set a price drop alert for %s.', 'content-egg-tpl'), $product_title) . '<p>';
+        $body .= '<p>' . sprintf(__('You have successfully set a price drop alert for %s.', 'content-egg-tpl'), $product_title) . '</p>';
         $body .= '<p>' . __('We will not send you any price alerts until you verified your email address.', 'content-egg-tpl');
         $body .= ' ' . sprintf(__('Please open this link to validate your email address:<br> <a href="%s">%s</a>', 'content-egg-tpl'), \esc_url($uri), \esc_url($uri)) . '</p>';
+        $body .= '<p>' . sprintf(__('If you don\'t want to receive any price alerts from us in the future, <a href="%s">please click here</a>.', 'content-egg-tpl'), $unsubscribe_url) . '</p>';
+
         $body .= $this->getEmailSignature();
 
         self::mail($email, $subject, $body);
@@ -146,7 +159,7 @@ class PriceAlert {
 
     private function getEmailSignature()
     {
-        return "<br><pre class=\"moz-signature\" cols=\"72\">--\r\n" . sprintf(__('Thank You,\r\n Team %s', 'content-egg-tpl'), \get_bloginfo('name')) . "</pre>";
+        return "<pre class=\"moz-signature\" cols=\"72\">--\r\n" . sprintf(__('Thank You,', 'content-egg-tpl') . "\r\n" . __('The %s Team', 'content-egg-tpl') . "\r\n%s", \get_bloginfo('name'), get_home_url()) . "</pre>";
     }
 
     private function jsonResult($message, $status = 'success')
@@ -374,6 +387,7 @@ class PriceAlert {
 
         if (!GeneralConfig::getInstance()->option('price_alert_enabled'))
             return false;
+        //get_option( 'wp_page_for_privacy_policy' )
 
         if ($unique_id && $module_id)
         {

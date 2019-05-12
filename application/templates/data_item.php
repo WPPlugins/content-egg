@@ -1,7 +1,6 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 
 <?php if ($title): ?>
@@ -20,8 +19,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>
                 </div>
                 <div class="col-md-6">
-                    <h2 class="cegg-no-top-margin"><?php echo $item['title'];  ?></h2>
-                    <?php  if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
+                    <h2 class="cegg-no-top-margin"><?php echo $item['title']; ?></h2>
+                    <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-mb10">
                             <span class="rating"><?php
                                 echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
@@ -48,12 +47,18 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php elseif (!empty($item['extra']['toLowToDisplay'])): ?>
                             <span class="text-muted"><?php _e('Too low to display', 'content-egg-tpl'); ?></span>
                         <?php endif; ?>
+                        <?php if ($stock_status = TemplateHelper::getStockStatusStr($item)): ?>
+                            <mark title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id))); ?>" class="stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
+                                &nbsp;<?php echo \esc_html($stock_status); ?>
+                            </mark>
+                        <?php endif; ?>                            
                     </div>
+
 
                     <?php $this->renderBlock('item_after_price_row', array('item' => $item)); ?>
 
                     <div class="cegg-btn-row cegg-mb20">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success cegg-btn-big cegg-mb5"><?php TemplateHelper::buyNowBtnText(); ?></a>
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success cegg-btn-big cegg-mb5"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a>
                         <br/>
                         <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="title-case"><?php TemplateHelper::getMerhantName($item, true); ?></small>
                     </div>
@@ -71,7 +76,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <div class="col-md-12">
                     <div class="cegg-mb25">
                         <?php $this->renderPartialModule('_item_details_top', array('Flipkart'), array('item' => $item)); ?>                            
-                        
+
                         <?php $this->renderBlock('item_features', array('item' => $item)); ?>
                         <?php if ($item['description']): ?>
                             <p><?php echo $item['description']; ?></p>

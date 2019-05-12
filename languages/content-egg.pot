@@ -2,9 +2,9 @@
 # This file is distributed under the same license as the Content Egg<stripfree> Pro</stripfree> package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 4.5.0\n"
+"Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 4.9.2\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg\n"
-"POT-Creation-Date: 2018-03-15 14:24:19+00:00\n"
+"POT-Creation-Date: 2018-10-04 14:17:02+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -13,20 +13,25 @@ msgstr ""
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
 #: application/Autoupdate.php:83
-msgid "New version"
+msgid "New version of %s plugin."
 msgstr ""
 
-#: application/PriceMoversWidget.php:36
+#: application/Autoupdate.php:84
+msgid "Please <a target=\"_blank\" href=\"%s\">find here</a> the releases notes."
+msgstr ""
+
+#: application/PriceMoversWidget.php:37
 msgid "Products with the biggest price drops."
 msgstr ""
 
-#: application/PriceMoversWidget.php:41
+#: application/PriceMoversWidget.php:42
 msgid "CE: Price Movers"
 msgstr ""
 
-#: application/PriceMoversWidget.php:59 application/ProductSearchWidget.php:43
-#: application/admin/views/_metabox_results.php:18
-#: application/components/ParserModuleConfig.php:57
+#: application/PriceMoversWidget.php:60 application/ProductSearchWidget.php:43
+#: application/admin/views/_metabox_results.php:19
+#: application/components/ParserModuleConfig.php:58
+#: application/models/ProductModel.php:60
 #: application/modules/Coupon/views/metabox_module.php:51
 #: application/modules/Offer/views/metabox_module.php:52
 #: application/modules/Walmart/WalmartConfig.php:94
@@ -35,51 +40,51 @@ msgstr ""
 msgid "Title"
 msgstr ""
 
-#: application/PriceMoversWidget.php:66
+#: application/PriceMoversWidget.php:67
 msgid "Number of products to show"
 msgstr ""
 
-#: application/PriceMoversWidget.php:71
+#: application/PriceMoversWidget.php:72
 msgid "Drop type"
 msgstr ""
 
-#: application/PriceMoversWidget.php:73
+#: application/PriceMoversWidget.php:74
 msgid "Biggest absolute"
 msgstr ""
 
-#: application/PriceMoversWidget.php:74
+#: application/PriceMoversWidget.php:75
 msgid "Biggest relative"
 msgstr ""
 
-#: application/PriceMoversWidget.php:81
+#: application/PriceMoversWidget.php:82
 msgid "Direction"
 msgstr ""
 
-#: application/PriceMoversWidget.php:83
+#: application/PriceMoversWidget.php:84
 msgid "Price drops"
 msgstr ""
 
-#: application/PriceMoversWidget.php:84
+#: application/PriceMoversWidget.php:85
 msgid "Price increases"
 msgstr ""
 
-#: application/PriceMoversWidget.php:90
+#: application/PriceMoversWidget.php:91
 msgid "Last update"
 msgstr ""
 
-#: application/PriceMoversWidget.php:92
+#: application/PriceMoversWidget.php:93
 msgid "1 day ago"
 msgstr ""
 
-#: application/PriceMoversWidget.php:93 application/PriceMoversWidget.php:94
-#: application/PriceMoversWidget.php:95 application/PriceMoversWidget.php:96
-#: application/PriceMoversWidget.php:97 application/PriceMoversWidget.php:98
-#: application/PriceMoversWidget.php:99 application/PriceMoversWidget.php:100
+#: application/PriceMoversWidget.php:94 application/PriceMoversWidget.php:95
+#: application/PriceMoversWidget.php:96 application/PriceMoversWidget.php:97
+#: application/PriceMoversWidget.php:98 application/PriceMoversWidget.php:99
+#: application/PriceMoversWidget.php:100 application/PriceMoversWidget.php:101
 msgid "%d days ago"
 msgstr ""
 
-#: application/PriceMoversWidget.php:106
-#: application/components/ParserModuleConfig.php:49
+#: application/PriceMoversWidget.php:107
+#: application/components/ParserModuleConfig.php:50
 msgid "Template"
 msgstr ""
 
@@ -128,13 +133,13 @@ msgid "Activate modules"
 msgstr ""
 
 #: application/admin/AutoblogController.php:75
-#: application/admin/views/autoblog_index.php:37
+#: application/admin/views/autoblog_index.php:32
 msgid "Autoblogging"
 msgstr ""
 
 #: application/admin/AutoblogController.php:76
 #: application/admin/views/autoblog_edit.php:9
-#: application/admin/views/autoblog_index.php:38
+#: application/admin/views/autoblog_index.php:33
 msgid "Add autoblogging"
 msgstr ""
 
@@ -142,16 +147,16 @@ msgstr ""
 msgid "Add autoblogging - bulk mode"
 msgstr ""
 
-#: application/admin/AutoblogController.php:205
+#: application/admin/AutoblogController.php:207
 msgid "Autoblogging is not found"
 msgstr ""
 
-#: application/admin/AutoblogTable.php:47
+#: application/admin/AutoblogTable.php:47 application/admin/ProductTable.php:51
 msgid "(no title)"
 msgstr ""
 
 #: application/admin/AutoblogTable.php:53
-#: application/admin/AutoblogTable.php:58
+#: application/admin/AutoblogTable.php:58 application/admin/ProductTable.php:58
 msgid "Edit"
 msgstr ""
 
@@ -159,7 +164,7 @@ msgstr ""
 msgid "Duplicate "
 msgstr ""
 
-#: application/admin/AutoblogTable.php:56 application/admin/MyListTable.php:165
+#: application/admin/AutoblogTable.php:56 application/admin/MyListTable.php:140
 msgid "Delete"
 msgstr ""
 
@@ -198,7 +203,7 @@ msgid "The field  \"%s\" can not be empty"
 msgstr ""
 
 #: application/admin/EnvatoConfig.php:38 application/admin/EnvatoConfig.php:56
-#: application/admin/GeneralConfig.php:236
+#: application/admin/GeneralConfig.php:250
 msgid "Field \"%s\" filled with wrong data."
 msgstr ""
 
@@ -210,19 +215,15 @@ msgstr ""
 msgid "Plugin cannot be activated!"
 msgstr ""
 
-#: application/admin/EnvatoConfig.php:65
-msgid "News on email"
-msgstr ""
-
 #: application/admin/EnvatoConfig.php:66
-msgid "We can send you emails with very urgent updates about plugin."
+msgid "I'd like to be contacted with the latest project news and offers."
 msgstr ""
 
 #: application/admin/EnvatoConfig.php:72
 msgid "Error."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:34 application/admin/PluginAdmin.php:93
+#: application/admin/GeneralConfig.php:34 application/admin/PluginAdmin.php:94
 msgid "Settings"
 msgstr ""
 
@@ -270,9 +271,9 @@ msgstr ""
 
 #: application/admin/GeneralConfig.php:140
 #: application/admin/GeneralConfig.php:161
-#: application/admin/GeneralConfig.php:172
-#: application/admin/GeneralConfig.php:224
-#: application/admin/GeneralConfig.php:239
+#: application/admin/GeneralConfig.php:175
+#: application/admin/GeneralConfig.php:238
+#: application/admin/GeneralConfig.php:253
 msgid "Price alerts"
 msgstr ""
 
@@ -303,7 +304,7 @@ msgid "The last %d days"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:165
-msgid "Allow members to subscribe for price drop alert on email."
+msgid "Allow visitors to subscribe for price drop alert on email."
 msgstr ""
 
 #: application/admin/GeneralConfig.php:166
@@ -318,199 +319,227 @@ msgstr ""
 msgid "Export: [ <a href=\"%s\">All</a> | <a href=\"%s\">Active</a> ]"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:169
-msgid "This option requires \"Price history\" option (must be enabled) to work."
+#: application/admin/GeneralConfig.php:170
+msgid "\"Price history\" option must be enabled."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:175
+#: application/admin/GeneralConfig.php:171
+msgid "Recommendation: Go to Settings - Privacy and select Privacy Policy page."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:178
 msgid "Button color"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:176
+#: application/admin/GeneralConfig.php:179
 msgid "Button color for standard templates."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:184
+#: application/admin/GeneralConfig.php:187
 msgid "Buy now button text"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:185
-#: application/admin/GeneralConfig.php:194
+#: application/admin/GeneralConfig.php:188
+#: application/admin/GeneralConfig.php:197
 msgid "It will be used instead of \"%s\"."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:193
+#: application/admin/GeneralConfig.php:188
+msgid "You can use tags: %MERCHANT%, %DOMAIN%, %PRICE%, %STOCK_STATUS%."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:196
 msgid "Coupon button text"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:202
-#: application/admin/GeneralConfig.php:211
+#: application/admin/GeneralConfig.php:205
+#: application/admin/GeneralConfig.php:214
 msgid "Redirect prefix"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:203
+#: application/admin/GeneralConfig.php:206
 msgid "Custom prefix for local redirect links."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:211
+#: application/admin/GeneralConfig.php:214
 msgid "The field \"%s\" can contain only Latin letters and digits."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:216
+#: application/admin/GeneralConfig.php:219
+msgid "Out of Stock products"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:220
+msgid "How to deal with Out of Stock products."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:223
+msgid "Do nothing"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:224
+msgid "Hide price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:225
+msgid "Hide product"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:230
 msgid "From Name"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:217
+#: application/admin/GeneralConfig.php:231
 msgid "This name will appear in the From Name column of emails sent from CE plugin."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:227
+#: application/admin/GeneralConfig.php:241
 msgid "From Email"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:228
+#: application/admin/GeneralConfig.php:242
 msgid "Customize the From Email address."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:228
+#: application/admin/GeneralConfig.php:242
 msgid "To avoid your email being marked as spam, it is recommended your \"from\" match your website."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:242
+#: application/admin/GeneralConfig.php:256
 msgid "Search modules"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:243
+#: application/admin/GeneralConfig.php:257
 msgid "Select modules to search on frontend."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:244
+#: application/admin/GeneralConfig.php:258
 msgid "Do not select more than 1-2 modules."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:245
+#: application/admin/GeneralConfig.php:259
 msgid "Please note, AE modules work slowly and are not recommended for use as search modules."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:246
+#: application/admin/GeneralConfig.php:260
 msgid "Do not forget to add search widget or shorcode [content-egg-search-form]."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:250
-#: application/admin/GeneralConfig.php:258
+#: application/admin/GeneralConfig.php:264
+#: application/admin/GeneralConfig.php:272
 msgid "Frontend search"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:253
+#: application/admin/GeneralConfig.php:267
 msgid "Search page template"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:254
+#: application/admin/GeneralConfig.php:268
 msgid "Template for body of search page."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:255
+#: application/admin/GeneralConfig.php:269
 msgid "You can use shortcodes, for example: [content-egg module=Amazon template=grid]"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:261
+#: application/admin/GeneralConfig.php:275
 msgid "Modules for synchronization"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:262
+#: application/admin/GeneralConfig.php:276
 msgid "Select modules for automatic synchronization with WooCommerce."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:266
-#: application/admin/GeneralConfig.php:279
-#: application/admin/GeneralConfig.php:286
-#: application/admin/GeneralConfig.php:298
-#: application/admin/GeneralConfig.php:305
-#: application/admin/GeneralConfig.php:317
+#: application/admin/GeneralConfig.php:280
+#: application/admin/GeneralConfig.php:293
+#: application/admin/GeneralConfig.php:300
+#: application/admin/GeneralConfig.php:312
+#: application/admin/GeneralConfig.php:319
+#: application/admin/GeneralConfig.php:331
 msgid "WooCommerce synchronization"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:269
+#: application/admin/GeneralConfig.php:283
 msgid "Automatic synchronization"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:270
+#: application/admin/GeneralConfig.php:284
 msgid "How to choose product for automatic synchronization with WooCommerce."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:273
+#: application/admin/GeneralConfig.php:287
 #: application/admin/views/_metabox_autoblog.php:408
 msgid "Minimum price"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:274
+#: application/admin/GeneralConfig.php:288
 #: application/admin/views/_metabox_autoblog.php:409
 msgid "Maximum price"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:275
+#: application/admin/GeneralConfig.php:289
 #: application/admin/views/_metabox_autoblog.php:410
 msgid "Random"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:276
+#: application/admin/GeneralConfig.php:290
 msgid "Manually only"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:282
+#: application/admin/GeneralConfig.php:296
 msgid "Attributes synchronization"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:283
+#: application/admin/GeneralConfig.php:297
 msgid "Also synchronize attributes automatically for synchronized product."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:289
+#: application/admin/GeneralConfig.php:303
 msgid "Global attributes filter"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:290
+#: application/admin/GeneralConfig.php:304
 msgid "How to create wocommerce attributes when synchronizing. Please, read documentation about them in our docs."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:293
+#: application/admin/GeneralConfig.php:307
 msgid "Default filter"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:294
+#: application/admin/GeneralConfig.php:308
 msgid "Whitelist attribute names"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:295
+#: application/admin/GeneralConfig.php:309
 msgid "Blacklist attribute names"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:301
+#: application/admin/GeneralConfig.php:315
 msgid "Attributes list"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:302
+#: application/admin/GeneralConfig.php:316
 msgid "Black / white list of woocommerce global (filterable) attributes. Enter a comma separated list."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:308
+#: application/admin/GeneralConfig.php:322
 msgid "Show update date"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:309
+#: application/admin/GeneralConfig.php:323
 msgid "Show price update date for WooCommerce products."
 msgstr ""
 
-#: application/admin/GeneralConfig.php:312
+#: application/admin/GeneralConfig.php:326
 #: application/modules/GoogleImages/GoogleImagesConfig.php:164
 msgid "Disabled"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:313
+#: application/admin/GeneralConfig.php:327
 msgid "Amazon only"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:314
+#: application/admin/GeneralConfig.php:328
 msgid "All modules"
 msgstr ""
 
@@ -568,11 +597,11 @@ msgstr ""
 msgid "If you need our help, write to <a href=\"http://www.keywordrush.com/en/contact\">our support</a>."
 msgstr ""
 
-#: application/admin/MyListTable.php:127
+#: application/admin/MyListTable.php:102
 msgid " back"
 msgstr ""
 
-#: application/admin/PluginAdmin.php:79
+#: application/admin/PluginAdmin.php:80
 msgid "Are you sure?"
 msgstr ""
 
@@ -610,6 +639,72 @@ msgstr ""
 
 #: application/admin/PrefillController.php:165
 msgid "Data saved:"
+msgstr ""
+
+#: application/admin/ProductController.php:41
+#: application/admin/views/_metabox_autoblog.php:78
+#: application/admin/views/product_index.php:26
+msgid "Products"
+msgstr ""
+
+#: application/admin/ProductTable.php:28
+msgid "Module"
+msgstr ""
+
+#: application/admin/ProductTable.php:57
+msgid "Post ID: %d"
+msgstr ""
+
+#: application/admin/ProductTable.php:61
+msgid "Go to"
+msgstr ""
+
+#: application/admin/ProductTable.php:77
+#: application/models/ProductModel.php:199
+#: application/modules/Linkwise/LinkwiseConfig.php:165
+msgid "In stock"
+msgstr ""
+
+#: application/admin/ProductTable.php:79
+#: application/models/ProductModel.php:200
+#: application/modules/Linkwise/LinkwiseConfig.php:166
+msgid "Out of stock"
+msgstr ""
+
+#: application/admin/ProductTable.php:147
+msgid "Filter"
+msgstr ""
+
+#: application/admin/ProductTable.php:157
+msgid "Filter by module"
+msgstr ""
+
+#: application/admin/ProductTable.php:220
+#: application/modules/BingImages/BingImagesConfig.php:90
+#: application/modules/BingImages/BingImagesConfig.php:106
+#: application/modules/BingImages/BingImagesConfig.php:119
+#: application/modules/BingImages/BingImagesConfig.php:143
+#: application/modules/BingImages/BingImagesConfig.php:156
+#: application/modules/BingImages/BingImagesConfig.php:168
+#: application/modules/BingImages/BingImagesConfig.php:184
+#: application/modules/Bolcom/BolcomConfig.php:100
+#: application/modules/CityadsProducts/CityadsProductsConfig.php:91
+#: application/modules/Envato/EnvatoConfig.php:79
+#: application/modules/Envato/EnvatoConfig.php:173
+#: application/modules/Envato/EnvatoConfig.php:186
+#: application/modules/Linkwise/LinkwiseConfig.php:194
+#: application/modules/Ozon/OzonConfig.php:95
+#: application/modules/Pixabay/PixabayConfig.php:85
+#: application/modules/Pixabay/PixabayConfig.php:99
+#: application/modules/Pixabay/PixabayConfig.php:112
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:140
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:148
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:163
+#: application/modules/SkimlinksCoupons/views/search_panel.php:2
+#: application/modules/Udemy/UdemyConfig.php:157
+#: application/modules/Udemy/UdemyConfig.php:205
+#: application/modules/Zanox/ZanoxConfig.php:145
+msgid "All"
 msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:12
@@ -706,10 +801,6 @@ msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:77
 msgid "Trends"
-msgstr ""
-
-#: application/admin/views/_metabox_autoblog.php:78
-msgid "Products"
 msgstr ""
 
 #: application/admin/views/_metabox_autoblog.php:85
@@ -870,7 +961,7 @@ msgstr ""
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:87
 #: application/modules/CjLinks/CjLinksConfig.php:123
 #: application/modules/Clickbank/ClickbankConfig.php:67
-#: application/modules/Ebay/EbayConfig.php:158
+#: application/modules/Ebay/EbayConfig.php:157
 #: application/modules/Linkshare/LinkshareConfig.php:104
 #: application/modules/Ozon/OzonConfig.php:91
 #: application/modules/Pepperjam/PepperjamConfig.php:96
@@ -978,46 +1069,50 @@ msgstr ""
 msgid "Value"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:19
+#: application/admin/views/_metabox_results.php:21
+msgid "Merchant name"
+msgstr ""
+
+#: application/admin/views/_metabox_results.php:22
 #: application/modules/BingImages/BingImagesConfig.php:195
 msgid "Domain"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:20
+#: application/admin/views/_metabox_results.php:24
 #: application/modules/Coupon/views/metabox_module.php:104
 #: application/modules/Offer/views/metabox_module.php:94
 msgid "Description"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:23
+#: application/admin/views/_metabox_results.php:27
 #: application/modules/Offer/views/metabox_module.php:96
 msgid "Woo synchronization"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:25
+#: application/admin/views/_metabox_results.php:29
 msgid "Woo attributes"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:27
+#: application/admin/views/_metabox_results.php:31
 #: application/admin/views/_metabox_search_results.php:13
 msgid "Attributes:"
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:53
+#: application/admin/views/_metabox_results.php:58
 #: application/admin/views/_promo_box.php:42
 #: application/modules/Coupon/views/metabox_module.php:110
 #: application/modules/Offer/views/metabox_module.php:101
 msgid "Go to "
 msgstr ""
 
-#: application/admin/views/_metabox_results.php:58
+#: application/admin/views/_metabox_results.php:65
+msgid "Last updated:"
+msgstr ""
+
+#: application/admin/views/_metabox_results.php:70
 #: application/modules/Coupon/views/metabox_module.php:111
 #: application/modules/Offer/views/metabox_module.php:102
 msgid "Remove"
-msgstr ""
-
-#: application/admin/views/_metabox_results.php:62
-msgid "Last update:"
 msgstr ""
 
 #: application/admin/views/_metabox_search_results.php:14
@@ -1072,7 +1167,7 @@ msgid "For first step make next actions:"
 msgstr ""
 
 #: application/admin/views/ae_integration.php:21
-msgid "Set and activate <a href=\"http://www.keywordrush.com/en/affiliateegg\">Affiliate Egg</a>"
+msgid "Install and activate <a href=\"http://www.keywordrush.com/en/affiliateegg\">Affiliate Egg</a>"
 msgstr ""
 
 #: application/admin/views/ae_integration.php:22
@@ -1104,22 +1199,18 @@ msgid "Don't close page until process finishes. Be patient, can have some time."
 msgstr ""
 
 #: application/admin/views/autoblog_index.php:2
-msgid "Work of autoblogging"
+msgid "Working... Please wait..."
 msgstr ""
 
-#: application/admin/views/autoblog_index.php:6
-msgid "Please, wait for end of autoblogging work"
-msgstr ""
-
-#: application/admin/views/autoblog_index.php:24
+#: application/admin/views/autoblog_index.php:19
 msgid "Deleted tasks for autoblogging: "
 msgstr ""
 
-#: application/admin/views/autoblog_index.php:26
+#: application/admin/views/autoblog_index.php:21
 msgid "Autoblogging finished tasks"
 msgstr ""
 
-#: application/admin/views/autoblog_index.php:44
+#: application/admin/views/autoblog_index.php:39
 msgid "You can create automatic creating of posts with autoblogging"
 msgstr ""
 
@@ -1161,7 +1252,7 @@ msgid "Deactivate license"
 msgstr ""
 
 #: application/admin/views/lic_settings.php:22
-msgid "You can move your license on another domain."
+msgid "You can transfer your license to another domain."
 msgstr ""
 
 #: application/admin/views/lic_settings.php:23
@@ -1335,6 +1426,22 @@ msgstr ""
 msgid "Stop"
 msgstr ""
 
+#: application/admin/views/product_index.php:2
+msgid "Scanning... Please wait..."
+msgstr ""
+
+#: application/admin/views/product_index.php:28
+msgid "Scan Products"
+msgstr ""
+
+#: application/admin/views/product_index.php:29
+msgid "Last scanned: %s"
+msgstr ""
+
+#: application/admin/views/product_index.php:40
+msgid "Search products"
+msgstr ""
+
 #: application/admin/views/settings.php:13
 msgid "Content Egg Settings"
 msgstr ""
@@ -1438,43 +1545,47 @@ msgstr ""
 msgid "Priority sets order of modules in post. 0 - is the most highest priority."
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:50
+#: application/components/ParserModuleConfig.php:40
+msgid "Also it applied to price sorting."
+msgstr ""
+
+#: application/components/ParserModuleConfig.php:51
 msgid "Default template"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:58
+#: application/components/ParserModuleConfig.php:59
 msgid "Templates may use title on data output."
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:68
+#: application/components/ParserModuleConfig.php:69
 msgid "Automatically set Featured image for post"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:71
+#: application/components/ParserModuleConfig.php:72
 msgid "Don't set"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:72
+#: application/components/ParserModuleConfig.php:73
 msgid "First image"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:73
+#: application/components/ParserModuleConfig.php:74
 msgid "Second image"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:74
+#: application/components/ParserModuleConfig.php:75
 msgid "Random image"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:75
+#: application/components/ParserModuleConfig.php:76
 msgid "Last image"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:81
+#: application/components/ParserModuleConfig.php:82
 msgid "Redirect"
 msgstr ""
 
-#: application/components/ParserModuleConfig.php:82
+#: application/components/ParserModuleConfig.php:83
 msgid "Make links with local 301 redirect"
 msgstr ""
 
@@ -1514,6 +1625,23 @@ msgstr ""
 msgid "Post can't be created. Unknown error."
 msgstr ""
 
+#: application/models/ProductModel.php:61
+msgid "Stock"
+msgstr ""
+
+#: application/models/ProductModel.php:62
+#: application/modules/GdeSlon/GdeSlonConfig.php:82
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:110
+#: application/modules/Offer/views/metabox_module.php:76
+#: application/modules/Udemy/UdemyConfig.php:153
+#: application/modules/Walmart/WalmartConfig.php:93
+msgid "Price"
+msgstr ""
+
+#: application/models/ProductModel.php:201
+msgid "Unknown"
+msgstr ""
+
 #: application/modules/AE/AEConfig.php:20
 msgid "Affiliate link"
 msgstr ""
@@ -1529,7 +1657,8 @@ msgstr ""
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:50
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:50
 #: application/modules/Aliexpress/AliexpressConfig.php:55
-#: application/modules/Amazon/AmazonConfig.php:77
+#: application/modules/Amazon/AmazonConfig.php:83
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:48
 #: application/modules/BingImages/BingImagesConfig.php:36
 #: application/modules/BingImages/BingImagesConfig.php:46
 #: application/modules/BingImages/BingImagesConfig.php:62
@@ -1538,10 +1667,10 @@ msgstr ""
 #: application/modules/CjLinks/CjLinksConfig.php:50
 #: application/modules/CjProducts/CjProductsConfig.php:50
 #: application/modules/Clickbank/ClickbankConfig.php:35
-#: application/modules/Ebay/EbayConfig.php:108
+#: application/modules/Ebay/EbayConfig.php:107
 #: application/modules/Envato/EnvatoConfig.php:45
 #: application/modules/Flickr/FlickrConfig.php:35
-#: application/modules/Flipkart/FlipkartConfig.php:60
+#: application/modules/Flipkart/FlipkartConfig.php:70
 #: application/modules/Freebase/FreebaseConfig.php:35
 #: application/modules/GdeSlon/GdeSlonConfig.php:45
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:35
@@ -1550,6 +1679,7 @@ msgstr ""
 #: application/modules/Impactradius/ImpactradiusConfig.php:48
 #: application/modules/Kelkoo/KelkooConfig.php:86
 #: application/modules/Linkshare/LinkshareConfig.php:35
+#: application/modules/Linkwise/LinkwiseConfig.php:57
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:35
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:34
 #: application/modules/Market/MarketConfig.php:48
@@ -1588,19 +1718,21 @@ msgstr ""
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:51
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:51
 #: application/modules/Aliexpress/AliexpressConfig.php:56
-#: application/modules/Amazon/AmazonConfig.php:78
+#: application/modules/Amazon/AmazonConfig.php:84
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:49
 #: application/modules/Bolcom/BolcomConfig.php:49
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:36
 #: application/modules/CjLinks/CjLinksConfig.php:51
 #: application/modules/CjProducts/CjProductsConfig.php:51
 #: application/modules/Clickbank/ClickbankConfig.php:36
-#: application/modules/Ebay/EbayConfig.php:109
+#: application/modules/Ebay/EbayConfig.php:108
 #: application/modules/Envato/EnvatoConfig.php:46
-#: application/modules/Flipkart/FlipkartConfig.php:61
+#: application/modules/Flipkart/FlipkartConfig.php:71
 #: application/modules/GdeSlon/GdeSlonConfig.php:46
 #: application/modules/Impactradius/ImpactradiusConfig.php:49
 #: application/modules/Kelkoo/KelkooConfig.php:87
 #: application/modules/Linkshare/LinkshareConfig.php:36
+#: application/modules/Linkwise/LinkwiseConfig.php:58
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:36
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:35
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:95
@@ -1622,8 +1754,8 @@ msgstr ""
 
 #: application/modules/AE/AEConfig.php:40
 #: application/modules/AE/AEConfig.php:56
-#: application/modules/Amazon/AmazonConfig.php:88
-#: application/modules/Amazon/AmazonConfig.php:105
+#: application/modules/Amazon/AmazonConfig.php:94
+#: application/modules/Amazon/AmazonConfig.php:111
 #: application/modules/Clickbank/ClickbankConfig.php:45
 #: application/modules/Clickbank/ClickbankConfig.php:61
 #: application/modules/RssFetcher/RssFetcherConfig.php:45
@@ -1639,14 +1771,14 @@ msgstr ""
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:61
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:61
 #: application/modules/Aliexpress/AliexpressConfig.php:71
-#: application/modules/Amazon/AmazonConfig.php:94
+#: application/modules/Amazon/AmazonConfig.php:100
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:51
 #: application/modules/CjLinks/CjLinksConfig.php:61
 #: application/modules/CjProducts/CjProductsConfig.php:61
 #: application/modules/Clickbank/ClickbankConfig.php:51
-#: application/modules/Ebay/EbayConfig.php:124
+#: application/modules/Ebay/EbayConfig.php:123
 #: application/modules/Envato/EnvatoConfig.php:60
-#: application/modules/Flipkart/FlipkartConfig.php:76
+#: application/modules/Flipkart/FlipkartConfig.php:86
 #: application/modules/GdeSlon/GdeSlonConfig.php:61
 #: application/modules/Impactradius/ImpactradiusConfig.php:63
 #: application/modules/Linkshare/LinkshareConfig.php:46
@@ -1673,19 +1805,21 @@ msgstr ""
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:62
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:62
 #: application/modules/Aliexpress/AliexpressConfig.php:72
-#: application/modules/Amazon/AmazonConfig.php:95
+#: application/modules/Amazon/AmazonConfig.php:101
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:64
 #: application/modules/Bolcom/BolcomConfig.php:64
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:52
 #: application/modules/CjLinks/CjLinksConfig.php:62
 #: application/modules/CjProducts/CjProductsConfig.php:62
 #: application/modules/Clickbank/ClickbankConfig.php:52
-#: application/modules/Ebay/EbayConfig.php:125
+#: application/modules/Ebay/EbayConfig.php:124
 #: application/modules/Envato/EnvatoConfig.php:61
-#: application/modules/Flipkart/FlipkartConfig.php:77
+#: application/modules/Flipkart/FlipkartConfig.php:87
 #: application/modules/GdeSlon/GdeSlonConfig.php:62
 #: application/modules/Impactradius/ImpactradiusConfig.php:64
 #: application/modules/Kelkoo/KelkooConfig.php:102
 #: application/modules/Linkshare/LinkshareConfig.php:47
+#: application/modules/Linkwise/LinkwiseConfig.php:73
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:47
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:50
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:111
@@ -1720,24 +1854,26 @@ msgstr ""
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:128
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:165
 #: application/modules/Aliexpress/AliexpressConfig.php:258
-#: application/modules/Amazon/AmazonConfig.php:267
+#: application/modules/Amazon/AmazonConfig.php:273
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:216
 #: application/modules/BingImages/BingImagesConfig.php:205
 #: application/modules/Bolcom/BolcomConfig.php:173
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:215
-#: application/modules/CjProducts/CjProductsConfig.php:216
+#: application/modules/CjProducts/CjProductsConfig.php:202
 #: application/modules/Coupon/CouponConfig.php:20
-#: application/modules/Ebay/EbayConfig.php:365
+#: application/modules/Ebay/EbayConfig.php:346
 #: application/modules/Envato/EnvatoConfig.php:207
 #: application/modules/Flickr/FlickrConfig.php:104
-#: application/modules/Flipkart/FlipkartConfig.php:92
+#: application/modules/Flipkart/FlipkartConfig.php:102
 #: application/modules/Freebase/FreebaseConfig.php:67
-#: application/modules/GdeSlon/GdeSlonConfig.php:110
+#: application/modules/GdeSlon/GdeSlonConfig.php:121
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:77
 #: application/modules/GoogleImages/GoogleImagesConfig.php:179
 #: application/modules/GoogleNews/GoogleNewsConfig.php:52
 #: application/modules/Impactradius/ImpactradiusConfig.php:114
 #: application/modules/Kelkoo/KelkooConfig.php:235
 #: application/modules/Linkshare/LinkshareConfig.php:120
+#: application/modules/Linkwise/LinkwiseConfig.php:199
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:115
 #: application/modules/Market/MarketConfig.php:170
 #: application/modules/Offer/OfferConfig.php:20
@@ -1752,7 +1888,7 @@ msgstr ""
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:169
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:169
 #: application/modules/Twitter/TwitterConfig.php:125
-#: application/modules/Udemy/UdemyConfig.php:212
+#: application/modules/Udemy/UdemyConfig.php:213
 #: application/modules/Viglink/ViglinkConfig.php:139
 #: application/modules/VkNews/VkNewsConfig.php:42
 #: application/modules/Walmart/WalmartConfig.php:157
@@ -1765,24 +1901,26 @@ msgstr ""
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:129
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:166
 #: application/modules/Aliexpress/AliexpressConfig.php:259
-#: application/modules/Amazon/AmazonConfig.php:268
+#: application/modules/Amazon/AmazonConfig.php:274
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:217
 #: application/modules/BingImages/BingImagesConfig.php:206
 #: application/modules/Bolcom/BolcomConfig.php:174
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:216
-#: application/modules/CjProducts/CjProductsConfig.php:217
+#: application/modules/CjProducts/CjProductsConfig.php:203
 #: application/modules/Coupon/CouponConfig.php:21
-#: application/modules/Ebay/EbayConfig.php:366
+#: application/modules/Ebay/EbayConfig.php:347
 #: application/modules/Envato/EnvatoConfig.php:208
 #: application/modules/Flickr/FlickrConfig.php:105
-#: application/modules/Flipkart/FlipkartConfig.php:93
+#: application/modules/Flipkart/FlipkartConfig.php:103
 #: application/modules/Freebase/FreebaseConfig.php:68
-#: application/modules/GdeSlon/GdeSlonConfig.php:111
+#: application/modules/GdeSlon/GdeSlonConfig.php:122
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:78
 #: application/modules/GoogleImages/GoogleImagesConfig.php:180
 #: application/modules/GoogleNews/GoogleNewsConfig.php:53
 #: application/modules/Impactradius/ImpactradiusConfig.php:115
 #: application/modules/Kelkoo/KelkooConfig.php:236
 #: application/modules/Linkshare/LinkshareConfig.php:121
+#: application/modules/Linkwise/LinkwiseConfig.php:200
 #: application/modules/LomadeeProducts/LomadeeProductsConfig.php:116
 #: application/modules/Market/MarketConfig.php:171
 #: application/modules/Offer/OfferConfig.php:21
@@ -1796,7 +1934,7 @@ msgstr ""
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:170
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:170
 #: application/modules/Twitter/TwitterConfig.php:126
-#: application/modules/Udemy/UdemyConfig.php:213
+#: application/modules/Udemy/UdemyConfig.php:214
 #: application/modules/Viglink/ViglinkConfig.php:140
 #: application/modules/VkNews/VkNewsConfig.php:43
 #: application/modules/Walmart/WalmartConfig.php:158
@@ -1881,12 +2019,14 @@ msgstr ""
 
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:95
 #: application/modules/Aliexpress/AliexpressConfig.php:190
-#: application/modules/Amazon/AmazonConfig.php:165
+#: application/modules/Amazon/AmazonConfig.php:171
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:167
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:118
-#: application/modules/CjProducts/CjProductsConfig.php:96
-#: application/modules/Ebay/EbayConfig.php:301
+#: application/modules/CjProducts/CjProductsConfig.php:82
+#: application/modules/Ebay/EbayConfig.php:300
 #: application/modules/Impactradius/ImpactradiusConfig.php:84
 #: application/modules/Kelkoo/KelkooConfig.php:161
+#: application/modules/Linkwise/LinkwiseConfig.php:141
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:136
 #: application/modules/PayTM/PayTMConfig.php:69
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:103
@@ -1896,12 +2036,14 @@ msgstr ""
 
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:105
 #: application/modules/Aliexpress/AliexpressConfig.php:200
-#: application/modules/Amazon/AmazonConfig.php:175
+#: application/modules/Amazon/AmazonConfig.php:181
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:177
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:128
-#: application/modules/CjProducts/CjProductsConfig.php:106
-#: application/modules/Ebay/EbayConfig.php:291
+#: application/modules/CjProducts/CjProductsConfig.php:92
+#: application/modules/Ebay/EbayConfig.php:290
 #: application/modules/Impactradius/ImpactradiusConfig.php:94
 #: application/modules/Kelkoo/KelkooConfig.php:171
+#: application/modules/Linkwise/LinkwiseConfig.php:151
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:146
 #: application/modules/PayTM/PayTMConfig.php:79
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:113
@@ -1912,20 +2054,22 @@ msgstr ""
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:122
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:135
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:172
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:205
 #: application/modules/Bolcom/BolcomConfig.php:162
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:222
-#: application/modules/CjProducts/CjProductsConfig.php:223
+#: application/modules/CjProducts/CjProductsConfig.php:209
 #: application/modules/Clickbank/ClickbankConfig.php:158
 #: application/modules/Envato/EnvatoConfig.php:195
 #: application/modules/Flickr/FlickrConfig.php:111
-#: application/modules/Flipkart/FlipkartConfig.php:99
+#: application/modules/Flipkart/FlipkartConfig.php:109
 #: application/modules/Freebase/FreebaseConfig.php:74
-#: application/modules/GdeSlon/GdeSlonConfig.php:117
+#: application/modules/GdeSlon/GdeSlonConfig.php:128
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:84
 #: application/modules/GoogleNews/GoogleNewsConfig.php:59
 #: application/modules/Impactradius/ImpactradiusConfig.php:121
 #: application/modules/Kelkoo/KelkooConfig.php:224
 #: application/modules/Linkshare/LinkshareConfig.php:127
+#: application/modules/Linkwise/LinkwiseConfig.php:177
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:170
 #: application/modules/Ozon/OzonConfig.php:185
 #: application/modules/PayTM/PayTMConfig.php:110
@@ -1943,20 +2087,22 @@ msgstr ""
 #: application/modules/AdmitadProducts/AdmitadProductsConfig.php:123
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:136
 #: application/modules/AffilinetProducts/AffilinetProductsConfig.php:173
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:206
 #: application/modules/Bolcom/BolcomConfig.php:163
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:223
-#: application/modules/CjProducts/CjProductsConfig.php:224
+#: application/modules/CjProducts/CjProductsConfig.php:210
 #: application/modules/Clickbank/ClickbankConfig.php:159
 #: application/modules/Envato/EnvatoConfig.php:196
 #: application/modules/Flickr/FlickrConfig.php:112
-#: application/modules/Flipkart/FlipkartConfig.php:100
+#: application/modules/Flipkart/FlipkartConfig.php:110
 #: application/modules/Freebase/FreebaseConfig.php:75
-#: application/modules/GdeSlon/GdeSlonConfig.php:118
+#: application/modules/GdeSlon/GdeSlonConfig.php:129
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:85
 #: application/modules/GoogleNews/GoogleNewsConfig.php:60
 #: application/modules/Impactradius/ImpactradiusConfig.php:122
 #: application/modules/Kelkoo/KelkooConfig.php:225
 #: application/modules/Linkshare/LinkshareConfig.php:128
+#: application/modules/Linkwise/LinkwiseConfig.php:178
 #: application/modules/Optimisemedia/OptimisemediaConfig.php:171
 #: application/modules/Ozon/OzonConfig.php:186
 #: application/modules/PayTM/PayTMConfig.php:111
@@ -1984,16 +2130,14 @@ msgstr ""
 msgid "Add products from %s."
 msgstr ""
 
-#: application/modules/AdmitadProducts/AdmitadProductsModule.php:26
-msgid "Used API the <a href=\"https://www.admitadgoods.ru/en.html\" target=\"_blank\">Admitad Goods</a> WP plugin."
-msgstr ""
-
 #: application/modules/AdmitadProducts/views/search_panel.php:1
 #: application/modules/AffilinetProducts/views/search_panel.php:1
 #: application/modules/Aliexpress/views/search_panel.php:1
 #: application/modules/Aliexpress/views/update_panel.php:1
 #: application/modules/Amazon/views/search_panel.php:42
 #: application/modules/Amazon/views/update_panel.php:1
+#: application/modules/AvantlinkProducts/views/search_panel.php:1
+#: application/modules/AvantlinkProducts/views/update_panel.php:1
 #: application/modules/Bolcom/views/search_panel.php:1
 #: application/modules/Bolcom/views/update_panel.php:1
 #: application/modules/CjProducts/views/search_panel.php:1
@@ -2002,6 +2146,8 @@ msgstr ""
 #: application/modules/Impactradius/views/search_panel.php:1
 #: application/modules/Kelkoo/views/search_panel.php:1
 #: application/modules/Kelkoo/views/update_panel.php:1
+#: application/modules/Linkwise/views/search_panel.php:1
+#: application/modules/Linkwise/views/update_panel.php:1
 #: application/modules/Optimisemedia/views/search_panel.php:1
 #: application/modules/PayTM/views/search_panel.php:1
 #: application/modules/TradedoublerProducts/views/search_panel.php:1
@@ -2019,6 +2165,8 @@ msgstr ""
 #: application/modules/Aliexpress/views/update_panel.php:2
 #: application/modules/Amazon/views/search_panel.php:43
 #: application/modules/Amazon/views/update_panel.php:2
+#: application/modules/AvantlinkProducts/views/search_panel.php:2
+#: application/modules/AvantlinkProducts/views/update_panel.php:2
 #: application/modules/Bolcom/views/search_panel.php:2
 #: application/modules/Bolcom/views/update_panel.php:2
 #: application/modules/CjProducts/views/search_panel.php:2
@@ -2027,6 +2175,8 @@ msgstr ""
 #: application/modules/Impactradius/views/search_panel.php:2
 #: application/modules/Kelkoo/views/search_panel.php:2
 #: application/modules/Kelkoo/views/update_panel.php:2
+#: application/modules/Linkwise/views/search_panel.php:2
+#: application/modules/Linkwise/views/update_panel.php:2
 #: application/modules/Optimisemedia/views/search_panel.php:2
 #: application/modules/PayTM/views/search_panel.php:2
 #: application/modules/TradedoublerProducts/views/search_panel.php:2
@@ -2057,9 +2207,9 @@ msgstr ""
 #: application/modules/Affiliatewindow/AffiliatewindowConfig.php:59
 #: application/modules/Aliexpress/AliexpressConfig.php:230
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:178
-#: application/modules/CjProducts/CjProductsConfig.php:156
+#: application/modules/CjProducts/CjProductsConfig.php:142
 #: application/modules/Clickbank/ClickbankConfig.php:100
-#: application/modules/Ebay/EbayConfig.php:140
+#: application/modules/Ebay/EbayConfig.php:139
 #: application/modules/Flickr/FlickrConfig.php:57
 #: application/modules/GdeSlon/GdeSlonConfig.php:77
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:95
@@ -2087,6 +2237,7 @@ msgstr ""
 #: application/modules/PayTM/PayTMConfig.php:93
 #: application/modules/TradedoublerProducts/TradedoublerProductsConfig.php:147
 #: application/modules/Udemy/UdemyConfig.php:108
+#: application/modules/Udemy/UdemyConfig.php:204
 msgid "Default"
 msgstr ""
 
@@ -2104,6 +2255,10 @@ msgstr ""
 
 #: application/modules/Affiliatewindow/AffiliatewindowModule.php:27
 msgid "Module adds products from Affiliatewindow."
+msgstr ""
+
+#: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:21
+msgid "Publisher ID - your login in affili.net."
 msgstr ""
 
 #: application/modules/AffilinetCoupons/AffilinetCouponsConfig.php:29
@@ -2262,9 +2417,11 @@ msgstr ""
 
 #: application/modules/Aliexpress/views/update_panel.php:1
 #: application/modules/Amazon/views/update_panel.php:1
+#: application/modules/AvantlinkProducts/views/update_panel.php:1
 #: application/modules/Bolcom/views/update_panel.php:1
 #: application/modules/Ebay/views/update_panel.php:1
 #: application/modules/Kelkoo/views/update_panel.php:1
+#: application/modules/Linkwise/views/update_panel.php:1
 #: application/modules/Viglink/views/update_panel.php:1
 #: application/modules/Walmart/views/update_panel.php:1
 msgid "Min. price for automatic update"
@@ -2272,16 +2429,18 @@ msgstr ""
 
 #: application/modules/Aliexpress/views/update_panel.php:2
 #: application/modules/Amazon/views/update_panel.php:2
+#: application/modules/AvantlinkProducts/views/update_panel.php:2
 #: application/modules/Bolcom/views/update_panel.php:2
 #: application/modules/Ebay/views/update_panel.php:2
 #: application/modules/Kelkoo/views/update_panel.php:2
+#: application/modules/Linkwise/views/update_panel.php:2
 #: application/modules/Viglink/views/update_panel.php:2
 #: application/modules/Walmart/views/update_panel.php:2
 msgid "Max. price for automatic update"
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:22
-msgid "Special key to access the Amazon API."
+msgid "Your Access Key ID which uniquely identifies you."
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:30
@@ -2289,7 +2448,7 @@ msgid "The \"Access Key ID\" can not be empty"
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:37
-msgid "Another special key to access the Amazon API."
+msgid "A key that is used in conjunction with the Access Key ID to cryptographically sign an API request. To retrieve your Access Key ID or Secret Access Key, refer to <a target=\"_blank\" href=\"https://docs.aws.amazon.com/AWSECommerceService/latest/DG/becomingDev.html\">Becoming Product Advertising API Developer</a>."
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:45
@@ -2298,113 +2457,117 @@ msgid "The \"Secret Access Key\" can not be empty."
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:51
-msgid "Default Tracking ID"
+msgid "Default Associate Tag"
 msgstr ""
 
 #: application/modules/Amazon/AmazonConfig.php:52
-msgid "Connection with your account in the affiliate program. In order to receive a commission from sales, specify this option correctly."
+msgid "An alphanumeric token that uniquely identifies you as an Associate. To obtain an Associate Tag, refer to <a target=\"_blank\" href=\"https://docs.aws.amazon.com/AWSECommerceService/latest/DG/becomingAssociate.html\">Becoming an Associate</a>."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:53
-msgid "Tracking ID must point to locale settings by default"
-msgstr ""
-
-#: application/modules/Amazon/AmazonConfig.php:54
-msgid "You can set Tracking ID for other locales if you want to add products more than one locale."
-msgstr ""
-
-#: application/modules/Amazon/AmazonConfig.php:62
+#: application/modules/Amazon/AmazonConfig.php:60
 msgid "The \"Tracking ID\" can not be empty."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:69
+#: application/modules/Amazon/AmazonConfig.php:67
+msgid "Forced links update"
+msgstr ""
+
+#: application/modules/Amazon/AmazonConfig.php:68
+msgid "Override/update existing links with new Tracking ID."
+msgstr ""
+
+#: application/modules/Amazon/AmazonConfig.php:75
 msgid "Default locale"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:70
+#: application/modules/Amazon/AmazonConfig.php:76
 msgid "The branch/locale of Amazon. Each branch requires a separate registration in certain affiliate program."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:79
-#: application/modules/Amazon/AmazonConfig.php:96
+#: application/modules/Amazon/AmazonConfig.php:85
+#: application/modules/Amazon/AmazonConfig.php:102
 msgid "It needs a bit more time to get more than 10 results in one request"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:111
+#: application/modules/Amazon/AmazonConfig.php:117
 msgid "Link type"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:112
+#: application/modules/Amazon/AmazonConfig.php:118
 msgid "Type of partner links. Know more about amazon <a target=\"_blank\" href=\"https://affiliate-program.amazon.com/gp/associates/help/t2/a11\">90 day cookie</a>."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:122
+#: application/modules/Amazon/AmazonConfig.php:128
 #: application/modules/GdeSlon/GdeSlonConfig.php:90
 msgid "Categories for search"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:123
+#: application/modules/Amazon/AmazonConfig.php:129
 msgid "The list of categories for US Amazon. For local branches some of categories may be not available. If you do not set category for searching, no other filtering options in addition to searching for the keyword (for example, the minimal price or sorting) will not working. "
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:124
+#: application/modules/Amazon/AmazonConfig.php:130
 msgid "Search by EAN require a Category to be specified."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:131
+#: application/modules/Amazon/AmazonConfig.php:137
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:197
-#: application/modules/CjProducts/CjProductsConfig.php:175
+#: application/modules/CjProducts/CjProductsConfig.php:161
 #: application/modules/Linkshare/LinkshareConfig.php:93
 msgid "Sorting order"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:132
+#: application/modules/Amazon/AmazonConfig.php:138
 msgid "Sorting variants depend on locale and chosed category. List of all available values you can find <a href=\"http://docs.amazonwebservices.com/AWSECommerceService/latest/DG/index.html?APPNDX_SortValuesArticle.html\">here</a>."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:141
+#: application/modules/Amazon/AmazonConfig.php:147
 msgid "Brouse node"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:142
+#: application/modules/Amazon/AmazonConfig.php:148
 msgid "Integer ID \"node\" on Amazon. The search will be made only in this \"node\"."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:151
+#: application/modules/Amazon/AmazonConfig.php:157
 msgid "Search in title"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:152
+#: application/modules/Amazon/AmazonConfig.php:158
 msgid "The search will produce only by product name."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:158
+#: application/modules/Amazon/AmazonConfig.php:164
 msgid "Only Amazon"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:159
+#: application/modules/Amazon/AmazonConfig.php:165
 msgid "Select products that are selling by Amazon. Other sellers are excluded from the search."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:166
+#: application/modules/Amazon/AmazonConfig.php:172
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:168
 #: application/modules/Kelkoo/KelkooConfig.php:162
+#: application/modules/Linkwise/LinkwiseConfig.php:142
 msgid "Example, 8.99"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:176
+#: application/modules/Amazon/AmazonConfig.php:182
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:178
 #: application/modules/Kelkoo/KelkooConfig.php:172
+#: application/modules/Linkwise/LinkwiseConfig.php:152
 msgid "Example, 98.50"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:185
+#: application/modules/Amazon/AmazonConfig.php:191
 msgid "Minimal discount"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:186
+#: application/modules/Amazon/AmazonConfig.php:192
 msgid "Choose products with discount. You must set category of product. Note, that this option works not for all categories."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:189
+#: application/modules/Amazon/AmazonConfig.php:195
 #: application/modules/BingImages/BingImagesConfig.php:91
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:142
 #: application/modules/CjLinks/CjLinksConfig.php:86
@@ -2421,93 +2584,93 @@ msgstr ""
 msgid "Any"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:211
+#: application/modules/Amazon/AmazonConfig.php:217
 #: application/modules/Ozon/OzonConfig.php:121
 #: application/modules/Walmart/WalmartConfig.php:143
 msgid "Customer reviews"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:212
+#: application/modules/Amazon/AmazonConfig.php:218
 msgid "Get user reviews. Reviews will be in iframe. Iframe url is valid only 24 hours, please, use autoupdating function with less than 24 hour to keep actual url."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:218
+#: application/modules/Amazon/AmazonConfig.php:224
 #: application/modules/Market/MarketConfig.php:138
 #: application/modules/Ozon/OzonConfig.php:155
 msgid "Cut reviews"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:219
+#: application/modules/Amazon/AmazonConfig.php:225
 msgid "Number of characters for one review. 0 - the maximal length of the text."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:229
+#: application/modules/Amazon/AmazonConfig.php:235
 msgid "Parse description"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:230
+#: application/modules/Amazon/AmazonConfig.php:236
 msgid "Parse description of products from seller"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:236
+#: application/modules/Amazon/AmazonConfig.php:242
 msgid "Type of description"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:240
+#: application/modules/Amazon/AmazonConfig.php:246
 msgid "Like on Amazon"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:241
+#: application/modules/Amazon/AmazonConfig.php:247
 msgid "Safe HTML"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:242
+#: application/modules/Amazon/AmazonConfig.php:248
 msgid "Only allowed HTML tags"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:243
+#: application/modules/Amazon/AmazonConfig.php:249
 msgid "Text only"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:249
-#: application/modules/Ebay/EbayConfig.php:354
+#: application/modules/Amazon/AmazonConfig.php:255
+#: application/modules/Ebay/EbayConfig.php:335
 msgid "Size of description"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:250
-#: application/modules/Ebay/EbayConfig.php:355
+#: application/modules/Amazon/AmazonConfig.php:256
+#: application/modules/Ebay/EbayConfig.php:336
 msgid "The maximum size of the item description. 0 - do not cut."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:260
+#: application/modules/Amazon/AmazonConfig.php:266
 msgid "Use images with https"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:261
+#: application/modules/Amazon/AmazonConfig.php:267
 msgid "Rewrite url of images with https. Use it if you have SSL on your domain"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:268
+#: application/modules/Amazon/AmazonConfig.php:274
 msgid "Enabling this option violates rules of API."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:274
+#: application/modules/Amazon/AmazonConfig.php:280
 msgid "Small logos"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:275
+#: application/modules/Amazon/AmazonConfig.php:281
 msgid "Show small logos"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:275
+#: application/modules/Amazon/AmazonConfig.php:281
 msgid "Read more: <a target=\"_blank\" href=\"%s\">Amazon brand usage guidelines</a>."
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:286
-msgid "Tracking ID for %s locale"
+#: application/modules/Amazon/AmazonConfig.php:292
+msgid "Associate Tag for %s locale"
 msgstr ""
 
-#: application/modules/Amazon/AmazonConfig.php:287
+#: application/modules/Amazon/AmazonConfig.php:293
 msgid "Type here your tracking ID for this locale if you need multiple locale parsing"
 msgstr ""
 
@@ -2580,6 +2743,230 @@ msgstr ""
 msgid "Max. price."
 msgstr ""
 
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:21
+msgid "Your assigned Affiliate identifier."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:29
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:43
+#: application/modules/Bolcom/BolcomConfig.php:29
+#: application/modules/Bolcom/BolcomConfig.php:43
+#: application/modules/Envato/EnvatoConfig.php:29
+#: application/modules/GoogleImages/GoogleImagesConfig.php:29
+#: application/modules/GoogleImages/GoogleImagesConfig.php:43
+#: application/modules/Impactradius/ImpactradiusConfig.php:29
+#: application/modules/Impactradius/ImpactradiusConfig.php:43
+#: application/modules/Kelkoo/KelkooConfig.php:29
+#: application/modules/Kelkoo/KelkooConfig.php:43
+#: application/modules/Kelkoo/KelkooConfig.php:81
+#: application/modules/Linkwise/LinkwiseConfig.php:29
+#: application/modules/Linkwise/LinkwiseConfig.php:43
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:29
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:29
+#: application/modules/Pepperjam/PepperjamConfig.php:30
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:31
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:45
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:59
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:74
+#: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:31
+#: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:45
+#: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:60
+#: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:31
+#: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:45
+#: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:60
+#: application/modules/Udemy/UdemyConfig.php:29
+#: application/modules/Udemy/UdemyConfig.php:44
+#: application/modules/Viglink/ViglinkConfig.php:31
+#: application/modules/Viglink/ViglinkConfig.php:45
+#: application/modules/Walmart/WalmartConfig.php:29
+#: application/modules/Walmart/WalmartConfig.php:43
+msgid "The field \"%s\" can not be empty."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:35
+msgid "Your assigned referral website identifier."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:58
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:73
+#: application/modules/BingImages/BingImagesConfig.php:46
+#: application/modules/BingImages/BingImagesConfig.php:62
+#: application/modules/Bolcom/BolcomConfig.php:58
+#: application/modules/Bolcom/BolcomConfig.php:73
+#: application/modules/Envato/EnvatoConfig.php:55
+#: application/modules/Envato/EnvatoConfig.php:70
+#: application/modules/GoogleImages/GoogleImagesConfig.php:59
+#: application/modules/GoogleImages/GoogleImagesConfig.php:73
+#: application/modules/Impactradius/ImpactradiusConfig.php:58
+#: application/modules/Impactradius/ImpactradiusConfig.php:73
+#: application/modules/Kelkoo/KelkooConfig.php:96
+#: application/modules/Kelkoo/KelkooConfig.php:111
+#: application/modules/Linkwise/LinkwiseConfig.php:67
+#: application/modules/Linkwise/LinkwiseConfig.php:82
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:44
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:59
+#: application/modules/Pepperjam/PepperjamConfig.php:66
+#: application/modules/Pepperjam/PepperjamConfig.php:81
+#: application/modules/QwantImages/QwantImagesConfig.php:30
+#: application/modules/QwantImages/QwantImagesConfig.php:46
+#: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:46
+#: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:62
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:91
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:108
+#: application/modules/Udemy/UdemyConfig.php:74
+#: application/modules/Udemy/UdemyConfig.php:89
+#: application/modules/Walmart/WalmartConfig.php:58
+#: application/modules/Walmart/WalmartConfig.php:73
+msgid "The field \"%s\" can not be more than %d."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:63
+#: application/modules/Bolcom/BolcomConfig.php:63
+#: application/modules/GoogleImages/GoogleImagesConfig.php:63
+#: application/modules/Kelkoo/KelkooConfig.php:101
+#: application/modules/Linkwise/LinkwiseConfig.php:72
+#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:46
+#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:49
+#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:98
+msgid "Results for updates"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:78
+msgid "Application ID"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:79
+msgid "The AvantLink assigned identifier for an App Market application. When specified, this will trigger the construction of customized click-through URLs that track back to the particular app for any resulting sales."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:87
+msgid "Custom tracking code"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:88
+msgid "A custom string to be appended to AvantLink click-through URLs, for use with your own personal tracking mechanisms."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:96
+msgid "Datafeed IDs"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:97
+msgid "A comma-delimited list of AvantLink assigned datafeed identifiers."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:105
+msgid "Merchant category IDs"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:106
+msgid "A comma-delimited list of AvantLink assigned Affiliate category identifiers."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:114
+msgid "Merchant IDs"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:115
+msgid "A comma-delimited list of AvantLink assigned Merchant identifiers."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:123
+msgid "Search advanced syntax"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:124
+msgid "Enable search advanced syntax."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:125
+msgid "Enables the use of advanced search syntax, causing special treatment in the following circumstances: preceding a word with \"+\" will restrict the search to ONLY products that mention that word, preceding a word with \"-\" will restrict the search to exclude any products that mention that word, and the keyword \" OR \" can be used to perform multiple simultaneous searches (in place of OR you can use the pipe character \"|\" to separate multiple search terms)."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:131
+msgid "Search category"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:132
+msgid "A product category to which search results should be restricted."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:140
+msgid "Search department "
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:141
+msgid "A department to which search results should be restricted."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:149
+msgid "Sale level"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:152
+msgid "All products"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:153
+msgid "On-sale products only"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:154
+msgid "Min. 10% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:155
+msgid "Min. 20% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:156
+msgid "Min. 30% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:157
+msgid "Min. 40% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:158
+msgid "Min. 50% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:159
+msgid "Min. 60% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:160
+msgid "Min. 70% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:161
+msgid "Min. 80% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:162
+msgid "Min. 90% discount"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:187
+msgid "Results merchant limit"
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:188
+msgid "The maximum number of results to return for each Merchant."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:196
+msgid "Search subcategory "
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsConfig.php:197
+msgid "A product sub-category to which search results should be restricted."
+msgstr ""
+
+#: application/modules/AvantlinkProducts/AvantlinkProductsModule.php:27
+msgid "Adds products from %s marketing platform."
+msgstr ""
+
 #: application/modules/BingImages/BingImagesConfig.php:21
 msgid "Key access to Bing Search API. You can get <a href=\"https://azure.microsoft.com/en-us/try/cognitive-services/?api=bing-image-search-api\">here</a>."
 msgstr ""
@@ -2598,35 +2985,6 @@ msgstr ""
 #: application/modules/QwantImages/QwantImagesConfig.php:21
 #: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:37
 msgid "Number of results for a single query."
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:46
-#: application/modules/BingImages/BingImagesConfig.php:62
-#: application/modules/Bolcom/BolcomConfig.php:58
-#: application/modules/Bolcom/BolcomConfig.php:73
-#: application/modules/Envato/EnvatoConfig.php:55
-#: application/modules/Envato/EnvatoConfig.php:70
-#: application/modules/GoogleImages/GoogleImagesConfig.php:59
-#: application/modules/GoogleImages/GoogleImagesConfig.php:73
-#: application/modules/Impactradius/ImpactradiusConfig.php:58
-#: application/modules/Impactradius/ImpactradiusConfig.php:73
-#: application/modules/Kelkoo/KelkooConfig.php:96
-#: application/modules/Kelkoo/KelkooConfig.php:111
-#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:44
-#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:59
-#: application/modules/Pepperjam/PepperjamConfig.php:66
-#: application/modules/Pepperjam/PepperjamConfig.php:81
-#: application/modules/QwantImages/QwantImagesConfig.php:30
-#: application/modules/QwantImages/QwantImagesConfig.php:46
-#: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:46
-#: application/modules/RelatedKeywords/RelatedKeywordsConfig.php:62
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:91
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:108
-#: application/modules/Udemy/UdemyConfig.php:74
-#: application/modules/Udemy/UdemyConfig.php:89
-#: application/modules/Walmart/WalmartConfig.php:58
-#: application/modules/Walmart/WalmartConfig.php:73
-msgid "The field \"%s\" can not be more than %d."
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:52
@@ -2734,31 +3092,6 @@ msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:103
 msgid "Filter images by aspect ratio."
-msgstr ""
-
-#: application/modules/BingImages/BingImagesConfig.php:106
-#: application/modules/BingImages/BingImagesConfig.php:119
-#: application/modules/BingImages/BingImagesConfig.php:143
-#: application/modules/BingImages/BingImagesConfig.php:156
-#: application/modules/BingImages/BingImagesConfig.php:168
-#: application/modules/BingImages/BingImagesConfig.php:184
-#: application/modules/Bolcom/BolcomConfig.php:100
-#: application/modules/CityadsProducts/CityadsProductsConfig.php:91
-#: application/modules/Envato/EnvatoConfig.php:79
-#: application/modules/Envato/EnvatoConfig.php:173
-#: application/modules/Envato/EnvatoConfig.php:186
-#: application/modules/Ozon/OzonConfig.php:95
-#: application/modules/Pixabay/PixabayConfig.php:85
-#: application/modules/Pixabay/PixabayConfig.php:99
-#: application/modules/Pixabay/PixabayConfig.php:112
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:140
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:148
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:163
-#: application/modules/SkimlinksCoupons/views/search_panel.php:2
-#: application/modules/Udemy/UdemyConfig.php:157
-#: application/modules/Udemy/UdemyConfig.php:204
-#: application/modules/Zanox/ZanoxConfig.php:145
-msgid "All"
 msgstr ""
 
 #: application/modules/BingImages/BingImagesConfig.php:107
@@ -2981,49 +3314,8 @@ msgstr ""
 msgid "Sign up for a developer account with your website at <a target=\"_blank\" href=\"http://developers.bol.com\">developers.bol.com</a> and <a target=\"_blank\" href=\"https://partnerblog.bol.com/documentatie/open-api/aanmeldformulier-api-toegang/\">request a API-key</a>."
 msgstr ""
 
-#: application/modules/Bolcom/BolcomConfig.php:29
-#: application/modules/Bolcom/BolcomConfig.php:43
-#: application/modules/Envato/EnvatoConfig.php:29
-#: application/modules/GoogleImages/GoogleImagesConfig.php:29
-#: application/modules/GoogleImages/GoogleImagesConfig.php:43
-#: application/modules/Impactradius/ImpactradiusConfig.php:29
-#: application/modules/Impactradius/ImpactradiusConfig.php:43
-#: application/modules/Kelkoo/KelkooConfig.php:29
-#: application/modules/Kelkoo/KelkooConfig.php:43
-#: application/modules/Kelkoo/KelkooConfig.php:81
-#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:29
-#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:29
-#: application/modules/Pepperjam/PepperjamConfig.php:30
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:31
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:45
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:59
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:74
-#: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:31
-#: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:45
-#: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:60
-#: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:31
-#: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:45
-#: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:60
-#: application/modules/Udemy/UdemyConfig.php:29
-#: application/modules/Udemy/UdemyConfig.php:44
-#: application/modules/Viglink/ViglinkConfig.php:31
-#: application/modules/Viglink/ViglinkConfig.php:45
-#: application/modules/Walmart/WalmartConfig.php:29
-#: application/modules/Walmart/WalmartConfig.php:43
-msgid "The field \"%s\" can not be empty."
-msgstr ""
-
 #: application/modules/Bolcom/BolcomConfig.php:35
 msgid "<a target=\"_blank\" href=\"http://partnerprogramma.bol.com \">Sign up</a> for a partner program account. You can find your Bol.com site ID via <a target=\"_blank\" href=\"https://partnerprogramma.bol.com/partner/affiliate/account.do\">https://partnerprogramma.bol.com/partner/affiliate/account.do</a>."
-msgstr ""
-
-#: application/modules/Bolcom/BolcomConfig.php:63
-#: application/modules/GoogleImages/GoogleImagesConfig.php:63
-#: application/modules/Kelkoo/KelkooConfig.php:101
-#: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:46
-#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:49
-#: application/modules/SkimlinksCoupons/SkimlinksCouponsConfig.php:98
-msgid "Results for updates"
 msgstr ""
 
 #: application/modules/Bolcom/BolcomConfig.php:79
@@ -3112,7 +3404,7 @@ msgid "Rating descending"
 msgstr ""
 
 #: application/modules/Bolcom/BolcomModule.php:26
-#: application/modules/GdeSlon/GdeSlonModule.php:27
+#: application/modules/GdeSlon/GdeSlonModule.php:29
 #: application/modules/Impactradius/ImpactradiusModule.php:27
 #: application/modules/Kelkoo/KelkooModule.php:28
 #: application/modules/Pepperjam/PepperjamModule.php:27
@@ -3134,13 +3426,13 @@ msgid "The field \"Remote_auth\" can not be empty."
 msgstr ""
 
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:45
-#: application/modules/Ebay/EbayConfig.php:118
+#: application/modules/Ebay/EbayConfig.php:117
 #: application/modules/GdeSlon/GdeSlonConfig.php:55
 msgid "Field \"Results\" can not be more than 100."
 msgstr ""
 
 #: application/modules/CityadsProducts/CityadsProductsConfig.php:61
-#: application/modules/Ebay/EbayConfig.php:134
+#: application/modules/Ebay/EbayConfig.php:133
 #: application/modules/GdeSlon/GdeSlonConfig.php:71
 msgid "Field \"Results for autoupdating\" can not be more than 100."
 msgstr ""
@@ -3297,11 +3589,11 @@ msgstr ""
 msgid "You can set  Advertiser ID (CID) with comma for search limit only among this advertisers. Set  \"joined\" for searching only among your advertiser. "
 msgstr ""
 
-#: application/modules/CjProducts/CjProductsConfig.php:116
+#: application/modules/CjProducts/CjProductsConfig.php:102
 msgid "Minimum sale price"
 msgstr ""
 
-#: application/modules/CjProducts/CjProductsConfig.php:126
+#: application/modules/CjProducts/CjProductsConfig.php:112
 msgid "Maximum sale price"
 msgstr ""
 
@@ -3417,184 +3709,184 @@ msgstr ""
 msgid "For eBay India's Affiliate program only. Go to <a href=\"https://ebayindia.hasoffers.com/publisher/#!/account\">Ebay Hasoffers Dashboard</a> and find your Affiliate ID."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:69
+#: application/modules/Ebay/EbayConfig.php:68
 msgid "Skimlinks Site ID"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:70
+#: application/modules/Ebay/EbayConfig.php:69
 msgid "Set this if you want to direct traffic over <a href=\"http://www.keywordrush.com/go/skimlinks\">Skimlinks</a>. Id for domain you can find <a href=\"https://hub.skimlinks.com/account\">here</a>."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:80
+#: application/modules/Ebay/EbayConfig.php:79
 msgid "Viglink ID"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:81
+#: application/modules/Ebay/EbayConfig.php:80
 msgid "Set this if you want to direct traffic over <a href=\"http://www.keywordrush.com/go/viglink\">Viglink</a>. Id for domain you can find <a href=\"http://www.viglink.com/install\">here</a>. Id is the same for all domains"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:90
+#: application/modules/Ebay/EbayConfig.php:89
 #: application/modules/Offer/views/metabox_module.php:70
 #: application/modules/Ozon/OzonConfig.php:30
 msgid "Deeplink"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:91
+#: application/modules/Ebay/EbayConfig.php:90
 msgid "Set Deeplink for one of CPA-networks. You can use parameter as <em>partner_id=12345</em>, or make link as template, for example, <em>{{url}}/partner_id-12345/</em>. Another example is   https://ad.admitad.com/g/g8f0qmlavfa/?ulp={{url_encoded}}. {{url}} and {{url_encoded}} - will be replaced by product url. If product url is after affiliate url - use {{url_encoded}}"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:100
+#: application/modules/Ebay/EbayConfig.php:99
 #: application/modules/TradetrackerCoupons/TradetrackerCouponsConfig.php:66
 #: application/modules/TradetrackerProducts/TradetrackerProductsConfig.php:66
 msgid "Locale"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:101
+#: application/modules/Ebay/EbayConfig.php:100
 msgid "Local site of Ebay. For each local site you must have separate registration in affiliate program."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:148
+#: application/modules/Ebay/EbayConfig.php:147
 msgid "Ending time"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:149
+#: application/modules/Ebay/EbayConfig.php:148
 msgid "Lifetime of lots in seconds. Only lots which will be closed not later than the specified time will be chosen."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:159
+#: application/modules/Ebay/EbayConfig.php:158
 msgid "Id of category for searching. Id of categories you can find in URL of category on <a href=\"http://www.ebay.com/sch/allcategories/all-categories\">this page</a>. You can set maximum 3 categories separated with comma. Example, \"2195,2218,20094\"."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:168
+#: application/modules/Ebay/EbayConfig.php:167
 msgid "Search in description"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:169
+#: application/modules/Ebay/EbayConfig.php:168
 msgid "Include description of product in searching. This will take more time, than searching only by title."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:175
+#: application/modules/Ebay/EbayConfig.php:174
 #: application/modules/Linkshare/LinkshareConfig.php:67
 msgid "Searching logic"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:183
+#: application/modules/Ebay/EbayConfig.php:182
 msgid "Product condition"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:191
+#: application/modules/Ebay/EbayConfig.php:190
 msgid "Exclude category"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:192
+#: application/modules/Ebay/EbayConfig.php:191
 msgid "Id of category, which must be excluded while searching. Id of categories you can find in URL of category on <a href=\"http://www.ebay.com/sch/allcategories/all-categories\">this page</a>. You can set maximum 25 categories separated with comma. Example, \"2195,2218,20094\"."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:201
+#: application/modules/Ebay/EbayConfig.php:200
 msgid "Minimal seller rating"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:209
+#: application/modules/Ebay/EbayConfig.php:208
 msgid "Best Offer"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:210
+#: application/modules/Ebay/EbayConfig.php:209
 msgid "Only  \"Best Offer\" lots."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:216
+#: application/modules/Ebay/EbayConfig.php:215
 msgid "Featured"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:217
+#: application/modules/Ebay/EbayConfig.php:216
 msgid "Only \"Featured\" lots."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:223
+#: application/modules/Ebay/EbayConfig.php:222
 msgid "Free Shipping"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:224
+#: application/modules/Ebay/EbayConfig.php:223
 msgid "Only lots with free delivery"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:230
+#: application/modules/Ebay/EbayConfig.php:229
 msgid "Local Pickup"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:231
+#: application/modules/Ebay/EbayConfig.php:230
 msgid "Only lots with \"local pickup\" option."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:237
+#: application/modules/Ebay/EbayConfig.php:236
 msgid "Get It Fast"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:238
+#: application/modules/Ebay/EbayConfig.php:237
 msgid "Only \"Get It Fast\" lots."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:244
+#: application/modules/Ebay/EbayConfig.php:243
 msgid "Top-rated seller"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:245
+#: application/modules/Ebay/EbayConfig.php:244
 msgid "Only products from Top-rated \"Top-rated\" vendors."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:251
+#: application/modules/Ebay/EbayConfig.php:250
 msgid "Hide dublicates"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:252
+#: application/modules/Ebay/EbayConfig.php:251
 msgid "Filter similar lots"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:258
+#: application/modules/Ebay/EbayConfig.php:257
 msgid "Type of auction"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:271
+#: application/modules/Ebay/EbayConfig.php:270
 msgid "Maximum bids"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:272
+#: application/modules/Ebay/EbayConfig.php:271
 msgid "Example, 10"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:281
+#: application/modules/Ebay/EbayConfig.php:280
 msgid "Minimum bids"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:282
+#: application/modules/Ebay/EbayConfig.php:281
 msgid "Example, 3"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:292
+#: application/modules/Ebay/EbayConfig.php:291
 msgid "Example, 300.50"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:302
+#: application/modules/Ebay/EbayConfig.php:301
 msgid "Example, 10.98"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:311
+#: application/modules/Ebay/EbayConfig.php:310
 msgid "Payment options"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:319
+#: application/modules/Ebay/EbayConfig.php:318
 msgid "Available to"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:320
+#: application/modules/Ebay/EbayConfig.php:319
 msgid "Limits items to those available to the specified country only. Expects the two-letter ISO 3166 country code."
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:347
+#: application/modules/Ebay/EbayConfig.php:328
 msgid "Get description"
 msgstr ""
 
-#: application/modules/Ebay/EbayConfig.php:348
+#: application/modules/Ebay/EbayConfig.php:329
 msgid "Get description of product. This takes more requests for Ebay API and slow down searching. Description will be requested only for 20 first products for one searching"
 msgstr ""
 
@@ -3849,7 +4141,11 @@ msgstr ""
 msgid "Affiliate tracking parameters affExtParam1 and affExtParam2. For example: <em>affExtParam1=ABC&affExtParam2=123</em>"
 msgstr ""
 
-#: application/modules/Flipkart/FlipkartConfig.php:70
+#: application/modules/Flipkart/FlipkartConfig.php:61
+msgid "Set this option, if you want to send traffic to one of CPA-network with support of Flipkart and deeplink."
+msgstr ""
+
+#: application/modules/Flipkart/FlipkartConfig.php:80
 #: application/modules/Freebase/FreebaseConfig.php:45
 #: application/modules/GoogleNews/GoogleNewsConfig.php:30
 #: application/modules/Market/MarketConfig.php:58
@@ -3857,7 +4153,7 @@ msgstr ""
 msgid "The \"Results\" can not be more than 10."
 msgstr ""
 
-#: application/modules/Flipkart/FlipkartConfig.php:86
+#: application/modules/Flipkart/FlipkartConfig.php:96
 msgid "Field \"Results for autoupdating\" can not be more than 10."
 msgstr ""
 
@@ -3892,20 +4188,12 @@ msgstr ""
 msgid "Numeric or alphabet identificator for segment data about traffic. "
 msgstr ""
 
-#: application/modules/GdeSlon/GdeSlonConfig.php:82
-#: application/modules/LomadeeProducts/LomadeeProductsConfig.php:110
-#: application/modules/Offer/views/metabox_module.php:76
-#: application/modules/Udemy/UdemyConfig.php:153
-#: application/modules/Walmart/WalmartConfig.php:93
-msgid "Price"
-msgstr ""
-
 #: application/modules/GdeSlon/GdeSlonConfig.php:83
-msgid "Convert"
+msgid "Partner benefit"
 msgstr ""
 
 #: application/modules/GdeSlon/GdeSlonConfig.php:84
-msgid "New products"
+msgid "Newests"
 msgstr ""
 
 #: application/modules/GdeSlon/GdeSlonConfig.php:91
@@ -3914,6 +4202,22 @@ msgstr ""
 
 #: application/modules/GdeSlon/GdeSlonConfig.php:101
 msgid "Limit search by definite shop. You can find shop ID <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">here</a>. You can set multiple ID with comma."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:110
+msgid "Exclude Shop ID"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:111
+msgid "Exclude merchant from search. You can find shop ID <a target=\"_blank\" href=\"http://api.gdeslon.ru/merchants\">here</a>. You can set multiple ID with comma."
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:139
+msgid "Parked domain"
+msgstr ""
+
+#: application/modules/GdeSlon/GdeSlonConfig.php:140
+msgid "Parked domain name (eg, http://example.com)"
 msgstr ""
 
 #: application/modules/GoogleBooks/GoogleBooksConfig.php:61
@@ -4059,11 +4363,11 @@ msgid "Google custom search for images."
 msgstr ""
 
 #: application/modules/Impactradius/ImpactradiusConfig.php:21
-msgid "Special key for Impactradius API. Get it <a hreh=\"https://member.impactradius.com/secure/mediapartner/accountSettings/mp-wsapi-flow.ihtml\">here</a>."
+msgid "Special key for Impactradius API. Get it <a href=\"https://member.impactradius.com/secure/mediapartner/accountSettings/mp-wsapi-flow.ihtml\">here</a>."
 msgstr ""
 
 #: application/modules/Impactradius/ImpactradiusConfig.php:35
-msgid "Your password for API is your Auth Token. Get it <a hreh=\"https://member.impactradius.com/secure/mediapartner/accountSettings/mp-wsapi-flow.ihtml\">here</a>."
+msgid "Your password for API is your Auth Token. Get it <a href=\"https://member.impactradius.com/secure/mediapartner/accountSettings/mp-wsapi-flow.ihtml\">here</a>."
 msgstr ""
 
 #: application/modules/Impactradius/ImpactradiusConfig.php:78
@@ -4209,6 +4513,96 @@ msgstr ""
 
 #: application/modules/Linkshare/LinkshareModule.php:26
 msgid "Adds products from Rakuten Linkshare. You must have approval from each program separately."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:21
+#: application/modules/Linkwise/LinkwiseConfig.php:35
+msgid "Please ask Linkwi.se support for your API credentials."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:49
+msgid "Add subids to tracking uls. Please specify comma seperated pairs subid_name-subid_value. e.g. subids=subid1-value1,subid2-value2."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:87
+msgid "Product categories"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:88
+msgid "Only show products belonging to specific categories. Please specify a list of product category names, separated by commas."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:96
+msgid "Programs"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:97
+msgid "Only show programs with these names. Please specify a list of program names, separated by commas. "
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:105
+msgid "Programs IDs"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:106
+msgid "Only show programs with these ids. Please specify a list of program ids, separated by commas."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:114
+msgid "Feed IDs"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:115
+msgid "Only show products from feeds with these ids. Please specify a list of feed ids, separated by commas."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:123
+msgid "Categories"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:124
+msgid "Only show programs belonging to specific categories. Please specify a list of category names (or IDs), separated by commas."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:132
+msgid "Countries"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:133
+msgid "Filter programs according to their country. Please specify a list of country names (e.g. greece) or country_codes (e.g. gr), separated by commas."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:161
+msgid "Stock status"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:162
+#: application/modules/Linkwise/LinkwiseConfig.php:189
+msgid "Filter results according to the program's status."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:171
+msgid "Has images"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:172
+msgid "Show only products with images."
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:188
+msgid "Program status"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:192
+msgid "Joined"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseConfig.php:193
+msgid "Not joined"
+msgstr ""
+
+#: application/modules/Linkwise/LinkwiseModule.php:27
+msgid "Adds products from %s affiliate marketing network."
 msgstr ""
 
 #: application/modules/LomadeeCoupons/LomadeeCouponsConfig.php:21
@@ -5030,15 +5424,15 @@ msgstr ""
 msgid "Filter courses by instructional level."
 msgstr ""
 
-#: application/modules/Udemy/UdemyConfig.php:205
+#: application/modules/Udemy/UdemyConfig.php:206
 msgid "Beginner"
 msgstr ""
 
-#: application/modules/Udemy/UdemyConfig.php:206
+#: application/modules/Udemy/UdemyConfig.php:207
 msgid "Intermediate"
 msgstr ""
 
-#: application/modules/Udemy/UdemyConfig.php:207
+#: application/modules/Udemy/UdemyConfig.php:208
 msgid "Expert"
 msgstr ""
 
@@ -5055,11 +5449,8 @@ msgid "You can find your API key in your <a target=\"_blank\" href=\"%s\">VigLin
 msgstr ""
 
 #: application/modules/Viglink/ViglinkConfig.php:23
-msgid "When logged into your dashboard, go to Manage -> Account. Under the My Campaign sub-heading, copy a API Key."
-msgstr ""
-
 #: application/modules/Viglink/ViglinkConfig.php:37
-msgid "When logged into your dashboard, go to Manage -> Account. Under the My Campaign sub-heading, copy a Secret Key. If you don’t have one, click “Get a Secret Key\" on any of your campaigns."
+msgid "When logged into your dashboard, go to Account > Sites > your domain name > \"key\" icon under Actions."
 msgstr ""
 
 #: application/modules/Viglink/ViglinkConfig.php:71
@@ -5250,7 +5641,7 @@ msgid "http://www.keywordrush.com/contentegg"
 msgstr ""
 
 #. Description of the plugin/theme
-msgid "Easily adding auto updating products from affiliate systems and additional content to posts.<stripfree> [ATTENTION: before update PRO version of plugin, activate plugin!]</stripfree>"
+msgid "All in one sollution for creating affiliate websites.<stripfree> [ATTENTION: before update PRO version of plugin, activate plugin!]</stripfree>"
 msgstr ""
 
 #. Author of the plugin/theme
@@ -5258,5 +5649,5 @@ msgid "keywordrush.com"
 msgstr ""
 
 #. Author URI of the plugin/theme
-msgid "http://www.keywordrush.com"
+msgid "https://www.keywordrush.com"
 msgstr ""

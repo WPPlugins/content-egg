@@ -26,7 +26,6 @@ class AdminNotice {
             'autoblog_batch_created' => __('Tasks for autoblogging are saved.', 'content-egg') . ' %%ID%%.',
             'license_reset_error' => __('License can\'t be deactivated. Write to support of plugin.', 'content-egg'),
             'license_reset_success' => __('License was deactivated. You must deactivate and delete plugin from current domain to enable it on another one.', 'content-egg'),
-                // 'license_reset_error_info' => __('Лицензия не может быть откреплена.', 'content-egg') . ' %%ID%%.',
         );
     }
 

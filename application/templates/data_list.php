@@ -21,9 +21,7 @@ use ContentEgg\application\helpers\TextHelper;
                 </div>
                 <div class="col-md-5 col-sm-5 col-xs-12 cegg-desc-cell">
                     <div class="cegg-no-top-margin cegg-list-logo-title">
-                        <b><a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">
-                                <?php echo esc_html(TextHelper::truncate($item['title'], 100)); ?>
-                            </a></b>
+                        <b><a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>"><?php echo esc_html(TextHelper::truncate($item['title'], 100)); ?></a></b>
                     </div>
 
                     <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
@@ -47,7 +45,11 @@ use ContentEgg\application\helpers\TextHelper;
                         <?php if ($item['priceOld']): ?>
                             <div class="text-muted"><strike><?php echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode'], '<small>', '</small>'); ?></strike></div>
                         <?php endif; ?>
-
+                        <?php if ($stock_status = TemplateHelper::getStockStatusStr($item)): ?>
+                            <div title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'),  TemplateHelper::getLastUpdateFormatted($module_id, $post_id))); ?>" class="cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item));?>">
+                                <?php echo \esc_html($stock_status); ?>
+                            </div>
+                        <?php endif; ?>
                         <?php if (!empty($item['extra']['totalNew'])): ?>
                             <div class="cegg-font60 cegg-lineheight15">
                                 <?php echo $item['extra']['totalNew']; ?>
@@ -69,7 +71,7 @@ use ContentEgg\application\helpers\TextHelper;
                 </div>                    
                 <div class="col-md-2 col-sm-2 col-xs-12 cegg-btn-cell">        
                     <div class="cegg-btn-row cegg-mb5">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a> 
                     </div>  
 
                     <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>

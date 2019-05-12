@@ -4,9 +4,9 @@ namespace ContentEgg;
 
 /*
   Plugin Name: Content Egg
-  Plugin URI: http://www.keywordrush.com/contentegg
+  Plugin URI: https://www.keywordrush.com/contentegg
   Description: All in one sollution for creating affiliate websites.
-  Version: 4.8.0
+  Version: 4.9.8
   Author: keywordrush.com
   Author URI: https://www.keywordrush.com
   Text Domain: content-egg
@@ -18,7 +18,7 @@ namespace ContentEgg;
  */
 
 defined('ABSPATH') || die('No direct script access allowed!');
-
+ 
 define(__NAMESPACE__ . '\NS', __NAMESPACE__ . '\\');
 define(NS . 'PLUGIN_PATH', \plugin_dir_path(__FILE__));
 define(NS . 'PLUGIN_FILE', __FILE__);

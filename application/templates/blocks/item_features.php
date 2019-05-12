@@ -34,7 +34,7 @@
         <tbody>
             <?php foreach ($item['features'] as $feature): ?>
                 <tr>
-                    <td class='text-muted'><?php echo esc_html($feature['name']) ?></td><td><?php echo esc_html($feature['value']); ?></td>
+                    <td class='text-muted'><?php echo esc_html(__($feature['name'], 'content-egg-tpl')) ?></td><td><?php echo esc_html($feature['value']); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
@@ -58,7 +58,7 @@
         <tbody>
             <?php foreach ($item['extra']['features'] as $feature): ?>
                 <tr>
-                    <td class='text-muted'><?php echo esc_html($feature['name']) ?></td><td><?php echo esc_html($feature['value']); ?></td>
+                    <td class='text-muted'><?php echo esc_html(__($feature['name'], 'content-egg-tpl')) ?></td><td><?php echo esc_html($feature['value']); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>
@@ -70,7 +70,7 @@
         <tbody>
             <?php foreach ($item['extra']['properties'] as $property): ?>
                 <tr>
-                    <td class='text-muted'><?php echo esc_html($property['name']) ?></td><td><?php echo esc_html($property['value']); ?></td>
+                    <td class='text-muted'><?php echo esc_html(__($feature['name'], 'content-egg-tpl')) ?></td><td><?php echo esc_html($property['value']); ?></td>
                 </tr>
             <?php endforeach; ?>
         </tbody>

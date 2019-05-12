@@ -38,6 +38,13 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                         <?php if ($item['price']): ?>
                             <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
                                 <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?>
+
+                                <?php if (isset($item['stock_status']) && $item['stock_status'] == \ContentEgg\application\components\ContentProduct::STOCK_STATUS_OUT_OF_STOCK): ?>
+                                    <div title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="cegg-font60 cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
+                                        <?php echo \esc_html(TemplateHelper::getStockStatusStr($item)); ?>
+                                    </div>
+                                <?php endif; ?>                                
+
                                 <?php if (!empty($item['extra']['totalNew'])): ?>
                                     <div class="cegg-font60 cegg-lineheight15">
                                         <?php echo $item['extra']['totalNew']; ?>
@@ -60,7 +67,7 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                     </td>
                     <td class="cegg-buttons_col">
                         <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
-                            <?php TemplateHelper::buyNowBtnText(); ?>
+                            <?php TemplateHelper::buyNowBtnText(true, $item); ?>
                         </a>
                     </td>
 

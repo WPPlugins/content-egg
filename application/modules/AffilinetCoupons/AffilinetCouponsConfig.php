@@ -18,7 +18,7 @@ class AffilinetCouponsConfig extends AffiliateParserModuleConfig {
         $optiosn = array(
             'PublisherId' => array(
                 'title' => 'Publisher ID  <span class="cegg_required">*</span>',
-                'description' => 'Ваш Publisher ID. Вы используете его для логина в affili.net.',
+                'description' => __('Publisher ID - your login in affili.net.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(

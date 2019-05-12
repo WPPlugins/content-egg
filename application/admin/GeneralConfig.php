@@ -162,11 +162,14 @@ class GeneralConfig extends Config {
             ),
             'price_alert_enabled' => array(
                 'title' => 'Price alert',
-                'description' => __('Allow members to subscribe for price drop alert on email.', 'content-egg') .
+                'description' => __('Allow visitors to subscribe for price drop alert on email.', 'content-egg') .
                 '<p class="description">' . sprintf(__('Active subscriptions now: <b>%d</b>', 'content-egg'), $total_price_alerts) .
                 '. ' . sprintf(__('Messages are sent for last %d days: <b>%d</b>', 'content-egg'), PriceAlertModel::CLEAN_DELETED_DAYS, $sent_price_alerts) . '.' .
                 ' ' . sprintf(__('Export: [ <a href="%s">All</a> | <a href="%s">Active</a> ]', 'content-egg'), $export_url, $export_url . '&active_only=true') . '</p>' .
-                '<p class="description">' . __('This option requires "Price history" option (must be enabled) to work.', 'content-egg') . '</p>',
+                '<p class="description">' .
+                __('"Price history" option must be enabled.', 'content-egg') . '<br>' .
+                __('Recommendation: Go to Settings - Privacy and select Privacy Policy page.', 'content-egg') .
+                '</p>',
                 'callback' => array($this, 'render_checkbox'),
                 'default' => true,
                 'section' => __('Price alerts', 'content-egg'),
@@ -182,7 +185,7 @@ class GeneralConfig extends Config {
             ),
             'btn_text_buy_now' => array(
                 'title' => __('Buy now button text', 'content-egg'),
-                'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Buy Now', 'content-egg-tpl')),
+                'description' => sprintf(__('It will be used instead of "%s".', 'content-egg'), __('Buy Now', 'content-egg-tpl')) . ' ' . __('You can use tags: %MERCHANT%, %DOMAIN%, %PRICE%, %STOCK_STATUS%.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -211,6 +214,17 @@ class GeneralConfig extends Config {
                         'message' => sprintf(__('The field "%s" can contain only Latin letters and digits.', 'content-egg'), __('Redirect prefix', 'content-egg')),
                     ),
                 ),
+            ),
+            'outofstock_product' => array(
+                'title' => __('Out of Stock products', 'content-egg'),
+                'description' => __('How to deal with Out of Stock products.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    '' => __('Do nothing', 'content-egg'),
+                    'hide_price' => __('Hide price', 'content-egg'),
+                    'hide_product' => __('Hide product', 'content-egg'),
+                ),
+                'default' => '',
             ),
             'from_name' => array(
                 'title' => __('From Name', 'content-egg'),

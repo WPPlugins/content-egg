@@ -25,6 +25,11 @@ class AffilinetCouponsModule extends AffiliateParserModule {
             'description' => __('Adds coupons from Affili.net. You must have approval from each program separately.', 'content-egg'),
         );
     }
+    
+    public function isDeprecated()
+    {
+        return true;
+    }    
 
     public function defaultTemplateName()
     {

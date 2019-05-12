@@ -85,7 +85,9 @@ class AutoblogController {
             AutoblogModel::model()->run((int) $_GET['id']);
         }
         \wp_enqueue_script('content-egg-blockUI', \ContentEgg\PLUGIN_RES . '/js/jquery.blockUI.js', array('jquery'));
-        PluginAdmin::getInstance()->render('autoblog_index', array('table' => new AutoblogTable(AutoblogModel::model())));
+        $table = new AutoblogTable(AutoblogModel::model());
+        $table->prepare_items();
+        PluginAdmin::getInstance()->render('autoblog_index', array('table' => $table));
     }
 
     public function actionUpdate()

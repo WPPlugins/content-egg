@@ -50,6 +50,11 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                         <?php if ($item['priceOld']): ?>
                             <div class="text-muted"><strike><?php echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode'], '<small>', '</small>'); ?></strike></div>
                         <?php endif; ?>
+                        <?php if ($stock_status = TemplateHelper::getStockStatusStr($item)): ?>
+                            <div title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'),  TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item));?>">
+                                <?php echo \esc_html($stock_status); ?>
+                            </div>
+                        <?php endif; ?>
 
                         <?php if (!empty($item['extra']['totalNew'])): ?>
                             <div class="cegg-font60 cegg-lineheight15">
@@ -79,7 +84,7 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                 </div>                    
                 <div class="col-md-2 col-sm-2 col-xs-12 cegg-btn-cell">        
                     <div class="cegg-btn-row cegg-mb5">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a> 
                     </div>  
                     <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
                         <div class="text-success cegg-font60 cegg-lineheight15"><?php _e('Free shipping', 'content-egg-tpl'); ?></div>

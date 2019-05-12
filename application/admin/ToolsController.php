@@ -105,7 +105,8 @@ class ToolsController {
 
         global $wpdb;
 
-        $sql = $wpdb->prepare('SELECT * FROM ' . $wpdb->postmeta . ' WHERE meta_key LIKE "%s"', ContentManager::META_PREFIX_DATA . $module_id);
+        $sql = $wpdb->prepare('SELECT * FROM ' . $wpdb->postmeta . ' WHERE meta_key LIKE "%s"', $wpdb->esc_like(ContentManager::META_PREFIX_DATA . $module_id));
+        
         $results = $wpdb->get_results($sql, \ARRAY_A);
 
         $csv_arr = array();

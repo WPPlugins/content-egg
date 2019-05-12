@@ -204,10 +204,26 @@ class ContentManager {
         {
             $data = self::getData($post_id, $module_id);
             $data = self::dataPreviewPrepare($data, $module_id, $post_id, $params);
+            
             self::$_view_data[$data_id] = $data;
         }
 
         $data = self::$_view_data[$data_id];
+
+        // out of stock products
+        $outofstock_product = GeneralConfig::getInstance()->option('outofstock_product');
+        //@see: ModuleViewer::getData for hide_product filter
+        if ($outofstock_product == 'hide_price')
+        {
+            foreach ($data as $key => $d)
+            {
+                if (isset($d['stock_status']) && $d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                {
+                    $data[$key]['price'] = 0;
+                    $data[$key]['priceOld'] = 0;
+                }
+            }
+        }
 
         // locale fix...
         if (!empty($params['locale']))
@@ -239,6 +255,7 @@ class ContentManager {
                 }
             }
         }
+        
         return $data;
     }
 
@@ -281,6 +298,7 @@ class ContentManager {
             $data[$key]['post_id'] = $post_id;
             $data[$key]['module_id'] = $module_id;
         }
+        
         // local redirect & other
         $module = ModuleManager::getInstance()->factory($module_id);
         if ($module->isParser())

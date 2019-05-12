@@ -39,18 +39,18 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                             <div class="cegg-title-rating">
                                 <span class="rating_small"><?php
-                            echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
-                            echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
-                            ?></span>
-                                    <?php if (!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
+                                    echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
+                                    echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
+                                    ?></span>
+                                <?php if (!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
 
                             </div>
                         <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                             <div class="cegg-title-rating">
                                 <span class="rating_small"><?php
-                            echo str_repeat("<span>&#x2605;</span>", (int) $item['extra']['data']['rating']);
-                            echo str_repeat("<span>☆</span>", 5 - (int) $item['extra']['data']['rating']);
-                            ?></span>
+                                    echo str_repeat("<span>&#x2605;</span>", (int) $item['extra']['data']['rating']);
+                                    echo str_repeat("<span>☆</span>", 5 - (int) $item['extra']['data']['rating']);
+                                    ?></span>
                             </div>           
                         <?php endif; ?>
 
@@ -59,7 +59,14 @@ use ContentEgg\application\helpers\TemplateHelper;
                                 <?php if ($item['priceOld']): ?><strike><?php echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode'], '<small>', '</small>'); ?></strike>&nbsp;<?php endif; ?>
                                 <span class="cegg-price"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?></span>
                             <?php endif; ?>
+
+                            <?php if (isset($item['stock_status']) && $item['stock_status'] == \ContentEgg\application\components\ContentProduct::STOCK_STATUS_OUT_OF_STOCK): ?>
+                                <span title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
+                                    <?php echo \esc_html(TemplateHelper::getStockStatusStr($item)); ?>
+                                </span>
+                            <?php endif; ?>                              
                         </div>
+
 
                         <?php if (!empty($item['extra']['sellingStatus']['bidCount'])): ?>
                             <div class="cegg-ebay-grid-bids"><small>
@@ -68,7 +75,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php endif; ?>
 
                         <div class="cegg-btn-grid cegg-hidden">
-                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
+                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a> 
                         </div>
                     </a>
                 </div>

@@ -318,6 +318,14 @@ class CurrencyHelper {
                 'num_decimals' => 2,
                 'name' => 'Saudi Riyal',
             ),
+            'SGD' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Singapore dollar',
+            ),
             'HUF' => array(
                 'currency_symbol' => 'Ft',
                 'currency_pos' => 'right_space',
@@ -325,6 +333,22 @@ class CurrencyHelper {
                 'decimal_sep' => ',',
                 'num_decimals' => 0,
                 'name' => 'Hungarian forint',
+            ),
+            'PLN' => array(
+                'currency_symbol' => 'zł',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => '',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Polish Zloty',
+            ),
+            'CZK' => array(
+                'currency_symbol' => 'Kč',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ' ',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+                'name' => 'Czech koruna',
             ),
         );
     }

@@ -236,7 +236,7 @@ class PriceHistoryModel extends Model {
         return $this->getDb()->get_results($sql, \ARRAY_A);
     }
 
-    public function getPriceMovers(array $params = array())
+    public function getPriceMovers(array $params = array(), $double_limit = false)
     {
         $defaults = array(
             'limit' => 5,
@@ -255,7 +255,11 @@ class PriceHistoryModel extends Model {
         {
             $order = 'ASC';
             $direction_where = 'price_old - price <= 0';
-        };
+        }
+        
+        $limit = $params['limit'];
+        if ($double_limit)
+            $limit *= 2;
 
         if ($params['drop_type'] == 'relative')
             $change = '(100 - (price * 100) / price_old)';
@@ -272,9 +276,8 @@ class PriceHistoryModel extends Model {
             WHERE ' . $direction_where . ' AND is_latest = 1 AND create_date >= NOW() - INTERVAL ' . $params['last_update'] . ' DAY
             GROUP BY unique_id	
             ORDER BY pchange ' . $order . '
-            LIMIT ' . $params['limit'];
+            LIMIT ' . $limit;
         $results = $this->getDb()->get_results($sql, \ARRAY_A);
-
         return $results;
     }
 

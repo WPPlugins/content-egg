@@ -183,6 +183,15 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
 
 });
 
+contentEgg.filter('stockStatus', function () {
+    return function (item) {
+        if (item == -1)
+            return 'Out of stock';
+        if (item == 1)
+            return 'In stock';
+    };
+});
+
 contentEgg.config(function ($sceDelegateProvider) {
     $sceDelegateProvider.resourceUrlWhitelist([
         'self',

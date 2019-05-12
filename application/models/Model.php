@@ -221,5 +221,11 @@ abstract class Model {
     {
         $this->getDb()->query('OPTIMIZE TABLE ' . $this->tableName());
     }
+    
+    public function truncateTable()
+    {
+        $this->getDb()->query('TRUNCATE TABLE ' . $this->tableName());
+    }
+    
 
 }

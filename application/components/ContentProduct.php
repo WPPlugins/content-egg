@@ -11,6 +11,10 @@ namespace ContentEgg\application\components;
  */
 class ContentProduct extends Content {
 
+    const STOCK_STATUS_IN_STOCK = 1;
+    const STOCK_STATUS_OUT_OF_STOCK = -1;
+    const STOCK_STATUS_UNKNOWN = 0;
+
     public $price;
     public $priceOld;
     public $percentageSaved;
@@ -33,5 +37,6 @@ class ContentProduct extends Content {
     public $woo_sync;
     public $woo_attr;
     public $features = array();
+    public $stock_status;
 
 }

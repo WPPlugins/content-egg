@@ -13,6 +13,7 @@ namespace ContentEgg\application\helpers;
 class ImageHelper {
 
     const DOWNLOAD_TIMEOUT = 5;
+    const USERAGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:63.0) Gecko/20100101 Firefox/63.0';    
 
     public static function saveImgLocaly($img_uri, $title = '', $check_image_type = true)
     {
@@ -24,6 +25,7 @@ class ImageHelper {
             $newfilename = time();
 
         $uploads = \wp_upload_dir();
+
         if ($newfilename = self::downloadImg($img_uri, $uploads['path'], $newfilename, null, $check_image_type))
             return $newfilename;
         else
@@ -32,7 +34,7 @@ class ImageHelper {
 
     public static function downloadImg($img_uri, $save_dir, $file_name, $file_ext = null, $check_image_type = true)
     {
-        $response = \wp_remote_get($img_uri, array('timeout' => self::DOWNLOAD_TIMEOUT, 'redirection' => 1, 'sslverify' => false));
+        $response = \wp_remote_get($img_uri, array('timeout' => self::DOWNLOAD_TIMEOUT, 'redirection' => 1, 'sslverify' => false, 'user-agent' => self::USERAGENT));
         if (\is_wp_error($response) || (int) \wp_remote_retrieve_response_code($response) !== 200)
             return false;
 
@@ -40,7 +42,7 @@ class ImageHelper {
         {
             $img_path = parse_url($img_uri, PHP_URL_PATH);
             $file_ext = pathinfo(basename($img_path), PATHINFO_EXTENSION);
-            if (!$file_ext)
+            if (!$file_ext || $file_ext == 'aspx' || $file_ext == 'image')
             {
                 $headers = \wp_remote_retrieve_headers($response);
                 if (empty($headers['content-type']))

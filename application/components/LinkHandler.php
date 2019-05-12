@@ -32,7 +32,7 @@ class LinkHandler {
         $filtered = \apply_filters('cegg_create_affiliate_link', $url, $deeplink);
         if ($filtered != $url)
             return $url;
-                
+
         // profitshare fix. return if url already created
         if (!empty($item['url']) && strstr($item['url'], '/l.profitshare.ro/'))
             return $item['url'];
@@ -145,9 +145,9 @@ class LinkHandler {
         curl_setopt($spider, CURLOPT_USERAGENT, 'Content Egg WP Plugin (http://www.keywordrush.com/en/contentegg)');
 
         $data = array();
-		$name = 'CE:' . TextHelper::getHostName($url);
-		if (!empty($item['title']))
-			$name .= ' ' . $item['title'];
+        $name = 'CE:' . TextHelper::getHostName($url);
+        if (!empty($item['title']))
+            $name .= ' ' . $item['title'];
         $data[] = array(
             'name' => $name,
             'url' => $url

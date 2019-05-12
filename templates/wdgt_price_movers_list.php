@@ -92,7 +92,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </div>
                 <div class="col-md-2 col-sm-2 col-xs-12 cegg-btn-cell">        
                     <div class="cegg-btn-row cegg-mb5">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a> 
+                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a> 
                     </div>  
                     <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
                         <div class="cegg-mb5">

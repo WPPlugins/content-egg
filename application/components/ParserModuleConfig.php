@@ -36,7 +36,8 @@ abstract class ParserModuleConfig extends ModuleConfig {
             ),
             'priority' => array(
                 'title' => __('Priority', 'content-egg'),
-                'description' => __('Priority sets order of modules in post. 0 - is the most highest priority.', 'content-egg'),
+                'description' => __('Priority sets order of modules in post. 0 - is the most highest priority.', 'content-egg') . ' ' .
+                __('Also it applied to price sorting.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 10,
                 'validator' => array(

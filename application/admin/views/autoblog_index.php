@@ -1,10 +1,7 @@
 <div id="cegg_waiting_products" style="display:none; text-align: center;"> 
-    <h2><?php _e('Work of autoblogging', 'content-egg'); ?></h2> 
+    <h2><?php _e('Working... Please wait...', 'content-egg'); ?></h2> 
     <p>
         <img src="<?php echo \ContentEgg\PLUGIN_RES; ?>/img/egg_waiting.gif" />
-        <br>
-        <?php _e('Please, wait for end of autoblogging work', 'content-egg'); ?>
-
     </p>
 </div>
 <script type="text/javascript">
@@ -12,12 +9,10 @@
     $j(document).ready(function() {
         $j('.run_avtoblogging').click(function() {
             $j.blockUI({message: $j('#cegg_waiting_products')});
-            test();
         });
     });
 </script>
 <?php
-$table->prepare_items();
 
 $message = '';
 if ($table->current_action() == 'delete' && !empty($_GET['id']))
