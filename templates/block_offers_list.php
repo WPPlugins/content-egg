@@ -10,8 +10,11 @@ __('Sorted offers list with product images', 'content-egg-tpl');
 
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\helpers\TextHelper;
-
 use ContentEgg\application\components\BlockTemplateManager;
+
+if (isset($data['Amazon']))
+    \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
+
 BlockTemplateManager::getInstance()->enqueueProductsStyle();
 ?>
 <?php

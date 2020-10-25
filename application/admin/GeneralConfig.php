@@ -114,11 +114,35 @@ class GeneralConfig extends Config {
                 'default' => array('post', 'page'),
                 'section' => 'default',
             ),
+            'cashback_integration' => array(
+                'title' => __('Cashback Tracker integration', 'content-egg'),
+                'description' => sprintf(__('Integration with %s plugin.', 'content-egg'), '<a target="_blanl" href="https://www.keywordrush.com/cashbacktracker">Cashback Tracker</a>') . ' ' .
+                __('Convert all affiliate links to trackable cashback links if possible.', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'enabled' => __('Enabled', 'content-egg'),
+                    'disabled' => __('Disabled', 'content-egg'),
+                ),
+                'default' => 'enabled',
+                'section' => __('default'),
+            ),
+            'external_featured_images' => array(
+                'title' => __('External featured images', 'content-egg'),
+                'description' => __('Featured images from URL', 'content-egg') .
+                '<p class="description">' . __('', 'content-egg') . '</p>',
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'disabled' => __('Disabled - internal image is used', 'content-egg'),
+                    'enabled_internal_priority' => __('Enabled - internal image has priority', 'content-egg'),
+                    'enabled_external_priority' => __('Enabled - external image has priority', 'content-egg'),
+                ),
+                'default' => 'disabled',
+                'section' => 'default',
+            ),
             'filter_bots' => array(
                 'title' => __('Filter bots', 'content-egg'),
                 'description' => __('Bots can\'t activate parsers.', 'content-egg') .
                 '<p class="description">' . __('Updating price and keyword updating is made with page opening. If we determine update by useragent, and page is opened by one of known bots, no parsers will work in this case.', 'content-egg') . '</p>',
-                'checkbox_options' => $post_types,
                 'callback' => array($this, 'render_checkbox'),
                 'default' => true,
                 'section' => 'default',
@@ -328,7 +352,18 @@ class GeneralConfig extends Config {
                     'all' => __('All modules', 'content-egg'),
                 ),
                 'default' => 'amazon',
-                'section' => __('WooCommerce synchronization', 'content-egg'),),
+                'section' => __('WooCommerce synchronization', 'content-egg'),
+            ),
+            'woocommerce_btn_text' => array(
+                'title' => __('Buy button text', 'content-egg'),
+                'description' => __('Overwrite the button text for external products.', 'content-egg') . ' ' . __('You can use tags: %MERCHANT%, %DOMAIN%, %PRICE%, %STOCK_STATUS%.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'strip_tags',
+                ),
+                'section' => __('WooCommerce synchronization', 'content-egg'),                
+            ),            
         );
     }
 

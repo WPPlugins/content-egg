@@ -281,9 +281,9 @@ class PriceAlert {
 
         \wp_mail($to, $subject, $message, $headers, $attachments);
 
-        \remove_filter('wp_mail_content_type', 'setMailContentType');
-        \remove_filter('wp_mail_from', 'setMailFrom');
-        \remove_filter('wp_mail_from_name', 'setMailFromName');
+        \remove_filter('wp_mail_content_type', array(__CLASS__, 'setMailContentType'));
+        \remove_filter('wp_mail_from', array(__CLASS__, 'setMailFrom'));
+        \remove_filter('wp_mail_from_name', array(__CLASS__, 'setMailFromName'));
     }
 
     public static function setMailContentType()

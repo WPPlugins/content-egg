@@ -1,3 +1,5 @@
+<?php if($disable_features) return; ?>
+
 <?php if (!empty($item['extra']['specificationList'])): ?>
 
     <h4 class="cegg-no-top-margin"><?php _e('Specifications', 'content-egg-tpl'); ?></h4>

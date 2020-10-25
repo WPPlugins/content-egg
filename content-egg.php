@@ -6,7 +6,7 @@ namespace ContentEgg;
   Plugin Name: Content Egg
   Plugin URI: https://www.keywordrush.com/contentegg
   Description: All in one sollution for creating affiliate websites.
-  Version: 4.9.8
+  Version: 5.0.0
   Author: keywordrush.com
   Author URI: https://www.keywordrush.com
   Text Domain: content-egg

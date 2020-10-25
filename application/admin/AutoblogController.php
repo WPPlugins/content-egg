@@ -121,6 +121,7 @@ class AutoblogController {
             'custom_field_values' => array_fill(0, 8, ''),
             'main_product' => 'min_price',
             'tags' => '',
+            'condition' => '',
             'config' => array('dynamic_categories' => 0, 'min_comments_count' => 0),
         );
 
@@ -152,6 +153,9 @@ class AutoblogController {
             $item['main_product'] = (isset($_POST['item']['main_product'])) ? $_POST['item']['main_product'] : 'min_price';
             $item['tags'] = (isset($_POST['item']['tags'])) ? TextHelper::commaList($_POST['item']['tags']) : '';
             $item['config'] = $_POST['item']['config'];
+
+            if (isset($_POST['item']['product_condition']))
+                $item['product_condition'] = $_POST['item']['product_condition'];
 
             $redirect_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-autoblog');
             if ($batch)

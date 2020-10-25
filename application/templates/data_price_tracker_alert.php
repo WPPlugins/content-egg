@@ -21,7 +21,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <h3 class="media-heading" id="<?php echo esc_attr($item['unique_id']); ?>"><?php echo $item['title']; ?><?php if ($item['manufacturer']): ?>, <?php echo esc_html($item['manufacturer']); ?><?php endif; ?></h3>
                     <?php if (!empty($item['extra']['data']['rating'])): ?>
                         <span class="rating"><?php
-                            echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
+                            echo str_repeat("<span>★</span>", $item['extra']['data']['rating']);
                             echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
                             ?></span>
                     <?php endif; ?>                

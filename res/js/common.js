@@ -1,11 +1,11 @@
-jQuery(document).ready(function($) {
-    $(".content-egg-delete").click(function() {
+jQuery(document).ready(function ($) {
+    $(".content-egg-delete").click(function () {
         if (!confirm(contenteggL10n.are_you_shure)) {
             return false;
         }
     });
 
-    $('#doaction, #doaction2').on('click', function() {
+    $('#doaction, #doaction2').on('click', function () {
         var bulk_action,
                 confirm_message,
                 num_selected = $('.content-egg-all-tables').find('tbody').find('input:checked').length;
@@ -14,7 +14,7 @@ jQuery(document).ready(function($) {
             bulk_action = 'top';
         else
             bulk_action = 'bottom';
-        
+
         if ($('#bulk-action-' + bulk_action).val() === '-1')
             return false;
 

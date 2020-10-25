@@ -43,18 +43,14 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig {
         }
         $options['update_mode'] = array(
             'title' => __('Update mode', 'content-egg'),
-            'description' => __('If you use update by schedule, for more better results change Wordpress cron on real cron', 'content-egg'),
+            'description' => '',
             'callback' => array($this, 'render_dropdown'),
             'dropdown_options' => array(
                 'visit' => __('By page view', 'content-egg'),
-                'cron' => __('By schedule (cron)', 'content-egg'),
+                'cron' => __('By schedule (WP cron)', 'content-egg'),
                 'visit_cron' => __('By page view and by schedule', 'content-egg'),
             ),
             'default' => 'visit',
-            array(
-                'call' => array($this, 'setCron'),
-                'message' => __('Cron setup error.', 'content-egg'),
-            ),
         );
 
         return
@@ -62,10 +58,4 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig {
                 parent::options(), $options
         );
     }
-
-    public function setCron($value)
-    {
-        return true;
-    }
-
 }

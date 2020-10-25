@@ -49,7 +49,7 @@ class ParserClient {
             'sslverify' => false,
             'redirection' => 3,
             'timeout' => 10,
-            'user-agent' => 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.9) Gecko/20071025 Firefox/2.0.0.9',
+            'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:69.0) Gecko/20100101 Firefox/69.0',
         );
         if ($opts)
             $_opts = $opts + $_opts;
@@ -123,7 +123,7 @@ class ParserClient {
         {
             $response_message = \wp_remote_retrieve_response_message($response);
             $error_mess = "HTTP request status fails: " . $response_code . " - " . $response_message . '.';
-            $error_mess .= ' Server replay: ' . \wp_remote_retrieve_body($response);
+            //$error_mess .= ' Server replay: ' . \wp_remote_retrieve_body($response);
             throw new \Exception($error_mess);
         }
 
@@ -142,27 +142,78 @@ class ParserClient {
             return $encoding_hint . $str;
     }
 
-    public function xpathScalar($path)
+    public function xpathScalar($path, $return_child = false)
     {
+        if (is_array($path))
+            return $this->xpathScalarMulty($path, $return_child);
+
         $res = $this->xpath->query($path);
         if ($res && $res->length > 0)
+        {
+            if ($return_child)
+            {
+                foreach ($res as $tag)
+                {
+                    return $this->xpathReturnChild($tag);
+                }
+            }
+
             return trim(strip_tags($res->item(0)->nodeValue));
-        else
+        } else
             return null;
     }
 
-    public function xpathArray($path)
+    public function xpathScalarMulty(array $paths, $return_child = false)
     {
+        foreach ($paths as $path)
+        {
+            if ($r = $this->xpathScalar($path, $return_child))
+                return $r;
+        }
+        return $r;
+    }
+
+    public function xpathArray($path, $return_child = false)
+    {
+        if (is_array($path))
+            return $this->xpathArrayMulty($path, $return_child);
+
         $res = $this->xpath->query($path);
         $return = array();
         if ($res && $res->length > 0)
         {
-            foreach ($res as $r)
+            foreach ($res as $tag)
             {
-                $return[] = trim(strip_tags($r->nodeValue));
+                if ($return_child)
+                    $return[] = $this->xpathReturnChild($tag);
+                else
+                    $return[] = trim(strip_tags($tag->nodeValue));
             }
         }
         return $return;
+    }
+
+    public function xpathArrayMulty(array $paths, $return_child = false)
+    {
+        foreach ($paths as $path)
+        {
+            if ($r = $this->xpathArray($path, $return_child))
+                return $r;
+        }
+        return $r;
+    }
+
+    protected function xpathReturnChild($tag)
+    {
+        $innerHTML = '';
+        $children = $tag->childNodes;
+        foreach ($children as $child)
+        {
+            $tmp_doc = new \DOMDocument();
+            $tmp_doc->appendChild($tmp_doc->importNode($child, true));
+            $innerHTML .= $tmp_doc->saveHTML();
+        }
+        return trim($innerHTML);
     }
 
 }

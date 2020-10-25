@@ -4,16 +4,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 4.9.2\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2018-10-04 14:17:03+00:00\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2018-10-17 14:42+0300\n"
+"POT-Creation-Date: 2019-05-20 05:03:00+00:00\n"
+"PO-Revision-Date: 2019-06-02 09:12+0300\n"
 "Last-Translator: Recensioni sul Web <info@recensionisulweb.com>\n"
 "Language-Team: Italiano\n"
 "Language: it_IT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Poedit 1.8.11\n"
+"X-Generator: Poedit 2.2.1\n"
 
 #: application/PriceAlert.php:90
 msgid "All fields are required."
@@ -147,9 +147,9 @@ msgstr "Prezzo corrente: <strong>%s</strong>"
 #: application/PriceAlert.php:363
 #: application/modules/Amazon/templates/data_compare.php:120
 #: application/modules/Ozon/templates/data_compare.php:77
-#: application/templates/data_item.php:68
+#: application/templates/data_item.php:74
 #: application/templates/data_price_tracker_alert.php:45
-#: templates/block_offers_list.php:77 templates/block_offers_logo.php:78
+#: templates/block_offers_list.php:83 templates/block_offers_logo.php:82
 #: templates/wdgt_price_movers_grid.php:47
 #: templates/wdgt_price_movers_grid.php:60
 #: templates/wdgt_price_movers_list.php:31
@@ -173,7 +173,7 @@ msgstr ""
 "Questo allarme di prezzo è ora scaduto. Puoi <a href=\"%s\">creare un nuovo "
 "allarme</a> per questo prodotto."
 
-#: application/PriceMoversWidget.php:59
+#: application/PriceMoversWidget.php:60
 msgid "Price Drops"
 msgstr "Prezzi in ribasso"
 
@@ -189,22 +189,26 @@ msgstr "Risultati di ricerca per \"%s\""
 msgid "Product Search..."
 msgstr "Ricerca prodotto..."
 
-#: application/WooIntegrator.php:512 application/templates/data_grid.php:64
-#: application/templates/data_item.php:51
-#: application/templates/data_list.php:49
+#: application/WooIntegrator.php:512 application/templates/data_grid.php:72
+#: application/templates/data_item.php:54
+#: application/templates/data_list.php:53
 #: application/templates/data_price_tracker_alert.php:40
-#: templates/block_offers_list.php:54 templates/block_offers_logo.php:54
+#: templates/block_offers_list.php:60 templates/block_offers_logo.php:58
 #: templates/block_price_comparison.php:43
 msgid "Last updated on %s"
 msgstr "Ultimo aggiornamento il %s"
 
-#: application/admin/GeneralConfig.php:188
-#: application/helpers/TemplateHelper.php:682
+#: application/admin/GeneralConfig.php:128
+msgid "default"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:200
+#: application/helpers/TemplateHelper.php:683
 msgid "Buy Now"
 msgstr "Acquista ora"
 
-#: application/admin/GeneralConfig.php:197
-#: application/helpers/TemplateHelper.php:687
+#: application/admin/GeneralConfig.php:209
+#: application/helpers/TemplateHelper.php:688
 msgid "Shop Sale"
 msgstr "Saldi"
 
@@ -213,68 +217,64 @@ msgstr "Saldi"
 msgid "Future"
 msgstr "Futuro"
 
-#: application/admin/views/_metabox_results.php:65
-msgid "Last updated:"
-msgstr "Ultimo aggiornamento:"
-
-#: application/components/ContentManager.php:459
+#: application/components/ContentManager.php:458
 #: application/modules/Market/templates/data_item.php:127
 msgid "Pros:"
 msgstr "Vantaggi:"
 
-#: application/components/ContentManager.php:461
+#: application/components/ContentManager.php:460
 #: application/modules/Market/templates/data_item.php:128
 msgid "Cons:"
 msgstr "Svantaggi:"
 
-#: application/components/ContentManager.php:547
+#: application/components/ContentManager.php:546
 msgid "Rating"
 msgstr "Voto"
 
-#: application/helpers/TemplateHelper.php:26
-#: application/helpers/TemplateHelper.php:47
+#: application/helpers/TemplateHelper.php:28
+#: application/helpers/TemplateHelper.php:49
 msgid "number_format_decimal_point"
 msgstr "number_format_decimal_point"
 
-#: application/helpers/TemplateHelper.php:27
-#: application/helpers/TemplateHelper.php:48
+#: application/helpers/TemplateHelper.php:29
+#: application/helpers/TemplateHelper.php:50
 msgid "number_format_thousands_sep"
 msgstr "number_format_thousands_sep"
 
-#: application/helpers/TemplateHelper.php:119
+#: application/helpers/TemplateHelper.php:121
 msgid "d"
 msgstr "g"
 
-#: application/helpers/TemplateHelper.php:121
+#: application/helpers/TemplateHelper.php:123
 msgid "h"
 msgstr "h"
 
-#: application/helpers/TemplateHelper.php:123
 #: application/helpers/TemplateHelper.php:125
+#: application/helpers/TemplateHelper.php:127
 #: application/modules/Ebay/templates/data_item.php:71
 msgid "m"
 msgstr "m"
 
-#: application/helpers/TemplateHelper.php:359
+#: application/helpers/TemplateHelper.php:361
 #: application/modules/Amazon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:67
 #: application/templates/data_price_tracker_alert.php:36
 msgid "Price"
 msgstr "Prezzo"
 
-#: application/helpers/TemplateHelper.php:705
+#: application/helpers/TemplateHelper.php:706
 msgid "today"
 msgstr "oggi"
 
-#: application/helpers/TemplateHelper.php:709
+#: application/helpers/TemplateHelper.php:710
 msgid "%d days ago"
 msgstr "%d giorni fa"
 
-#: application/helpers/TemplateHelper.php:711
+#: application/helpers/TemplateHelper.php:712
 msgid "%d day ago"
 msgstr "%d giorno fa"
 
-#: application/helpers/TemplateHelper.php:716
+#: application/helpers/TemplateHelper.php:717
 msgid ""
 "Product prices and availability are accurate as of the date/time indicated "
 "and are subject to change. Any price and availability information displayed "
@@ -284,11 +284,11 @@ msgstr ""
 "cambiamento. Prezzi e disponibilità visualizzate su Amazon al momento "
 "dell'acquisto saranno applicate all'acquisto di questo prodotto."
 
-#: application/helpers/TemplateHelper.php:802
+#: application/helpers/TemplateHelper.php:801
 msgid "in stock"
 msgstr "disponibile"
 
-#: application/helpers/TemplateHelper.php:804
+#: application/helpers/TemplateHelper.php:803
 msgid "out of stock"
 msgstr "non disponibile"
 
@@ -460,24 +460,24 @@ msgid "See all reviews"
 msgstr "Vedi tutte le recensioni"
 
 #: application/modules/Amazon/templates/data_compare.php:99
-#: application/templates/data_item.php:48
-#: application/templates/data_list.php:43 templates/block_offers_list.php:48
-#: templates/block_offers_logo.php:48
+#: application/templates/data_item.php:51
+#: application/templates/data_list.php:47 templates/block_offers_list.php:54
+#: templates/block_offers_logo.php:52
 msgid "Too low to display"
 msgstr "Troppo basso per visualizzare"
 
 #: application/modules/Amazon/templates/data_compare.php:102
 #: application/modules/Ebay/templates/data_item.php:81
 #: application/templates/blocks/item_after_price_row.php:20
-#: application/templates/data_list.php:84 templates/block_offers_list.php:95
-#: templates/block_offers_logo.php:90
+#: application/templates/data_list.php:88 templates/block_offers_list.php:101
+#: templates/block_offers_logo.php:94
 msgid "Free shipping"
 msgstr "Spedizione gratuita"
 
 #: application/modules/Amazon/templates/data_compare.php:108
 #: application/templates/blocks/item_after_price_row.php:9
-#: application/templates/data_list.php:56 templates/block_offers_list.php:61
-#: templates/block_offers_logo.php:62 templates/block_price_comparison.php:51
+#: application/templates/data_list.php:60 templates/block_offers_list.php:67
+#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:51
 #: templates/wdgt_price_movers_list.php:51
 msgid "new"
 msgstr "nuovo"
@@ -486,10 +486,10 @@ msgstr "nuovo"
 #: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:11
 #: application/templates/blocks/item_after_price_row.php:16
-#: application/templates/data_list.php:58
-#: application/templates/data_list.php:65 templates/block_offers_list.php:63
-#: templates/block_offers_list.php:70 templates/block_offers_logo.php:64
-#: templates/block_offers_logo.php:71 templates/block_price_comparison.php:53
+#: application/templates/data_list.php:62
+#: application/templates/data_list.php:69 templates/block_offers_list.php:69
+#: templates/block_offers_list.php:76 templates/block_offers_logo.php:68
+#: templates/block_offers_logo.php:75 templates/block_price_comparison.php:53
 #: templates/block_price_comparison.php:60
 #: templates/wdgt_price_movers_list.php:53
 #: templates/wdgt_price_movers_list.php:60
@@ -498,8 +498,8 @@ msgstr "da"
 
 #: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:16
-#: application/templates/data_list.php:65 templates/block_offers_list.php:70
-#: templates/block_offers_logo.php:71 templates/block_price_comparison.php:60
+#: application/templates/data_list.php:69 templates/block_offers_list.php:76
+#: templates/block_offers_logo.php:75 templates/block_price_comparison.php:60
 #: templates/wdgt_price_movers_list.php:60
 msgid "used"
 msgstr "usato"
@@ -512,13 +512,13 @@ msgid "Shop Now"
 msgstr "Compra ora"
 
 #: application/modules/Amazon/templates/data_compare.php:141
-#: application/templates/blocks/item_features.php:22
-#: application/templates/blocks/item_features.php:32
-#: application/templates/blocks/item_features.php:44
-#: application/templates/blocks/item_features.php:56
-#: application/templates/blocks/item_features.php:68
-#: application/templates/blocks/item_features.php:81
-#: application/templates/blocks/item_features.php:90
+#: application/templates/blocks/item_features.php:24
+#: application/templates/blocks/item_features.php:34
+#: application/templates/blocks/item_features.php:46
+#: application/templates/blocks/item_features.php:58
+#: application/templates/blocks/item_features.php:70
+#: application/templates/blocks/item_features.php:83
+#: application/templates/blocks/item_features.php:92
 msgid "Features"
 msgstr "Caratteristiche"
 
@@ -574,7 +574,7 @@ msgid "Simple"
 msgstr "Semplice"
 
 #: application/modules/Coupon/views/metabox_module.php:112
-#: application/modules/Offer/views/metabox_module.php:104
+#: application/modules/Offer/views/metabox_module.php:117
 msgid "Last update: "
 msgstr "Ultimo aggiornamento:"
 
@@ -587,7 +587,7 @@ msgid "VIEW THIS ITEM"
 msgstr "VEDI QUESTO PRODOTTO"
 
 #: application/modules/Ebay/templates/data_item.php:58
-#: application/templates/data_grid.php:73 templates/block_offers_grid.php:77
+#: application/templates/data_grid.php:81 templates/block_offers_grid.php:81
 msgid "Bids:"
 msgstr "Offerte:"
 
@@ -725,7 +725,7 @@ msgstr "Allinea"
 msgid "offers"
 msgstr "offerte"
 
-#: application/templates/blocks/item_features.php:3
+#: application/templates/blocks/item_features.php:5
 msgid "Specifications"
 msgstr "Caratteristiche tecniche"
 
@@ -813,10 +813,14 @@ msgstr "Data inizio:"
 msgid "End date:"
 msgstr "Data fine:"
 
-#: application/templates/data_grid.php:92
-#: application/templates/data_list.php:96
+#: application/templates/data_grid.php:100
+#: application/templates/data_list.php:100
 msgid "Last updated on"
 msgstr "Ultimo aggiornamento il"
+
+#: application/templates/data_item.php:59
+msgid "Plus %s Cash Back"
+msgstr ""
 
 #: templates/block_offers_grid.php:9
 msgid "Grid with prices (3 column)"
@@ -826,9 +830,21 @@ msgstr "Griglia con prezzi (3 colonne)"
 msgid "Sorted offers list with product images"
 msgstr "Lista offerte ordinata con immagini dei prodotti"
 
+#: templates/block_offers_list_groups.php:9
+#, fuzzy
+#| msgid "Sorted offers list with product images"
+msgid "Sorted offers list with product images + group tabs"
+msgstr "Lista offerte ordinata con immagini dei prodotti"
+
 #: templates/block_offers_logo.php:9
 msgid "Sorted offers list with store logos"
 msgstr "Lista offerte ordinata con logo dei negozi"
+
+#: templates/block_offers_logo_groups.php:9
+#, fuzzy
+#| msgid "Sorted offers list with product images"
+msgid "Sorted offers list with product images + group pills"
+msgstr "Lista offerte ordinata con immagini dei prodotti"
 
 #: templates/block_offers_tile.php:9
 msgid "Grid without price (4 column)"
@@ -871,7 +887,9 @@ msgid "All prices mentioned above are in %s."
 msgstr "Tutti i prezzi elencati qui sopra sono in %s."
 
 #: templates/block_price_statistics.php:40
-msgid "This product is available in %s."
+#, fuzzy
+#| msgid "This product is available in %s."
+msgid "This product is available at %s."
 msgstr "Questo prodotto è disponibile su %s."
 
 #: templates/block_price_statistics.php:42
@@ -895,7 +913,9 @@ msgid "Content Egg<stripfree> Pro</stripfree>"
 msgstr "Content Egg<stripfree> Pro</stripfree>"
 
 #. Plugin URI of the plugin/theme
-msgid "http://www.keywordrush.com/contentegg"
+#, fuzzy
+#| msgid "http://www.keywordrush.com/contentegg"
+msgid "https://www.keywordrush.com/contentegg"
 msgstr "http://www.keywordrush.com/contentegg"
 
 #. Description of the plugin/theme
@@ -914,3 +934,6 @@ msgstr "keywordrush.com"
 #. Author URI of the plugin/theme
 msgid "https://www.keywordrush.com"
 msgstr "https://www.keywordrush.com"
+
+#~ msgid "Last updated:"
+#~ msgstr "Ultimo aggiornamento:"

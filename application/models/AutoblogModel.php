@@ -55,6 +55,7 @@ class AutoblogModel extends Model {
                     last_error varchar(255) DEFAULT NULL,
                     main_product varchar(30) DEFAULT NULL,
                     category int(11) DEFAULT NULL,
+                    product_condition varchar(100) DEFAULT NULL,
                     PRIMARY KEY  (id),
                     KEY last_run (status,last_run,run_frequency)
                     ) $this->charset_collate;";
@@ -129,7 +130,7 @@ class AutoblogModel extends Model {
 
         $autoblog_save = array();
         $autoblog_save['id'] = $autoblog['id'];
-        $autoblog_save['last_run'] = current_time('mysql');
+        $autoblog_save['last_run'] = \current_time('mysql');
 
         // next keyword exists?
         $keyword_id = self::getNextKeywordId($autoblog['keywords']);
@@ -214,7 +215,7 @@ class AutoblogModel extends Model {
 
         foreach ($keyword_arr as $k)
         {
-            $k_parts = explode(':', $k);
+            $k_parts = explode(':', $k, 2);
             // main keyword
             if (count($k_parts) == 1 && !$keyword)
                 $keyword = trim($k);
@@ -231,6 +232,7 @@ class AutoblogModel extends Model {
             } else
                 continue; //error            
         }
+        
         // main keyword not set?
         if (!$keyword)
             $keyword = reset($tmp_module_keywords); // first
@@ -243,7 +245,7 @@ class AutoblogModel extends Model {
                 $module_keywords[$module_id] = $keyword;
         }
         // .module keywords
-
+        
         $modules_data = array();
         $count = count($module_ids) - 1;
         foreach ($module_ids as $module_id)
@@ -251,7 +253,7 @@ class AutoblogModel extends Model {
             $module = ModuleManager::getInstance()->factory($module_id);
             try
             {
-                $data = $module->doRequest($module_keywords[$module_id], array(), true);
+                $data = $module->doRequest($module_keywords[$module_id], $autoblog, true);
             } catch (\Exception $e)
             {
                 // error
@@ -409,9 +411,8 @@ class AutoblogModel extends Model {
 
         \do_action('cegg_autoblog_post_create', $post_id);
 
-        // set featured image
-        $fi = new FeaturedImage();
-        $fi->setImage($post_id);
+        // set featured image. external or internal
+        FeaturedImage::doAction($post_id);
 
         return $post_id;
     }

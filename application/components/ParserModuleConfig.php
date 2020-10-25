@@ -21,6 +21,12 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 'callback' => array($this, 'render_checkbox'),
                 'default' => 0,
                 'section' => 'default',
+                'validator' => array(
+                    array(
+                        'call' => array($this, 'checkRequirements'),
+                        'message' => __('Could not activate.', 'content-egg'),
+                    ),
+                ),
             ),
             'embed_at' => array(
                 'title' => __('Add', 'content-egg'),
@@ -91,6 +97,14 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 array_merge(
                 parent::options(), $options
         );
+    }
+
+    public function checkRequirements($value)
+    {
+        if ($requirements = $this->getModuleInstance()->requirements())
+            return false;
+        else
+            return true;
     }
 
 }

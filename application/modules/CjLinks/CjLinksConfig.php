@@ -15,10 +15,10 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
 
     public function options()
     {
-        $optiosn = array(
-            'dev_key' => array(
-                'title' => 'Developer Key <span class="cegg_required">*</span>',
-                'description' => __('CJ API access key. You can get it <a href="https://api.cj.com/sign_up.cj">here</a>.', 'content-egg'),
+        $options = array(
+            'access_token' => array(
+                'title' => 'Personal access token <span class="cegg_required">*</span>',
+                'description' => __('A Personal Access Token is a unique identification string for your account. You can get it <a target="_blank" href="https://developers.cj.com/account/personal-access-tokens">here</a>.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -26,14 +26,14 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'required'),
                         'when' => 'is_active',
-                        'message' => __('The "Developer Key" can not be empty', 'content-egg'),
+                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Personal access token'),
                     ),
                 ),
                 'section' => 'default',
             ),
             'website_id' => array(
                 'title' => 'Website ID <span class="cegg_required">*</span>',
-                'description' => 'PID - идентификатор сайта в CJ. Войдите в свой аккаунт CJ и следуйте: "Account -> Websites"',
+                'description' => __('PID - site id in CJ. Login in your account in CJ and follow "Account -> Websites"', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -43,6 +43,16 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
                         'when' => 'is_active',
                         'message' => __('The field "Website ID" can not be empty.', 'content-egg'),
                     ),
+                ),
+                'section' => 'default',
+            ),
+            'dev_key' => array(
+                'title' => 'Developer key (deprecated)',
+                'description' => __('Developer keys have been deprecated. They will continue to work when authenticating with existing APIs, but will not work with future APIs. Please use personal access tokens instead.', 'content-egg'),
+                'callback' => array($this, 'render_input'),
+                'default' => '',
+                'validator' => array(
+                    'trim',
                 ),
                 'section' => 'default',
             ),
@@ -308,7 +318,7 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
         );
         $parent = parent::options();
         unset($parent['featured_image']);
-        return array_merge($parent, $optiosn);
+        return array_merge($parent, $options);
     }
 
 }

@@ -52,7 +52,12 @@ class EggMetabox {
         $this->metadataInit();
         $title = 'Content Egg';
         if (Plugin::isFree())
-            $title .= '&nbsp;&nbsp;&nbsp;<a href="' . Plugin::pluginSiteUrl() . '">' . __('Upgrade to PRO Version', 'content-egg') . '</a>';
+            $title .= '&nbsp;&nbsp;&nbsp;<a target="_blank" href="' . Plugin::pluginSiteUrl() . '">' . __('Upgrade to PRO Version', 'content-egg') . '</a>';
+        else
+            $title .= ' Pro';
+
+        $title .= '&nbsp;(<a target="_blank" href="' . Plugin::pluginDocsUrl() . '/Shortcodes.html">' . __('help', 'content-egg') . '</a>)';
+
 
         \add_meta_box('content_meta_box', $title, array($this, 'renderMetabox'), $post_type, 'normal', 'high');
         $this->angularInit();
@@ -92,9 +97,11 @@ class EggMetabox {
 
         // modules data
         $init_data = array();
+        $init_productGroups = array();
         foreach ($modules as $module)
         {
             $post_meta = ContentManager::getData($post->ID, $module->getId());
+
             if (!$post_meta)
                 continue;
             foreach ($post_meta as $key => $meta)
@@ -109,10 +116,13 @@ class EggMetabox {
                     if (!empty($post_meta[$key]['endDate']))
                         $post_meta[$key]['endDate'] *= 1000;
                 }
+                if (!empty($meta['group']) && !in_array($meta['group'], $init_productGroups))
+                    $init_productGroups[] = $meta['group'];
             }
             $init_data[$module->getId()] = array_values($post_meta);
         }
         $this->addAppParam('initData', $init_data);
+        $this->addAppParam('initProductGroups', $init_productGroups);
 
         // keywords
         $init_keywords = array();
@@ -287,10 +297,15 @@ class EggMetabox {
     {
         if (!is_array($data))
             return array();
-        foreach ($data as $key => $d)
+        foreach ($data as $i => $d)
         {
-            if ($key == 'description')
-                $data[$key] = TextHelper::nl2br($d);
+            foreach ($d as $key => $value)
+            {
+                if ($key == 'description')
+                    $data[$i][$key] = TextHelper::nl2br($value);
+                if ($key == 'price')
+                    $data[$i][$key] = (float) $value;
+            }
         }
         return $data;
     }

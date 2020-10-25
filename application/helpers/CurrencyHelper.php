@@ -42,8 +42,8 @@ class CurrencyHelper {
                 'decimal_sep' => '.',
             ),
             'nl' => array(
-                'thousand_sep' => ',',
-                'decimal_sep' => '.',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
             ),
             'be' => array(
                 'thousand_sep' => ' ',
@@ -232,7 +232,7 @@ class CurrencyHelper {
             ),
             'THB' => array(
                 'currency_symbol' => '฿',
-                'currency_pos' => 'left',
+                'currency_pos' => 'left_space',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
                 'num_decimals' => 0,
@@ -247,11 +247,11 @@ class CurrencyHelper {
                 'name' => 'Romanian Leu',
             ),
             'EGP' => array(
-                'currency_symbol' => 'جنيه',
-                'currency_pos' => 'left_space',
+                'currency_symbol' => 'EGP',
+                'currency_pos' => 'right_space',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
-                'num_decimals' => 2,
+                'num_decimals' => 0,
                 'name' => 'Egypt Pound',
             ),
             'KWD' => array(
@@ -319,7 +319,7 @@ class CurrencyHelper {
                 'name' => 'Saudi Riyal',
             ),
             'SGD' => array(
-                'currency_symbol' => '$',
+                'currency_symbol' => 'S$',
                 'currency_pos' => 'left',
                 'thousand_sep' => ',',
                 'decimal_sep' => '.',
@@ -350,6 +350,30 @@ class CurrencyHelper {
                 'num_decimals' => 0,
                 'name' => 'Czech koruna',
             ),
+            'MYR' => array(
+                'currency_symbol' => 'RM',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Malaysia Ringgit',
+            ),
+            'PCT' => array(
+                'currency_symbol' => '%',
+                'currency_pos' => 'right',
+                'thousand_sep' => '',
+                'decimal_sep' => '.',
+                'num_decimals' => 1,
+                'name' => 'Percentage',
+            ),
+            'CLP' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 0,
+                'name' => 'Peso Chileno',
+            ),
         );
     }
 
@@ -369,6 +393,9 @@ class CurrencyHelper {
             $value = $this->currencies[$currency][$key];
         else
             $value = null;
+
+        if (!is_null($value) && is_scalar($value) && $currency == 'MXN')
+            return $value;
 
         if (is_array($value) && isset($value[$this->locale]))
             return $value[$this->locale];
@@ -431,7 +458,9 @@ class CurrencyHelper {
 
     public static function getCurrenciesList()
     {
-        return array_keys(self::currencies());
+        $list = array_keys(self::currencies());
+        sort($list);
+        return $list;
     }
 
     /**
@@ -485,6 +514,9 @@ class CurrencyHelper {
             $from = 'RUB';
         if ($to == 'RUR')
             $to = 'RUB';
+
+        if ($rate = \apply_filters('content_egg_currency_rate', 0, $from, $to))
+            return $rate;
 
         $transient_name = 'currency-rate-' . $from . $to;
         if (!isset(self::$currencyRates[$transient_name]))

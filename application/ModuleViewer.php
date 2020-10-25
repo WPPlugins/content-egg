@@ -134,6 +134,39 @@ class ModuleViewer {
         if (!$data)
             return '';
 
+        //groups
+        if (!empty($params['groups']))
+        {
+            foreach ($data as $key => $d)
+            {
+                if (!$d['group'] || !in_array($d['group'], $params['groups']))
+                    unset($data[$key]);
+            }
+        }
+
+        // product IDs
+        if (!empty($params['products']))
+        {
+            foreach ($data as $key => $d)
+            {
+                if (!in_array($d['unique_id'], $params['products']))
+                    unset($data[$key]);
+            }
+        }
+
+        // hide fields
+        if (!empty($params['hide']))
+        {
+            foreach ($data as $key => $d)
+            {
+                foreach ($params['hide'] as $hide)
+                {
+                    if (isset($d[$hide]))
+                        $data[$key][$hide] = '';
+                }
+            }
+        }
+
         $module = ModuleManager::factory($module_id);
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
 
@@ -179,7 +212,12 @@ class ModuleViewer {
         else
             $cols = 0;
 
-        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols));
+        if (isset($params['disable_features']))
+            $disable_features = $params['disable_features'];
+        else
+            $disable_features = 0;
+
+        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols, 'disable_features' => $disable_features));
     }
 
     public function viewBlockData(array $module_ids, $post_id = null, $params = array())
@@ -195,6 +233,40 @@ class ModuleViewer {
         foreach ($module_ids as $module_id)
         {
             $module_data = $this->getData($module_id, $post_id, $params);
+
+            //groups filter
+            if (!empty($params['groups']))
+            {
+                foreach ($module_data as $key => $d)
+                {
+                    if (!$d['group'] || !in_array($d['group'], $params['groups']))
+                        unset($module_data[$key]);
+                }
+            }
+
+            // product IDs filter
+            if (!empty($params['products']))
+            {
+                foreach ($module_data as $key => $d)
+                {
+                    if (!in_array($d['unique_id'], $params['products']))
+                        unset($module_data[$key]);
+                }
+            }
+
+            // hide fields
+            if (!empty($params['hide']))
+            {
+                foreach ($module_data as $key => $d)
+                {
+                    foreach ($params['hide'] as $hide)
+                    {
+                        if (isset($d[$hide]))
+                            $module_data[$key][$hide] = '';
+                    }
+                }
+            }
+
             if ($module_data)
                 $data[$module_id] = $module_data;
 
@@ -246,7 +318,7 @@ class ModuleViewer {
         else
             $cols = 0;
 
-        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order']));
+        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'params' => $params, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order'], 'groups' => $params['groups']));
     }
 
     private function spliceBlockData($data, $offset, $length)

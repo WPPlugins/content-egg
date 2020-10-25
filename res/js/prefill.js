@@ -43,7 +43,7 @@ jQuery(document).ready(function ($) {
         getPostIds();
         if (cegg_post_ids.length == 0)
             return false;
-        
+
         cegg_p_stop = 0;
         jQuery('#start_prefill').prop('disabled', true);
         jQuery('#start_prefill_begin').prop('disabled', true);
@@ -83,16 +83,16 @@ function getPostIds()
 {
     var post_type = jQuery("#post_type").val();
     var post_status = jQuery("#post_status").val();
-    
+
     cegg_post_ids = [];
     var j = 0;
     for (var i = 0; i < content_egg_prefill.posts.length; i++) {
-        
+
         if (jQuery.inArray(content_egg_prefill.posts[i].post_type, post_type) == -1)
             continue;
         if (jQuery.inArray(content_egg_prefill.posts[i].post_status, post_status) == -1)
             continue;
-        
+
         cegg_post_ids[j] = content_egg_prefill.posts[i].id;
         j++;
     }
@@ -105,7 +105,7 @@ function prefill() {
     jQuery('#ajaxBusy').show();
 
     var post_id = cegg_post_ids.shift();
-    
+
     if (cegg_post_ids.length == 0)
         cegg_p_stop = 1;
 
@@ -117,15 +117,19 @@ function prefill() {
     var minus_words = jQuery("#minus_words").val();
     var autoupdate = jQuery("#autoupdate").is(':checked');
     var custom_field = jQuery("#custom_field").val();
-   // var custom_field_names = jQuery('input[name="custom_field_names[]"]').val();    
+    // var custom_field_names = jQuery('input[name="custom_field_names[]"]').val();    
     //var custom_field_values = jQuery('input[name="custom_field_values[]"]').serialize();   
-    
-var custom_field_names = jQuery("input[name='custom_field_names[]']")
-              .map(function(){return jQuery(this).val();}).get();
-var custom_field_values = jQuery("input[name='custom_field_values[]']")
-              .map(function(){return jQuery(this).val();}).get();
-    
-    
+
+    var custom_field_names = jQuery("input[name='custom_field_names[]']")
+            .map(function () {
+                return jQuery(this).val();
+            }).get();
+    var custom_field_values = jQuery("input[name='custom_field_values[]']")
+            .map(function () {
+                return jQuery(this).val();
+            }).get();
+
+
     var data = {
         'post_id': post_id,
         'module_id': module_id,
@@ -137,18 +141,7 @@ var custom_field_values = jQuery("input[name='custom_field_values[]']")
         'custom_field_names': custom_field_names,
         'custom_field_values': custom_field_values,
         'nonce': content_egg_prefill.nonce
-    };    
-    /*
-    prefill_url += '&module_id=' + module_id;
-    prefill_url += '&keyword_source=' + keyword_source;
-    prefill_url += '&keyword_count=' + keyword_count;
-    prefill_url += '&autoupdate=' + autoupdate;
-    prefill_url += '&minus_words=' + encodeURIComponent(minus_words);
-    prefill_url += '&custom_field=' + encodeURIComponent(custom_field);
-    prefill_url += '&custom_field_names=' + encodeURIComponent(custom_field_names);
-    prefill_url += '&custom_field_values=' + encodeURIComponent(custom_field_values);
-    prefill_url += '&nonce=' + content_egg_prefill.nonce;
-    */
+    };
 
     cegg_xxx = jQuery.ajax({
         url: prefill_url,
@@ -188,8 +181,7 @@ var custom_field_values = jQuery("input[name='custom_field_values[]']")
         } else {
             //recursion
             jQuery('#ajaxWaiting').show();
-            //var pause = jQuery("#sleep").text();
-            var pause = 300;
+            var pause = jQuery('#delay').val();
             setTimeout('prefill()', pause);
         }
     });

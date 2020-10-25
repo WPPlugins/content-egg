@@ -58,7 +58,8 @@ class ModuleApi {
             $keyword = filter_var($query['keyword'], FILTER_SANITIZE_URL);
         else
             $keyword = TextHelper::clear_utf8($query['keyword']);
-        if (!$keyword)
+        
+       if (!$keyword)
             throw new \Exception("Error: 'keyword' parameter cannot be empty.");
 
         try

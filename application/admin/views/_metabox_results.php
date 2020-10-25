@@ -12,14 +12,24 @@ $isAffiliateParser = $module->isAffiliateParser();
         <div class="col-md-12 added_data" ng-repeat="data in models.<?php echo $module_id; ?>.added">
             <div class="row" style="padding:0;margin:0;padding-bottom:10px;" id="{{'<?php echo \esc_attr($module->getId()); ?>' + '-' + data.unique_id}}">
                 <div class="col-md-1 text-center" ng-if="data.img">
-                    <img ng-src="{{data.img}}" class="img-responsive" style="max-height:75px;" />
-                    <small ng-show="data.price"><b>{{data.currencyCode}} {{data.price | number}}</b></small>
+                    
+                    <?php if ($isAffiliateParser): ?>
+                        <img ng-src="{{data.img}}" class="img-responsive" style="max-height:75px;" ng-click="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>, selectedGroup_<?php echo $module_id; ?>, data.unique_id);" />
+                    <?php else: ?>
+                        <img ng-src="{{data.img}}" class="img-responsive" style="max-height:75px;" />
+                    <?php endif; ?>
+                        
+                    <small ng-show="data.price">
+                        <b>{{data.currencyCode}} {{data.price| number}}</b>
+                    </small>
                 </div>
                 <div ng-class="data.img ? 'col-md-9' : 'col-md-10'">
+                    
                     <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?>" ng-model="data.title" class="<?php echo $isAffiliateParser ? 'col-md-6' : 'col-md-12'; ?>" style="margin-bottom: 5px;">
                     <?php if ($isAffiliateParser): ?>
-                        <input type="text" placeholder="<?php _e('Merchant name', 'content-egg'); ?>" ng-model="data.merchant" class="col-md-3" style="margin-bottom: 5px;">                    
+                        <input type="text" placeholder="<?php _e('Merchant name', 'content-egg'); ?>" ng-model="data.merchant" class="col-md-2" style="margin-bottom: 5px;">                    
                         <input type="text" placeholder="<?php _e('Domain', 'content-egg'); ?>" ng-model="data.domain" class="col-md-3" style="margin-bottom: 5px;">
+                        <input type="text" placeholder="<?php _e('Price', 'content-egg'); ?>" ng-model="data.price" class="col-md-1" style="margin-bottom: 5px;">
                     <?php endif; ?>
                     <textarea type="text" placeholder="<?php _e('Description', 'content-egg'); ?>" rows="1" ng-model="data.description" class="col-sm-12"></textarea>
 
@@ -53,22 +63,30 @@ $isAffiliateParser = $module->isAffiliateParser();
 
                 </div>
                 <div class="col-md-2">
-                    <?php if($isAffiliateParser):?>
-                    <div>                        
-                        <span ng-show="data.domain"><img src="https://www.google.com/s2/favicons?domain={{data.domain}}"> {{data.domain}}</span><span ng-hide="data.domain"><?php _e('Go to ', 'content-egg'); ?></span> 
-                        <a title="Go to" href="{{data.url}}" target="_blank">
-                            <i class="glyphicon glyphicon-share"></i>
-                        </a>
-                    </div>
-                    <div style="padding:4px 0 8px 0;margin:0;">
-                        <span class="text-muted">
-                            <span ng-show="data.last_update"><i class="glyphicon glyphicon-time"></i> <abbr title="<?php _e('Last updated:'); ?> {{data.last_update * 1000| date:'medium'}}">{{data.last_update * 1000| date:'shortDate'}}</abbr></span>
-                            <mark ng-show="data.stock_status" ng-class="{'outofstock': data.stock_status == -1, 'instock': data.stock_status == 1}">{{data.stock_status | stockStatus}}</mark>
-                        </span>
-                    </div>
+                    
+                    <?php if ($isAffiliateParser): ?>
+                    
+                        <div ng-show="productGroups.length" style="padding-bottom:8px;">
+                            <select ng-model="data.group">
+                                <option value="">- <?php _e('Product group', 'content-egg'); ?> -</option>
+                                <option ng-repeat="group in productGroups" ng-value="group">{{group}}</option>                
+                            </select>
+                        </div>
+                        <div>                        
+                            <span ng-show="data.domain"><img src="https://www.google.com/s2/favicons?domain={{data.domain}}"> {{data.domain}}</span><span ng-hide="data.domain"><?php _e('Go to ', 'content-egg'); ?></span> 
+                            <a title="<?php esc_attr(_e('Go to', 'content-egg')); ?>" href="{{data.url}}" target="_blank">
+                                <i class="glyphicon glyphicon-share"></i>
+                            </a>
+                        </div>
+                        <div style="padding:4px 0 8px 0;margin:0;">
+                            <span class="text-muted">
+                                <span ng-show="data.last_update"><i class="glyphicon glyphicon-time"></i> <abbr title="<?php _e('Last updated:', 'content-egg'); ?> {{data.last_update * 1000| date:'medium'}}">{{data.last_update * 1000| date:'shortDate'}}</abbr></span>
+                                <mark ng-show="data.stock_status" ng-class="{'outofstock': data.stock_status == - 1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
+                            </span>
+                        </div>
                     <?php endif; ?>
                     <div style="padding:0;margin:0;"><a style="color:#D03300;" ng-click="delete(data, '<?php echo $module_id; ?>')"><i class="glyphicon glyphicon-remove"></i> <?php _e('Remove', 'content-egg'); ?></a></div>
-                    
+
                 </div>  
             </div>
 

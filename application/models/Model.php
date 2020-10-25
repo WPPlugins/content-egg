@@ -209,6 +209,11 @@ abstract class Model {
             return $item['id'];
         }
     }
+    
+    public function insert(array $item)
+    {
+        return $this->getDb()->insert($this->tableName(), $item);
+    }
 
     public function cleanOld($days, $optimize = true, $date_field = 'create_date')
     {
@@ -221,11 +226,45 @@ abstract class Model {
     {
         $this->getDb()->query('OPTIMIZE TABLE ' . $this->tableName());
     }
-    
+
     public function truncateTable()
     {
         $this->getDb()->query('TRUNCATE TABLE ' . $this->tableName());
     }
+
+    public function isTableExists()
+    {
+        $query = $this->getDb()->prepare('SHOW TABLES LIKE %s', $this->getDb()->esc_like($this->tableName()));
+
+        if ($this->getDb()->get_var($query) == $this->tableName())
+            return true;
+        else
+            return false;
+    }
     
+    public function multipleInsert(array $items, $per_request = 200)
+    {
+        $fields = array_keys(reset($items));
+        $sql = 'INSERT INTO ' . $this->tableName() . ' (' . join(',', $fields) . ') VALUES ';
+        $placeholder = str_repeat('%s, ', count($fields));
+        $placeholder = '(' . rtrim($placeholder, " ,") . ')';
+
+        reset($items);
+        $request_count = ceil(count($items) / $per_request);
+        for ($i = 0; $i < $request_count; $i++)
+        {
+            $query = $sql;
+            $values = array();
+            $place_holders = array();
+            for ($j = $i * $per_request; $j < $i * $per_request + $per_request; $j++)
+            {
+                if (!isset($items[$j]))
+                    break;
+                $query .= $this->getDb()->prepare($placeholder, $items[$j]) . ', ';
+            }
+            $query = rtrim($query, " ,") . ';';
+            $this->getDb()->query($query);
+        }
+    }    
 
 }

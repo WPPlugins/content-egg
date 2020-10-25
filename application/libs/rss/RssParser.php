@@ -34,7 +34,9 @@ class RssParser extends RestClient {
 
     public function search($query, $uri)
     {
-        $uri = str_replace('%KEYWORD%', urlencode($query), $uri);
+        $uri = str_replace('%KEYWORD%', rawurlencode($query), $uri);
+        $uri = str_replace('%KEY-WORD%', urlencode(str_replace(' ', '-', $query)), $uri);
+        $uri = str_replace('%KEY+WORD%', urlencode(str_replace(' ', '+', $query)), $uri);
 
         $url_parts = @parse_url($uri);
         if (isset($url_parts['scheme']) && isset($url_parts['host']))

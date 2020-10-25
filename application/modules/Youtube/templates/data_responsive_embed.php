@@ -15,7 +15,7 @@ __('Large', 'content-egg-tpl');
     <?php foreach ($items as $item): ?>
         <h4><?php echo esc_html($item['title']); ?></h4>
         <div class="embed-responsive embed-responsive-16by9">
-            <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php echo $item['extra']['guid']; ?>" frameborder="0" allowfullscreen></iframe>
+            <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php echo $item['extra']['guid']; ?>?rel=0" frameborder="0" allowfullscreen></iframe>
         </div>
         <?php if ($item['description']): ?>
             <p><?php echo $item['description']; ?></p>

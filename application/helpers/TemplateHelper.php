@@ -8,18 +8,21 @@ use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentProduct;
+use ContentEgg\application\helpers\TextHelper;
 
 /**
  * TemplateHelper class file
- * 
+ *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
  * @copyright Copyright &copy; 2015 keywordrush.com
- * 
+ *
  */
 class TemplateHelper {
 
     const MERHANT_LOGO_DIR = 'ce-logos';
+
+    static $global_id = 0;
 
     public static function formatPriceCurrency($price, $currencyCode, $before_symbol = '', $after_symbol = '')
     {
@@ -105,7 +108,7 @@ class TemplateHelper {
         $days_left = floor($timeleft / 86400);
         $hours_left = floor(($timeleft - $days_left * 86400) / 3600);
         $min_left = floor(($timeleft - $days_left * 86400 - $hours_left * 3600) / 60);
-        // Если нужно вернуть в виде массива
+// Если нужно вернуть в виде массива
         if ($return_array)
         {
             return array(
@@ -202,7 +205,7 @@ class TemplateHelper {
         if ($time)
             $format .= ' ' . \get_option('time_format');
 
-        // last update date stored in gmt, convert into local time        
+// last update date stored in gmt, convert into local time
         $timestamp = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $timestamp)));
         return \date_i18n($format, $timestamp);
     }
@@ -297,7 +300,7 @@ class TemplateHelper {
     public static function priceChangesProducts($limit = 5)
     {
         $params = array(
-            //'select' => 'DISTINCT unique_id',
+//'select' => 'DISTINCT unique_id',
             'order' => 'create_date DESC',
             'where' => 'post_id IS NOT NULL',
             'group' => 'unique_id',
@@ -305,7 +308,7 @@ class TemplateHelper {
         );
         $prices = PriceHistoryModel::model()->findAll($params);
         $products = array();
-        // find products
+// find products
         foreach ($prices as $price)
         {
             if ($prod = ContentManager::getProductbyUniqueId($price['unique_id'], $price['module_id'], $price['post_id']))
@@ -342,14 +345,14 @@ class TemplateHelper {
             $prices[] = $price;
         }
 
-        //add last known price to the chart     
+//add last known price to the chart
         /*
           $price = array(
           'date' => $r['date'],
           'price' => $r['price'],
           );
           $prices[] = $price;
-         * 
+         *
          */
         $data = array(
             'chartType' => 'Area',
@@ -366,7 +369,7 @@ class TemplateHelper {
 
     public static function viewMorrisChart($id, array $options, $htmlOptions = array('style' => 'height: 250px;'))
     {
-        // morris.js
+// morris.js
         \wp_enqueue_style('morrisjs');
         \wp_enqueue_script('morrisjs');
 
@@ -427,7 +430,7 @@ class TemplateHelper {
         $logo_file_name .= '.' . $default_ext;
         $logo_file_name = $prefix . $logo_file_name;
 
-        // check in distrib
+// check in distrib
         if (file_exists(\ContentEgg\PLUGIN_PATH . 'res/logos/' . $logo_file_name))
             return \ContentEgg\PLUGIN_RES . '/logos/' . $logo_file_name;
 
@@ -437,18 +440,18 @@ class TemplateHelper {
         $logo_file = \trailingslashit($logo_dir) . $logo_file_name;
         $logo_url = $uploads['baseurl'] . '/' . self::MERHANT_LOGO_DIR . '/' . $logo_file_name;
 
-        // logo exists
+// logo exists
         if (file_exists($logo_file))
             return $logo_url;
 
-        // download
+// download
         if (!$remote_url)
             return $blank_on_error ? self::getBlankImg() : false;
         if ($logo_file_name = ImageHelper::downloadImg($remote_url, $logo_dir, $logo_file_name, '', true))
             return $uploads['baseurl'] . '/' . self::MERHANT_LOGO_DIR . '/' . $logo_file_name;
         else
         {
-            // save blank to prevent new requests           
+// save blank to prevent new requests
             copy(\ContentEgg\PLUGIN_PATH . 'res/img/blank.gif', $logo_file);
             return $blank_on_error ? self::getBlankImg() : false;
         }
@@ -471,11 +474,10 @@ class TemplateHelper {
     public static function getMerhantIconUrl(array $item, $blank_on_error = false)
     {
         $prefix = 'icon_';
-
-        if (!empty($item['module_id']) && $item['module_id'] == 'Amazon')
+        if (!empty($item['module_id']))
         {
-            $show_small_logos = ModuleManager::getInstance()->parserFactory($item['module_id'])->config('show_small_logos');
-            if (!$show_small_logos)
+            $parser = ModuleManager::getInstance()->parserFactory($item['module_id']);
+            if ($parser->getConfigInstance()->option_exists('show_small_logos') && !filter_var($parser->config('show_small_logos'), FILTER_VALIDATE_BOOLEAN))
                 return $blank_on_error ? self::getBlankImg() : false;
         }
 
@@ -487,7 +489,17 @@ class TemplateHelper {
     public static function getMerhantName(array $item, $print = false)
     {
         if (!empty($item['domain']))
-            $name = ucwords($item['domain']);
+        {
+            $name = ucfirst($item['domain']);
+            /*
+            if ($name == 'Amazon.in')
+                $name = 'Amazon';
+            elseif ($name == 'Amazon.com')
+                $name = 'Amazon';
+            */
+            if ($name == 'Flipkart.com')
+                   $name = 'Flipkart';
+        }
         elseif (!empty($item['merchant']))
             $name = $item['merchant'];
         else
@@ -506,7 +518,7 @@ class TemplateHelper {
         if (is_dir($logo_dir))
             return $logo_dir;
 
-        // create
+// create
         if (\wp_mkdir_p($logo_dir))
             return $logo_dir;
         else
@@ -585,6 +597,7 @@ class TemplateHelper {
             $order = 'asc';
         if (!in_array($order, array('asc', 'desc')))
             $order = 'asc';
+
         // convert all prices to one currency
         $currency_codes = array();
         foreach ($data as $d)
@@ -627,6 +640,7 @@ class TemplateHelper {
             $module = ModuleManager::getInstance()->factory($module_id);
             $modules_priority[$module_id] = (int) $module->config('priority');
         }
+
         // sort by price and priority
         if ($order == 'asc')
         {
@@ -718,10 +732,10 @@ class TemplateHelper {
 
     public static function printAmazonDisclaimer()
     {
-        echo '<i class="fa fa-question-circle-o" title="' . \esc_attr(self::getAmazonDisclaimer()) . '"></i>';
+        echo '<i class="cegg-disclaimer glyphicon glyphicon-info-sign" title="' . \esc_attr(self::getAmazonDisclaimer()) . '"></i>';
     }
 
-    private static function btnText($option_name, $default, $print = true, array $item = array())
+    public static function btnText($option_name, $default, $print = true, array $item = array())
     {
         $text = GeneralConfig::getInstance()->option($option_name);
         if (!$text)
@@ -767,16 +781,14 @@ class TemplateHelper {
                 else
                     $replace[$pattern] = TemplateHelper::getMerhantName($item);
                 continue;
-            }     
+            }
             if (stristr($pattern, '%STOCK_STATUS%'))
             {
                 $replace[$pattern] = TemplateHelper::getStockStatusStr($item);
                 continue;
-            }     
-            
-            
+            }
         }
-        return str_ireplace(array_keys($replace), array_values($replace), $template);        
+        return str_ireplace(array_keys($replace), array_values($replace), $template);
     }
 
     public static function getStockStatusClass(array $item)
@@ -812,6 +824,91 @@ class TemplateHelper {
             return \get_permalink($id);
         else
             return '';
+    }
+
+    public static function getGroupsList(array $all_items, $sort_groups = array())
+    {
+        if (!isset($all_items[0]))
+            $all_items = TemplateHelper::sortAllByPrice($all_items);
+
+        $groups = array_unique(array_column($all_items, 'group'));
+        if ($sort_groups)
+        {
+            $res = array();
+            foreach ($sort_groups as $g)
+            {
+                if (in_array($g, $groups))
+                    $res[] = $g;
+            }
+            return $res;
+        } else
+        {
+            sort($groups);
+            return $groups;
+        }
+    }
+
+    public static function filterByGroup(array $data, $group)
+    {
+        $res = array();
+        foreach ($data as $plugin_id => $d)
+        {
+            $r = array_filter($d, function ($data) use ($group) {
+                return isset($data) && $data['group'] == $group;
+            });
+            if ($r)
+                $res[$plugin_id] = $r;
+        }
+
+        return $res;
+    }
+
+    public static function generateGlobalId($prefix)
+    {
+        return $prefix . self::$global_id++;
+    }
+
+    public static function isModuleDataExist($items, $module_id)
+    {
+        foreach ($items as $item)
+        {
+            if (isset($item['module_id']) && $item['module_id'] == $module_id)
+                return true;
+            else
+                return false;
+        }
+    }
+
+    public static function isCashbackTrakerActive()
+    {
+        if (class_exists('\CashbackTracker\application\Plugin'))
+            return true;
+        else
+            return false;
+    }
+
+    public static function getCashbackStr(array $product)
+    {
+        if (GeneralConfig::getInstance()->option('cashback_integration') != 'enabled')
+            return '';
+
+        if (!self::isCashbackTrakerActive())
+            return '';
+
+        return \CashbackTracker\application\components\DeeplinkGenerator::getCashbackStrByUrl($product['url']);
+    }
+
+    public static function hideParamPrepare($hide)
+    {
+        if (!$hide)
+            return array();
+
+        $allowed_hide = array('price', 'priceOld', 'domain', 'rating', 'title', 'stock_status', 'img', 'merchant');
+        $hide = TextHelper::getArrayFromCommaList($hide);
+        if (in_array('price', $hide) && !in_array('priceOld', $hide))
+            $hide[] = 'priceOld';
+
+        return array_intersect($hide, $allowed_hide);
     }
 
 }

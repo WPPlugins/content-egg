@@ -35,14 +35,12 @@ class ProductController {
         }
     }
 
-    public
-            function add_admin_menu()
+    public function add_admin_menu()
     {
         \add_submenu_page(Plugin::slug, __('Products', 'content-egg') . ' &lsaquo; Content Egg', __('Products', 'content-egg'), 'manage_options', self::slug, array($this, 'actionIndex'));
     }
 
-    public
-            function actionIndex()
+    public function actionIndex()
     {
         \wp_enqueue_script('content-egg-blockUI', \ContentEgg\PLUGIN_RES . '/js/jquery.blockUI.js', array('jquery'));
 

@@ -128,7 +128,7 @@ abstract class TemplateManager {
         include $view_path;
     }
 
-    private function getPartialViewPath($view_name, $block = false)
+    public function getPartialViewPath($view_name, $block = false)
     {
         $view_name = str_replace('.', '', $view_name);
         $file = \ContentEgg\PLUGIN_PATH . 'application/templates/';

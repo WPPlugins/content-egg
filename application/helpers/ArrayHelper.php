@@ -49,6 +49,11 @@ class ArrayHelper {
         return json_decode(json_encode($object), true);
     }
 
+    public static function array2Object(array $a)
+    {
+        return json_decode(json_encode($a), false);
+    }
+
     public static function asortStable(array $array, $order1 = SORT_ASC, $order2 = SORT_ASC)
     {
         if (!$array)

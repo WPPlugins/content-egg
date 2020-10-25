@@ -50,7 +50,7 @@ class WidgetTemplateManager extends TemplateManager {
         return array(
             'child-theme' => \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, //child theme		
             'theme' => \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, // theme
-            'custom' => \ABSPATH . 'wp-content/' . self::CUSTOM_TEMPLATE_DIR,
+            'custom' => \WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR,
         );
     }
     

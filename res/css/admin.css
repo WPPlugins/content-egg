@@ -1,4 +1,4 @@
-.tab-content {
+.egg-container .tab-content {
     display:inline !important;
 }
 
@@ -266,3 +266,5 @@ table.wp-list-table mark.inactive{
 .egg-container abbr {
     border-bottom: 0 !important;
 }
+
+#content-egg .container-fluid {padding-left: 0px;}

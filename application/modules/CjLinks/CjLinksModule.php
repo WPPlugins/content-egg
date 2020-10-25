@@ -160,7 +160,7 @@ class CjLinksModule extends AffiliateParserModule {
     {
         if ($this->api_client === null)
         {
-            $this->api_client = new CjLinksRest($this->config('dev_key'));
+            $this->api_client = new CjLinksRest($this->config('access_token'), $this->config('dev_key'));
         }
         return $this->api_client;
     }

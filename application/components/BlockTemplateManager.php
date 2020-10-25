@@ -47,7 +47,7 @@ class BlockTemplateManager extends TemplateManager {
         return array(
             'child-theme' => \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, //child theme		
             'theme' => \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, // theme
-            'custom' => \ABSPATH . 'wp-content/' . self::CUSTOM_TEMPLATE_DIR,
+            'custom' => \WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR,
         );
     }
 
@@ -71,7 +71,7 @@ class BlockTemplateManager extends TemplateManager {
     }
 
     public function getPartialViewPath($view_name, $block = false)
-    {
+    {        
         $file = parent::getPartialViewPath($view_name, $block);
         if ($file)
             return $file;

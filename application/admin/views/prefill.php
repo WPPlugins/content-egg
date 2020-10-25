@@ -17,6 +17,28 @@ use ContentEgg\application\admin\GeneralConfig;
         </p>
         <table class="form-table">
             <tr>
+                <th scope="row"><label for="module_id"><?php _e('Delay', 'content-egg'); ?></label></th>
+                <td>
+                    <select id="delay">
+                            <option value="1000">1</option>
+                            <option value="2000">2</option>
+                            <option value="3000">3</option>
+                            <option value="4000">4</option>
+                            <option value="5000">5</option>
+                            <option value="6000">6</option>
+                            <option value="7000">7</option>
+                            <option value="8000">8</option>
+                            <option value="90000">9</option>
+                            <option value="10000">10</option>
+                            <option value="15000">15</option>
+                            <option value="20000">20</option>
+                            <option value="30000">30</option>
+                    </select>
+                    <p class="description"><?php _e('Delay in seconds between each post prefill.', 'content-egg'); ?></p>
+                    
+                </td>
+            </tr>            
+            <tr>
                 <th scope="row"><label for="module_id"><?php _e('Add data for module', 'content-egg'); ?></label></th>
                 <td>
                     <select id="module_id">
@@ -120,7 +142,7 @@ use ContentEgg\application\admin\GeneralConfig;
         <div>
             <br>
             <button class="button-primary" type="button" id="start_prefill"><?php _e('Start', 'content-egg'); ?></button>
-            <button class="button-primary" type="button" id="start_prefill_begin"><?php _e('Run again', 'content-egg'); ?></button>
+            <button class="button-primary" type="button" id="start_prefill_begin"><?php _e('Start over', 'content-egg'); ?></button>
             <button class="button-secondary" type="button" id="stop_prefill" disabled><?php _e('Stop', 'content-egg'); ?></button>
 
             <span id="ajaxWaiting__" style="display:none;"><img src="<?php echo \ContentEgg\PLUGIN_RES . '/img/ajax-loader.gif' ?>" /></span>

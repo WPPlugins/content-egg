@@ -5,7 +5,7 @@ namespace ContentEgg\application\libs;
 /**
  * WpHttpClient class file
  *
- * Same code from Zend_Http_Client
+ * Same code from Zend_Http_Client licensed under New BSD License https://framework.zend.com/license
  * @link: http://framework.zend.com/manual/1.12/ru/zend.http.client.html
  *
  * @author keywordrush.com <support@keywordrush.com>

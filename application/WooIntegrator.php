@@ -4,6 +4,7 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\FeaturedImage;
+use ContentEgg\application\components\ExternalFeaturedImage;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\helpers\CurrencyHelper;
 use ContentEgg\application\admin\GeneralConfig;
@@ -34,6 +35,12 @@ class WooIntegrator {
 
         if (GeneralConfig::getInstance()->option('woocommerce_echo_update_date'))
             \add_action('woocommerce_single_product_summary', array(__CLASS__, 'echoUpdateDate'), 25);
+
+        if (GeneralConfig::getInstance()->option('woocommerce_btn_text'))
+        {
+            \add_filter('woocommerce_product_single_add_to_cart_text', array(__CLASS__, 'customButtonText'), 10, 2);
+            \add_filter('woocommerce_product_add_to_cart_text', array(__CLASS__, 'customButtonText'), 10, 2);
+        }
     }
 
     public static function touchEmptyPost()
@@ -127,9 +134,15 @@ class WooIntegrator {
             $product->set_price($item['price'] * $currency_rate);
             if ($item['priceOld'])
             {
-                $product->set_regular_price($item['priceOld'] * $currency_rate);
-                if (!\apply_filters('cegg_dont_touch_sale_price', false))
-                    $product->set_sale_price($item['price'] * $currency_rate);
+                if (\apply_filters('cegg_dont_sync_sale_price', false))
+                {
+                    $product->set_regular_price($item['price'] * $currency_rate);
+                } else
+                {
+                    $product->set_regular_price($item['priceOld'] * $currency_rate);
+                    if (!\apply_filters('cegg_dont_touch_sale_price', false))
+                        $product->set_sale_price($item['price'] * $currency_rate);
+                }
             } else
             {
                 /*
@@ -174,8 +187,7 @@ class WooIntegrator {
         $product->set_date_modified(time());
 
         // image
-        if (!$product->get_image_id() && $img_file = FeaturedImage::getImgFile($item))
-            FeaturedImage::attachThumbnail($img_file, $post_id);
+        FeaturedImage::doAction($post_id, $item);
 
         if ($product->get_type() == 'external' && \apply_filters('cegg_sync_woo_url_allowed', true))
             $product->set_product_url($item['url']);
@@ -237,6 +249,7 @@ class WooIntegrator {
                     // Register the taxonomy now so that the import works!
                     if (!\taxonomy_exists($taxonomy))
                     {
+                        $taxonomy = TextHelper::truncate($taxonomy, 32, '');
                         \register_taxonomy(
                                 $taxonomy, apply_filters('woocommerce_taxonomy_objects_' . $taxonomy, array('product')), apply_filters('woocommerce_taxonomy_args_' . $taxonomy, array(
                             'hierarchical' => true,
@@ -511,6 +524,17 @@ class WooIntegrator {
 
             echo '<span class="price_updated">' . sprintf(__('Last updated on %s', 'content-egg-tpl'), $date) . '</span>';
         }
+    }
+
+    public static function customButtonText($default, $product)
+    {
+        if ($product->get_type() != 'external')
+            return $default;
+
+        if (!$item = self::getSyncItem($product->get_id()))
+            return $default;
+
+        return TemplateHelper::btnText('woocommerce_btn_text', $default, false, $item);
     }
 
 }

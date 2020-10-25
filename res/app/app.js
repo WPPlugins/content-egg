@@ -2,7 +2,6 @@ var contentEgg = angular.module('contentEgg', ['ui.bootstrap', 'ui.sortable']);
 
 contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
 
-    //$scope.childs = {}
     $scope.models = {};
     $scope.query_params = {};
     $scope.keywords = {};
@@ -11,11 +10,22 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
     $scope.activeSearchTabs = {};
     $scope.activeResultTabs = {};
     $scope.shortcodes = {};
+    $scope.productGroups = [];
+    $scope.newProductGroup = '';
+
+    $scope.blockShortcodeBuillder = {
+        'template': '',
+        'group': '',
+        'limit': '',
+        'offset': '',
+        'next': '',
+    };
 
     $scope.processCounter = 0;
     $scope.blockShortcode = '[content-egg-block]';
-    $scope.selectedBlockTemplate;
     $scope.active_modules = contentegg_params.active_modules;
+    $scope.productGroups = contentegg_params.initProductGroups;
+
     angular.forEach($scope.active_modules, function (module_id, key) {
         $scope.models[module_id] = new ModuleService(module_id);
         $scope.keywords[module_id] = '';
@@ -158,16 +168,38 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
         $scope.activeResultTabs[module_id] = true;
     };
 
-    $scope.buildShortcode = function (module_id, template) {
+    $scope.buildShortcode = function (module_id, template = '', group = '', product = '') {
+
         var shortcode = '[content-egg module=' + module_id;
+        if (product)
+            shortcode += ' products="' + product + '"';
         if (template)
             shortcode += ' template=' + template;
+        if (group)
+            shortcode += ' groups="' + group + '"';
         shortcode += ']';
         $scope.shortcodes[module_id] = shortcode;
     };
 
     $scope.buildBlockShortcode = function () {
-        $scope.blockShortcode = '[content-egg-block template=' + $scope.selectedBlockTemplate + ']';
+        $scope.blockShortcode = '[content-egg-block template=' + $scope.blockShortcodeBuillder.template;
+        if ($scope.blockShortcodeBuillder.group)
+            $scope.blockShortcode += ' groups="' + $scope.blockShortcodeBuillder.group + '"';
+        if ($scope.blockShortcodeBuillder.next)
+        {
+            var next = parseInt($scope.blockShortcodeBuillder.next);
+            if (next)
+                $scope.blockShortcode += ' next=' + next;
+        }
+        $scope.blockShortcode += ']';
+    };
+
+    $scope.addProductGroup = function () {
+        var group = $scope.newProductGroup.replace(/(<([^>]+)>)/ig, '-');
+        if (group === '-' || $scope.productGroups.includes(group))
+            return;
+        $scope.productGroups.unshift(group);
+        $scope.newProductGroup = '';
     };
 
     $scope.wooRadioChange = function (unique_id, param_name) {
@@ -179,7 +211,6 @@ contentEgg.controller('ContentEggController', function ($scope, ModuleService) {
             }
         });
     };
-
 
 });
 

@@ -61,14 +61,38 @@
                             </h3>
 
                             <?php if (!empty($module) && $module->isDeprecated()): ?>
+                                <div class="cegg-warning">
+                                    
+                                    <?php if ($module->getId() == 'Amazon'): ?>
+                                        <?php echo __('WARNING:', 'content-egg'); ?>
+                                        <?php echo sprintf(__('Amazon PA-API v4 <a target="_blank" href="%s"> is being deprecated</a> on 31 October 2019.', 'content-egg'), 'https://webservices.amazon.com/paapi5/documentation/faq.html'); ?>
+                                        <?php echo sprintf(__('Only <a target="_blank" href="%s">Content Egg Pro</a> has support for the new PA-API v5.', 'content-egg'), 'https://www.keywordrush.com/contentegg/pricing'); ?>
+                                        <?php echo _e('Please', 'content-egg'); ?> <a target="_blank" href="<?php echo \ContentEgg\application\Plugin::pluginDocsUrl(); ?>Amazon.html#amazon_apiv4_deprecated"><?php _e('read more...', 'content-egg'); ?></a>
+                                    <?php endif; ?>
+                                    
+                                    <?php if ($module->getId() != 'Amazon'): ?>
+                                    <strong>
+                                        <?php echo __('WARNING:', 'content-egg'); ?>
+                                        <?php echo __('This module is deprecated', 'content-egg'); ?>
+                                        (<a target="_blank" href="<?php echo \ContentEgg\application\Plugin::pluginDocsUrl(); ?>DeprecatedModules.html"><?php _e('what does this mean', 'content-egg'); ?></a>).
+                                    </strong>
+                                    <?php endif; ?>
+                                </div>
+                            <?php endif; ?>
+
+                            <?php if (!empty($module) && $requirements = $module->requirements()): ?>
                                 <div class="cegg-warning">  
                                     <strong>
                                         <?php echo _e('WARNING:', 'content-egg'); ?>
-                                        <?php echo _e('This module is deprecated', 'content-egg'); ?>
-                                        (<a target="_blank" href="<?php echo \ContentEgg\application\Plugin::pluginDocsUrl(); ?>DeprecatedModules.html"><?php _e('what does this mean', 'content-egg'); ?></a>).
+                                        <?php _e('This module cannot be activated!', 'content-egg') ?>
+                                        <?php _e('Please fix the following error(s):', 'content-egg') ?>
+                                        <ul>
+                                            <li><?php echo join('</li><li>', $requirements) ?></li>
+                                        </ul>
+
                                     </strong>
                                 </div>
-                            <?php endif; ?>
+                            <?php endif; ?>                            
 
                             <?php settings_errors(); ?>    
                             <form action="options.php" method="POST">
@@ -92,10 +116,15 @@
                                     echo '<div style="text-align: right;"><small><a href="' . esc_attr($api_agreement) . '" target="_blank">' . __('Conditions', 'content-egg') . '</a></small></div>';
                                 ?>
 
+                                <?php if (!empty($module) && $module->isFeedModule() && $last_date = $module->getLastImportDateReadable()): ?>
+                                    <ul>
+                                        <li><?php echo sprintf(__('Last feed import: %s.'), $last_date); ?></li>
+                                        <li><?php echo sprintf(__('Total products: %d.'), $module->getProductCount()); ?></li>
+                                    </ul>
+                                <?php endif; ?>
                             </div>
                         </div>
                     </div>
-
 
                 </div>
             </div>

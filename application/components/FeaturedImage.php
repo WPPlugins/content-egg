@@ -5,6 +5,8 @@ namespace ContentEgg\application\components;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\helpers\ImageHelper;
+use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\components\ExternalFeaturedImage;
 
 /**
  * FeaturedImage class file
@@ -15,8 +17,6 @@ use ContentEgg\application\helpers\ImageHelper;
  */
 class FeaturedImage {
 
-    private $app_params = array();
-
     public function __construct()
     {
         if (\is_admin())
@@ -25,8 +25,21 @@ class FeaturedImage {
 
     public function adminInit()
     {
+        if (GeneralConfig::getInstance()->option('external_featured_images') != 'disabled')
+            return;
+
         // priority 11 - after meta save
         \add_action('save_post', array($this, 'setImage'), 11, 2);
+    }
+
+    public static function doAction($post_id, $item = null)
+    {
+        if (GeneralConfig::getInstance()->option('external_featured_images') == 'disabled')
+        {
+            if (!\has_post_thumbnail($post_id))
+                FeaturedImage::setFeaturedImage($post_id, $item);
+        } else
+            ExternalFeaturedImage::setExternalFeaturedImage($post_id, $item);
     }
 
     public function setImage($post_id)
@@ -40,44 +53,55 @@ class FeaturedImage {
         if (\has_post_thumbnail($post_id))
             return;
 
-        $modules_ids = ModuleManager::getInstance()->getParserModulesIdList();
-        foreach ($modules_ids as $module_id)
-        {
-            if (self::setFuturedImageByModule($post_id, $module_id))
-                return;
-        }
+        self::setFeaturedImage($post_id);
     }
 
-    public static function setFuturedImageByModule($post_id, $module_id)
+    public static function setFeaturedImage($post_id, $item = null)
     {
-        $module = ModuleManager::factory($module_id);
-        $featured_image = $module->config('featured_image', false);
-        if (!$featured_image)
-            return false;
-
-        $data = ContentManager::getData($post_id, $module->getId());
-        if (!$data)
-            return false;
-
-        if ($featured_image == 'second' && isset($data[1]))
-            unset($data[0]);
-        elseif ($featured_image == 'last')
-            $data = array_reverse($data);
-        elseif ($featured_image == 'rand')
-            shuffle($data);
-
-        require_once( \ABSPATH . 'wp-admin/includes/image.php' );
+        if ($item)
+            $data = array($item);
+        else
+            $data = self::getData($post_id);
 
         foreach ($data as $d)
         {
-            $img_file = self::getImgFile($d);
-            if (!$img_file)
+            if (!$img_file = self::getImgFile($d))
                 continue;
 
             return self::attachThumbnail($img_file, $post_id, $d['title']);
-        } //data foreach
-
+        }
         return false;
+    }
+
+    public static function getData($post_id)
+    {
+        $modules_ids = ModuleManager::getInstance()->getParserModulesIdList();
+        $data = array();
+        foreach ($modules_ids as $module_id)
+        {
+            $module = ModuleManager::factory($module_id);
+            if (!$featured_image = $module->config('featured_image', false))
+                continue;
+
+            if (!$d = ContentManager::getData($post_id, $module->getId()))
+                continue;
+
+            if ($featured_image == 'second' && isset($d[1]))
+                unset($d[0]);
+            elseif ($featured_image == 'last')
+                $d = array_reverse($d);
+            elseif ($featured_image == 'rand')
+                shuffle($d);
+
+            $data = array_merge($data, $d);
+        }
+
+        foreach ($data as $i => $d)
+        {
+            if (empty($d['img']))
+                unset($data[$i]);
+        }
+        return array_values($data);
     }
 
     public static function getImgFile($item)

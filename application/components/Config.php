@@ -230,7 +230,6 @@ abstract class Config {
 
     public function render_checkbox_list($args)
     {
-
         echo '<div class="cegg-checkboxgroup">';
         foreach ($args['checkbox_options'] as $value => $name)
         {
@@ -245,7 +244,7 @@ abstract class Config {
             . esc_attr($args['name']) . '][' . esc_attr($value) . ']" id="'
             . esc_attr($args['label_for'] . '-' . $value), '"'
             . $checked . ' value="' . esc_attr($value) . '" />';
-            echo $name;
+            echo esc_html($name);
             echo '</label>';
             echo '</div>';
         }

@@ -105,7 +105,8 @@ class AEModule extends AffiliateParserModule {
         }
 
         // 1. Url passed?
-        $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && $this->getShopHost() == TextHelper::getHostName($keyword);
+        $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && TextHelper::getDomainWithoutSubdomain($this->getShopHost()) == TextHelper::getHostName($keyword);
+
         if ($is_url_passed)
         {
             $url = $keyword;
@@ -169,7 +170,7 @@ class AEModule extends AffiliateParserModule {
 
             $content->orig_url = $r['orig_url'];
             $content->domain = TextHelper::getHostName($r['orig_url']);
-            $content->merchant = TemplateHelper::getNameFromDomain($content->domain);
+            //$content->merchant = TemplateHelper::getNameFromDomain($content->domain);
             $content->img = $r['img'];
             $content->title = $r['title'];
             $content->description = $r['description'];
@@ -244,31 +245,35 @@ class AEModule extends AffiliateParserModule {
             try
             {
                 $r = ParserManager::getInstance()->parseProduct($item['orig_url']);
-
-                $items[$i]['price'] = $r['price'];
-                $items[$i]['priceOld'] = $r['old_price'];
-                $items[$i]['currencyCode'] = $r['currency'];
-                $items[$i]['currency'] = TextHelper::currencyTyping($items[$i]['currencyCode']);
-                $items[$i]['availability'] = $r['in_stock'];
-                if ($r['in_stock'])
-                    $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
-                else
-                    $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
-
-                if (!$items[$i]['availability'])
-                    $items[$i]['price'] = 0;
-
-                if (isset($r['rating']))
-                    $items[$i]['rating'] = $r['rating'];
-
-                // update url if deeplink changed
-                $items[$i]['url'] = LinkHandler::createAffUrl($r['orig_url'], $this->config('deeplink'), $item);
             } catch (\Exception $e)
             {
+                if ($e->getCode() == 404 || $e->getCode() == 410)
+                {
+                    $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
+                    $items[$i]['availability'] = $items[$i]['stock_status'];
+                }
                 continue;
             }
-        }
 
+            $items[$i]['price'] = $r['price'];
+            $items[$i]['priceOld'] = $r['old_price'];
+            $items[$i]['currencyCode'] = $r['currency'];
+            $items[$i]['currency'] = TextHelper::currencyTyping($items[$i]['currencyCode']);
+            $items[$i]['availability'] = $r['in_stock'];
+            if ($r['in_stock'])
+                $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
+            else
+                $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
+            if (isset($r['rating']))
+                $items[$i]['rating'] = $r['rating'];
+
+            // update url if deeplink changed
+            $items[$i]['url'] = LinkHandler::createAffUrl($r['orig_url'], $this->config('deeplink'), $item);
+
+            // update image (amazon)
+            if (!$this->config('save_img') && $r['img'])
+                $items[$i]['img'] = $r['img'];
+        }
         return $items;
     }
 
@@ -299,7 +304,6 @@ class AEModule extends AffiliateParserModule {
         {
             $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d);
         }
-
         return parent::viewDataPrepare($data);
     }
 

@@ -1,10 +1,10 @@
-﻿=== Content Egg ===
+=== Content Egg ===
 Contributors: keywordrush,wpsoul
-Tags: content, affiliate, autoblogging, amazon, affilinet, coupons, linkshare, shareasale, ozon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
+Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.1
-Tested up to: 5.2
+Tested up to: 5.5
 Requires PHP: 5.4
-Stable tag: 4.9.8
+Stable tag: 5.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,7 @@ All in one sollution for creating affiliate websites.
 * Custom output templates.
 * Works with any theme.
 * Works through official API.
-* Works with wordpress shortcodes. 
+* Works with Wordpress shortcodes. 
 
 [youtube https://www.youtube.com/watch?v=SdDfdJaVRlg]
 
@@ -41,14 +41,12 @@ All in one sollution for creating affiliate websites.
 * It's very simple and fast: multiple search and add data directly to the post editing page without reloading the page.
 * You can also setup autoblogging and plugin will create posts with relevant content by your schedule. 
 
-> <strong>PRO version</strong><br>
->Do you want to get even more? Pro version offers tons of additional modules and extended functions. 
+> <strong>CE PRO version</strong><br>
+>Do you want to get even more? Pro version offers tons of additional modules and extended features. 
 >
->Modules of free version: Amazon, Pixabay, Youtube, Commission Junction Links, Skimlinks Coupons, Related Keywords, RSS Fetcher, GdeSlon, Offer.
+>Modules of free version: CJ Links, Coupon, GdeSlon, GoogleImages, Offer, Pixabay, Related Keywords, RSS Fetcher, Skimlinks Coupons, Youtube.
 >
->Additional modules of PRO version: Admitad (coupons only), Aliexpress (multicurrency), Amazon (all locales), Avantlink, Bol.com (NL,BE), CityAds.com, CJ.com (products & links), Clickbank, Ebay (all locales), Envato (Themeforest, Codecanyon,...), Flipkart, Impactradius, Kelkoogroup, Rakuten LinkShare, Linkwise, Lomadee.com (products and coupons), Optimisemedia, Ozon, Paytm.com, Pepperjam, Shareasale, Skimlinks (coupons only), Tradedoubler (products and coupons), Tradetracker (products and coupons), Udemy, Viglink (+search by URL feature), Walmart, Bing Images, Flickr Images, Google Books, Google Images, Google News, Qwant Images
->
->And we don't stop on these modules. All buyers of pro version can suggest us new module. 
+>Additional modules of PRO version: Admitad Coupons, Aliexpress, Amazon (all locales), Avantlink, Bol.com, CJ.com products, Daisycon, Ebay, Envato, Flipkart, Impactradius, Kelkoogroup, Rakuten LinkShare, Linkwise, Lomadee.com, Optimisemedia, Paytm.com, Pepperjam, Shareasale, Tradedoubler, Tradetracker, Udemy, Viglink, Walmart, Bing Images, Flickr Images, Google Books, Google Images, Google News, Qwant Images, Twitter and more...
 >
 >Visit us at [www.keywordrush.com/contentegg](https://www.keywordrush.com/contentegg "Content Egg Pro").
 
@@ -62,7 +60,7 @@ Content Egg plugin can create sites on autopilot! Everything you need - it's jus
 **Requirements**
 
 * PHP 5.4+ (note, Wordpress without plugin needs PHP 5.2.4+).
-* Wordpress 4.2.2+.
+* Wordpress 4.6.1+.
 
 This section describes how to install the plugin and get it working.
 
@@ -72,14 +70,6 @@ This section describes how to install the plugin and get it working.
 1. You can find manual how to configure each module - [Content Egg User Guide](https://www.keywordrush.com/docs/content-egg/)
 
 == Frequently Asked Questions ==
-
-= How to use plugin for monetization =
-
-Content Egg has Amazon module. Just insert your API key and you can add different products from Amazon to posts. You can set lifetime for updating price of products. Also, you can create list of best offers and insert key for autoupdating, so, plugin will update list with actual offers from Amazon. PRO version has many other modules, like Ebay, Zanox, Aliexpress and others.
-
-= Is it possible to use plugin without Amazon module. For example, only for youtube videos? =
-
-Of course, you can activate only one module if you want.
 
 = Is it difficult to make templates for the modules? =
 
@@ -96,6 +86,31 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+= 5.0.0 =
+* New: Offer Module: Global XPath and Deeplink settings.
+* New: Offer Module: Multiple XPath queries.
+* New: Offer Module: Display the last occurred error.
+* New: Multiple deeplinks for subdomains.
+* New: Delay in seconds between each post prefill.
+* New: "hide" shortcode parameter to hide some product data.
+* New: "customizable" block template + "show" parameter to show only one information about a product (like price, title, button).
+* New: Overwrite WooCommerce button text for external products.
+* New: External featured images by URL.
+* New: Product filter in shortcodes: https://www.keywordrush.com/docs/content-egg/Shortcodes.html#products
+* New: Cashback Tracker plugin integration: https://www.keywordrush.com/cashbacktracker
+* New: Shortcode parameter: disable_features for "item" template.
+* New: Product groups in shortcodes.
+* New: Block template: Sorted offers list with product images + group tabs.
+* New: Block template: Sorted offers list with store logos + group pills.
+* New: AE modules: Option to hide small logos.
+* New: Shortcode parameter: cols - number of columns for grid templates.
+* Fix: GoogleNews module results.
+* Deprecated: Amazon module: https://www.keywordrush.com/docs/content-egg/Amazon.html#amazon_apiv4_deprecated
+
+= 4.9.9 =
+* New: Lomadee link builder. Syntax for Deeplink: [lomadee][sourceId]
+* Improvement: CJ modules: Developer keys have been deprecated. Please use personal access tokens instead.
 
 = 4.9.8 =
 * New: Product management tool.

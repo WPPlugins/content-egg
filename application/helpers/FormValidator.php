@@ -68,33 +68,6 @@ class FormValidator {
 
     // --------------------------------------------------------------------
 
-    /**
-     * Match one field to another
-     *
-     * @param	string	$str	string to compare against
-     * @param	string	$field
-     * @return	bool
-     */
-    public static function matches($str, $field)
-    {
-        return isset($this->_field_data[$field], $this->_field_data[$field]['postdata']) ? ($str === $this->_field_data[$field]['postdata']) : FALSE;
-    }
-
-    // --------------------------------------------------------------------
-
-    /**
-     * Differs from another field
-     *
-     * @param	string
-     * @param	string	field
-     * @return	bool
-     */
-    public static function differs($str, $field)
-    {
-        return !(isset($this->_field_data[$field]) && $this->_field_data[$field]['postdata'] === $str);
-    }
-
-    // --------------------------------------------------------------------
 
     /**
      * Minimum Length
@@ -229,44 +202,6 @@ class FormValidator {
     }
 
     // --------------------------------------------------------------------
-
-    /**
-     * Valid Emails
-     *
-     * @param	string
-     * @return	bool
-     */
-    public static function valid_emails($str)
-    {
-        if (strpos($str, ',') === FALSE)
-        {
-            return $this->valid_email(trim($str));
-        }
-
-        foreach (explode(',', $str) as $email)
-        {
-            if (trim($email) !== '' && $this->valid_email(trim($email)) === FALSE)
-            {
-                return FALSE;
-            }
-        }
-
-        return TRUE;
-    }
-
-    // --------------------------------------------------------------------
-
-    /**
-     * Validate IP Address
-     *
-     * @param	string
-     * @param	string	'ipv4' or 'ipv6' to validate a specific IP format
-     * @return	bool
-     */
-    public static function valid_ip($ip, $which = '')
-    {
-        return $this->CI->input->valid_ip($ip, $which);
-    }
 
     // --------------------------------------------------------------------
 
@@ -460,37 +395,6 @@ class FormValidator {
     // --------------------------------------------------------------------
 
     /**
-     * Prep data for form
-     *
-     * This function allows HTML to be safely shown in a form.
-     * Special characters are converted.
-     *
-     * @param	string
-     * @return	string
-     */
-    public static function prep_for_form($data = '')
-    {
-        if ($this->_safe_form_data === FALSE OR empty($data))
-        {
-            return $data;
-        }
-
-        if (is_array($data))
-        {
-            foreach ($data as $key => $val)
-            {
-                $data[$key] = $this->prep_for_form($val);
-            }
-
-            return $data;
-        }
-
-        return str_replace(array("'", '"', '<', '>'), array('&#39;', '&quot;', '&lt;', '&gt;'), stripslashes($data));
-    }
-
-    // --------------------------------------------------------------------
-
-    /**
      * Prep URL
      *
      * @param	string
@@ -509,32 +413,6 @@ class FormValidator {
         }
 
         return $str;
-    }
-
-    // --------------------------------------------------------------------
-
-    /**
-     * Strip Image Tags
-     *
-     * @param	string
-     * @return	string
-     */
-    public static function strip_image_tags($str)
-    {
-        return $this->CI->security->strip_image_tags($str);
-    }
-
-    // --------------------------------------------------------------------
-
-    /**
-     * XSS Clean
-     *
-     * @param	string
-     * @return	string
-     */
-    public static function xss_clean($str)
-    {
-        return $this->CI->security->xss_clean($str);
     }
 
     // --------------------------------------------------------------------

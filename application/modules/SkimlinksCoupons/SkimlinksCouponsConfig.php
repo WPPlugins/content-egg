@@ -17,10 +17,10 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
     {
         $optiosn = array(
             'publicKey' => array(
-                'title' => 'Public Key <span class="cegg_required">*</span>',
+                'title' => 'Client ID <span class="cegg_required">*</span>',
                 'description' =>
-                sprintf(__('You can apply for an API key by logging in to the %s and requesting approval under Tools -> APIs -> Merchant', 'content-egg'), '<a target="_blank" href="http://www.keywordrush.com/go/skimlinks">Skimlinks Publisher Hub</a>') . ' ' .
-                __('Once you are approved the same page will display your Public Key, Account Type and your Account Id.', 'content-egg'),
+                sprintf(__('You can apply for an API key by logging in to the %s and requesting approval under Toolbox ->  API Authentication credentials', 'content-egg'), '<a target="_blank" href="http://www.keywordrush.com/go/skimlinks">Skimlinks Publisher Hub</a>') . ' ' .
+                __('Once you are approved the same page will display your Client ID and your User Id.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -28,11 +28,12 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'required'),
                         'when' => 'is_active',
-                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Public Key'),
+                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Client ID'),
                     ),
                 ),
                 'section' => 'default',
             ),
+            /*
             'accountType' => array(
                 'title' => 'Account Type <span class="cegg_required">*</span>',
                 'callback' => array($this, 'render_input'),
@@ -47,8 +48,10 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                 ),
                 'default' => 'publisher_admin'
             ),
+             * 
+             */
             'accountId' => array(
-                'title' => 'Account ID <span class="cegg_required">*</span>',
+                'title' => 'Publisher Id <span class="cegg_required">*</span>',
                 'callback' => array($this, 'render_input'),
                 'default' => '',
                 'validator' => array(
@@ -56,7 +59,7 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'required'),
                         'when' => 'is_active',
-                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Account ID'),
+                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Publisher Id'),
                     ),
                 ),
                 'section' => 'default',
@@ -71,7 +74,7 @@ class SkimlinksCouponsConfig extends AffiliateParserModuleConfig {
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'required'),
                         'when' => 'is_active',
-                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Account ID'),
+                        'message' => sprintf(__('The field "%s" can not be empty.', 'content-egg'), 'Site ID'),
                     ),
                 ),
                 'section' => 'default',

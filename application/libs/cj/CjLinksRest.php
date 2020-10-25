@@ -20,6 +20,7 @@ class CjLinksRest extends RestClient {
 
     const API_URI_BASE = 'https://linksearch.api.cj.com/v2';
 
+    private $access_token;
     private $dev_key;
 
     /**
@@ -29,24 +30,23 @@ class CjLinksRest extends RestClient {
         'xml',
     );
 
-    /**
-     * Constructor
-     * @param  string $responseType
-     */
-    public function __construct($dev_key, $responseType = 'xml')
+    public function __construct($access_token, $dev_key = '', $responseType = 'xml')
     {
         $this->setResponseType($responseType);
         $this->setUri(self::API_URI_BASE);
+        $this->access_token = $access_token;
         $this->dev_key = $dev_key;
     }
 
     public function search($query, array $params = array())
     {
         $params['keywords'] = $query;
-        $this->setCustomHeaders(array('Authorization' => $this->dev_key));
+        if ($this->access_token)
+            $this->setCustomHeaders(array('Authorization' => 'Bearer ' . $this->access_token));
+        else
+            $this->setCustomHeaders(array('Authorization' => $this->dev_key));
 
         $response = $this->restGet('/link-search', $params);
         return $this->_decodeResponse($response);
     }
-
 }

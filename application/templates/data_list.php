@@ -2,6 +2,10 @@
 
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\helpers\TextHelper;
+
+if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
+    \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
+
 ?>
 
 <div class="egg-container egg-list">
@@ -27,7 +31,7 @@ use ContentEgg\application\helpers\TextHelper;
                     <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-title-rating">
                             <span class="rating_default"><?php
-                                echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
+                                echo str_repeat("<span>★</span>", (int) $item['rating']);
                                 echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                                 ?></span>
                             <?php if (!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>

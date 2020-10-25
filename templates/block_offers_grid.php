@@ -9,6 +9,10 @@
 __('Grid with prices (3 column)', 'content-egg-tpl');
 
 use ContentEgg\application\helpers\TemplateHelper;
+
+if (empty($cols) || $cols > 12)
+    $cols = 3;
+$col_size = ceil(12 / $cols);
 ?>
 <div class="egg-container egg-grid">
     <?php if ($title): ?>
@@ -23,7 +27,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
                 <?php foreach ($items as $item): ?>
 
-                    <div class="col-md-4 cegg-gridbox"> 
+                    <div class="col-md-<?php echo $col_size; ?> cegg-gridbox"> 
                         <a rel="nofollow" target="_blank" href="<?php echo esc_url($item['url']) ?>">
 
                             <div class="cegg-thumb">
@@ -50,7 +54,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                             <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                                 <div class="cegg-title-rating">
                                     <span class="rating_small"><?php
-                                        echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
+                                        echo str_repeat("<span>★</span>", (int) $item['rating']);
                                         echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                                         ?></span>
                                     <?php if (!empty($item['reviewsCount'])): ?><small class="cegg-reviews-count small-text">(<?php echo (int) $item['reviewsCount']; ?>)</small><?php endif; ?>
@@ -84,10 +88,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </a>
                     </div>
 
-
-
                     <?php $i++; ?>
-                    <?php if ($i % 3 == 0): ?>
+                    <?php if ($i % $cols == 0): ?>
                         <div class="clearfix"></div>
                     <?php endif; ?>             
                 <?php endforeach; ?>  

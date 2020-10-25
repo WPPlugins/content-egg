@@ -36,6 +36,11 @@ class LinkHandler {
         // profitshare fix. return if url already created
         if (!empty($item['url']) && strstr($item['url'], '/l.profitshare.ro/'))
             return $item['url'];
+        // lomadee fix. return if url already created
+        if (!empty($item['url']) && strstr($item['url'], '/redir.lomadee.com/') && !strstr($item['url'], 'https://redir.lomadee.com/v2/deeplink?url='))
+            return $item['url'];
+
+        $deeplink = self::getMultiDeeplink($deeplink, $url);
 
         if (!$deeplink)
         {
@@ -48,6 +53,14 @@ class LinkHandler {
         {
             // ProfitShare link creator
             $result = self::getProfitshareLink($url, $deeplink, $item);
+        } elseif (substr(trim($deeplink), 0, 9) == '[lomadee]')
+        {
+            // Trovaprezzi link creator
+            $result = self::getLomadeeLink($url, $deeplink, $item);
+        } elseif (substr(trim($deeplink), 0, 13) == '[trovaprezzi]')
+        {
+            // Lomadee link creator
+            $result = self::getTrovaprezziLink($url, $deeplink, $item);
         } elseif (strstr($deeplink, '{{') && strstr($deeplink, '}}'))
         {
             // template deeplink
@@ -58,10 +71,6 @@ class LinkHandler {
             $result = self::getUrlWithTail($url, $deeplink);
         } else
         {
-            // deeplink
-            // @todo: subid
-            //if ($subid)
-            //$deeplink = Cpa::deeplinkSetSubid($deeplink, $subid);
             $result = $deeplink . urlencode($url);
         }
         if ($subid)
@@ -74,6 +83,11 @@ class LinkHandler {
 
     public static function getUrlWithTail($url, $tail)
     {
+        // replace params in URL
+        parse_str($tail, $vars);
+        if (count($vars) == 1 && strstr($tail, '='))
+            return \add_query_arg($vars, $url);
+
         $tail = preg_replace('/^[?&]/', '', $tail);
 
         $query = parse_url($url, PHP_URL_QUERY);
@@ -93,8 +107,14 @@ class LinkHandler {
         $template = str_replace('{{url_encoded}}', urlencode($url), $template);
         if ($item)
         {
-            if (!empty($item['post_id']))
-                $template = str_replace('{{post_id}}', urlencode($item['post_id']), $template);
+            global $post;
+            if (isset($item['post_id']))
+                $post_id = $item['post_id'];
+            elseif (!empty($post))
+                $post_id = $post->ID;
+            else
+                $post_id = 0;
+            $template = str_replace('{{post_id}}', urlencode($post_id), $template);
             if (!empty($item['unique_id']))
                 $template = str_replace('{{item_unique_id}}', urlencode($item['unique_id']), $template);
         }
@@ -142,7 +162,7 @@ class LinkHandler {
         curl_setopt($spider, CURLOPT_TIMEOUT, 30);
         curl_setopt($spider, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($spider, CURLOPT_HTTPAUTH, CURLAUTH_ANY);
-        curl_setopt($spider, CURLOPT_USERAGENT, 'Content Egg WP Plugin (http://www.keywordrush.com/en/contentegg)');
+        curl_setopt($spider, CURLOPT_USERAGENT, 'Content Egg WP Plugin (https://www.keywordrush.com/contentegg)');
 
         $data = array();
         $name = 'CE:' . TextHelper::getHostName($url);
@@ -176,7 +196,103 @@ class LinkHandler {
         if (isset($result['result'][0]['ps_url']))
             return $result['result'][0]['ps_url'];
         else
-            $url;
+            return $url;
+    }
+
+    public static function getLomadeeLink($url, $regex, $item = array())
+    {
+        $regex = trim($regex);
+        $parts = explode('][', $regex);
+        if (count($parts) != 2)
+            return $url;
+
+        $sourceId = rtrim($parts[1], ']');
+        $api_url = 'https://api.lomadee.com/v2/15071999399311f734bd1/deeplink/_create?sourceId=' . urlencode($sourceId) . '&url=' . urlencode($url);
+
+        $response = \wp_remote_get($api_url);
+        if (\is_wp_error($response))
+            return $url;
+        $response_code = (int) \wp_remote_retrieve_response_code($response);
+        if ($response_code != 200)
+            return $url;
+        $output = \wp_remote_retrieve_body($response);
+        $result = json_decode($output, true);
+        if (!$result)
+            return $url;
+        if (isset($result['deeplinks'][0]['deeplink']))
+            return $result['deeplinks'][0]['deeplink'];
+        else
+            return $url;
+    }
+
+    public static function getTrovaprezziLink($url, $regex, $item = array())
+    {
+        /**
+         * Note: tracking links include a token in order to ensure that offers are updated as much as possible. 
+         * This token expires in 12 hours!  Therefore   you need to set your script to update your feed at least 
+         * once each 11 hours  , in order to guarantee the correct click tracking!  
+         */
+        if (time() - $item['last_update'] < 11 * 3600)
+            return $item['url'];
+
+        $regex = trim($regex);
+        $parts = explode('][', $regex);
+        if (count($parts) != 2)
+            return $url;
+
+        $path = parse_url($url, PHP_URL_PATH);
+        $path = trim($path, "/");
+        $path = preg_replace('/\.aspx$/', '', $path);
+
+        $partnerId = rtrim($parts[1], ']');
+        $api_url = 'https://quickshop.shoppydoo.it/' . urlencode($partnerId) . '/' . urlencode($path) . '.aspx?format=json';
+
+        $response = \wp_remote_get($api_url);
+        if (\is_wp_error($response))
+            return $url;
+        $response_code = (int) \wp_remote_retrieve_response_code($response);
+        if ($response_code != 200)
+            return $url;
+        $output = \wp_remote_retrieve_body($response);
+        $result = json_decode($output, true);
+        if (!$result)
+            return $url;
+        if (isset($result['offers'][0]['url']))
+            return $result['offers'][0]['url'];
+        else
+            return $url;
+    }
+
+    public static function getMultiDeeplink($deeplink, $url)
+    {
+        if (!strstr($deeplink, ';'))
+            return $deeplink;
+
+        $url_host = TextHelper::urlHost($url);
+        $deeplink_array = str_getcsv($deeplink, ';');
+        $default = '';
+        foreach ($deeplink_array as $da)
+        {
+            $parts = explode(':', $da, 2);
+
+            // default deeplink
+            if (count($parts) == 1)
+                $default = trim($da);
+            elseif (count($parts) == 2)
+            {
+                if (!$default)
+                    $default = trim($parts[1]);
+
+                $host = $parts[0];
+                $host = preg_replace('/^https?:\/\//', '', $host);
+                $host = preg_replace('/^www\./', '', $host);
+
+                if ($host == $url_host)
+                    return trim($parts[1]);
+            }
+        }
+
+        return $default;
     }
 
 }

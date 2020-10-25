@@ -150,11 +150,9 @@ class RestClient {
 
         $client = self::getHttpClient();
 
-        // Обнуляем параметры
         $client->resetParameters();
         $client->setUri($uri);
 
-        // Установка custom headers
         foreach ($this->_custom_header as $header => $value)
         {
             $client->setHeaders($header, $value);
@@ -194,17 +192,20 @@ class RestClient {
             throw new \Exception($error_mess);
         }
 
+        $this->errorHandler($response);
+        return \wp_remote_retrieve_body($response);
+    }
+    
+    protected function errorHandler($response)
+    {
         $response_code = (int) \wp_remote_retrieve_response_code($response);
-
         if ($response_code != 200 && $response_code != 206)
         {
             $response_message = \wp_remote_retrieve_response_message($response);
             $error_mess = "HTTP request status fails: " . $response_code . " - " . $response_message . '.';
             $error_mess .= ' Server replay: ' . \wp_remote_retrieve_body($response);
-            throw new \Exception($error_mess);
+            throw new \Exception($error_mess, $response_code);
         }
-
-        return \wp_remote_retrieve_body($response);
     }
 
     protected function _decodeResponse($response, $responseType = null)

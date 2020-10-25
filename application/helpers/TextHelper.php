@@ -231,6 +231,7 @@ class TextHelper {
 
     public static function clear_utf8($str)
     {
+        $str = str_replace('/', ' ', $str);
         $str = preg_replace("/[^\pL\s\d\-\.\+_]+/ui", '', $str);
         $str = preg_replace("/\s+/ui", ' ', $str);
         return $str;
@@ -499,7 +500,7 @@ class TextHelper {
      */
     public static function isAsin($str)
     {
-        if (preg_match('/B[0-9]{2}[0-9A-Z]{7}|[0-9]{9}(X|0-9])/', $str))
+        if (preg_match('/B[0-9]{2}[0-9A-Z]{7}|[0-9]{9}(X|0-9])|[0-9]{10}/', $str))
             return true;
         else
             return false;
@@ -567,6 +568,34 @@ class TextHelper {
         unset($query_array[$param_name]);
 
         return $url_parts['scheme'] . '://' . $url_parts['host'] . $url_parts['path'] . '?' . http_build_query($query_array);
+    }
+
+    public static function getParamFromPath($path, $param)
+    {
+        $parts = explode('/', $path);
+        $position = array_search($param, $parts);
+
+        if ($position !== false && array_key_exists($position + 1, $parts))
+            return $parts[$position + 1];
+        else
+            return false;
+    }
+
+    public static function getUrlWithoutDomain($url)
+    {
+        if (!$parts = parse_url($url))
+            return false;
+        $res = '';
+        if (isset($parts['path']))
+            $res .= $parts['path'];
+        if (isset($parts['query']))
+            $res .= '?' . $parts['query'];
+        return $res;
+    }
+    
+    public static function urlHost($url)
+    {
+        return strtolower(preg_replace('/^www\./', '', parse_url(strtolower(trim($url)), PHP_URL_HOST)));
     }
 
 }

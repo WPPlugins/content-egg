@@ -145,7 +145,7 @@ $barcodes = array(
                     <?php if (!empty($item['extra']['itemAttributes']['Feature'])): ?>
                         <ul>
                             <?php foreach ($item['extra']['itemAttributes']['Feature'] as $k => $feature): ?>
-                                <li><?php echo TemplateHelper::truncate($feature, 100); ?></li>
+                                <li><?php echo TemplateHelper::truncate(__($feature, 'content-egg-tpl'), 100); ?></li>
                                 <?php if ($k >= 3) break; ?>                                    
                             <?php endforeach; ?>
                         </ul>

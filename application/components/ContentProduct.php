@@ -38,5 +38,6 @@ class ContentProduct extends Content {
     public $woo_attr;
     public $features = array();
     public $stock_status;
+    public $group;
 
 }

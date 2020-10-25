@@ -67,11 +67,20 @@ class AEConfig extends AffiliateParserModuleConfig {
             ),
             'save_img' => array(
                 'title' => __('Save images', 'content-egg'),
-                'description' => __('Save images on server', 'content-egg'),
+                'description' => __('Save images on local server.', 'content-egg'),
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
                 'section' => 'default',
             ),
+            'show_small_logos' => array(
+                'title' => __('Small logos', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'true' => __('Show small logos', 'content-egg'),
+                    'false' => __('Hide small logos', 'content-egg'),                    
+                ),
+                'default' => 'true',
+            ),            
         );
 
         $parent = parent::options();

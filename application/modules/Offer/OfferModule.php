@@ -16,6 +16,8 @@ use ContentEgg\application\helpers\TextHelper;
  */
 class OfferModule extends AffiliateParserModule {
 
+    public static $globals = null;
+
     public function info()
     {
         return array(
@@ -59,7 +61,12 @@ class OfferModule extends AffiliateParserModule {
         $parser = new OfferParser();
         foreach ($items as $key => $item)
         {
-            if (empty($item['extra']['priceXpath']))
+            $items[$key]['extra']['last_error'] = '';
+            if (isset($item['extra']['priceXpath']))
+                $custom = $item['extra']['priceXpath'];
+            else
+                $custom = '';
+            if (!$priceXpath = $this->getXpath($item['domain'], $item['extra']['priceXpath']))
                 continue;
 
             if ($item['orig_url'])
@@ -69,18 +76,23 @@ class OfferModule extends AffiliateParserModule {
             else
                 continue;
 
+            $priceXpath = explode('%DELIMITER%', $priceXpath);            
             try
             {
                 $parser->setUrl($url);
-                $price = $parser->xpathScalar($item['extra']['priceXpath']);
-                if (!$price)
-                    continue;
+                $price = $parser->xpathScalar($priceXpath);
             } catch (\Exception $e)
             {
+                $items[$key]['extra']['last_error'] = $e->getMessage();
+                continue;
+            }
+            if (!$price)
+            {
+                $items[$key]['extra']['last_error'] = 'XPath is unable to find price value.';
                 continue;
             }
 
-            // assign new price        
+            // assign new price   
             $items[$key]['price'] = (float) TextHelper::parsePriceAmount($price);
         }
         return $items;
@@ -100,6 +112,7 @@ class OfferModule extends AffiliateParserModule {
             $item['price'] = (float) TextHelper::parsePriceAmount($item['price']);
             $item['priceOld'] = (float) TextHelper::parsePriceAmount($item['priceOld']);
             $item['rating'] = TextHelper::ratingPrepare($item['rating']);
+            $item['domain'] = TextHelper::getHostName($item['orig_url']);
 
             if (!$item['title'])
                 continue;
@@ -108,10 +121,8 @@ class OfferModule extends AffiliateParserModule {
             if ($item['img'] && !filter_var($item['img'], FILTER_VALIDATE_URL))
                 continue;
 
-            if ($item['extra']['deeplink'])
-                $item['url'] = LinkHandler::createAffUrl($item['orig_url'], $item['extra']['deeplink'], $item);
-            else
-                $item['url'] = $item['orig_url'];
+            $deeplink = $this->getDeeplink($item['domain'], $item['extra']['deeplink']);
+            $item['url'] = LinkHandler::createAffUrl($item['orig_url'], $deeplink, $item);
             $return[$key] = $item;
         }
         return $return;
@@ -124,7 +135,59 @@ class OfferModule extends AffiliateParserModule {
 
     public function renderMetaboxModule()
     {
-        $this->render('metabox_module', array('module_id' => $this->getId(), 'module' => $this ));
+        $this->render('metabox_module', array('module_id' => $this->getId(), 'module' => $this));
+    }
+
+    public function viewDataPrepare($data)
+    {
+        foreach ($data as $key => $d)
+        {
+            $deeplink = $this->getDeeplink($d['domain'], $d['extra']['deeplink']);
+            $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d);
+        }
+        return parent::viewDataPrepare($data);
+    }
+
+    public function getDeeplink($domain, $custom = '')
+    {
+        return $this->getGlobalCustomValue('deeplink', $domain, $custom);
+    }
+
+    public function getXpath($domain, $custom = '')
+    {
+        return trim($this->getGlobalCustomValue('xpath', $domain, $custom));
+    }
+
+    public function getGlobal($domain)
+    {
+        if (self::$globals === null)
+        {
+            self::$globals = array();
+            $globals = $this->config('global');
+            foreach ($globals as $global)
+            {
+                self::$globals[$global['domain']] = $global;
+            }
+        }
+
+        if (isset(self::$globals[$domain]))
+            return self::$globals[$domain];
+        else
+            return false;
+    }
+
+    public function getGlobalCustomValue($option, $domain, $custom = '')
+    {
+        if (!$global = $this->getGlobal($domain))
+            return $custom;
+
+        if ($custom && (!isset($global['in_priority']) || !(bool) $global['in_priority']))
+            return $custom;
+
+        if (isset($global[$option]))
+            return $global[$option];
+        else
+            return null;
     }
 
 }

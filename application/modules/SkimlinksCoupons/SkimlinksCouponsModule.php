@@ -151,7 +151,7 @@ class SkimlinksCouponsModule extends AffiliateParserModule {
     {
         if ($this->api_client === null)
         {
-            $this->api_client = new SkimlinksMerchant($this->config('publicKey'), $this->config('accountId'), $this->config('accountType'));
+            $this->api_client = new SkimlinksMerchant($this->config('publicKey'), $this->config('accountId'), 'publisher_admin');
         }
         return $this->api_client;
     }

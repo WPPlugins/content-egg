@@ -69,7 +69,7 @@ class ProductModel extends Model {
         $meta_keys = array();
         foreach ($module_ids as $module_id)
         {
-            $meta_keys[] = "'" . esc_sql(ContentManager::META_PREFIX_DATA . $module_id) . "'";
+            $meta_keys[] = "'" . \esc_sql(ContentManager::META_PREFIX_DATA . $module_id) . "'";
         }
 
         $per_page = 100;
@@ -113,7 +113,8 @@ class ProductModel extends Model {
                 continue;
             $all_products = array_merge($all_products, $this->processModuleData($data, $meta));
         }
-        $this->multipleInsert($all_products);
+        if ($all_products)
+            $this->multipleInsert($all_products);
     }
 
     private function processModuleData(array $data, $meta)
@@ -163,34 +164,6 @@ class ProductModel extends Model {
             $products[] = $product;
         }
         return $products;
-    }
-
-    private function multipleInsert(array $products)
-    {
-        $fields = array_keys(reset($products));
-        $sql = 'INSERT INTO ' . $this->tableName() . ' (' . join(',', $fields) . ') VALUES ';
-        $placeholder = str_repeat('%s, ', count($fields));
-        $placeholder = '(' . rtrim($placeholder, " ,") . ')';
-
-        reset($products);
-
-        $per_page = 200;
-        $pages_count = ceil(count($products) / $per_page);
-
-        for ($i = 0; $i < $pages_count; $i++)
-        {
-            $query = $sql;
-            $values = array();
-            $place_holders = array();
-            for ($j = $i * $per_page; $j < $i * $per_page + $per_page; $j++)
-            {
-                if (!isset($products[$j]))
-                    break;
-                $query .= $this->getDb()->prepare($placeholder, $products[$j]) . ', ';
-            }
-            $query = rtrim($query, " ,") . ';';
-            $this->getDb()->query($query);
-        }
     }
 
     static public function getStockStatuses()

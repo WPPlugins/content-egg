@@ -71,6 +71,10 @@ class Cpa {
 
     static public function deeplinkPrepare($deeplink)
     {
+        // multiple deeplink
+        if (strstr($deeplink, ';'))
+            return $deeplink;
+        
         $cpa = array(
             'ad.admitad.com' => 'ulp',
             'modato.ru' => 'ulp', // lamoda admitad?

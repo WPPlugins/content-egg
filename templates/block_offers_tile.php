@@ -9,6 +9,11 @@
 __('Grid without price (4 column)', 'content-egg-tpl');
 
 use ContentEgg\application\helpers\TemplateHelper;
+
+if (empty($cols) || $cols > 12)
+    $cols = 4;
+$col_size = ceil(12 / $cols);
+
 ?>
 <div class="egg-container egg-grid">
     <?php if ($title): ?>
@@ -21,7 +26,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php foreach ($data as $module_id => $items): ?>
 
                 <?php foreach ($items as $item): ?>
-                    <div class="col-md-3 cegg-gridbox"> 
+                    <div class="col-md-<?php echo $col_size; ?> cegg-gridbox"> 
                         <a rel="nofollow" target="_blank" href="<?php echo esc_url($item['url']) ?>">
 
                             <div class="cegg-thumb">
@@ -38,7 +43,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     </div>
                     <?php
                     $i++;
-                    if ($i % 4 == 0):
+                    if ($i % $cols == 0):
                         ?>
                         <div class="clearfix"></div>
                     <?php endif; ?>             

@@ -44,6 +44,7 @@ class ModuleUpdateScheduler extends Scheduler {
 
         $time = time();
 
+        shuffle($module_ids);
         foreach ($module_ids as $module_id)
         {
             $module = ModuleManager::getInstance()->factory($module_id);
@@ -86,6 +87,7 @@ class ModuleUpdateScheduler extends Scheduler {
             return;
 
         $time = time();
+        shuffle($module_ids);        
         foreach ($module_ids as $module_id)
         {
             $module = ModuleManager::getInstance()->factory($module_id);

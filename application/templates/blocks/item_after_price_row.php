@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\TemplateHelper;
         <?php if (!empty($item['extra']['totalUsed'])): ?>
             <br><?php echo $item['extra']['totalUsed']; ?>
             <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
-            <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currency']); ?>
+            <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currencyCode']); ?>
         <?php endif; ?>
         <?php if (!empty($item['extra']['IsEligibleForSuperSaverShipping'])): ?>
             <br><small class="text-muted text-success"><?php _e('Free shipping', 'content-egg-tpl'); ?></small>

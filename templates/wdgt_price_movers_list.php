@@ -41,7 +41,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php if ($item['price']): ?>
                             <div class="cegg-price">
                                 <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?>
-                                <i class="fa fa-question-circle-o text-muted" title="<?php echo \esc_attr(__('as of', 'content-egg-tpl') . ' ' . TemplateHelper::formatDatetime($item['last_update'])); ?>"></i>
+                                <small><i class="ghidden-xs hidden-sm lyphicon glyphicon-question-sign text-muted" title="<?php echo \esc_attr(__('as of', 'content-egg-tpl') . ' ' . TemplateHelper::formatDatetime($item['last_update'])); ?>"></i></small>
                             </div>
                         <?php endif; ?> 
 
@@ -67,11 +67,11 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <div class="col-md-1 col-sm-1 col-xs-12 text-center">
                     <span class="cegg-discount-off">
                         <?php if ($item['_price_movers']['discount_value'] > 0): ?>
-                            <i class="fa fa-arrow-down text-success"></i>
+                            <i class="glyphicon glyphicon-arrow-down text-success"></i>
                             <span class="text-success">
                             <?php endif; ?>
                             <?php if ($item['_price_movers']['discount_value'] < 0): ?>
-                                <i class="fa fa-arrow-up text-danger"></i>
+                                <i class="glyphicon glyphicon-arrow-up text-danger"></i>
                                 <span class="text-danger">                            
                                 <?php endif; ?>
                                 <?php if ($item['_price_movers']['discount_percent'] != 0): ?>

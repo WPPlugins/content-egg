@@ -7,11 +7,12 @@
         <uib-tab>
             <uib-tab-heading>
                 <strong><?php echo $module->getName(); ?></strong> 
-                <span ng-show="models.<?php echo $module_id; ?>.added.length" class="label" ng-class="{'label-danger':models.<?php echo $module_id; ?>.added_changed, 'label-default':!models.<?php echo $module_id; ?>.added_changed}">{{models.<?php echo $module_id; ?>.added.length}}</span>
+                <span ng-show="models.<?php echo $module_id; ?>.added.length" class="label" ng-class="{
+                            'label-danger':models.<?php echo $module_id; ?>.added_changed, 'label-default':!models.<?php echo $module_id; ?>.added_changed}">{{models.<?php echo $module_id; ?>.added.length}}</span>
             </uib-tab-heading>
 
             <div class="data_panel">
-                
+
                 <div clas="row">
                     <div class="col-md-12 col-lg-6">
                         <input class="input-sm col-sm-6 shortcode-input" ng-model="shortcodes.<?php echo $module_id; ?>" select-on-click readonly type="text" />
@@ -20,13 +21,17 @@
                         $templates = $tpl_manager->getTemplatesList(true);
                         ?>
                         <?php if ($templates): ?>
-                            <select class="input-sm col-sm-6" ng-model="selectedTemplate_<?php echo $module_id; ?>" ng-change="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>);">
+                            <select class="input-sm col-sm-4" ng-model="selectedTemplate_<?php echo $module_id; ?>" ng-change="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>, selectedGroup_<?php echo $module_id; ?>);">
                                 <option value="">&larr; <?php _e('Shortcode Template', 'content-egg'); ?></option>
                                 <?php foreach ($templates as $id => $name): ?>
                                     <option value="<?php echo esc_attr($id); ?>"><?php echo esc_html($name); ?></option>
                                 <?php endforeach; ?>
                             </select>                        
                         <?php endif; ?>
+                        <select ng-show="productGroups.length" class="input-sm col-sm-2" ng-model="selectedGroup_<?php echo $module_id; ?>" ng-change="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>, selectedGroup_<?php echo $module_id; ?>);">
+                            <option value="">&larr; <?php _e('Group', 'content-egg'); ?></option>
+                            <option ng-repeat="group in productGroups" value="{{group}}">{{group}}</option>                
+                        </select>
 
                     </div>
 
@@ -65,7 +70,17 @@
                                 <?php endif; ?>                                
                             </div>
                         </div>
-                        <img ng-show="models.<?php echo $module_id; ?>.processing" src="<?php echo \ContentEgg\PLUGIN_RES . '/img/loader.gif' ?>" />
+                        
+                        <?php if ($module->isFeedModule() && $module->isImportTime()): ?>
+                            <img ng-show="models.<?php echo $module_id; ?>.processing" src="<?php echo \ContentEgg\PLUGIN_RES . '/img/importing.gif' ?>" /> 
+                            <span ng-show="models.<?php echo $module_id; ?>.processing">
+                                <?php _e('Loading data feed... Please wait...', 'content-egg');?>
+                                <?php //_e('It may take a minute or two.', 'content-egg');?>
+                            </span>
+                        <?php else: ?>
+                            <img ng-show="models.<?php echo $module_id; ?>.processing" src="<?php echo \ContentEgg\PLUGIN_RES . '/img/loader.gif' ?>" />
+                        <?php endif;?>
+                        
                     </div>
                     <div class="col-md-12 col-lg-6">
                         <div ng-show="!models.<?php echo $module_id; ?>.processing">

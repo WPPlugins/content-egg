@@ -5,6 +5,7 @@ namespace ContentEgg\application;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\BlockTemplateManager;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * BlockShortcode class file
@@ -32,7 +33,7 @@ class BlockShortcode {
     }
 
     private function prepareAttr($atts)
-    {
+    {       
         $a = \shortcode_atts(array(
             'modules' => null,
             'template' => '',
@@ -45,6 +46,12 @@ class BlockShortcode {
             'sort' => '',
             'order' => '',
             'currency' => '',
+            'groups' => '',
+            'group' => '',
+            'products' => '',
+            'product' => '',            
+            'hide' => '',            
+            'show' => '',            
                 ), $atts);
 
         $a['next'] = (int) $a['next'];
@@ -53,6 +60,19 @@ class BlockShortcode {
         $a['cols'] = (int) $a['cols'];
         $a['title'] = \sanitize_text_field($a['title']);
         $a['currency'] = strtoupper(TextHelper::clear($a['currency']));
+        $a['groups'] = \sanitize_text_field($a['groups']);
+        $a['group'] = \sanitize_text_field($a['group']);
+        $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);        
+        $a['show'] = strtolower(TextHelper::clear($a['show']));        
+        
+        if ($a['group'] && !$a['groups'])
+            $a['groups'] = $a['group'];
+        if ($a['groups'])
+            $a['groups'] = TextHelper::getArrayFromCommaList($a['groups']);
+        if ($a['product'] && !$a['products'])
+            $a['products'] = $a['product'];
+        if ($a['products'])
+            $a['products'] = TextHelper::getArrayFromCommaList($a['products']);
 
         $allowed_sort = array('price');
         $allowed_order = array('asc', 'desc');

@@ -25,10 +25,14 @@ class AmazonModule extends AffiliateParserModule {
     {
         return array(
             'name' => 'Amazon',
-            'api_agreement' => 'https://affiliate-program.amazon.com/gp/advertising/api/detail/agreement.html',
             'description' => __('Adds products from Amazon.', 'content-egg'),
         );
     }
+    
+    public function isDeprecated()
+    {
+        return true;
+    }    
 
     public function getParserType()
     {

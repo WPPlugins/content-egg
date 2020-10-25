@@ -6,6 +6,7 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ModuleTemplateManager;
 use ContentEgg\application\components\Shortcoded;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * EggShortcode class file
@@ -19,9 +20,6 @@ class EggShortcode {
     const shortcode = 'content-egg';
 
     private static $instance = null;
-
-    //private $items = array();
-    //private $item_pointer = array();
 
     public static function getInstance()
     {
@@ -39,7 +37,7 @@ class EggShortcode {
 
     private function prepareAttr($atts)
     {
-        $a = shortcode_atts(array(
+        $a = \shortcode_atts(array(
             'module' => null,
             'limit' => 0,
             'offset' => 0,
@@ -50,6 +48,12 @@ class EggShortcode {
             'post_id' => 0,
             'cols' => 0,
             'currency' => '',
+            'groups' => '',
+            'group' => '',
+            'disable_features' => 0,
+            'products' => '',
+            'product' => '',
+            'hide' => '',
                 ), $atts);
 
         $a['next'] = (int) $a['next'];
@@ -60,7 +64,19 @@ class EggShortcode {
         $a['title'] = \sanitize_text_field($a['title']);
         $a['post_id'] = (int) $a['post_id'];
         $a['cols'] = (int) $a['cols'];
+        $a['disable_features'] = filter_var($a['disable_features'], FILTER_VALIDATE_BOOLEAN);
         $a['currency'] = strtoupper(TextHelper::clear($a['currency']));
+        $a['groups'] = \sanitize_text_field($a['groups']);
+        $a['group'] = \sanitize_text_field($a['group']);
+        $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);        
+        if ($a['group'] && !$a['groups'])
+            $a['groups'] = $a['group'];
+        if ($a['groups'])
+            $a['groups'] = TextHelper::getArrayFromCommaList($a['groups']);
+        if ($a['product'] && !$a['products'])
+            $a['products'] = $a['product'];
+        if ($a['products'])
+            $a['products'] = TextHelper::getArrayFromCommaList($a['products']);
 
         if ($a['template'] && $a['module'])
         {

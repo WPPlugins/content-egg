@@ -17,5 +17,6 @@ class ExtraDataAE extends ExtraData {
     public $comments = array();
     public $images = array();
     public $data = array();
+    public $last_error = array();
 
 }

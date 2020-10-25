@@ -5,6 +5,7 @@ namespace ContentEgg\application\components;
 use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\LocalRedirect;
+use ContentEgg\application\admin\GeneralConfig;
 
 /**
  * ParserModule abstract class file
@@ -70,7 +71,7 @@ abstract class ParserModule extends Module {
                     $url = $item['img'];
                 else
                     $url = $item['url'];
-                
+
                 if ($url)
                 {
                     $domain = TextHelper::getHostName($url);
@@ -97,7 +98,7 @@ abstract class ParserModule extends Module {
                         $item['img_file'] = ltrim(trailingslashit($uploads['subdir']), '\/') . $local_img_name;
                     }
                 }
-                $data[$key] = $item;                
+                $data[$key] = $item;
             }
         }
         return $data;
@@ -116,6 +117,15 @@ abstract class ParserModule extends Module {
 
     public function viewDataPrepare($data)
     {
+        // cashback integration
+        if (GeneralConfig::getInstance()->option('cashback_integration') == 'enabled' && class_exists('\CashbackTracker\application\Plugin'))
+        {
+            foreach ($data as $key => $d)
+            {
+                $data[$key]['url'] = \CashbackTracker\application\components\DeeplinkGenerator::maybeAddTracking($d['url']);
+            }
+        }
+
         // local redirect
         if ($this->config('set_local_redirect'))
         {
@@ -125,7 +135,6 @@ abstract class ParserModule extends Module {
                 $data[$key]['url'] = LocalRedirect::createRedirectUrl($d);
             }
         }
-
         return $data;
     }
 

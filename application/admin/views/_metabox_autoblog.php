@@ -2,7 +2,6 @@
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\AdminHelper;
-
 ?>
 <table cellspacing="2" cellpadding="5" style="width: 100%;" class="form-table">
     <tbody>
@@ -309,7 +308,7 @@ use ContentEgg\application\helpers\AdminHelper;
 
                 <select name="item[category]" id="category">
                     <?php if ($batch): ?>
-                        <option value="-1" <?php \selected($item['category'], -1); ?>>[ <?php _e('Create Automatically', 'content-egg');?> ]</option>
+                        <option value="-1" <?php \selected($item['category'], -1); ?>>[ <?php _e('Create Automatically', 'content-egg'); ?> ]</option>
                     <?php endif; ?>
                     <?php foreach ($categories as $c_id => $c_name): ?>
                         <option value="<?php echo \esc_attr($c_id); ?>" <?php \selected($item['category'], $c_id); ?>>
@@ -429,8 +428,28 @@ use ContentEgg\application\helpers\AdminHelper;
                     <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>
                 </p>                
             </td>
-        </tr>          
+        </tr>
 
+            <tr class="form-field">
+                <th valign="top" scope="row">
+                    <label for="status"><?php _e('Product condition', 'content-egg'); ?></label>
+                </th>
+                <td>
+                    <select id="product_condition" name="item[product_condition]">
+                        <option value=""<?php if (!$item['product_condition']) echo ' selected="selected"'; ?>><?php echo __('Any', 'content-egg');?></option>
+                        <option value="new"<?php if ($item['product_condition'] == 'new') echo ' selected="selected"'; ?>><?php echo __('New', 'content-egg');?></option>
+                        <option value="used"<?php if ($item['product_condition'] == 'used') echo ' selected="selected"'; ?>><?php echo __('Used', 'content-egg');?></option>
+                        <option value="refurbished"<?php if ($item['product_condition'] == 'refurbished') echo ' selected="selected"'; ?>><?php echo __('Refurbished', 'content-egg');?></option>
+                        <option value="new_other"<?php if ($item['product_condition'] == 'new_other') echo ' selected="selected"'; ?>><?php echo __('Open box, no signs (Ebay only)', 'content-egg');?></option>
+                        <option value="seller_refurbished"<?php if ($item['product_condition'] == 'seller_refurbished') echo ' selected="selected"'; ?>><?php echo __('Seller refurbished (Ebay only)', 'content-egg');?></option>
+                        <option value="for_parts"<?php if ($item['product_condition'] == 'for_parts') echo ' selected="selected"'; ?>><?php echo __('For parts or not working (Ebay only)', 'content-egg');?></option>
+                    </select>
+                <p class="description">
+                    <?php _e('This parameter is supported only by the following modules: Amazon, Ebay', 'content-egg'); ?>
+                </p>                
+                    
+                </td>
+            </tr>   
 
         <tr class="form-field">
             <th valign="top" scope="row">
@@ -451,7 +470,7 @@ use ContentEgg\application\helpers\AdminHelper;
                     <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>
                 </p>                  
             </td>
-        </tr>    
+        </tr>
 
     </tbody>
 </table>

@@ -52,12 +52,12 @@ else
                             <div class="product-price-new">
                                 <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?>
                                 <?php if ($item['_price_movers']['discount_value'] > 0): ?>
-                                    <i class="fa fa-arrow-down text-success"></i>
+                                    <i class="glyphicon glyphicon-arrow-down text-success"></i>
                                 <?php endif; ?>
                                 <?php if ($item['_price_movers']['discount_value'] < 0): ?>
-                                    <i class="fa fa-arrow-up text-danger"></i>
+                                    <i class="glyphicon glyphicon-arrow-up text-danger"></i>
                                 <?php endif; ?>
-                                <i class="fa fa-question-circle-o text-muted" title="<?php echo \esc_attr(__('as of', 'content-egg-tpl') . ' ' . TemplateHelper::formatDatetime($item['_price_movers']['create_date'])); ?>"></i>
+                                <small><i class="hidden-xs hidden-sm glyphicon glyphicon-info-sign text-muted" title="<?php echo \esc_attr(__('as of', 'content-egg-tpl') . ' ' . TemplateHelper::formatDatetime($item['_price_movers']['create_date'])); ?>"></i></small>
                             </div>
                         <?php endif; ?>
                     </div>

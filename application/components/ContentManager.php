@@ -190,10 +190,6 @@ class ContentManager {
         if (!$data || !is_array($data))
             return $data;
 
-        if ($module_id == 'Amazon')
-        {
-            $data = \ContentEgg\application\modules\Amazon\AmazonModule::fixUniqueIds($data);
-        }
         return $data;
     }
 
@@ -274,7 +270,6 @@ class ContentManager {
     {
         $is_ssl = \is_ssl();
         $http_home_url = str_replace('https://', 'http://', \home_url('/'));
-        //$base_currency = GeneralConfig::getInstance()->option('base_currency');
 
         foreach ($data as $key => $d)
         {
@@ -490,7 +485,7 @@ class ContentManager {
             'comment_approved' => 1,
         );
 
-        $is_rehub_theme = (basename(\get_template_directory()) == 'rehub') ? true : false;
+        $is_rehub_theme = (in_array(basename(\get_template_directory()), array('rehub', 'rehub-theme'))) ? true : false;
         $rehub_post_type = \get_post_meta($post_id, 'rehub_framework_post_type', true);
 
         if ($rehub_post_type && $rehub_post_type == 'review')

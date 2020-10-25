@@ -69,8 +69,8 @@ class MyListTable extends \WP_List_Table {
         $params = array(
             'select' => 'SQL_CALC_FOUND_ROWS *',
             'where' => $where,
-            'limit' => self::per_page,
-            'offset' => $paged * self::per_page,
+            'limit' => static::per_page,
+            'offset' => $paged * static::per_page,
             'order' => $orderby . ' ' . $order,
         );
         $this->items = $this->model->findAll($params);
@@ -79,8 +79,8 @@ class MyListTable extends \WP_List_Table {
         $this->set_pagination_args(
                 array(
                     'total_items' => $total_items,
-                    'per_page' => self::per_page,
-                    'total_pages' => ceil($total_items / self::per_page)
+                    'per_page' => static::per_page,
+                    'total_pages' => ceil($total_items / static::per_page)
         ));
     }
 
@@ -99,7 +99,7 @@ class MyListTable extends \WP_List_Table {
         $current_timestamp = current_time('timestamp');
         $time_diff = $current_timestamp - $modified_timestamp;
         if ($time_diff >= 0 && $time_diff < DAY_IN_SECONDS)
-            $time_diff = human_time_diff($modified_timestamp, $current_timestamp) . __(' back', 'content-egg');
+            $time_diff = human_time_diff($modified_timestamp, $current_timestamp) . __(' ago', 'content-egg');
         else
             $time_diff = TemplateHelper::formatDatetime($item[$col_name], 'mysql', '<br />');
 

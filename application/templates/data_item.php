@@ -1,6 +1,9 @@
 <?php
 
 use ContentEgg\application\helpers\TemplateHelper;
+
+if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
+    \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
 ?>
 
 <?php if ($title): ?>
@@ -23,7 +26,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php if ((int) $item['rating'] > 0 && (int) $item['rating'] <= 5): ?>
                         <div class="cegg-mb10">
                             <span class="rating"><?php
-                                echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
+                                echo str_repeat("<span>★</span>", (int) $item['rating']);
                                 echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
                                 ?>
                             </span>
@@ -31,7 +34,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php elseif (!empty($item['extra']['data']['rating'])): ?>
                         <div class="cegg-mb10">
                             <span class="rating"><?php
-                                echo str_repeat("<span>&#x2605;</span>", $item['extra']['data']['rating']);
+                                echo str_repeat("<span>★</span>", $item['extra']['data']['rating']);
                                 echo str_repeat("<span>☆</span>", 5 - $item['extra']['data']['rating']);
                                 ?></span>   
                         </div>  
@@ -51,7 +54,10 @@ use ContentEgg\application\helpers\TemplateHelper;
                             <mark title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id))); ?>" class="stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
                                 &nbsp;<?php echo \esc_html($stock_status); ?>
                             </mark>
-                        <?php endif; ?>                            
+                        <?php endif; ?>            
+                        <?php if ($cashback_str = TemplateHelper::getCashbackStr($item)): ?>
+                            <div class="cegg-cashback"><?php echo sprintf(__('Plus %s Cash Back', 'content-egg-tpl'), $cashback_str); ?></div>                            
+                        <?php endif; ?>
                     </div>
 
 
