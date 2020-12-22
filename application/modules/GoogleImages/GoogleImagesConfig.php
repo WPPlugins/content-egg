@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\GoogleImages;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModuleConfig;
 
 /**
@@ -46,12 +48,17 @@ class GoogleImagesConfig extends ParserModuleConfig {
             ),
             'entries_per_page' => array(
                 'title' => __('Results', 'content-egg'),
-                'description' => __('Number of results for one query. Can not be more than 8.', 'content-egg'),
+                'description' => __('Number of results for one query.', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 10,
                 'validator' => array(
                     'trim',
                     'absint',
+                    array(
+                        'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
+                        'arg' => 10,
+                        'message' => sprintf(__('The field "%s" can not be more than %d.', 'content-egg'), __('Results', 'content-egg'), 10),
+                    ),
                 ),
                 array(
                     'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),

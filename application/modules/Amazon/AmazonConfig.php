@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Amazon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 use ContentEgg\application\admin\GeneralConfig;
 
@@ -69,8 +71,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
                 'section' => 'default',
-            ),            
-            
+            ),
             'locale' => array(
                 'title' => __('Default locale', 'content-egg'),
                 'description' => __('The branch/locale of Amazon. Each branch requires a separate registration in certain affiliate program.', 'content-egg'),
@@ -127,7 +128,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
             'search_index' => array(
                 'title' => __('Categories for search', 'content-egg'),
                 'description' => __('The list of categories for US Amazon. For local branches some of categories may be not available. If you do not set category for searching, no other filtering options in addition to searching for the keyword (for example, the minimal price or sorting) will not working. ', 'content-egg')
-                    . ' ' . __('Search by EAN require a Category to be specified.', 'content-egg'),                
+                . ' ' . __('Search by EAN require a Category to be specified.', 'content-egg'),
                 'callback' => array($this, 'render_dropdown'),
                 'dropdown_options' => array('All' => '[ All ]', 'Blended' => '[ Blended ]', 'Music' => '[ Music ]', 'Video' => '[ Video ]', 'Apparel' => 'Apparel', 'Automotive' => 'Automotive', 'Baby' => 'Baby', 'Beauty' => 'Beauty', 'Books' => 'Books', 'Classical' => 'Classical', 'DigitalMusic' => 'DigitalMusic', 'DVD' => 'DVD', 'Electronics' => 'Electronics', 'GourmetFood' => 'GourmetFood', 'Grocery' => 'Grocery', 'HealthPersonalCare' => 'HealthPersonalCare', 'HomeGarden' => 'HomeGarden', 'Industrial' => 'Industrial', 'Jewelry' => 'Jewelry', 'KindleStore' => 'KindleStore', 'Kitchen' => 'Kitchen', 'Magazines' => 'Magazines', 'Merchants' => 'Merchants', 'Miscellaneous' => 'Miscellaneous', 'MP3Downloads' => 'MP3Downloads', 'MusicalInstruments' => 'MusicalInstruments', 'MusicTracks' => 'MusicTracks', 'OfficeProducts' => 'OfficeProducts', 'OutdoorLiving' => 'OutdoorLiving', 'PCHardware' => 'PCHardware', 'PetSupplies' => 'PetSupplies', 'Photo' => 'Photo', 'Shoes' => 'Shoes', 'Software' => 'Software', 'SportingGoods' => 'SportingGoods', 'Tools' => 'Tools', 'Toys' => 'Toys', 'UnboxVideo' => 'UnboxVideo', 'VHS' => 'VHS', 'VideoGames' => 'VideoGames', 'Watches' => 'Watches', 'Wireless' => 'Wireless', 'WirelessAccessories' => 'WirelessAccessories'),
                 'default' => 'All',
@@ -283,7 +284,6 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'default' => false,
                 'section' => 'default',
             ),
-            
         );
 
         foreach (self::getLocalesList() as $locale_id => $locale_name)
@@ -313,14 +313,14 @@ class AmazonConfig extends AffiliateParserModuleConfig {
     public static function getDefaultLocale()
     {
         return 'us';
-        
+
         // @todo: Fix error: Maximum function nesting level of '100' reached, aborting!
         /*
-        $lang = GeneralConfig::getInstance()->option('lang');
-        if (array_key_exists($lang, self::getLocalesList()))
-            return $lang;
-        else
-            return 'us';
+          $lang = GeneralConfig::getInstance()->option('lang');
+          if (array_key_exists($lang, self::getLocalesList()))
+          return $lang;
+          else
+          return 'us';
          * 
          */
     }

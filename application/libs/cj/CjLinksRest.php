@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs\cj;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\RestClient;
 
 /**
@@ -49,4 +51,5 @@ class CjLinksRest extends RestClient {
         $response = $this->restGet('/link-search', $params);
         return $this->_decodeResponse($response);
     }
+
 }

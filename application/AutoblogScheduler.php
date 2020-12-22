@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\models\AutoblogModel;
 use ContentEgg\application\components\Scheduler;
 
@@ -15,7 +17,7 @@ use ContentEgg\application\components\Scheduler;
 class AutoblogScheduler extends Scheduler {
 
     const CRON_TAG = 'cegg_autoblog_cron';
-    const AUTOBLOG_LIMIT = 3;
+    const AUTOBLOG_LIMIT = 5;
 
     public static function getCronTag()
     {
@@ -31,11 +33,13 @@ class AutoblogScheduler extends Scheduler {
             'order' => 'last_run  ASC',
             'limit' => self::AUTOBLOG_LIMIT
         );
+
         $autoblogs = AutoblogModel::model()->findAll($params);
         foreach ($autoblogs as $autoblog)
         {
             AutoblogModel::model()->run($autoblog['id']);
         }
+
         if (!AutoblogModel::isActiveAutoblogs())
             AutoblogScheduler::clearScheduleEvent();
     }

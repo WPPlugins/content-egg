@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\models;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\helpers\TextHelper;
@@ -167,7 +169,7 @@ class AutoblogModel extends Model {
 
             if ($post_id)
             {
-                $autoblog['post_count'] ++;
+                $autoblog['post_count']++;
             }
             $autoblog['keywords'][$keyword_id] = self::markKeywordInactive($keyword);
             $keyword_id = self::getNextKeywordId($autoblog['keywords']);
@@ -232,7 +234,7 @@ class AutoblogModel extends Model {
             } else
                 continue; //error            
         }
-        
+
         // main keyword not set?
         if (!$keyword)
             $keyword = reset($tmp_module_keywords); // first
@@ -245,7 +247,7 @@ class AutoblogModel extends Model {
                 $module_keywords[$module_id] = $keyword;
         }
         // .module keywords
-        
+
         $modules_data = array();
         $count = count($module_ids) - 1;
         foreach ($module_ids as $module_id)
@@ -348,14 +350,23 @@ class AutoblogModel extends Model {
             $tags_input = '';
 
         // create category
-        if (!function_exists('wp_create_category'))
-            require_once(ABSPATH . 'wp-admin/includes/taxonomy.php');
         if (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] == 2 && $main_product['categoryPath'])
-            $categ_id = self::createNestedCategories($main_product['categoryPath']);
-        elseif (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] && $main_product['category'])
-            $categ_id = \wp_create_category($main_product['category']);
-        else
+        {
+            if ($autoblog['post_type'] == 'product')
+                $categ_id = self::createWooNestedCategories($main_product['categoryPath']);
+            else
+                $categ_id = self::createNestedCategories($main_product['categoryPath']);
+            
+        } elseif (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] && $main_product['category'])
+        {
+            if ($autoblog['post_type'] == 'product')
+                $categ_id = self::createWooCategory($main_product['category']);
+            else
+                $categ_id = self::createCategory($main_product['category']);
+            
+        } else
             $categ_id = $autoblog['category'];
+
         if (!$categ_id)
             $categ_id = $autoblog['category'];
         $categ_id = (int) $categ_id;
@@ -371,11 +382,9 @@ class AutoblogModel extends Model {
             'post_type' => $autoblog['post_type'],
             'meta_input' => $meta_input,
             'tags_input' => $tags_input,
-                //'tax_input' => '',
         );
 
-        $post_id = \wp_insert_post($post);
-        if (!$post_id)
+        if (!$post_id = \wp_insert_post($post))
             throw new \Exception(sprintf(__('Post can\'t be created. Unknown error.', 'content-egg'), $autoblog['min_modules_count']));
 
         // woocommerce product
@@ -386,9 +395,9 @@ class AutoblogModel extends Model {
 
             if (\term_exists($categ_id, 'product_cat'))
                 \wp_set_object_terms($post_id, (int) $categ_id, 'product_cat');
-            
+
             if ($tags_input)
-                \wp_set_object_terms($post_id, explode(',', $tags_input), 'product_tag');            
+                \wp_set_object_terms($post_id, explode(',', $tags_input), 'product_tag');
         }
 
 
@@ -545,12 +554,23 @@ class AutoblogModel extends Model {
             return false;
     }
 
+    public static function createCategory($category)
+    {
+        if (!is_array($category))
+            $category = array($category);
+
+        return self::createNestedCategories($category);
+    }
+
     static public function createNestedCategories(array $categoryPath)
     {
         // exists?
         $last = end($categoryPath);
         if ($eid = get_cat_ID($last))
             return $eid;
+
+        if (!function_exists('\wp_create_category'))
+            require_once(\ABSPATH . 'wp-admin/includes/taxonomy.php');
 
         $parent = 0;
         foreach ($categoryPath as $category)
@@ -562,6 +582,32 @@ class AutoblogModel extends Model {
             $parent = $id;
         }
         return $id;
+    }
+
+    public static function createWooCategory($category)
+    {
+        if (!is_array($category))
+            $category = array($category);
+
+        return self::createWooNestedCategories($category);
+    }
+
+    public static function createWooNestedCategories(array $categoryPath)
+    {
+        $parent = 0;
+        foreach ($categoryPath as $category)
+        {
+            $category = \sanitize_text_field($category);
+            if (!$ids = \term_exists($category, 'product_cat', $parent))
+            {
+                $ids = \wp_insert_term($category, 'product_cat', array('parent' => $parent));
+                if (\is_wp_error($ids))
+                    return false;
+            }
+
+            $parent = $ids['term_id'];
+        }
+        return $parent;
     }
 
 }

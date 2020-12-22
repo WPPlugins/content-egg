@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\GdeSlon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ExtraData;
 
 /**
@@ -20,4 +22,5 @@ class ExtraDataGdeSlon extends ExtraData {
     public $article;
     public $original_picture;
     public $original_url;
+
 }

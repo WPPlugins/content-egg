@@ -1,4 +1,4 @@
-<?php
+<?php defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\admin\GeneralConfig;
@@ -20,22 +20,22 @@ use ContentEgg\application\admin\GeneralConfig;
                 <th scope="row"><label for="module_id"><?php _e('Delay', 'content-egg'); ?></label></th>
                 <td>
                     <select id="delay">
-                            <option value="1000">1</option>
-                            <option value="2000">2</option>
-                            <option value="3000">3</option>
-                            <option value="4000">4</option>
-                            <option value="5000">5</option>
-                            <option value="6000">6</option>
-                            <option value="7000">7</option>
-                            <option value="8000">8</option>
-                            <option value="90000">9</option>
-                            <option value="10000">10</option>
-                            <option value="15000">15</option>
-                            <option value="20000">20</option>
-                            <option value="30000">30</option>
+                        <option value="1000">1</option>
+                        <option value="2000">2</option>
+                        <option value="3000">3</option>
+                        <option value="4000">4</option>
+                        <option value="5000">5</option>
+                        <option value="6000">6</option>
+                        <option value="7000">7</option>
+                        <option value="8000">8</option>
+                        <option value="90000">9</option>
+                        <option value="10000">10</option>
+                        <option value="15000">15</option>
+                        <option value="20000">20</option>
+                        <option value="30000">30</option>
                     </select>
                     <p class="description"><?php _e('Delay in seconds between each post prefill.', 'content-egg'); ?></p>
-                    
+
                 </td>
             </tr>            
             <tr>

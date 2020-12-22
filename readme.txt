@@ -1,14 +1,14 @@
 === Content Egg ===
-Contributors: keywordrush,wpsoul
+Contributors: keywordrush
 Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.1
-Tested up to: 5.5
+Tested up to: 5.6
 Requires PHP: 5.4
-Stable tag: 5.0.0
+Stable tag: 5.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-All in one sollution for creating affiliate websites.
+All in one solution for creating affiliate websites.
 
 == Description ==
 
@@ -67,7 +67,7 @@ This section describes how to install the plugin and get it working.
 1. Upload `content-egg` folder to the `/wp-content/plugins/` directory
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. Configure plugin settings 
-1. You can find manual how to configure each module - [Content Egg User Guide](https://www.keywordrush.com/docs/content-egg/)
+1. You can find manual how to configure each module - [Content Egg User Guide](https://ce-docs.keywordrush.com/)
 
 == Frequently Asked Questions ==
 
@@ -86,6 +86,36 @@ If you can do any Wordpress page templates – you can do also templates for Con
 7. Price Tracker/Alert
 
 == Changelog ==
+
+
+= 5.1.0 =
+
+* New: Template settings (price color, stock status, etc.)
+* New: Block template: Price comparison card.
+* New: Block template: Buttons row.
+* New: Block template: Sorted offers list with no prices.
+* New: Block template: Text links.
+* New: Module template: Product card (no features).
+* New: Shortcode parameter: btn_text.
+* New: Youtube module: Featured image.
+* New: AE modules: Option to hide large logos.
+* New: Possibility to create custom modules (feature for developers).
+* New: Option: Rel attribute for affiliate links.
+* New: Offer module: Custom merchant logos.
+* New: General settings: Custom merchant logos.
+* New: WooCommerce settings: Show price per unit.
+* Improvement: Better mobile templates.
+* Improvement: Better desktop templates.
+* Improvement: Better module management.
+* Improvement: Better plugin settings.
+* Improvement: Better widget templates.
+* Improvement: Offer module: Set product status to OutOfStock if 404 error.
+* Improvement: Some basic HTML tags are allowed in product description.
+* Improvement: Offer module: Auto-detection of a real domain in deeplinks.
+* Improvement: External featured images: Added support for product structured data.
+* Improvement: External featured images: Added support for Yoast schema graph.
+* Improvement: Links to new documentation https://ce-docs.keywordrush.com
+* Fix: External featured images: WP 5.4+ support.
 
 = 5.0.0 =
 * New: Offer Module: Global XPath and Deeplink settings.

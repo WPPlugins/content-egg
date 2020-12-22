@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\CEWidget;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\components\WidgetTemplateManager;
@@ -125,7 +127,7 @@ class PriceMoversWidget extends CEWidget {
         if (!$tpl_manager->isTemplateExists($instance['template']))
             return;
 
-        echo $tpl_manager->render($instance['template'], array('items' => $items, 'is_shortcode' => false));
+        echo $tpl_manager->render($instance['template'], array('items' => $items, 'is_shortcode' => false, 'btn_text' => ''));
 
         $this->afterWidget($args, $instance);
     }
@@ -139,7 +141,7 @@ class PriceMoversWidget extends CEWidget {
             $products = PriceHistoryModel::model()->getPriceMovers($instance, true);
             $active_parsers = array_keys(ModuleManager::getInstance()->getAffiliateParsers(true, true));
             $items = array();
-            $outofstock_product = GeneralConfig::getInstance()->option('outofstock_product');            
+            $outofstock_product = GeneralConfig::getInstance()->option('outofstock_product');
             foreach ($products as $product)
             {
                 if (!in_array($product['module_id'], $active_parsers))
@@ -147,7 +149,7 @@ class PriceMoversWidget extends CEWidget {
                 $item = ContentManager::getProductbyUniqueId($product['unique_id'], $product['module_id'], $product['post_id'], $instance);
                 if (!$item)
                     continue;
-                
+
                 if ($outofstock_product == 'hide_product' && isset($item['stock_status']) && $item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
                     continue;
 
@@ -157,7 +159,7 @@ class PriceMoversWidget extends CEWidget {
                 $product['price_old_date'] = strtotime($product['price_old_date']);
                 $item['_price_movers'] = $product;
                 $items[] = $item;
-                
+
                 if (count($items) >= $instance['limit'])
                     break;
             }
@@ -171,7 +173,8 @@ class PriceMoversWidget extends CEWidget {
         $str = '';
         foreach ($instance as $k => $v)
         {
-            $str .= $k . $v;
+            if (!is_array($v))
+                $str .= $k . $v;
         }
         return md5($str);
     }
@@ -193,7 +196,7 @@ class PriceMoversWidget extends CEWidget {
         if (empty($a['template']) || !$tpl_manager->isTemplateExists($a['template']))
             return;
 
-        return $tpl_manager->render($a['template'], array('items' => $items, 'is_shortcode' => true, 'cols' => $a['cols']));
+        return $tpl_manager->render($a['template'], array('items' => $items, 'is_shortcode' => true, 'cols' => $a['cols'], 'btn_text' => ''));
     }
 
     private function prepareAttr($atts)

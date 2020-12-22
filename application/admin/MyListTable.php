@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\Plugin;
 use ContentEgg\application\models\Model;
 use ContentEgg\application\helpers\TemplateHelper;
@@ -52,8 +54,8 @@ class MyListTable extends \WP_List_Table {
         if ($doaction)
         {
             //@todo
-        } 
-        
+        }
+
         $columns = $this->get_columns();
         $where = $this->getWhereFilters();
 

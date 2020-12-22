@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs\bing;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\RestClient;
 
 /**
@@ -18,7 +20,7 @@ use ContentEgg\application\libs\RestClient;
 require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'RestClient.php';
 
 class CognitiveSearch extends RestClient {
-                          
+
     const API_URI_BASE = 'https://api.cognitive.microsoft.com/bing/v7.0';
 
     private $subscription_key = null;

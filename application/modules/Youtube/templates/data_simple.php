@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 /*
   Name: Simple
  */
@@ -15,7 +16,7 @@ __('Simple', 'content-egg-tpl');
     <?php foreach ($items as $item): ?>
         <div class="row">
             <div class="col-md-12">
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/<?php echo $item['extra']['guid']; ?>" frameborder="0" allowfullscreen></iframe>                
+                <iframe loading="lazy" width="560" height="315" src="https://www.youtube.com/embed/<?php echo $item['extra']['guid']; ?>" frameborder="0" allowfullscreen></iframe>                
                 <h4><?php echo esc_html($item['title']); ?></h4>
                 <?php if ($item['description']): ?>
                     <p><?php echo $item['description']; ?></p>

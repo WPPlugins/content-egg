@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\stopwords\StopWords;
 
 //use ContentEgg\application\libs\stemmer\Stemmer;

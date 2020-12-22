@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <div ng-controllerTMP="<?php echo $module_id; ?>Controller">
 
     <input type="hidden" name="cegg_data[<?php echo $module_id; ?>]" ng-value="models.<?php echo $module_id; ?>.added | json" /> 
@@ -96,7 +97,7 @@
                                                ng-model-options="{timezone: 'utc'}"                                               
                                                />
                                         <span class="input-group-btn">
-                                            <button type="button" class="btn btn-default" ng-click="endDateOpened = true"><i class="glyphicon glyphicon-calendar"></i></butt                                            on>
+                                            <button type="button" class="btn btn-default" ng-click="endDateOpened = true"><i class="glyphicon glyphicon-calendar"></i></button>
                                         </span>    
                                     </div>
                                 </div>                 

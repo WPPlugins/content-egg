@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\AE;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 
 /**
@@ -77,10 +79,19 @@ class AEConfig extends AffiliateParserModuleConfig {
                 'callback' => array($this, 'render_dropdown'),
                 'dropdown_options' => array(
                     'true' => __('Show small logos', 'content-egg'),
-                    'false' => __('Hide small logos', 'content-egg'),                    
+                    'false' => __('Hide small logos', 'content-egg'),
                 ),
                 'default' => 'true',
-            ),            
+            ),
+            'show_large_logos' => array(
+                'title' => __('Large logos', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'true' => __('Show large logos', 'content-egg'),
+                    'false' => __('Hide large logos', 'content-egg'),
+                ),
+                'default' => 'true',
+            ),
         );
 
         $parent = parent::options();

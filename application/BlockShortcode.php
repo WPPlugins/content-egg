@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\BlockTemplateManager;
 use ContentEgg\application\helpers\TextHelper;
@@ -33,7 +35,7 @@ class BlockShortcode {
     }
 
     private function prepareAttr($atts)
-    {       
+    {
         $a = \shortcode_atts(array(
             'modules' => null,
             'template' => '',
@@ -49,9 +51,10 @@ class BlockShortcode {
             'groups' => '',
             'group' => '',
             'products' => '',
-            'product' => '',            
-            'hide' => '',            
-            'show' => '',            
+            'product' => '',
+            'hide' => '',
+            'show' => '',
+            'btn_text' => '',
                 ), $atts);
 
         $a['next'] = (int) $a['next'];
@@ -62,9 +65,10 @@ class BlockShortcode {
         $a['currency'] = strtoupper(TextHelper::clear($a['currency']));
         $a['groups'] = \sanitize_text_field($a['groups']);
         $a['group'] = \sanitize_text_field($a['group']);
-        $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);        
-        $a['show'] = strtolower(TextHelper::clear($a['show']));        
-        
+        $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);
+        $a['show'] = strtolower(TextHelper::clear($a['show']));
+        $a['btn_text'] = wp_strip_all_tags($a['btn_text'], true);
+
         if ($a['group'] && !$a['groups'])
             $a['groups'] = $a['group'];
         if ($a['groups'])

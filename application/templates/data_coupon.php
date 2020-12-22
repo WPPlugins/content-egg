@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 ?>
@@ -11,9 +12,9 @@ use ContentEgg\application\helpers\TemplateHelper;
     <div class="egg-listcontainer">
         <?php foreach ($items as $item): ?>
             <div class="row-products">
-                <div class="col-md-9 col-sm-9 col-xs-12 cegg-desc-cell">
+                <div class="col-md-9 col-sm-9 col-xs-12 cegg-desc-cell cegg-pl5">
                     <h4 class="cegg-no-top-margin">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">
+                        <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>">
                             <?php echo esc_html($item['title']); ?>
                         </a>
                     </h4>   
@@ -21,13 +22,13 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <div class="small text-muted cegg-lineh-20"><?php echo $item['description']; ?></div>
                     <?php endif; ?>
                     <?php if (!empty($item['extra']['discount'])): ?>
-                        <span class="label label-success">
+                        <span class="label label-danger">
                             <?php echo esc_html($item['extra']['discount']); ?> <?php _e('OFF', 'content-egg-tpl') ?>
                         </span>&nbsp;
                     <?php endif; ?>
 
                     <?php if ($module_id == 'TradedoublerCoupons' && $item['extra']['discountAmount']): ?>
-                        <span class="label label-success">
+                        <span class="label label-danger">
                             <?php if (!(bool) $item['extra']['isPercentage']) echo TemplateHelper::currencyTyping($item['extra']['currencyId']); ?><?php echo esc_html($item['extra']['discountAmount']); ?><?php if ((bool) $item['extra']['isPercentage']) echo '%'; ?> 
                             <?php _e('OFF', 'content-egg-tpl') ?>
                         </span>
@@ -53,11 +54,11 @@ use ContentEgg\application\helpers\TemplateHelper;
                         </div>
                     <?php endif; ?>         
                     <div class="cegg-btn-row cegg-mb10">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::couponBtnText(); ?></a> 
+                        <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger"><?php TemplateHelper::couponBtnText(true, $item, $btn_text); ?></a> 
 
-                        <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
-                            <div class="cegg-mb5">
-                                <?php if (!empty($item['domain'])): ?><img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <?php endif; ?><small class="text-muted title-case"><?php echo esc_html($merhant); ?></small>
+                        <?php if ($merchant = TemplateHelper::getMerhantName($item)): ?>
+                            <div class="text-center">
+                                <small class="text-muted title-case"><?php echo \esc_html($merchant); ?></small>
                             </div>
                         <?php endif; ?>
 

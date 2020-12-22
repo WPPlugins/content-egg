@@ -1,6 +1,7 @@
 <?php
+defined('\ABSPATH') || exit;
 /*
-  Name: Compare
+  Name: Compare (deprecated)
  */
 
 __('Compare', 'content-egg-tpl');
@@ -49,7 +50,7 @@ $barcodes = array(
                             $img = str_replace('.jpg', '._AA300_.jpg', $img);
                         }
                         ?>
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                           
+                        <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>">                           
                             <img class="img-responsive" src="<?php echo esc_attr($img) ?>" alt="<?php echo esc_attr($item['title']); ?>" />
                         </a>                            
                         <br>
@@ -61,33 +62,10 @@ $barcodes = array(
 
         <div class="row">
             <div class="col-xs-12 col-md-2 text-info">
-                <?php _e('User Rating', 'content-egg-tpl'); ?>
-            </div>
-            <?php foreach ($current_items as $item): ?>
-                <div class="col-xs-6 col-md-5 products">
-                    <?php if ((int) $item['rating'] > 0): ?>
-                        <span class="rating"><?php
-                            echo str_repeat("<span>&#x2605;</span>", (int) $item['rating']);
-                            echo str_repeat("<span>☆</span>", 5 - (int) $item['rating']);
-                            ?></span><br>
-                    <?php endif; ?>
-                    <?php if (!empty($item['extra']['customerReviews']['TotalReviews'])): ?>
-                            <?php echo $item['extra']['customerReviews']['TotalReviews']; ?> <?php _e('ratings', 'content-egg-tpl'); ?><br>
-                        <?php endif; ?>
-
-                    <?php if ($link = TemplateHelper::getAmazonLink($item['extra']['itemLinks'], 'All Customer Reviews')): ?>
-                        <a rel="nofollow" target="_blank" href="<?php echo $link; ?>"><?php _e('See all reviews', 'content-egg-tpl'); ?></a>
-                    <?php endif; ?>
-                </div>
-            <?php endforeach; ?>
-        </div>         
-
-        <div class="row">
-            <div class="col-xs-12 col-md-2 text-info">
                 <?php _e('Price', 'content-egg-tpl'); ?>
             </div>
             <?php foreach ($current_items as $item): ?>
-                <div class="col-xs-6 col-md-5 text-center products">
+                <div class="col-xs-6 col-md-5 text-center ">
                     <?php if ($item['price']): ?>
                         <span class="cegg-price">
                             <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<small>', '</small>'); ?>
@@ -129,9 +107,9 @@ $barcodes = array(
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-xs-6 col-md-5 text-center">
-                    <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a>
-                    <br>
-                    <img src="<?php echo esc_attr(TemplateHelper::getMerhantIconUrl($item, true)); ?>" /> <small class="title-case"><?php echo esc_html($item['domain']); ?></small>
+                    <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger"><?php TemplateHelper::buyNowBtnText(true, $item, $btn_text); ?></a>
+                    <div class="title-case text-muted"><?php TemplateHelper::getMerhantName($item, true); ?></div>
+
                 </div>
             <?php endforeach; ?>
         </div>
@@ -185,7 +163,7 @@ $barcodes = array(
             </div>         
         <?php endforeach; ?>    
 
-        <?php if ($first['extra']['customerReviews']): ?>
+        <?php if (!empty($first['extra']['customerReviews'])): ?>
             <div class="row">
                 <div class="col-xs-12 col-md-2 text-info">
                     <?php _e('User Reviews', 'content-egg-tpl'); ?>
@@ -210,7 +188,7 @@ $barcodes = array(
             </div>         
         <?php endif; ?>
 
-        <?php if ($first['extra']['editorialReviews']): ?>
+        <?php if (!empty($first['extra']['editorialReviews'])): ?>
             <div class="row">
                 <div class="col-xs-12 col-md-2 text-info">
                     <?php _e('Expert Reviews', 'content-egg-tpl'); ?>
@@ -225,24 +203,7 @@ $barcodes = array(
                 <?php endforeach; ?>
             </div>         
         <?php endif; ?>                    
-
-
-        <div class="row">
-            <div class="col-xs-12 col-md-2 text-info">
-                <?php _e('Barcodes', 'content-egg-tpl'); ?>
-            </div>
-            <?php foreach ($current_items as $item): ?>
-                <div class="col-xs-6 col-md-5">
-                    <ul>
-                        <?php foreach ($barcodes as $bkey => $bname): ?>
-                            <?php if (!empty($item['extra']['itemAttributes'][$bkey])) : ?>
-                                <li><strong><?php echo $bname; ?>:</strong> <?php echo $item['extra']['itemAttributes'][$bkey]; ?></li>                   
-                            <?php endif; ?>
-                        <?php endforeach; ?>                    
-                    </ul>
-                </div>
-            <?php endforeach; ?>
-        </div>        
+       
 
         <div class="row">
             <div class="col-xs-12 col-md-2 text-info">
@@ -250,7 +211,7 @@ $barcodes = array(
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-xs-6 col-md-5 text-center">
-                    <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::buyNowBtnText(); ?></a>
+                    <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger"><?php TemplateHelper::buyNowBtnText(); ?></a>
                 </div>
             <?php endforeach; ?>
         </div>  

@@ -2,41 +2,9 @@
 jQuery(document).ready(function ($) {
 
     jQuery('#cegg-parsers-tabs').tabs();
-    jQuery("#sug_btn_group").buttonset();
-    jQuery("#trend_google, #trend_goods").button();
+    //jQuery("#sug_btn_group").buttonset();
+    //jQuery("#trend_google, #trend_goods").button();
     keywords_count();
-
-    jQuery("#tool_capitalise").button({
-        icons: {
-            primary: "ui-icon-triangle-1-n"
-        },
-        text: false
-    }).next().button({
-        icons: {
-            primary: "ui-icon-carat-1-n"
-        },
-        text: false
-    }).next().button({
-        icons: {
-            primary: "ui-icon-arrow-1-s"
-        },
-        text: false
-    }).next().button({
-        icons: {
-            primary: "ui-icon-minus"
-        },
-        text: false
-    }).next().button({
-        icons: {
-            primary: "ui-icon-plus",
-        },
-        text: false
-    }).next().button({
-        icons: {
-            primary: "ui-icon-closethick",
-        },
-        text: false
-    });
 
 
     /** Suggestion tool */
@@ -163,16 +131,66 @@ function sug_market(query) {
 }
 
 function sug_amazon(query) {
+
+    var sitelang = contenteggL10n.sitelang;
+    var u;
+
+    switch (sitelang) {
+        case 'de':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=de_DE&site-variant=desktop&client-info=amazon-search-ui&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&mid=A1PA6795UKMFR9&suggestion-type=WIDGET'
+            break;
+        case 'it':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=it_IT&site-variant=desktop&client-info=amazon-search-ui&mid=APJ6JRA9NG5V4&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'fr':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=fr_FR&site-variant=desktop&client-info=amazon-search-ui&mid=A13V1IB3VIYZZH&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'hi':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=en_IN&site-variant=desktop&client-info=amazon-search-ui&mid=A21TJRUUN4KGV&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'es':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=es_ES&site-variant=desktop&client-info=amazon-search-ui&mid=A1RKKUPIHCS9HS&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'pt':
+            u = 'https://completion.amazon.com/api/2017/suggestions?page-type=Gateway&lop=pt_BR&site-variant=desktop&client-info=amazon-search-ui&mid=A2Q3Y263D00KWC&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'ja':
+            u = 'https://completion.amazon.co.jp/api/2017/suggestions?page-type=Gateway&lop=ja_JP&site-variant=desktop&client-info=amazon-search-ui&mid=A1VC38T7YXB528&alias=aps&b2b=0&fresh=0&ks=79&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'ar':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?&page-type=Gateway&lop=en_AE&site-variant=desktop&client-info=amazon-search-ui&mid=A2VIGQ35RCS4UG&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'tr':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=tr_TR&site-variant=desktop&client-info=amazon-search-ui&mid=A33AVAJ2PDY3EV&alias=aps&b2b=0&fresh=0&ks=88&prefix=XBOX&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'ms':
+            u = 'https://completion.amazon.co.jp/api/2017/suggestions?page-type=Gateway&lop=en_SG&site-variant=desktop&client-info=amazon-search-ui&mid=A19VAU5U5O7RUS&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'nl':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=nl_NL&site-variant=desktop&client-info=amazon-search-ui&mid=A1805IZSGTT6HS&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        case 'nl':
+            u = 'https://completion.amazon.co.uk/api/2017/suggestions?page-type=Gateway&lop=nl_NL&site-variant=desktop&client-info=amazon-search-ui&mid=A1805IZSGTT6HS&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET';
+            break;
+        default:
+            u = 'https://completion.amazon.com/api/2017/suggestions?page-type=Gateway&lop=en_US&site-variant=desktop&client-info=amazon-search-ui&mid=ATVPDKIKX0DER&alias=aps&b2b=0&fresh=0&ks=88&event=onKeyPress&limit=11&fb=1&suggestion-type=KEYWORD&suggestion-type=WIDGET'
+    }
+
+    u = u + '&prefix=' + encodeURI(query);
+
+    console.log(u);
+
     request = jQuery.ajax({
-        url: 'https://completion.amazon.com/search/complete?method=completion&q=' + encodeURI(query) + '&search-alias=aps&client=amazon-search-ui&mkt=1',
-        dataType: 'jsonp',
+        //url: 'https://completion.amazon.com/search/complete?method=completion&q=' + encodeURI(query) + '&search-alias=aps&client=amazon-search-ui&mkt=1',
+        url: u,
+        dataType: 'json',
         cache: true
     });
     request.done(function (data) {
         jQuery('#sug_keywords').empty();
         var keywords = '';
-        jQuery.each(data[1], function (i, keyword) {
-            keywords = keywords + '<option>' + keyword + '</option>';
+        jQuery.each(data['suggestions'], function (i, keyword) {
+            keywords = keywords + '<option>' + keyword['value'] + '</option>';
         });
         jQuery('#sug_keywords').html(keywords);
     });

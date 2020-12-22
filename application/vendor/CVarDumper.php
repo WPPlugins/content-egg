@@ -2,10 +2,10 @@
 
 namespace ContentEgg\application\vendor;
 
+defined('\ABSPATH') || exit;
 /**
  *  Modified version of: Yii CVarDumper
  */
-
 /**
  * CVarDumper class file.
  *

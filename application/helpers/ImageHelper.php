@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
+
 /**
  * ImageHelper class file
  * 
@@ -13,7 +15,7 @@ namespace ContentEgg\application\helpers;
 class ImageHelper {
 
     const DOWNLOAD_TIMEOUT = 5;
-    const USERAGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:63.0) Gecko/20100101 Firefox/63.0';    
+    const USERAGENT = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/13.1.2 Safari/605.1.15';
 
     public static function saveImgLocaly($img_uri, $title = '', $check_image_type = true)
     {

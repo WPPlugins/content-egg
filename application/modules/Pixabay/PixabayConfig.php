@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Pixabay;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModuleConfig;
 
 /**

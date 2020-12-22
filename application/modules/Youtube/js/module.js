@@ -2,7 +2,7 @@
  * @link: http://blog.oxrud.com/posts/creating-youtube-directive/
  */
 
-contentEgg.directive('youtube', function($window) {
+contentEgg.directive('youtube', function ($window) {
     return {
         restrict: "E",
         scope: {
@@ -11,7 +11,7 @@ contentEgg.directive('youtube', function($window) {
             videoid: "@"
         },
         template: '<div></div>',
-        link: function(scope, element) {
+        link: function (scope, element) {
             var tag = document.createElement('script');
             tag.src = "https://www.youtube.com/iframe_api";
             var firstScriptTag = document.getElementsByTagName('script')[0];
@@ -19,7 +19,7 @@ contentEgg.directive('youtube', function($window) {
 
             var player;
 
-            $window.onYouTubeIframeAPIReady = function() {
+            $window.onYouTubeIframeAPIReady = function () {
 
                 player = new YT.Player(element.children()[0], {
                     playerVars: {
@@ -38,7 +38,7 @@ contentEgg.directive('youtube', function($window) {
                 });
             }
 
-            scope.$watch('videoid', function(newValue, oldValue) {
+            scope.$watch('videoid', function (newValue, oldValue) {
                 if (newValue == oldValue) {
                     return;
                 }
@@ -47,7 +47,7 @@ contentEgg.directive('youtube', function($window) {
 
             });
 
-            scope.$watch('height + width', function(newValue, oldValue) {
+            scope.$watch('height + width', function (newValue, oldValue) {
                 if (newValue == oldValue) {
                     return;
                 }

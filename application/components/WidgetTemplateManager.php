@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * WidgetTemplateManager class file
  *
@@ -53,12 +55,12 @@ class WidgetTemplateManager extends TemplateManager {
             'custom' => \WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR,
         );
     }
-    
+
     public function render($view_name, array $_data = array())
     {
         if (!self::isCustomTemplate($view_name))
             $this->enqueueProductsStyle();
         return parent::render($view_name, $_data);
-    }    
+    }
 
 }

@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 ?>
@@ -16,7 +17,6 @@ if (empty($btn_class))
 
 $privacy_url = TemplateHelper::getPrivacyUrl();
 ?>
-
 
 <div class="cegg-price-alert-wrap">
     <?php if ($title): ?>

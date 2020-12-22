@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 $locales = \ContentEgg\application\modules\Amazon\AmazonConfig::getActiveLocalesList();
 $default_locale = \ContentEgg\application\modules\Amazon\AmazonConfig::getInstance()->option('locale');
 

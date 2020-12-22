@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <div class="search_results" ng-show="models.<?php echo $module_id; ?>.results.length > 0 && !models.<?php echo $module_id; ?>.processing">
     <div class="row search_results_row" ng-class="{'result_added' : result.added}" ng-click="add(result, '<?php echo $module_id; ?>')" repeat-done ng-repeat="result in models.<?php echo $module_id; ?>.results">
         <div class="col-md-1" ng-if="result.img">

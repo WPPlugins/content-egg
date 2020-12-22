@@ -13,7 +13,6 @@ use ContentEgg\application\helpers\TemplateHelper;
 if (empty($cols) || $cols > 12)
     $cols = 4;
 $col_size = ceil(12 / $cols);
-
 ?>
 <div class="egg-container egg-grid">
     <?php if ($title): ?>
@@ -26,27 +25,28 @@ $col_size = ceil(12 / $cols);
             <?php foreach ($data as $module_id => $items): ?>
 
                 <?php foreach ($items as $item): ?>
-                    <div class="col-md-<?php echo $col_size; ?> cegg-gridbox"> 
-                        <a rel="nofollow" target="_blank" href="<?php echo esc_url($item['url']) ?>">
+                    <div class="col-md-<?php echo $col_size; ?> col-xs-6 cegg-gridbox"> 
+                        <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo \esc_url($item['url']) ?>">
 
                             <div class="cegg-thumb">
                                 <?php if ($item['img']): ?>
-                                    <img src="<?php echo esc_attr($item['img']) ?>" alt="<?php echo esc_attr($item['title']); ?>" />
+                                    <img src="<?php echo \esc_attr($item['img']) ?>" alt="<?php echo \esc_attr($item['title']); ?>" />
                                 <?php endif; ?>
                             </div>
 
                             <div class="producttitle small">
-                                <?php echo esc_html(TemplateHelper::truncate($item['title'], 80)); ?>
+                                <?php echo \esc_html(TemplateHelper::truncate($item['title'], 80)); ?>
                             </div>
 
                         </a>
                     </div>
                     <?php
                     $i++;
-                    if ($i % $cols == 0):
-                        ?>
-                        <div class="clearfix"></div>
-                    <?php endif; ?>             
+                    if ($i % $cols == 0)
+                        echo '<div class="clearfix hidden-xs"></div>';
+                    if ($i % 2 == 0)
+                        echo '<div class="clearfix visible-xs-block"></div>';
+                    ?>
                 <?php endforeach; ?>  
             <?php endforeach; ?>  
 

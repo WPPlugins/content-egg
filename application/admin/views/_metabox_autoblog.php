@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\AdminHelper;
@@ -57,12 +58,12 @@ use ContentEgg\application\helpers\AdminHelper;
                         <tr>
                             <td valign="top" style="vertical-align: top;" width="50%">
                                 <div style="margin-bottom: 10px;">
-                                    <button id="tool_capitalise" title="<?php _e('Uppercase First Letter for Each Word', 'content-egg'); ?>"><?php _e('Uppercase First Letter for Each Word', 'content-egg'); ?></button>
-                                    <button href="#" id="tool_upper_first" title="<?php _e('Uppercase first letter', 'content-egg'); ?>"><?php _e('Uppercase first letter', 'content-egg'); ?></button>
-                                    <button href="#" id="tool_sort" title="<?php _e('Sort with alpha order', 'content-egg'); ?>"><?php _e('Sort with alpha order', 'content-egg'); ?></button>
-                                    <button href="#" id="tool_add_minus" title="<?php _e('All words are inactive', 'content-egg'); ?>"><?php _e('All words are inactive', 'content-egg'); ?></button>
-                                    <button href="#" id="tool_del_minus" title="<?php _e('All words are active', 'content-egg'); ?>"><?php _e('All words are active', 'content-egg'); ?></button>
-                                    <button href="#" id="tool_delete" title="<?php _e('Clear list', 'content-egg'); ?>"><?php _e('Clear list', 'content-egg'); ?></button>
+                                    <button id="tool_capitalise" title="<?php _e('Uppercase First Letter for Each Word', 'content-egg'); ?>"><span class="ui-icon ui-icon-arrowthick-1-n"></span></button>
+                                    <button href="#" id="tool_upper_first" title="<?php _e('Uppercase first letter', 'content-egg'); ?>"><span class="ui-icon ui-icon-carat-1-n"></span></button>
+                                    <button href="#" id="tool_sort" title="<?php _e('Sort with alpha order', 'content-egg'); ?>"><span class="ui-icon ui-icon-arrow-1-s"></span></button>
+                                    <button href="#" id="tool_add_minus" title="<?php _e('All words are inactive', 'content-egg'); ?>"><span class="ui-icon ui-icon-minus"></span></button>
+                                    <button href="#" id="tool_del_minus" title="<?php _e('All words are active', 'content-egg'); ?>"><span class="ui-icon ui-icon-plus"></span></button>
+                                    <button href="#" id="tool_delete" title="<?php _e('Clear list', 'content-egg'); ?>"><span class="ui-icon ui-icon-closethick"></span></button>
                                 </div>    
                                 <textarea rows="28" id="keywords" name="item[keywords]" class="small-text"><?php echo esc_html($item['keywords']) ?></textarea>
                                 <div>
@@ -73,11 +74,17 @@ use ContentEgg\application\helpers\AdminHelper;
                                 <div id="cegg-parsers-tabs">
                                     <ul>
                                         <li><a href="#fragment-1"><?php _e('Hints', 'content-egg'); ?></a></li>
-                                        <li><a href="#fragment-2"><?php _e('Trends', 'content-egg'); ?></a></a></li>
-                                        <li><a href="#fragment-3"><?php _e('Products', 'content-egg'); ?></a></a></li>
+                                        <?php /*
+                                          <li><a href="#fragment-2"><?php _e('Trends', 'content-egg'); ?></a></a></li>
+                                          <li><a href="#fragment-3"><?php _e('Products', 'content-egg'); ?></a></a></li>
+                                         * 
+                                         */
+                                        ?>
                                     </ul>
                                     <div id="fragment-1">
-                                        <div id="sug_btn_group" class="btn-group" style="margin-bottom: 10px;">
+                                        
+                                        
+                                        <div id="sug_btn_group" class="btn-group" data-toggle="buttons-radio" style="margin-bottom: 10px;">
                                             <input id="sug_google" name="sug_radio" value="sug_google" type="radio" checked="checked"><label for="sug_google">Google</label>
                                             <input id="sug_amazon" name="sug_radio" value="sug_amazon" type="radio"><label for="sug_amazon">Amazon</label>
                                             <?php if (\ContentEgg\application\admin\GeneralConfig::getInstance()->option('lang') == 'ru'): ?>
@@ -88,35 +95,40 @@ use ContentEgg\application\helpers\AdminHelper;
                                         <input type="text" id="sug_query" placeholder="<?php _e('Start enter keyword', 'content-egg'); ?>" />
                                         <select multiple="multiple" id="sug_keywords" style="width: 98%" size="23"></select>
                                     </div>
-                                    <div id="fragment-2">
-                                        <div style="margin-bottom: 10px;">
-                                            <button id="trend_google" type="button">Hot Trends...</button>
-                                        </div>
-                                        <select multiple="multiple" id="trend_keywords" style="width: 98%" size="24"></select>
-                                    </div>
-                                    <div id="fragment-3">
-                                        <div style="margin-bottom: 10px;">
+                                    <?php /*
 
-                                            <select id='amazon_categ'>
-                                                <?php foreach ($item['amazon_categs'] as $ac_value => $ac_name): ?>
-                                                    <option value='<?php echo $ac_value; ?>'><?php echo $ac_name; ?></option>
-                                                <?php endforeach; ?>
-                                            </select>
-                                            <select id='amazon_section'>
-                                                <option value='bestsellers'>Bestsellers</option>
-                                                <option value='new-releases'>New Releases</option>
-                                                <option value='movers-and-shakers'>Movers and Shakers</option>
-                                                <option value='top-rated'>Top Rated</option>
-                                                <option value='most-wished-for'>Most Wished For</option>
-                                                <option value='most-gifted'>Most Gifted</option>
-                                            </select>                                        
-                                            <button id="trend_goods" type="button"><?php _e('Load...', 'content-egg'); ?></button>
+                                      <div id="fragment-2">
+                                      <div style="margin-bottom: 10px;">
+                                      <button id="trend_google" type="button">Hot Trends...</button>
+                                      </div>
+                                      <select multiple="multiple" id="trend_keywords" style="width: 98%" size="24"></select>
+                                      </div>
+                                      <div id="fragment-3">
+                                      <div style="margin-bottom: 10px;">
 
-                                        </div>
-                                        <select multiple="multiple" id="goods_keywords" style="width: 98%" size="24"></select>
+                                      <select id='amazon_categ'>
+                                      <?php foreach ($item['amazon_categs'] as $ac_value => $ac_name): ?>
+                                      <option value='<?php echo $ac_value; ?>'><?php echo $ac_name; ?></option>
+                                      <?php endforeach; ?>
+                                      </select>
+                                      <select id='amazon_section'>
+                                      <option value='bestsellers'>Bestsellers</option>
+                                      <option value='new-releases'>New Releases</option>
+                                      <option value='movers-and-shakers'>Movers and Shakers</option>
+                                      <option value='top-rated'>Top Rated</option>
+                                      <option value='most-wished-for'>Most Wished For</option>
+                                      <option value='most-gifted'>Most Gifted</option>
+                                      </select>
+                                      <button id="trend_goods" type="button"><?php _e('Load...', 'content-egg'); ?></button>
+
+                                      </div>
+                                      <select multiple="multiple" id="goods_keywords" style="width: 98%" size="24"></select>
 
 
-                                    </div>
+                                      </div>
+                                     * 
+                                     */
+                                    ?>
                                 </div>
                             </td>                      
                         </tr>
@@ -221,7 +233,7 @@ use ContentEgg\application\helpers\AdminHelper;
         </tr>  
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="include_modules"><?php _e('Only choosed modules', 'content-egg'); ?></label>
+                <label for="include_modules"><?php _e('Only selected modules', 'content-egg'); ?></label>
             </th>
             <td>                
                 <div class="cegg-checkboxgroup">
@@ -232,8 +244,8 @@ use ContentEgg\application\helpers\AdminHelper;
                     <?php endforeach; ?>
                 </div>
                 <p class="description">
-                    <?php _e('Run only definite modules for this task.', 'content-egg'); ?>
-                    <?php _e('If you don\'t choose anything, all active modules will be used.', 'content-egg'); ?>
+                    <?php _e('Run only selected modules for this task.', 'content-egg'); ?>
+                    <?php _e('If you don\'t select any modules, all active modules will be used.', 'content-egg'); ?>
                 </p>                
             </td>
         </tr>
@@ -365,7 +377,7 @@ use ContentEgg\application\helpers\AdminHelper;
 
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="autoupdate_modules"><?php _e('Automatic update', 'content-egg'); ?></label>
+                <label for="autoupdate_modules"><?php _e('Update by keyword', 'content-egg'); ?></label>
             </th>
             <td>                
                 <div class="cegg-checkboxgroup">
@@ -430,26 +442,26 @@ use ContentEgg\application\helpers\AdminHelper;
             </td>
         </tr>
 
-            <tr class="form-field">
-                <th valign="top" scope="row">
-                    <label for="status"><?php _e('Product condition', 'content-egg'); ?></label>
-                </th>
-                <td>
-                    <select id="product_condition" name="item[product_condition]">
-                        <option value=""<?php if (!$item['product_condition']) echo ' selected="selected"'; ?>><?php echo __('Any', 'content-egg');?></option>
-                        <option value="new"<?php if ($item['product_condition'] == 'new') echo ' selected="selected"'; ?>><?php echo __('New', 'content-egg');?></option>
-                        <option value="used"<?php if ($item['product_condition'] == 'used') echo ' selected="selected"'; ?>><?php echo __('Used', 'content-egg');?></option>
-                        <option value="refurbished"<?php if ($item['product_condition'] == 'refurbished') echo ' selected="selected"'; ?>><?php echo __('Refurbished', 'content-egg');?></option>
-                        <option value="new_other"<?php if ($item['product_condition'] == 'new_other') echo ' selected="selected"'; ?>><?php echo __('Open box, no signs (Ebay only)', 'content-egg');?></option>
-                        <option value="seller_refurbished"<?php if ($item['product_condition'] == 'seller_refurbished') echo ' selected="selected"'; ?>><?php echo __('Seller refurbished (Ebay only)', 'content-egg');?></option>
-                        <option value="for_parts"<?php if ($item['product_condition'] == 'for_parts') echo ' selected="selected"'; ?>><?php echo __('For parts or not working (Ebay only)', 'content-egg');?></option>
-                    </select>
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="status"><?php _e('Product condition', 'content-egg'); ?></label>
+            </th>
+            <td>
+                <select id="product_condition" name="item[product_condition]">
+                    <option value=""<?php if (!empty($item['product_condition'])) echo ' selected="selected"'; ?>><?php echo __('Any', 'content-egg'); ?></option>
+                    <option value="new"<?php if (isset($item['product_condition']) && $item['product_condition'] == 'new') echo ' selected="selected"'; ?>><?php echo __('New', 'content-egg'); ?></option>
+                    <option value="used"<?php if (isset($item['product_condition']) && $item['product_condition'] == 'used') echo ' selected="selected"'; ?>><?php echo __('Used', 'content-egg'); ?></option>
+                    <option value="refurbished"<?php if (isset($item['product_condition']) && $item['product_condition'] == 'refurbished') echo ' selected="selected"'; ?>><?php echo __('Refurbished', 'content-egg'); ?></option>
+                    <option value="new_other"<?php if (isset($item['product_condition']) && $item['product_condition'] == 'new_other') echo ' selected="selected"'; ?>><?php echo __('Open box, no signs (Ebay only)', 'content-egg'); ?></option>
+                    <option value="seller_refurbished"<?php if (isset($item['product_condition']) && $item['product_condition'] == 'seller_refurbished') echo ' selected="selected"'; ?>><?php echo __('Seller refurbished (Ebay only)', 'content-egg'); ?></option>
+                    <option value="for_parts"<?php if (isset($item['product_condition']) && $item['product_condition'] == 'for_parts') echo ' selected="selected"'; ?>><?php echo __('For parts or not working (Ebay only)', 'content-egg'); ?></option>
+                </select>
                 <p class="description">
                     <?php _e('This parameter is supported only by the following modules: Amazon, Ebay', 'content-egg'); ?>
                 </p>                
-                    
-                </td>
-            </tr>   
+
+            </td>
+        </tr>   
 
         <tr class="form-field">
             <th valign="top" scope="row">

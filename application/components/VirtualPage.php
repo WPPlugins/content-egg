@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * VirtualPage abstract class file
  *
@@ -13,17 +15,16 @@ abstract class VirtualPage {
 
     private static $created = false;
 
-
     public function __construct()
     {
         \add_action('parse_request', array($this, 'sniffRequests'));
     }
-    
+
     public static function initAction()
     {
         $class = get_called_class();
         new $class;
-    }    
+    }
 
     /**
      * Page slug
@@ -52,16 +53,14 @@ abstract class VirtualPage {
     {
         if (isset($wp->query_vars['pagename']))
         {
-            $page = $wp->query_vars['pagename'];            
-        }
-        elseif (\get_option('permalink_structure'))
+            $page = $wp->query_vars['pagename'];
+        } elseif (\get_option('permalink_structure'))
         {
-            $home_path = parse_url( \home_url('/'), PHP_URL_PATH );            
-            $page = preg_replace( "#^" . preg_quote($home_path) . "#", '', $_SERVER['REQUEST_URI']);            
+            $home_path = parse_url(\home_url('/'), PHP_URL_PATH);
+            $page = preg_replace("#^" . preg_quote($home_path) . "#", '', $_SERVER['REQUEST_URI']);
             $page = parse_url($page, PHP_URL_PATH);
             $page = trim($page, '/');
-        }
-        else
+        } else
             return;
 
         if ($page && $page == $this->getSlug())
@@ -84,17 +83,17 @@ abstract class VirtualPage {
     {
         if (self::$created)
             return $posts;
-        
+
         /*
-        if ($posts)
-            return $posts;
+          if ($posts)
+          return $posts;
          * 
          */
-        
+
         // have to create a dummy post as otherwise many templates
         // don't call the_content filter
         global $wp, $wp_query;
-        
+
         //create a fake post intance
         $p = new \stdClass;
         // fill $p with everything a page in the database would have
@@ -123,10 +122,8 @@ abstract class VirtualPage {
         $p->comment_count = 0;
         $p->filter = 'raw'; // How to sanitize post fields. Accepts 'raw', 'edit', 'db', or 'display'.
         $p->ancestors = array(); // 3.6
-
         //$p = new \WP_Post($p); // ??
         //$GLOBALS['post'] = $p;
-
         // reset wp_query properties to simulate a found page
         $wp_query->is_page = TRUE;
         $wp_query->is_singular = TRUE;
@@ -149,9 +146,9 @@ abstract class VirtualPage {
         $wp_query->current_post = $p->ID;
         $wp_query->post_count = 1;
         $wp_query->is_attachment = false;
-        
+
         self::$created = true;
-        
+
         return array($p);
     }
 

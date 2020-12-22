@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 ?>

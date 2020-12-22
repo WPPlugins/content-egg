@@ -2,15 +2,16 @@
 
 namespace ContentEgg\application\components;
 
-use ContentEgg\application\helpers\ImageHelper;
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\TextHelper;
 
 /**
  * AffiliateParserModule abstract class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 abstract class AffiliateParserModule extends ParserModule {
 
@@ -18,6 +19,27 @@ abstract class AffiliateParserModule extends ParserModule {
     {
         return true;
     }
+
+    public function isCouponParser()
+    {
+        if (strpos($this->getName(), 'Coupon') !== false || $this->getName() == 'CJ Links')
+            return true;
+        else
+            return false;
+    }
+    
+    public function isProductParser()
+    {
+        return !$this->isCouponParser();
+    }    
+    
+    public function isAeParser()
+    {
+        if ($this->getIdStatic() == 'AE')
+            return true;
+        else
+            return false;
+    }      
 
     public function isItemsUpdateAvailable()
     {
@@ -47,6 +69,9 @@ abstract class AffiliateParserModule extends ParserModule {
 
             if (empty($data[$key]['currency']) && !empty($item['currencyCode']))
                 $data[$key]['currency'] = TextHelper::currencyTyping($item['currencyCode']);
+
+            if (!empty($data[$key]['domain']))
+                $data[$key]['merchant'] = \apply_filters('content_egg_custom_merchant', $data[$key]['merchant'], $data[$key]['domain']);
         }
         return $data;
     }

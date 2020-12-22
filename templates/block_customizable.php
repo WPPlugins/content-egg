@@ -15,6 +15,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 <?php foreach ($data as $module_id => $items): ?>
     <?php foreach ($items as $item): ?>
         <?php
+
         switch ($params['show'])
         {
             case 'title':
@@ -24,7 +25,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                 echo '<img src="' . \esc_attr($item['img']) . '" alt="' . \esc_attr($item['title']) . '" />';
                 break;
             case 'price':
-                echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']);
+                if ($item['price'])
+                    echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']);
                 break;
             case 'priceold':
                 echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode']);
@@ -33,7 +35,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 echo \esc_html($item['currencyCode']);
                 break;
             case 'button':
-                echo '<span class="egg-container"><a rel="nofollow" target="_blank" href="' . $item['url'] . '" class="btn btn-success">' . TemplateHelper::buyNowBtnText(false, $item) . '</a></span>';
+                echo '<span class="egg-container"><a' . TemplateHelper::printRel(false) . ' target="_blank" href="' . $item['url'] . '" class="btn btn-danger">' . TemplateHelper::buyNowBtnText(false, $item) . '</a></span>';
                 break;
             case 'stock_status':
                 echo TemplateHelper::getStockStatusStr($item);

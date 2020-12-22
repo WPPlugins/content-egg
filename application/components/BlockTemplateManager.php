@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * BlockTemplateManager class file
  *
@@ -71,7 +73,7 @@ class BlockTemplateManager extends TemplateManager {
     }
 
     public function getPartialViewPath($view_name, $block = false)
-    {        
+    {
         $file = parent::getPartialViewPath($view_name, $block);
         if ($file)
             return $file;

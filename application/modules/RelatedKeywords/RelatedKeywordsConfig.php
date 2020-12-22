@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\RelatedKeywords;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModuleConfig;
 
 /**
@@ -27,7 +29,7 @@ class RelatedKeywordsConfig extends ParserModuleConfig {
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'required'),
                         'when' => 'is_active',
-                        'message' => sprintf(__('The "%" can not be empty.', 'content-egg'), 'Subscription Key'),
+                        'message' => sprintf(__('The "%s" can not be empty.', 'content-egg'), 'Subscription Key'),
                     ),
                 ),
                 'section' => 'default',

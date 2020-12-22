@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\admin\GeneralConfig;
@@ -9,6 +11,7 @@ use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\PriceAlert;
 use ContentEgg\application\helpers\CurrencyHelper;
 use ContentEgg\application\helpers\TemplateHelper;
+use ContentEgg\application\helpers\TextHelper;
 
 /**
  * ContentManager class file
@@ -135,11 +138,12 @@ class ContentManager {
         return $results;
     }
 
-    public static function touchUpdateTime($post_id, $module_id)
+    public static function touchUpdateTime($post_id, $module_id, $touch_items = true)
     {
         $time = time();
         \update_post_meta($post_id, self::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module_id, $time);
-        self::touchUpdateItemsTime($post_id, $module_id, $time);
+        if ($touch_items)
+            self::touchUpdateItemsTime($post_id, $module_id, $time);
     }
 
     public static function touchUpdateItemsTime($post_id, $module_id, $time = null)
@@ -153,22 +157,22 @@ class ContentManager {
     {
         if (in_array((string) $key, array('img', 'url', 'IFrameURL', 'orig_url')))
         {
-            //$data = \esc_url_raw($data);
-            //@todo... This filter allows all letters, digits and $-_.+!*'(),{}|\\^~[]`"><#%;/?:@&=
+            if ($key == 'img')
+                $data = \esc_url_raw($data);
+            else
+                $data = \wp_sanitize_redirect($data);
             $data = filter_var($data, FILTER_SANITIZE_URL);
         } elseif ($key === 'description')
-        {
-            $data = \wp_kses_post($data);
-        } elseif ($key === 'linkHtml')
-        {
+            $data = TextHelper::sanitizeHtml($data);
+        elseif ($key === 'linkHtml')
             $data; //cj link
-        } elseif ($key === 'title')
-        {
+        elseif ($key === 'title')
             $data = \sanitize_text_field($data);
-        } elseif ($key === 'last_update' && !$data)
-        {
+        elseif ($key === 'last_update' && !$data)
             $data = time();
-        } else
+        elseif ($key === 'ean' && $data)
+            $data = TextHelper::fixEan($data);
+        else
             $data = \strip_tags($data);
     }
 
@@ -200,7 +204,7 @@ class ContentManager {
         {
             $data = self::getData($post_id, $module_id);
             $data = self::dataPreviewPrepare($data, $module_id, $post_id, $params);
-            
+
             self::$_view_data[$data_id] = $data;
         }
 
@@ -251,7 +255,7 @@ class ContentManager {
                 }
             }
         }
-        
+
         return $data;
     }
 
@@ -270,7 +274,6 @@ class ContentManager {
     {
         $is_ssl = \is_ssl();
         $http_home_url = str_replace('https://', 'http://', \home_url('/'));
-
         foreach ($data as $key => $d)
         {
             if (empty($data[$key]['extra']) || !is_array($data[$key]['extra']))
@@ -290,16 +293,35 @@ class ContentManager {
             if ($is_ssl && strstr($d['img'], $http_home_url))
                 $data[$key]['img'] = str_replace('http://', '//', $d['img']);
 
+            if (isset($d['percentageSaved']))
+            {
+                $d['percentageSaved'] = (float) $d['percentageSaved'];
+                if (!$d['percentageSaved'] || $d['percentageSaved'] < 0 || $d['percentageSaved'] >= 100)
+                    $d['percentageSaved'] = 0;
+                $data[$key]['percentageSaved'] = round($d['percentageSaved']);
+            }
+
+            if (empty($d['rating']) && isset($d['extra']['data']['rating']))
+                $data[$key]['rating'] = $d['extra']['data']['rating'];
+            
+            if (isset($data[$key]['rating']))
+            {
+                $data[$key]['rating'] = (float) $data[$key]['rating'];                
+                if ($data[$key]['rating'] < 0 || $data[$key]['rating'] > 5)
+                    $data[$key]['rating'] = 0;
+                $data[$key]['rating'] = round(($data[$key]['rating'] * 2) / 2);                
+            }
+            
             $data[$key]['post_id'] = $post_id;
             $data[$key]['module_id'] = $module_id;
         }
-        
+
         // local redirect & other
         $module = ModuleManager::getInstance()->factory($module_id);
         if ($module->isParser())
             $data = $module->viewDataPrepare($data);
 
-        return $data;
+        return \apply_filters('cegg_view_data_prepare', $data, $module_id, $post_id, $params);
     }
 
     public static function getProductbyUniqueId($unique_id, $module_id, $post_id, $params = array())
@@ -318,17 +340,22 @@ class ContentManager {
             return;
 
         $updateParams = \get_post_meta($post_id, ContentManager::META_PREFIX_UPDATE_PARAMS . $module_id, true);
+        if (!$updateParams)
+            $updateParams = array();
 
         $module = ModuleManager::getInstance()->factory($module_id);
 
         // update time in any case...
-        ContentManager::touchUpdateTime($post_id, $module_id);
+        ContentManager::touchUpdateTime($post_id, $module_id, false);
+
         try
         {
             $data = $module->doRequest($keyword, $updateParams, true);
+
             // nodata!
             if (!$data)
             {
+                \do_action('cegg_keyword_update_no_data', $post_id, $module_id);
                 return;
             }
         } catch (\Exception $e)

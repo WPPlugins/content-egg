@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs\rss;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\RestClient;
 
 /**

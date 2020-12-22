@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\Scheduler;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
@@ -53,6 +55,8 @@ class ModuleUpdateScheduler extends Scheduler {
             $meta_key_keyword = self::addKeywordPrefix($module_id);
             $meta_key_last_bykeyword_update = self::addByKeywordUpdatePrefix($module_id);
 
+            $limit = (int) \apply_filters('cegg_update_limit_keyword', self::BYKEYWORD_UPDATE_LIMIT_FOR_MODULE);
+
             $sql = "SELECT last_bykeyword_update.post_id
             FROM    {$wpdb->postmeta} last_bykeyword_update
             INNER JOIN  {$wpdb->postmeta} keyword 
@@ -62,14 +66,13 @@ class ModuleUpdateScheduler extends Scheduler {
                 {$time} - last_bykeyword_update.meta_value  > {$ttl}
                 AND last_bykeyword_update.meta_key = %s
             ORDER BY    last_bykeyword_update.meta_value ASC
-            LIMIT " . self::BYKEYWORD_UPDATE_LIMIT_FOR_MODULE;
+            LIMIT " . $limit;
 
             $query = $wpdb->prepare($sql, $meta_key_keyword, $meta_key_last_bykeyword_update);
             $results = $wpdb->get_results($query);
             if (!$results)
                 continue;
 
-            //\ContentEgg\prn($results);
             // update!
             foreach ($results as $r)
             {
@@ -87,7 +90,10 @@ class ModuleUpdateScheduler extends Scheduler {
             return;
 
         $time = time();
-        shuffle($module_ids);        
+        shuffle($module_ids);
+
+        $limit = (int) \apply_filters('cegg_update_module_limit', self::ITEMS_UPDATE_LIMIT_FOR_MODULE);
+
         foreach ($module_ids as $module_id)
         {
             $module = ModuleManager::getInstance()->factory($module_id);
@@ -100,7 +106,7 @@ class ModuleUpdateScheduler extends Scheduler {
                 {$time} - last_update.meta_value  > {$ttl_items}
                 AND last_update.meta_key = %s
             ORDER BY    last_update.meta_value ASC
-            LIMIT " . self::ITEMS_UPDATE_LIMIT_FOR_MODULE;
+            LIMIT " . $limit;
 
             $query = $wpdb->prepare($sql, $meta_key_last_update);
             $results = $wpdb->get_results($query);

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
+
 /**
  * InputHelper class file
  * 

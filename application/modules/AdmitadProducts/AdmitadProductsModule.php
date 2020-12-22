@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\AdmitadProducts;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\admitad\AdmitadProducts;
 use ContentEgg\application\components\ContentProduct;
@@ -29,8 +31,8 @@ class AdmitadProductsModule extends AffiliateParserModule {
     public function isDeprecated()
     {
         return true;
-    }     
-    
+    }
+
     public function getParserType()
     {
         return self::PARSER_TYPE_PRODUCT;
@@ -54,7 +56,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
         throw new \Exception('This module is deprecated. Admitad API was closed.');
-        
+
         $options = array();
 
         $offer_id = (int) $this->config('offer_id');
@@ -110,7 +112,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->domain = TextHelper::parseDomain($r['url'], 'ulp');
 
             $content->url = LinkHandler::createAffUrl($content->orig_url, $this->config('deeplink'), null, 'i=13');
-            
+
             $content->description = $r['description'];
             if ($max_size = $this->config('description_size'))
                 $content->description = TextHelper::truncate($content->description, $max_size);
@@ -120,9 +122,9 @@ class AdmitadProductsModule extends AffiliateParserModule {
             $content->extra->id_item = $r['id_item'];
             ExtraDataAdmitadProducts::fillAttributes($content->extra, $r);
 
-			if (!$content->extra->param)
-				$content->extra->param = array();
-				
+            if (!$content->extra->param)
+                $content->extra->param = array();
+
             foreach ($content->extra->param as $f_name => $f_value)
             {
                 $feature = array(
@@ -140,7 +142,7 @@ class AdmitadProductsModule extends AffiliateParserModule {
     public function doRequestItems(array $items)
     {
         throw new \Exception('This module is deprecated. Admitad API was closed.');
-        
+
         $productsToUpdate = array();
         foreach ($items as $item)
         {

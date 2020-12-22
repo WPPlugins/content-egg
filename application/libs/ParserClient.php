@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs;
 
+defined('\ABSPATH') || exit;
+
 /**
  * ParserClient class file
  *
@@ -49,7 +51,7 @@ class ParserClient {
             'sslverify' => false,
             'redirection' => 3,
             'timeout' => 10,
-            'user-agent' => 'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:69.0) Gecko/20100101 Firefox/69.0',
+            'user-agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.16; rv:83.0) Gecko/20100101 Firefox/83.0',
         );
         if ($opts)
             $_opts = $opts + $_opts;
@@ -123,8 +125,7 @@ class ParserClient {
         {
             $response_message = \wp_remote_retrieve_response_message($response);
             $error_mess = "HTTP request status fails: " . $response_code . " - " . $response_message . '.';
-            //$error_mess .= ' Server replay: ' . \wp_remote_retrieve_body($response);
-            throw new \Exception($error_mess);
+            throw new \Exception($error_mess, $response_code);
         }
 
         return \wp_remote_retrieve_body($response);

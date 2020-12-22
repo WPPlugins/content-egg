@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\models;
 
+defined('\ABSPATH') || exit;
+
 /**
  * Model class file
  *
@@ -209,7 +211,7 @@ abstract class Model {
             return $item['id'];
         }
     }
-    
+
     public function insert(array $item)
     {
         return $this->getDb()->insert($this->tableName(), $item);
@@ -241,7 +243,7 @@ abstract class Model {
         else
             return false;
     }
-    
+
     public function multipleInsert(array $items, $per_request = 200)
     {
         $fields = array_keys(reset($items));
@@ -265,6 +267,6 @@ abstract class Model {
             $query = rtrim($query, " ,") . ';';
             $this->getDb()->query($query);
         }
-    }    
+    }
 
 }

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * Scheduler class file
  *

@@ -4,15 +4,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Content Egg 2.2.0\n"
 "Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2019-05-20 05:03:00+00:00\n"
-"PO-Revision-Date: 2019-06-02 09:22+0300\n"
+"POT-Creation-Date: 2019-10-24 10:05:51+00:00\n"
+"PO-Revision-Date: 2019-12-16 21:59+0200\n"
 "Last-Translator: Sizam themes <sizamtheme@gmail.com>\n"
 "Language-Team: \n"
 "Language: es_ES\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Poedit 2.2.1\n"
+"X-Generator: Poedit 2.2.4\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: application/PriceAlert.php:90
@@ -179,113 +179,121 @@ msgstr ""
 msgid "Product Search..."
 msgstr "Ficha de producto"
 
-#: application/WooIntegrator.php:512 application/templates/data_grid.php:72
+#: application/WooIntegrator.php:525 application/templates/data_grid.php:72
 #: application/templates/data_item.php:54
 #: application/templates/data_list.php:53
 #: application/templates/data_price_tracker_alert.php:40
 #: templates/block_offers_list.php:60 templates/block_offers_logo.php:58
-#: templates/block_price_comparison.php:43
+#: templates/block_price_comparison.php:44
 #, fuzzy
 #| msgid "Last updated on"
 msgid "Last updated on %s"
 msgstr "Última actualización:"
 
-#: application/admin/GeneralConfig.php:128
+#: application/admin/GeneralConfig.php:127
 msgid "default"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:200
-#: application/helpers/TemplateHelper.php:683
+#: application/admin/GeneralConfig.php:212
+#: application/helpers/TemplateHelper.php:696
 #, fuzzy
 #| msgid "Buy It Now"
 msgid "Buy Now"
 msgstr "Comprar ahora"
 
-#: application/admin/GeneralConfig.php:209
-#: application/helpers/TemplateHelper.php:688
+#: application/admin/GeneralConfig.php:221
+#: application/helpers/TemplateHelper.php:701
 msgid "Shop Sale"
 msgstr "Tienda "
 
 #: application/admin/PrefillController.php:35
-#: application/admin/views/prefill.php:89
+#: application/admin/views/prefill.php:111
 #, fuzzy
 #| msgid "Features"
 msgid "Future"
 msgstr "Características"
 
-#: application/components/ContentManager.php:458
+#: application/admin/views/settings.php:121
+#, fuzzy
+#| msgid "Last updated on"
+msgid "Last feed import: %s."
+msgstr "Última actualización:"
+
+#: application/admin/views/settings.php:122
+msgid "Total products: %d."
+msgstr ""
+
+#: application/components/ContentManager.php:454
 #: application/modules/Market/templates/data_item.php:127
 msgid "Pros:"
 msgstr "Pros:"
 
-#: application/components/ContentManager.php:460
+#: application/components/ContentManager.php:456
 #: application/modules/Market/templates/data_item.php:128
 msgid "Cons:"
 msgstr "Contras:"
 
-#: application/components/ContentManager.php:546
+#: application/components/ContentManager.php:542
 #, fuzzy
 #| msgid "ratings"
 msgid "Rating"
 msgstr "Valoraciones"
 
-#: application/helpers/TemplateHelper.php:28
-#: application/helpers/TemplateHelper.php:49
+#: application/helpers/TemplateHelper.php:29
+#: application/helpers/TemplateHelper.php:50
 msgid "number_format_decimal_point"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:29
-#: application/helpers/TemplateHelper.php:50
+#: application/helpers/TemplateHelper.php:30
+#: application/helpers/TemplateHelper.php:51
 msgid "number_format_thousands_sep"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:121
+#: application/helpers/TemplateHelper.php:122
 msgid "d"
 msgstr "d"
 
-#: application/helpers/TemplateHelper.php:123
+#: application/helpers/TemplateHelper.php:124
 msgid "h"
 msgstr "h"
 
-#: application/helpers/TemplateHelper.php:125
-#: application/helpers/TemplateHelper.php:127
+#: application/helpers/TemplateHelper.php:126
+#: application/helpers/TemplateHelper.php:128
 #: application/modules/Ebay/templates/data_item.php:71
 msgid "m"
 msgstr "m"
 
-#: application/helpers/TemplateHelper.php:361
+#: application/helpers/TemplateHelper.php:362
 #: application/modules/Amazon/templates/data_compare.php:87
 #: application/modules/Ozon/templates/data_compare.php:67
 #: application/templates/data_price_tracker_alert.php:36
 msgid "Price"
 msgstr "Precio"
 
-#: application/helpers/TemplateHelper.php:706
+#: application/helpers/TemplateHelper.php:719
 msgid "today"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:710
+#: application/helpers/TemplateHelper.php:723
 msgid "%d days ago"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:712
+#: application/helpers/TemplateHelper.php:725
 msgid "%d day ago"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:717
+#: application/helpers/TemplateHelper.php:730
 msgid ""
 "Product prices and availability are accurate as of the date/time indicated "
 "and are subject to change. Any price and availability information displayed "
 "on Amazon at the time of purchase will apply to the purchase of this product."
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:801
-#, fuzzy
-#| msgid "In stock"
+#: application/helpers/TemplateHelper.php:814
 msgid "in stock"
-msgstr "En stock"
+msgstr "disponible"
 
-#: application/helpers/TemplateHelper.php:803
+#: application/helpers/TemplateHelper.php:816
 #, fuzzy
 #| msgid "In stock"
 msgid "out of stock"
@@ -298,9 +306,11 @@ msgstr "En stock"
 #: application/modules/Aliexpress/templates/data_grid.php:7
 #: application/modules/Amazon/templates/data_grid.php:9
 #: application/modules/AvantlinkProducts/templates/data_grid.php:7
+#: application/modules/Awin/templates/data_grid.php:7
 #: application/modules/Bolcom/templates/data_grid.php:7
 #: application/modules/CityadsProducts/templates/data_grid.php:7
 #: application/modules/CjProducts/templates/data_grid.php:7
+#: application/modules/Daisycon/templates/data_grid.php:7
 #: application/modules/Ebay/templates/data_grid.php:7
 #: application/modules/Envato/templates/data_grid.php:7
 #: application/modules/Flipkart/templates/data_grid.php:7
@@ -332,9 +342,11 @@ msgstr "Cuadrícula"
 #: application/modules/Aliexpress/templates/data_item.php:7
 #: application/modules/Amazon/templates/data_item.php:7
 #: application/modules/AvantlinkProducts/templates/data_item.php:7
+#: application/modules/Awin/templates/data_item.php:7
 #: application/modules/Bolcom/templates/data_item.php:7
 #: application/modules/CityadsProducts/templates/data_item.php:7
 #: application/modules/CjProducts/templates/data_item.php:7
+#: application/modules/Daisycon/templates/data_item.php:7
 #: application/modules/Ebay/templates/data_item.php:6
 #: application/modules/Envato/templates/data_item.php:7
 #: application/modules/Flipkart/templates/data_item.php:7
@@ -367,9 +379,11 @@ msgstr "Ficha de producto"
 #: application/modules/Aliexpress/templates/data_list.php:6
 #: application/modules/Amazon/templates/data_list.php:6
 #: application/modules/AvantlinkProducts/templates/data_list.php:6
+#: application/modules/Awin/templates/data_list.php:6
 #: application/modules/Bolcom/templates/data_list.php:6
 #: application/modules/CityadsProducts/templates/data_list.php:6
 #: application/modules/CjProducts/templates/data_list.php:6
+#: application/modules/Daisycon/templates/data_list.php:6
 #: application/modules/Ebay/templates/data_list.php:6
 #: application/modules/Envato/templates/data_list.php:6
 #: application/modules/Flipkart/templates/data_list.php:6
@@ -402,8 +416,10 @@ msgstr "Lista"
 #: application/modules/Aliexpress/templates/data_price_tracker_alert.php:7
 #: application/modules/Amazon/templates/data_price_tracker_alert.php:7
 #: application/modules/AvantlinkProducts/templates/data_price_tracker_alert.php:7
+#: application/modules/Awin/templates/data_price_tracker_alert.php:7
 #: application/modules/Bolcom/templates/data_price_tracker_alert.php:7
 #: application/modules/CjProducts/templates/data_price_tracker_alert.php:7
+#: application/modules/Daisycon/templates/data_price_tracker_alert.php:7
 #: application/modules/Ebay/templates/data_price_tracker_alert.php:7
 #: application/modules/Flipkart/templates/data_price_tracker_alert.php:7
 #: application/modules/GdeSlon/templates/data_price_tracker_alert.php:7
@@ -476,7 +492,7 @@ msgstr "Envío gratuito"
 #: application/modules/Amazon/templates/data_compare.php:108
 #: application/templates/blocks/item_after_price_row.php:9
 #: application/templates/data_list.php:60 templates/block_offers_list.php:67
-#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:51
+#: templates/block_offers_logo.php:66 templates/block_price_comparison.php:52
 #: templates/wdgt_price_movers_list.php:51
 msgid "new"
 msgstr "Nuevo"
@@ -488,8 +504,8 @@ msgstr "Nuevo"
 #: application/templates/data_list.php:62
 #: application/templates/data_list.php:69 templates/block_offers_list.php:69
 #: templates/block_offers_list.php:76 templates/block_offers_logo.php:68
-#: templates/block_offers_logo.php:75 templates/block_price_comparison.php:53
-#: templates/block_price_comparison.php:60
+#: templates/block_offers_logo.php:75 templates/block_price_comparison.php:54
+#: templates/block_price_comparison.php:61
 #: templates/wdgt_price_movers_list.php:53
 #: templates/wdgt_price_movers_list.php:60
 msgid "from"
@@ -498,7 +514,7 @@ msgstr "Desde"
 #: application/modules/Amazon/templates/data_compare.php:115
 #: application/templates/blocks/item_after_price_row.php:16
 #: application/templates/data_list.php:69 templates/block_offers_list.php:76
-#: templates/block_offers_logo.php:75 templates/block_price_comparison.php:60
+#: templates/block_offers_logo.php:75 templates/block_price_comparison.php:61
 #: templates/wdgt_price_movers_list.php:60
 msgid "used"
 msgstr "Usado"
@@ -573,7 +589,6 @@ msgid "Simple"
 msgstr "Simple"
 
 #: application/modules/Coupon/views/metabox_module.php:112
-#: application/modules/Offer/views/metabox_module.php:117
 #, fuzzy
 #| msgid "Last updated on"
 msgid "Last update: "
@@ -669,7 +684,7 @@ msgstr "Recogida"
 
 #: application/modules/Market/templates/data_item.php:94
 msgid "In stock"
-msgstr "En stock"
+msgstr "Disponible"
 
 #: application/modules/Market/templates/data_item.php:96
 msgid "Not available"
@@ -680,8 +695,8 @@ msgid "Visit store"
 msgstr "Visitar la tienda"
 
 #: application/modules/Market/templates/data_item.php:109
-#: application/templates/blocks/item_reviews.php:8
-#: application/templates/blocks/item_reviews.php:61
+#: application/templates/blocks/item_reviews.php:7
+#: application/templates/blocks/item_reviews.php:57
 msgid "Customer reviews"
 msgstr "Opinión de los usuarios"
 
@@ -737,16 +752,16 @@ msgstr ""
 msgid "Specifications"
 msgstr ""
 
-#: application/templates/blocks/item_reviews.php:13
+#: application/templates/blocks/item_reviews.php:12
 msgid "customer reviews"
 msgstr "opinión de los usuarios"
 
-#: application/templates/blocks/item_reviews.php:41
+#: application/templates/blocks/item_reviews.php:37
 #, fuzzy
 msgid "User reviews"
 msgstr "Reviews del usuario"
 
-#: application/templates/blocks/item_reviews.php:55
+#: application/templates/blocks/item_reviews.php:51
 #, fuzzy
 msgid "View all reviews"
 msgstr "Ver todas las reviews"
@@ -829,6 +844,10 @@ msgstr "Última actualización:"
 
 #: application/templates/data_item.php:59
 msgid "Plus %s Cash Back"
+msgstr ""
+
+#: templates/block_customizable.php:10
+msgid "Customizable (use with \"show\" parameter)"
 msgstr ""
 
 #: templates/block_offers_grid.php:9
@@ -924,9 +943,7 @@ msgid "https://www.keywordrush.com/contentegg"
 msgstr "http://www.keywordrush.com/contentegg"
 
 #. Description of the plugin/theme
-msgid ""
-"All in one sollution for creating affiliate websites.<stripfree> [ATTENTION: "
-"before update PRO version of plugin, activate plugin!]</stripfree>"
+msgid "All in one sollution for creating affiliate websites."
 msgstr ""
 
 #. Author of the plugin/theme

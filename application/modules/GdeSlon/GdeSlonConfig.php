@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\GdeSlon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 
 /**
@@ -116,7 +118,6 @@ class GdeSlonConfig extends AffiliateParserModuleConfig {
                 ),
                 'section' => 'default',
             ),
-            
             'save_img' => array(
                 'title' => __('Save images', 'content-egg'),
                 'description' => __('Save images on server', 'content-egg'),

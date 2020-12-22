@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\models;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\admin\GeneralConfig;
 
 /**
@@ -256,7 +258,7 @@ class PriceHistoryModel extends Model {
             $order = 'ASC';
             $direction_where = 'price_old - price <= 0';
         }
-        
+
         $limit = $params['limit'];
         if ($double_limit)
             $limit *= 2;

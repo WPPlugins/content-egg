@@ -2,7 +2,10 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\components\ModuleManager;
 
 /**
  * ModuleTemplateManager class file
@@ -41,15 +44,21 @@ class ModuleTemplateManager extends TemplateManager {
 
     public function getTempateDir()
     {
-        return \ContentEgg\PLUGIN_PATH . 'application/modules/' . Module::getPathId($this->module_id) . '/' . self::TEMPLATE_DIR;
+        $path_id = Module::getPathId($this->module_id);
+        if (ModuleManager::isCustomModule($this->module_id))
+            $path = \WP_CONTENT_DIR . '/' . \ContentEgg\CUSTOM_MODULES_DIR . '/' . $path_id . '/' . self::TEMPLATE_DIR;
+        else
+            $path = \ContentEgg\PLUGIN_PATH . 'application/modules/' . $path_id . '/' . self::TEMPLATE_DIR;
+
+        return $path;
     }
-    
+
     public function getCustomTempateDirs()
     {
         return array(
-            'child-theme' =>\get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id), //child theme		
-            'theme' =>\get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id), // theme
-            'custom' =>\WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id),
+            'child-theme' => \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id), //child theme		
+            'theme' => \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id), // theme
+            'custom' => \WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR . '/' . Module::getPathId($this->module_id),
         );
     }
 
@@ -71,12 +80,12 @@ class ModuleTemplateManager extends TemplateManager {
             $this->enqueueProductsStyle();
         return parent::render($view_name, $_data);
     }
-    
+
     public function renderPartialModule($view_name, $module_ids = array(), $data = array())
     {
         if (!$module_ids)
             $module_ids = array();
-        
+
         if (!is_array($module_ids))
             $module_ids = array($module_ids);
 
@@ -86,6 +95,6 @@ class ModuleTemplateManager extends TemplateManager {
 
         $view_path = $this->getTempateDir() . DIRECTORY_SEPARATOR . TextHelper::clear($view_name) . '.php';
         $this->renderPath($view_path, $data);
-    }    
+    }
 
 }

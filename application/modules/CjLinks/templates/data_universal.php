@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 /*
   Name: Universal
  */
@@ -25,7 +26,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <div class="col-md-9 col-sm-9 col-xs-12 cegg-desc-cell">
 
                         <h4 class="cegg-no-top-margin">
-                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">
+                            <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>">
                                 <?php echo esc_html($item['title']); ?>
                             </a>
                         </h4>   
@@ -46,7 +47,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                         <?php endif; ?>         
 
                         <div class="cegg-btn-row cegg-mb10">
-                            <a title="<?php echo esc_attr($item['extra']['advertiserSite']); ?>" rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::couponBtnText(); ?></a>
+                            <a<?php TemplateHelper::printRel(); ?> target="_blank" title="<?php echo esc_attr($item['extra']['advertiserSite']); ?>" href="<?php echo $item['url']; ?>" class="btn btn-success"><?php TemplateHelper::couponBtnText(true, $item, $btn_text); ?></a>
                         </div> 
                         <?php if ($item['extra']['advertiserSite']): ?>
                             <div>
@@ -68,7 +69,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <div class="row">
                 <?php foreach ($data as $item): ?>
                     <div class="col-md-6">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
+                        <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>">                    
                             <img src="<?php echo esc_attr($item['img']); ?>" alt="<?php echo esc_attr($item['title']); ?>" class="img-responsive" />
                         </a>
                     </div>

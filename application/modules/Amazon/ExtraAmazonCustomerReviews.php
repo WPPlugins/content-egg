@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Amazon;
 
+defined('\ABSPATH') || exit;
+
 /**
  * ExtraAmazonCustomerReviews class file
  *

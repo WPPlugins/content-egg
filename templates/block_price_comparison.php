@@ -18,15 +18,15 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
 
 <div class="egg-container">
     <?php if ($title): ?>
-        <h3><?php echo esc_html($title); ?></h3>
+        <h3><?php echo \esc_html($title); ?></h3>
     <?php endif; ?>
 
-    <table class="cegg-price-comparison table table-hover table-condensed table-striped">
+    <table class="cegg-price-comparison table table-hover table-condensed table-striped1">
         <tbody>
             <?php foreach ($all_items as $key => $item): ?>           
                 <tr>
                     <td class="cegg-merhant_col">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
+                        <a<?php TemplateHelper::printRel();?> target="_blank" href="<?php echo $item['url']; ?>">                    
                             <?php $merhant_ico = TemplateHelper::getMerhantIconUrl($item, true); ?>
                             <?php if ($merhant_ico): ?><img src="<?php echo esc_attr($merhant_ico); ?>" alt="<?php echo esc_attr($item['domain']); ?>" /><?php endif; ?>
                             <?php if ($merhant = TemplateHelper::getMerhantName($item)): ?>
@@ -36,7 +36,7 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                     </td>
                     <td class="cegg-price_col text-center">
                         <?php if ($item['price']): ?>
-                            <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
+                            <a<?php TemplateHelper::printRel();?> target="_blank" href="<?php echo $item['url']; ?>">                    
                                 <?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?>
                             <?php endif; ?>
 
@@ -65,9 +65,9 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                         </a>
 
                     </td>
-                    <td class="cegg-buttons_col">
-                        <a rel="nofollow" target="_blank" href="<?php echo $item['url']; ?>">                    
-                            <?php TemplateHelper::buyNowBtnText(true, $item); ?>
+                    <td class="cegg-buttons_col" style="background-color:<?php echo TemplateHelper::getButtonColor();?>;">
+                        <a<?php TemplateHelper::printRel();?> target="_blank" href="<?php echo $item['url']; ?>">                    
+                            <?php TemplateHelper::buyNowBtnText(true, $item, $btn_text); ?>
                         </a>
                     </td>
 

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\SkimlinksCoupons;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\skimlinks\SkimlinksMerchant;
 use ContentEgg\application\components\ContentCoupon;
@@ -103,8 +105,7 @@ class SkimlinksCouponsModule extends AffiliateParserModule {
                 $content->title = strip_tags($r['title']);
                 if ($r['description'])
                     $content->description = strip_tags($r['description']);
-            }
-            elseif ($r['description'])
+            } elseif ($r['description'])
                 $content->title = strip_tags($r['description']);
             else
                 continue;

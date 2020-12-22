@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\ModuleManager;
 
@@ -12,19 +13,19 @@ $isAffiliateParser = $module->isAffiliateParser();
         <div class="col-md-12 added_data" ng-repeat="data in models.<?php echo $module_id; ?>.added">
             <div class="row" style="padding:0;margin:0;padding-bottom:10px;" id="{{'<?php echo \esc_attr($module->getId()); ?>' + '-' + data.unique_id}}">
                 <div class="col-md-1 text-center" ng-if="data.img">
-                    
+
                     <?php if ($isAffiliateParser): ?>
                         <img ng-src="{{data.img}}" class="img-responsive" style="max-height:75px;" ng-click="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>, selectedGroup_<?php echo $module_id; ?>, data.unique_id);" />
                     <?php else: ?>
                         <img ng-src="{{data.img}}" class="img-responsive" style="max-height:75px;" />
                     <?php endif; ?>
-                        
+
                     <small ng-show="data.price">
                         <b>{{data.currencyCode}} {{data.price| number}}</b>
                     </small>
                 </div>
                 <div ng-class="data.img ? 'col-md-9' : 'col-md-10'">
-                    
+
                     <input type="text" placeholder="<?php _e('Title', 'content-egg'); ?>" ng-model="data.title" class="<?php echo $isAffiliateParser ? 'col-md-6' : 'col-md-12'; ?>" style="margin-bottom: 5px;">
                     <?php if ($isAffiliateParser): ?>
                         <input type="text" placeholder="<?php _e('Merchant name', 'content-egg'); ?>" ng-model="data.merchant" class="col-md-2" style="margin-bottom: 5px;">                    
@@ -63,9 +64,9 @@ $isAffiliateParser = $module->isAffiliateParser();
 
                 </div>
                 <div class="col-md-2">
-                    
+
                     <?php if ($isAffiliateParser): ?>
-                    
+
                         <div ng-show="productGroups.length" style="padding-bottom:8px;">
                             <select ng-model="data.group">
                                 <option value="">- <?php _e('Product group', 'content-egg'); ?> -</option>
@@ -81,7 +82,8 @@ $isAffiliateParser = $module->isAffiliateParser();
                         <div style="padding:4px 0 8px 0;margin:0;">
                             <span class="text-muted">
                                 <span ng-show="data.last_update"><i class="glyphicon glyphicon-time"></i> <abbr title="<?php _e('Last updated:', 'content-egg'); ?> {{data.last_update * 1000| date:'medium'}}">{{data.last_update * 1000| date:'shortDate'}}</abbr></span>
-                                <mark ng-show="data.stock_status" ng-class="{'outofstock': data.stock_status == - 1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
+                                <mark ng-show="data.stock_status" ng-class="{
+                                                'outofstock': data.stock_status == - 1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
                             </span>
                         </div>
                     <?php endif; ?>

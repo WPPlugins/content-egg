@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\models\PriceAlertModel;
 use ContentEgg\application\helpers\FileHelper;
 use ContentEgg\application\helpers\TextHelper;
@@ -67,7 +69,7 @@ class ToolsController {
                     continue;
                 $csv_line[$key] = $s;
             }
-            
+
             $unsubscribe_all_url = \add_query_arg(array(
                 'ceggaction' => 'unsubscribe',
                 'email' => urlencode($subscriber['email']),
@@ -78,10 +80,10 @@ class ToolsController {
                 'email' => urlencode($subscriber['email']),
                 'key' => urlencode($subscriber['activkey']),
                     ), \get_site_url());
-            
+
             $csv_line['unsubscribe_url'] = $unsubscribe_all_url;
             $csv_line['delete_url'] = $delete_url;
-            
+
             $csv_arr[] = $csv_line;
         }
         $filename = 'subscribers-' . date('d-m-Y') . '.csv';
@@ -106,7 +108,7 @@ class ToolsController {
         global $wpdb;
 
         $sql = $wpdb->prepare('SELECT * FROM ' . $wpdb->postmeta . ' WHERE meta_key LIKE "%s"', $wpdb->esc_like(ContentManager::META_PREFIX_DATA . $module_id));
-        
+
         $results = $wpdb->get_results($sql, \ARRAY_A);
 
         $csv_arr = array();

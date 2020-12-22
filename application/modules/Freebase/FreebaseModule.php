@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Freebase;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModule;
 use ContentEgg\application\libs\google\FreebaseRest;
 use ContentEgg\application\components\Content;
@@ -39,11 +41,11 @@ class FreebaseModule extends ParserModule {
     {
         return true;
     }
-    
+
     public function isDeprecated()
     {
         return true;
-    }     
+    }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {

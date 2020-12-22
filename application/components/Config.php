@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * Config class file
  *
@@ -28,9 +30,8 @@ abstract class Config {
             $instance_id = $class;
 
         if (!isset(self::$_instances[$instance_id]))
-        {
             self::$_instances[$instance_id] = new $class($id);
-        }
+
         return self::$_instances[$instance_id];
     }
 
@@ -139,7 +140,7 @@ abstract class Config {
                 $params['render_after'] = $field['render_after'];
             if (empty($field['section']))
                 $field['section'] = 'default';
-
+            
             // section
             if (!isset($sections[$field['section']]))
             {
@@ -148,7 +149,7 @@ abstract class Config {
                 else
                     $section_title = $field['section'];
 
-                \add_settings_section(sanitize_text_field($field['section']), $section_title, null, $this->page_slug);
+                \add_settings_section(\sanitize_text_field($field['section']), $section_title, null, $this->page_slug);
                 $sections[$field['section']] = $field['section'];
             }
 
@@ -161,16 +162,19 @@ abstract class Config {
 
     public function render_input($args)
     {
-        echo '<input name="' . esc_attr($args['option_name']) . '['
-        . esc_attr($args['name']) . ']" id="'
-        . esc_attr($args['label_for']) . '" value="'
-        . esc_attr($args['value']) . '" class="regular-text" />';
+        if (!empty($args['class']))
+            $class = $args['class'];
+        else
+            $class = 'regular-text ltr';
+        if (!empty($args['type']))
+            $type = $args['type'];
+        else
+            $type = 'text';
+        echo '<input type="' . esc_attr($type) . '" name="' . esc_attr($args['option_name']) . '[' . esc_attr($args['name']) . ']" id="' . esc_attr($args['label_for']) . '" value="' . esc_attr($args['value']) . '" class="' . esc_attr($class) . '" />';
         if (!empty($args['render_after']))
             echo $args['render_after'];
         if ($args['description'])
-        {
             echo '<p class="description">' . $args['description'] . '</p>';
-        }
     }
 
     public function render_textarea($args)
@@ -275,7 +279,7 @@ abstract class Config {
             echo '<p class="description">' . $args['description'] . '</p>';
         }
         \wp_enqueue_style('wp-color-picker');
-        \wp_enqueue_script('wp-color-picker', admin_url('js/color-picker.min.js'));
+        \wp_enqueue_script('wp-color-picker', \admin_url('js/color-picker.min.js'));
         $script = "jQuery(document).ready(function($){jQuery('#" . esc_attr($args['label_for']) . "').wpColorPicker();});";
         echo '<script type="text/javascript">' . $script . '</script>';
     }

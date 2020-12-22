@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <?php \wp_nonce_field('contentegg_metabox', 'contentegg_nonce'); ?>
 
 

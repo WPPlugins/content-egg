@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
+
 /**
  * TextHelper class file
  *
@@ -232,6 +234,7 @@ class TextHelper {
     public static function clear_utf8($str)
     {
         $str = str_replace('/', ' ', $str);
+        $str = str_replace(',', ' ', $str);
         $str = preg_replace("/[^\pL\s\d\-\.\+_]+/ui", '', $str);
         $str = preg_replace("/\s+/ui", ' ', $str);
         return $str;
@@ -301,13 +304,18 @@ class TextHelper {
         return trim(preg_replace("/(\r\n)+/i", "\r\n", $str));
     }
 
+    static public function removeExtraBr($str)
+    {
+        return preg_replace('#<br[^>]*>(\s*<br[^>]*>)+#', '<br />', $str);
+    }
+
     /**
      * 10.55 -> 1055 & 1055 -> 10.55
      */
     static public function pricePenniesDenomination($p, $to_int = true)
     {
         if ($to_int)
-            $p = number_format($p, 2, '', '');
+            $p = (int) number_format($p, 2, '', '');
         else
         {
             if (strlen($p) == 2) // Under $1
@@ -342,6 +350,7 @@ class TextHelper {
             'br' => array(),
             'hr' => array(),
             'em' => array(),
+            'mark' => array(),
         );
         switch ($type)
         {
@@ -430,6 +439,18 @@ class TextHelper {
         return preg_match('/^(?!\-)(?:[a-zA-Z\d\-]{0,62}[a-zA-Z\d]\.){1,126}(?!\d+)[a-zA-Z\d]{1,63}$/', $domain);
     }
 
+    public static function findOriginalDomain($url)
+    {
+        if (!$query = parse_url($url, PHP_URL_QUERY))
+            return '';
+        parse_str($query, $params);
+        foreach ($params as $param)
+        {
+            if (filter_var($param, FILTER_VALIDATE_URL))
+                return TextHelper::getHostName($param);
+        }
+    }
+
     public static function parseOriginalUrl($url, $go_param)
     {
         if (!$query = parse_url($url, PHP_URL_QUERY))
@@ -450,7 +471,7 @@ class TextHelper {
 
     public static function getDomainWithoutSubdomain($domain)
     {
-        if (preg_match('/(?P<domain>[a-z0-9][a-z0-9\-]{1,63}\.[a-z\.]{2,6})$/i', $domain, $regs))
+        if (preg_match('/(?P<domain>[a-z0-9][a-z0-9\-]{1,63}\.[a-z\.]{2,7})$/i', $domain, $regs))
         {
             return $regs['domain'];
         }
@@ -474,9 +495,7 @@ class TextHelper {
      */
     public static function isEan($barcode)
     {
-        // try to fix...
-        if (!preg_match("/^[0-9]{13}$/", $barcode))
-            $barcode = ltrim($barcode, '0');
+        $barcode = self::fixEan($barcode);
 
         if (!preg_match("/^[0-9]{13}$/", $barcode))
             return false;
@@ -493,6 +512,16 @@ class TextHelper {
         if ($check_digit == $digits[12])
             return true;
         return false;
+    }
+
+    public static function fixEan($barcode)
+    {
+        if (strlen($barcode == 13))
+            return $barcode;
+
+        $barcode = ltrim($barcode, '0');
+        $barcode = str_pad($barcode, 13, '0', STR_PAD_LEFT);
+        return $barcode;
     }
 
     /**
@@ -592,10 +621,49 @@ class TextHelper {
             $res .= '?' . $parts['query'];
         return $res;
     }
-    
+
     public static function urlHost($url)
     {
         return strtolower(preg_replace('/^www\./', '', parse_url(strtolower(trim($url)), PHP_URL_HOST)));
+    }
+
+    public static function sanitizeHtml($string)
+    {
+        $allowed_html = array(
+            'abbr' => array(),
+            'br' => array(),
+            'blockquote' => array(),
+            'cite' => array(),
+            'code' => array(),
+            'del' => array(),
+            'em' => array(),
+            'strong' => array(),
+            'pre' => array(),
+            'i' => array(),
+            'p' => array(),
+            'b' => array(),
+            'ul' => array(),
+            'ol' => array(),
+            'li' => array(),
+            'strike' => array(),
+            's' => array(),
+            'table' => array(),
+            'tr' => array(),
+            'td' => array(),
+            'th' => array(),
+            'span' => array('class' => array()),
+            'mark' => array(),
+        );
+
+        return \wp_kses($string, $allowed_html);
+    }
+
+    public static function isHtmlTagDetected($string)
+    {
+        if ($string != strip_tags($string))
+            return true;
+        else
+            return false;
     }
 
 }

@@ -2,8 +2,11 @@
 
 namespace ContentEgg\application\components;
 
-use ContentEgg\application\components\ContentProduct;
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\TemplateHelper;
+use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\helpers\TextHelper;
 
 /**
  * AffiliateFeedParserModule abstract class file
@@ -19,6 +22,7 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
     const MULTIPLE_INSERT_ROWS = 50;
     const IMPORT_TIME_LIMT = 300;
     const DATAFEED_DIR_NAME = 'cegg-datafeeds';
+    const TRANSIENT_LAST_IMPORT_ERROR = 'cegg_last_import_error_';
 
     protected $rmdir;
     protected $product_model;
@@ -33,6 +37,36 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
     {
         parent::__construct($module_id);
         $this->product_model = $this->getProductModel();
+
+        // download feed in background
+        \add_action('cegg_' . $this->getId() . '_init_products', array(get_called_class(), 'initProducts'));
+    }
+
+    public static function initProducts()
+    {
+        $m = ModuleManager::factory(static::getIdStatic());
+
+        try
+        {
+            $m->maybeImportProducts();
+        } catch (\Exception $e)
+        {
+            $error = $e->getMessage();
+            if (!strstr($error, 'Product import is in progress'))
+                $m->setLastImportError($error);
+        }
+    }
+
+    public function requirements()
+    {
+        $required_version = '5.6.4';
+        $mysql_version = $this->product_model->getDb()->get_var('SELECT VERSION();');
+        $errors = array();
+
+        if (version_compare($required_version, $mysql_version, '>'))
+            $errors[] = sprintf('You are using MySQL %s. This module requires at least <strong>MySQL %s</strong>.', $mysql_version, $required_version);
+
+        return $errors;
     }
 
     public function isZippedFeed()
@@ -42,9 +76,12 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
 
     public function maybeCreateProductTable()
     {
-        if ($this->product_model->isTableExists())
-            return;
+        if (!$this->product_model->isTableExists())
+            $this->dbDelta();
+    }
 
+    protected function dbDelta()
+    {
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 
         $sql = $this->product_model->getDump();
@@ -56,6 +93,11 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         return \get_transient(self::TRANSIENT_LAST_IMPORT_DATE . $this->getId());
     }
 
+    public function getLastImportError()
+    {
+        return \get_transient(self::TRANSIENT_LAST_IMPORT_ERROR . $this->getId());
+    }
+
     public function setLastImportDate($time = null)
     {
         if ($time === null)
@@ -63,7 +105,12 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         \set_transient(self::TRANSIENT_LAST_IMPORT_DATE . $this->getId(), $time);
     }
 
-    protected function maybeImportProducts()
+    public function setLastImportError($error)
+    {
+        \set_transient(self::TRANSIENT_LAST_IMPORT_ERROR . $this->getId(), $error);
+    }
+
+    public function maybeImportProducts()
     {
         $last_export = $this->getLastImportDate();
 
@@ -79,8 +126,13 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         if ($this->isImportTime())
         {
             // set in progress flag
+            $this->deleteTemporaryFiles();
             $this->setLastImportDate(time() * -1);
             $this->maybeCreateProductTable();
+
+            if (!$this->product_model->isTableExists())
+                throw new \Exception(sprintf('Table %s does not exist', $this->product_model->tableName()));
+
             $this->importProducts($this->getFeedUrl());
             return true;
         }
@@ -96,19 +148,16 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
             return false;
     }
 
-    protected function importProducts($feed_url)
+    public function importProducts($feed_url)
     {
         @set_time_limit(static::IMPORT_TIME_LIMT);
         \wp_raise_memory_limit();
+        $this->setLastImportError('');
+        register_shutdown_function(array($this, 'fatalHandler'));
 
         $this->product_model->truncateTable();
-
-        //$start = microtime(true);
         $file = $this->downlodFeed($feed_url);
-        //\ContentEgg\prn('Download + Unzip Feed: ' . (microtime(true) - $start));
-        //$start = microtime(true);
         $this->processFeed($file);
-        //\ContentEgg\prn('Save in DB: ' . (microtime(true) - $start));
 
         $this->setLastImportDate();
 
@@ -125,7 +174,7 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         if (!function_exists('\download_url'))
             require_once( ABSPATH . "wp-admin" . '/includes/file.php');
 
-        $tmp = \download_url($feed_url);
+        $tmp = \download_url($feed_url, 900);
         if (\is_wp_error($tmp))
         {
             $this->setLastImportDate(0);
@@ -143,19 +192,26 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         if (!function_exists('\unzip_file'))
             require_once( ABSPATH . 'wp-admin/includes/file.php' );
 
+        // unzip_file function requires the Filesystem API to be initialized
         global $wp_filesystem;
         if (!$wp_filesystem)
+        {
+            require_once ( ABSPATH . '/wp-admin/includes/file.php' );
             \WP_Filesystem();
+        }
 
-        //$to = $file . '.unzipped-dir';
         $to = trailingslashit($this->getDatafeedDir()) . basename($file) . '-unzipped-dir';
+        if (!$to)
+        {
+            throw new \Exception('Temporary directory does not exist.');
+        }
 
         $result = \unzip_file($file, $to);
         @unlink($file);
         if (\is_wp_error($result))
         {
             $this->setLastImportDate(0);
-            throw new \Exception(sprintf('Unable to unzip feed archive: %s.'), $result->get_error_message());
+            throw new \Exception(sprintf('Unable to unzip feed archive: %s.', $result->get_error_message()));
         }
 
         $scanned = array_values(array_diff(scandir($to), array('..', '.')));
@@ -188,7 +244,11 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
             if (count($fields) != count($data))
                 continue;
             $data = array_combine($fields, $data);
-            $product = $this->feedProductPrepare($data);
+
+            if (!$product = $this->feedProductPrepare($data))
+                continue;
+            if (!empty($product['ean']))
+                $product['ean'] = TextHelper::fixEan($product['ean']);
             if ($in_stock_only && $product['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
                 continue;
             $products[] = $product;
@@ -256,6 +316,11 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
                 }
             }
         }
+
+        if (!is_dir($datafeed_dir))
+            throw new \Exception('Can not create temporary directory for datafeed.');
+
+        return $datafeed_dir;
     }
 
     protected function detectCsvDelimiter($file)
@@ -276,6 +341,57 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         }
 
         return array_search(max($delimiters), $delimiters);
+    }
+
+    public function fatalHandler()
+    {
+        if (!$error = error_get_last())
+            return;
+
+        if (!isset($error['file']) || !strpos($error['file'], 'AffiliateFeedParserModule.php'))
+            return;
+
+        $message = $error['message'];
+        if (strstr($message, 'Allowed memory size'))
+            $message .= '. ' . sprintf(__('Your data feed is too large and cannot be imported. Use a smaller feed or increase <a target="_blank" href="%s">WP_MAX_MEMORY_LIMIT</a>.', 'content-egg'), 'https://wordpress.org/support/article/editing-wp-config-php/#increasing-memory-allocated-to-php');
+
+        $this->setLastImportError($message);
+    }
+
+    public function deleteTemporaryFiles()
+    {
+        $dir = trailingslashit($this->getDatafeedDir());
+        $parts = explode('/', $dir);
+        if ($parts[count($parts) - 2] !== self::DATAFEED_DIR_NAME)
+        {
+            throw new \Exception('Unexpected error while cleaning temporary directory.');
+            return;
+        }
+
+        $scanned = array_values(array_diff(scandir($dir), array('..', '.', 'index.html', '.htaccess')));
+        if (!$scanned)
+            return;
+
+        global $wp_filesystem;
+        if (!$wp_filesystem)
+        {
+            require_once ( ABSPATH . '/wp-admin/includes/file.php' );
+            \WP_Filesystem();
+        }
+
+        foreach ($scanned as $s)
+        {
+            $path = $dir . $s;
+
+            if (is_dir($path) && !preg_match('/-unzipped-dir$/', $path))
+                continue;
+
+            if (is_file($path) && pathinfo($path, PATHINFO_EXTENSION) !== 'csv')
+                continue;
+
+            if ($wp_filesystem->exists($path) && time() - filemtime($path) > 3600)
+                $wp_filesystem->delete($path, true);
+        }
     }
 
 }

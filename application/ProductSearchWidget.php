@@ -2,14 +2,16 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\CEWidget;
 
 /**
  * ProductSearchWidget class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2017 keywordrush.com
+ * @link https://www.keywordrush.com/
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 class ProductSearchWidget extends CEWidget {
 

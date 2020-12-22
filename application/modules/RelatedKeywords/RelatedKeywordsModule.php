@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\RelatedKeywords;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModule;
 use ContentEgg\application\libs\bing\CognitiveSearch;
 use ContentEgg\application\components\Content;

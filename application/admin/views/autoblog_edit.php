@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     <div class="cegg-maincol">
     <?php endif; ?>

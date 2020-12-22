@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\Config;
 use ContentEgg\application\Plugin;
 
@@ -29,6 +31,13 @@ class AeIntegrationConfig extends Config {
     public function add_admin_menu()
     {
         \add_submenu_page(Plugin::slug, __('Affiliate Egg integration', 'content-egg') . ' &lsaquo; Content Egg', __('Affiliate Egg integration', 'content-egg'), 'manage_options', $this->page_slug(), array($this, 'settings_page'));
+        
+        if (Plugin::isFree() && !Plugin::isEnvato())
+        {
+            global $submenu;
+            $submenu['content-egg'][] = array('<b style="color: #00C0AC;">Go PRO</b>', 'manage_options', Plugin::pluginSiteUrl());
+        }
+        
     }
 
     protected function options()
@@ -56,9 +65,9 @@ class AeIntegrationConfig extends Config {
 
     public static function isAEIntegrationPosible()
     {
-        include_once(ABSPATH .'wp-admin/includes/plugin.php');
+        include_once(ABSPATH . 'wp-admin/includes/plugin.php');
 
-        if (!\is_plugin_active('affiliate-egg/affiliate-egg.php')) 
+        if (!\is_plugin_active('affiliate-egg/affiliate-egg.php'))
             return false;
 
         if (!class_exists('\Keywordrush\AffiliateEgg\ShopManager') || !\Keywordrush\AffiliateEgg\LicConfig::getInstance()->option('license_key'))

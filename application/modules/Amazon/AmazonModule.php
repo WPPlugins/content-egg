@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Amazon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\amazon\AmazonProduct;
 use ContentEgg\application\components\ContentProduct;
@@ -28,11 +30,11 @@ class AmazonModule extends AffiliateParserModule {
             'description' => __('Adds products from Amazon.', 'content-egg'),
         );
     }
-    
+
     public function isDeprecated()
     {
         return true;
-    }    
+    }
 
     public function getParserType()
     {
@@ -602,7 +604,7 @@ class AmazonModule extends AffiliateParserModule {
 
             if (isset($r['Offers']['Offer']['OfferListing']['IsEligibleForSuperSaverShipping']))
                 $extra->IsEligibleForSuperSaverShipping = $r['Offers']['Offer']['OfferListing']['IsEligibleForSuperSaverShipping'];
-        }elseif (isset($r['OfferSummary']['LowestNewPrice']))
+        } elseif (isset($r['OfferSummary']['LowestNewPrice']))
             $r['Price'] = $r['OfferSummary']['LowestNewPrice'];
 
 

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\Plugin;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\GeneralConfig;
@@ -13,8 +15,8 @@ use ContentEgg\application\components\FeaturedImage;
  * PluginAdmin class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 class PluginAdmin {
 
@@ -44,8 +46,9 @@ class PluginAdmin {
         if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()) || Plugin::isEnvato())
         {
             GeneralConfig::getInstance()->adminInit();
-            new ProductController;
             ModuleManager::getInstance()->adminInit();
+            new ModuleSettingsContoller;
+            new ProductController;
             AdminNotice::getInstance()->adminInit();
             new EggMetabox;
             new ModuleApi;
@@ -53,7 +56,7 @@ class PluginAdmin {
             new PrefillController;
             new AutoblogController;
             new ToolsController;
-            new ImportExportController;            
+            new ImportExportController;
             AeIntegrationConfig::getInstance()->adminInit();
         }
         if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))
@@ -75,14 +78,14 @@ class PluginAdmin {
 
         if (count($page_pats) < 2 || $page_pats[0] . '-' . $page_pats[1] != 'content-egg')
             return;
+
         \wp_enqueue_script('content_egg_common', \ContentEgg\PLUGIN_RES . '/js/common.js', array('jquery'));
         \wp_localize_script('content_egg_common', 'contenteggL10n', array(
             'are_you_shure' => __('Are you sure?', 'content-egg'),
             'sitelang' => GeneralConfig::getInstance()->option('lang'),
         ));
 
-        //\wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.css');
-        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css');
+        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css', null, 'vaa' . Plugin::version());
     }
 
     public function add_plugin_row_meta(array $links, $file)
@@ -105,6 +108,7 @@ class PluginAdmin {
         if (Plugin::isPro())
             $title .= ' Pro';
         \add_menu_page($title, $title, 'publish_posts', Plugin::slug, null, $icon_svg);
+
     }
 
     public static function render($view_name, $_data = null)

@@ -32,6 +32,8 @@
 
 namespace Jaybizzle\CrawlerDetect;
 
+defined('\ABSPATH') || exit;
+
 class CrawlerDetect {
 
     protected $userAgent = null;

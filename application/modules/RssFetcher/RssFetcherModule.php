@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\RssFetcher;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModule;
 use ContentEgg\application\libs\rss\RssParser;
 use ContentEgg\application\components\Content;
@@ -94,7 +96,7 @@ class RssFetcherModule extends ParserModule {
                 $results = $feed['channel']['item'];
             else
                 $results[] = $feed['channel']['item'];
-        }elseif (isset($feed['entry']))
+        } elseif (isset($feed['entry']))
         { //atom
             if (isset($feed['entry'][0]) && is_array($feed['entry'][0]))
                 $results = $feed['entry'];

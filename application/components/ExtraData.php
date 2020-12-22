@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * ExtraData class file
  *
@@ -15,6 +17,7 @@ class ExtraData {
     public $author;
     public $source;
     public $domain;
+    public $pricePerUnitDisplay;
 
     public static function fillAttributes($object_or_array, array $data)
     {

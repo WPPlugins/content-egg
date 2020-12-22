@@ -2,10 +2,13 @@
 
 namespace ContentEgg\application\modules\Offer;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\components\ContentProduct;
 
 /**
  * OfferModule class file
@@ -23,6 +26,7 @@ class OfferModule extends AffiliateParserModule {
         return array(
             'name' => 'Offer',
             'description' => __('Manually create offer from any site with price update.', 'content-egg'),
+            'docs_uri' => 'https://ce-docs.keywordrush.com/modules/affiliate/offermodule',
         );
     }
 
@@ -66,6 +70,9 @@ class OfferModule extends AffiliateParserModule {
                 $custom = $item['extra']['priceXpath'];
             else
                 $custom = '';
+            
+            if (!isset($item['extra']['priceXpath']))
+                $item['extra']['priceXpath'] = '';
             if (!$priceXpath = $this->getXpath($item['domain'], $item['extra']['priceXpath']))
                 continue;
 
@@ -76,22 +83,29 @@ class OfferModule extends AffiliateParserModule {
             else
                 continue;
 
-            $priceXpath = explode('%DELIMITER%', $priceXpath);            
+            $priceXpath = explode('%DELIMITER%', $priceXpath);
             try
             {
                 $parser->setUrl($url);
                 $price = $parser->xpathScalar($priceXpath);
             } catch (\Exception $e)
             {
+                if ($e->getCode() == 404)
+                    $items[$key]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
+
                 $items[$key]['extra']['last_error'] = $e->getMessage();
                 continue;
             }
+            
+            if ($items[$key]['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                $items[$key]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
+            
             if (!$price)
             {
                 $items[$key]['extra']['last_error'] = 'XPath is unable to find price value.';
                 continue;
             }
-
+            
             // assign new price   
             $items[$key]['price'] = (float) TextHelper::parsePriceAmount($price);
         }
@@ -108,11 +122,16 @@ class OfferModule extends AffiliateParserModule {
             $item['description'] = trim(\wp_kses_post($item['description']));
             $item['orig_url'] = trim(strip_tags($item['orig_url']));
             $item['img'] = trim(strip_tags($item['img']));
+            $item['logo'] = trim(strip_tags($item['logo']));
             $item['extra']['deeplink'] = trim(strip_tags($item['extra']['deeplink']));
             $item['price'] = (float) TextHelper::parsePriceAmount($item['price']);
             $item['priceOld'] = (float) TextHelper::parsePriceAmount($item['priceOld']);
             $item['rating'] = TextHelper::ratingPrepare($item['rating']);
-            $item['domain'] = TextHelper::getHostName($item['orig_url']);
+
+            if (!$item['extra']['deeplink'] && $original_domain = TextHelper::findOriginalDomain($item['orig_url']))
+                $item['domain'] = $original_domain;
+            else
+                $item['domain'] = TextHelper::getHostName($item['orig_url']);
 
             if (!$item['title'])
                 continue;

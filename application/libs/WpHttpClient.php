@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs;
 
+defined('\ABSPATH') || exit;
+
 /**
  * WpHttpClient class file
  *

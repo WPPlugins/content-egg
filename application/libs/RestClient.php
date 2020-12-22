@@ -80,9 +80,9 @@ class RestClient {
     {
         $_opts = array(
             'sslverify' => false,
-            'redirection' => 3,
+            'redirection' => 5,
             'timeout' => static::$timeout,
-            'user-agent' => 'Mozilla/5.0 (Windows; U; Windows NT 5.1; en-US; rv:1.8.1.9) Gecko/20071025 Firefox/2.0.0.9',
+            'user-agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.16; rv:82.0) Gecko/20100101 Firefox/82.0',
         );
         if ($opts)
             $_opts = $opts + $_opts;
@@ -192,11 +192,11 @@ class RestClient {
             throw new \Exception($error_mess);
         }
 
-        $this->errorHandler($response);
+        $this->myErrorHandler($response);
         return \wp_remote_retrieve_body($response);
     }
-    
-    protected function errorHandler($response)
+
+    protected function myErrorHandler($response)
     {
         $response_code = (int) \wp_remote_retrieve_response_code($response);
         if ($response_code != 200 && $response_code != 206)

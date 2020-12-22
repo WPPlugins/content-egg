@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\GoogleImages;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModule;
 use ContentEgg\application\libs\google\CustomSearchApi;
 use ContentEgg\application\components\Content;

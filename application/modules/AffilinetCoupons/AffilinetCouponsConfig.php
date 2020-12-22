@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\AffilinetCoupons;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 
 /**

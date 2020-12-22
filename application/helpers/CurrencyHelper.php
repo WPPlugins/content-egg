@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
+
 /**
  * Currency class file
  * 
@@ -258,8 +260,8 @@ class CurrencyHelper {
                 'currency_symbol' => 'KD',
                 'currency_pos' => 'right_space',
                 'thousand_sep' => ',',
-                'decimal_sep' => '',
-                'num_decimals' => 2,
+                'decimal_sep' => '.',
+                'num_decimals' => 3,
                 'name' => 'Kuwaiti dinar',
             ),
             'TRY' => array(
@@ -374,6 +376,150 @@ class CurrencyHelper {
                 'num_decimals' => 0,
                 'name' => 'Peso Chileno',
             ),
+            'DKK' => array(
+                'currency_symbol' => 'DKK',
+                'currency_pos' => 'left_space',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Danske Kroner',
+            ),
+            'KES' => array(
+                'currency_symbol' => 'KSh',
+                'currency_pos' => 'left_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Kenyan Shilling',
+            ),
+            'HRK' => array(
+                'currency_symbol' => 'kn',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Croatian Kuna',
+            ),
+            'PEN' => array(
+                'currency_symbol' => 'S/',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Peruvian sol',
+            ),
+            'DOP' => array(
+                'currency_symbol' => 'RD$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Dominican Peso',
+            ),
+            'UYU' => array(
+                'currency_symbol' => 'U$S',
+                'currency_pos' => 'left',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Uruguayan Peso',
+            ),
+            'NIO' => array(
+                'currency_symbol' => 'C$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Nicaraguan Córdoba',
+            ),
+            'PAB' => array(
+                'currency_symbol' => 'B/.',
+                'currency_pos' => 'left',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Panamanian Balboa',
+            ),
+            'SVC' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Salvadoran Colón',
+            ),
+            'GTQ' => array(
+                'currency_symbol' => 'Q',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Guatemalan Quetzal',
+            ),
+            'HNL' => array(
+                'currency_symbol' => 'L',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Honduran Lempira',
+            ),
+            'JMD' => array(
+                'currency_symbol' => 'JM$',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Jamaican Dollar',
+            ),
+            'CRC' => array(
+                'currency_symbol' => '₡',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Costa Rican Colón',
+            ),
+            'ARS' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Argentine Peso',
+            ),
+            'BOB' => array(
+                'currency_symbol' => 'Bs',
+                'currency_pos' => 'left',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Bolivian Boliviano',
+            ),
+            'COP' => array(
+                'currency_symbol' => '$',
+                'currency_pos' => 'left',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
+                'num_decimals' => 2,
+                'name' => 'Colombian Peso',
+            ),
+            'XOF' => array(
+                'currency_symbol' => 'FCFA',
+                'currency_pos' => 'left_space',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 0,
+                'name' => 'CFA Franc',
+            ),
+            'SEK' => array(
+                'currency_symbol' => 'kr',
+                'currency_pos' => 'right_space',
+                'thousand_sep' => ' ',
+                'decimal_sep' => '.',
+                'num_decimals' => 0,
+                'name' => 'Swedish Krona',
+            ),
         );
     }
 
@@ -412,7 +558,7 @@ class CurrencyHelper {
     public function currencyFormat($amount, $currency, $thousand_sep = null, $decimal_sep = null, $before_symbol = '', $after_symbol = '')
     {
         $amount = $this->numberFormat($amount, $currency, $thousand_sep, $decimal_sep);
-        $symbol = $this->getSymbol($currency);
+        $symbol = \apply_filters('cegg_currency_symbol', $this->getSymbol($currency), $currency);
         $currency_pos = $this->getCurrencyPos($currency);
         $symbol = $before_symbol . $symbol . $after_symbol;
         switch ($currency_pos)
@@ -476,7 +622,7 @@ class CurrencyHelper {
             $url = 'http://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml';
             $params = array(
                 'timeout' => 15,
-                'user-agent' => 'Content Egg WP Plugin (http://www.keywordrush.com/en/contentegg)'
+                'user-agent' => 'Content Egg WP Plugin (https://www.keywordrush.com/contentegg)'
             );
             $response = \wp_remote_get($url, $params);
             $rates = array();

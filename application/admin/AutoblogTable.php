@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\models\AutoblogModel;
 
 /**
@@ -19,7 +21,7 @@ class AutoblogTable extends MyListTable {
     {
         $columns = array_merge(
                 array(
-            'cb' => '<input type="checkbox" />',
+                    'cb' => '<input type="checkbox" />',
                 ), array(
             'name' => AutoblogModel::model()->getAttributeLabel('name'),
             'create_date' => AutoblogModel::model()->getAttributeLabel('create_date'),

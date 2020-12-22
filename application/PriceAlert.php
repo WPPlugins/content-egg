@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\models\PriceAlertModel;
 use ContentEgg\application\helpers\InputHelper;
 use ContentEgg\application\helpers\TextHelper;
@@ -72,7 +74,7 @@ class PriceAlert {
         $post_id = (int) InputHelper::post('post_id', null);
         $email = strtolower(TextHelper::clearId(InputHelper::post('email', null)));
         $accepted = (bool) InputHelper::post('accepted', null);
-        
+
         if (!$module_id || !$unique_id || !$post_id)
             die('Invalid params');
 
@@ -88,7 +90,7 @@ class PriceAlert {
 
         if (!$price || !$email)
             $this->jsonError(__('All fields are required.', 'content-egg-tpl'));
-        
+
         if (TemplateHelper::getPrivacyUrl() && !$accepted)
             $this->jsonError(__('Please indicate that you have read and agree to the Privacy Policy.', 'content-egg-tpl'));
 

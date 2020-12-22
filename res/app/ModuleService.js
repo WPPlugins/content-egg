@@ -18,14 +18,22 @@ contentEgg.factory('ModuleService', ['$http', '$timeout', function ($http, $time
             var params = {
                 'action': 'content-egg-module-api',
                 'module': this.module_id,
-                'query': query,
+                'query':  JSON.stringify(query),
                 '_contentegg_nonce': contentegg_params.nonce,
             };
 
             return $http({
-                method: 'GET',
+                method: 'post',
                 url: ajaxurl,
-                params: params
+                data: params,
+                headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                transformRequest: function (obj) {
+                    var str = [];
+                    for (var p in obj)
+                        str.push(encodeURIComponent(p) + "=" + encodeURIComponent(obj[p]));
+                    return str.join("&");
+                },
+
             }).then(function (response) {
                 var data = response.data;
                 if (!data.error)

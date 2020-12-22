@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\CjLinks;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 
 /**

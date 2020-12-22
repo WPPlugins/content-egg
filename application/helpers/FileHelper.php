@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
+
 /**
  * TextHelper class file
  *
@@ -13,9 +15,9 @@ class FileHelper {
 
     public static function array2Csv(array $array)
     {
-        if (ob_get_length() > 0)         
+        if (ob_get_length() > 0)
             ob_clean();
-        
+
         if (!$array)
             return '';
         ob_start();

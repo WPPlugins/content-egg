@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\models;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\TextHelper;
 
 /**
@@ -71,7 +73,7 @@ class PriceAlertModel extends Model {
         $sql = 'DELETE FROM ' . $this->tableName() . ' WHERE email = %s AND status != %d';
         $this->getDb()->query($this->getDb()->prepare($sql, $email, self::STATUS_DELETED));
     }
-    
+
     public static function getStatus($id)
     {
         $statuses = self::getStatuses();
@@ -80,6 +82,7 @@ class PriceAlertModel extends Model {
         else
             return null;
     }
+
     public static function getStatuses()
     {
         return array(

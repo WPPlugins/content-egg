@@ -1,4 +1,5 @@
 <?php
+defined('\ABSPATH') || exit;
 /*
  * Name: Gallery
  * 
@@ -28,13 +29,13 @@ $rand = rand(0, 100000);
     <?php endforeach; ?>
 </div>
 <script>
-    jQuery(document).ready(function() {
+    jQuery(document).ready(function () {
 
         jQuery('.cegg-flickr-gallery').justifiedGallery({
             rowHeight: 160,
             lastRow: 'nojustify',
             margins: 1,
-        }).on('jg.complete', function() {
+        }).on('jg.complete', function () {
             jQuery(this).find('a').colorbox({
                 maxWidth: '80%',
                 maxHeight: '80%',

@@ -2,9 +2,10 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\FeaturedImage;
-use ContentEgg\application\components\ExternalFeaturedImage;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\helpers\CurrencyHelper;
 use ContentEgg\application\admin\GeneralConfig;
@@ -16,8 +17,8 @@ use ContentEgg\application\components\ContentProduct;
  * WooIntegrator class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2017 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 class WooIntegrator {
 
@@ -35,6 +36,9 @@ class WooIntegrator {
 
         if (GeneralConfig::getInstance()->option('woocommerce_echo_update_date'))
             \add_action('woocommerce_single_product_summary', array(__CLASS__, 'echoUpdateDate'), 25);
+
+        if (GeneralConfig::getInstance()->option('woocommerce_echo_price_per_unit'))
+            \add_action('woocommerce_single_product_summary', array(__CLASS__, 'echoPricePerUnit'), 20);
 
         if (GeneralConfig::getInstance()->option('woocommerce_btn_text'))
         {
@@ -176,7 +180,7 @@ class WooIntegrator {
                 $product->set_stock_status('instock');
         }
 
-        if ($item['description'])
+        if ($item['description'] && !\apply_filters('cegg_disable_description_sync', false))
         {
             if (\apply_filters('cegg_sync_full_description', false))
                 $product->set_description($item['description']);
@@ -212,9 +216,13 @@ class WooIntegrator {
         foreach ($item['features'] as $feature)
         {
             $feature['name'] = \wc_clean($feature['name']);
-            $prepared = self::modifyAttribute($feature['name'], $feature['value']);
-            $feature['name'] = $prepared['name'];
-            $feature['value'] = $prepared['value'];
+
+            if (!\apply_filters('cegg_disable_attributes_modification', false))
+            {
+                $prepared = self::modifyAttribute($feature['name'], $feature['value']);
+                $feature['name'] = $prepared['name'];
+                $feature['value'] = $prepared['value'];
+            }
 
             $f_name = \wc_clean($feature['name']);
             $f_slug = self::getSlug($f_name);
@@ -261,9 +269,18 @@ class WooIntegrator {
                         $registered_taxonomy_count++;
                     }
 
-                    // Creates the term and taxonomy relationship if it doesn't already exist.                    
                     $f_value_array = self::value2Array($f_value);
-                    $term_ids = \wp_set_object_terms($product->get_id(), $f_value_array, $taxonomy);
+
+                    // Creates the term and taxonomy relationship if it doesn't already exist.                    
+                    // It may be confusing but the returned array consists of term_taxonomy_ids instead of term_ids.
+                    \wp_set_object_terms($product->get_id(), $f_value_array, $taxonomy);
+
+                    $term_ids = array();
+                    foreach ($f_value_array as $term)
+                    {
+                        if ($term_info = \term_exists($term, $taxonomy))
+                            $term_ids[] = $term_info['term_id'];
+                    }
                     $term_ids = array_map('intval', $term_ids);
                 } else
                     $attr_id = 0;
@@ -288,6 +305,7 @@ class WooIntegrator {
             $attribute->set_visible(true); // If visible on frontend.
             $attributes[] = $attribute;
         }
+
         $product->set_attributes($attributes);
         $res = $product->save();
 
@@ -311,12 +329,11 @@ class WooIntegrator {
         if (empty($attribute['attribute_type']))
             $attribute['attribute_type'] = 'text';
 
-
         if (empty($attribute['attribute_orderby']))
             $attribute['attribute_orderby'] = 'menu_order';
 
         // validate slug
-        if (strlen($attribute['attribute_name']) >= 28 || wc_check_if_attribute_name_is_reserved($attribute['attribute_name']))
+        if (strlen($attribute['attribute_name']) >= 28 || \wc_check_if_attribute_name_is_reserved($attribute['attribute_name']))
             return false;
 
         if (\taxonomy_exists(\wc_attribute_taxonomy_name($attribute['attribute_name'])))
@@ -462,7 +479,6 @@ class WooIntegrator {
                 return $taxonomie->attribute_name;
         }
 
-        // rus 2 lat
         $slug = strtolower(TextHelper::sluggable($name));
         if (strlen($slug) >= 28)
             $slug = substr($slug, 0, 27);
@@ -523,6 +539,25 @@ class WooIntegrator {
             $date = TemplateHelper::dateFormatFromGmt($item['last_update'], true);
 
             echo '<span class="price_updated">' . sprintf(__('Last updated on %s', 'content-egg-tpl'), $date) . '</span>';
+        }
+    }
+
+    public static function echoPricePerUnit()
+    {
+        global $post;
+
+        if (!$woocommerce_echo_price_per_unit = GeneralConfig::getInstance()->option('woocommerce_echo_price_per_unit'))
+            return;
+
+        if (\is_product() && $post->ID)
+        {
+            if (!$item = self::getSyncItem($post->ID))
+                return;
+
+            if (empty($item['extra']['pricePerUnitDisplay']))
+                return;
+
+            echo '<div class="cegg_price_per_unit">' . sprintf(__('Price per unit: %s', 'content-egg-tpl'), $item['extra']['pricePerUnitDisplay']) . '</div>';
         }
     }
 

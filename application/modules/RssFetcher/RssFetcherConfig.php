@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\RssFetcher;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModuleConfig;
 
 /**

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs\skimlinks;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\RestClient;
 
 /**

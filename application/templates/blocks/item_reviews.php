@@ -1,19 +1,11 @@
 <?php
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 ?>
 <?php if (!empty($item['extra']['customerReviews']) && !empty($item['extra']['customerReviews']['reviews'])): ?>
     <h4>
         <?php _e('Customer reviews', 'content-egg-tpl'); ?>
-        <?php if (!empty($item['extra']['customerReviews']['TotalReviews'])): ?>
-
-            <?php if ($link = TemplateHelper::getAmazonLink($item['extra']['itemLinks'], 'All Customer Reviews')): ?>
-                <small>(<a rel="nofollow" target="_blank" href="<?php echo $link; ?>">
-                        <?php echo $item['extra']['customerReviews']['TotalReviews']; ?> <?php _e('customer reviews', 'content-egg-tpl'); ?>
-                    </a>)</small>
-            <?php endif; ?>
-
-        <?php endif; ?>
     </h4>
     <?php foreach ($item['extra']['customerReviews']['reviews'] as $review): ?>
         <div class="cegg-review-block">
@@ -48,7 +40,7 @@ use ContentEgg\application\helpers\TemplateHelper;
         </div>
     <?php endforeach; ?>
     <p class="text-right">
-        <a class="btn btn-info" rel="nofollow" target="_blank" href="<?php echo esc_url($item['url']) ?>"><?php _e('View all reviews', 'content-egg-tpl'); ?></a>
+        <a<?php TemplateHelper::printRel(); ?> target="_blank" class="btn btn-info" href="<?php echo esc_url($item['url']) ?>"><?php _e('View all reviews', 'content-egg-tpl'); ?></a>
     </p>
 <?php endif; ?> 
 

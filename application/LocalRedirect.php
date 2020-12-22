@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\InputHelper;
@@ -51,7 +53,7 @@ class LocalRedirect {
                 $goce = '';
         } else
             $goce = InputHelper::get(self::getPrefix());
-			
+
         if (!$goce)
             return;
 
@@ -83,7 +85,7 @@ class LocalRedirect {
             return false;
 
         $module_ids = ModuleManager::getInstance()->getParserModuleIdsByTypes('ALL', true);
-		
+
         foreach ($module_ids as $module_id)
         {
             $parser = ModuleManager::getInstance()->parserFactory($module_id);

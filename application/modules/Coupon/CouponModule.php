@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Coupon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\helpers\TextHelper;
@@ -60,8 +62,14 @@ class CouponModule extends AffiliateParserModule {
             $item['img'] = trim($item['img']);
             if (!empty($item['code']))
                 $item['code'] = trim(sanitize_text_field($item['code']));
+
             if (!empty($item['domain']))
-                $item['domain'] = TextHelper::getHostName(strip_tags($item['domain']));
+            {
+                $item['domain'] = strip_tags($item['domain']);
+                if ($d = TextHelper::getHostName($item['domain']))
+                    $item['domain'] = $d;
+            }
+
             if (!empty($item['startDate']))
             {
                 if (is_numeric($item['startDate']))
@@ -101,9 +109,9 @@ class CouponModule extends AffiliateParserModule {
         foreach ($data as $key => $d)
         {
             if ($hide_expired && $d['endDate'] && time() > $d['endDate'])
-				unset($data[$key ]);
+                unset($data[$key]);
             elseif ($hide_future && $d['startDate'] && $d['startDate'] > time())
-				unset($data[$key ]);
+                unset($data[$key]);
         }
 
         return parent::viewDataPrepare($data);

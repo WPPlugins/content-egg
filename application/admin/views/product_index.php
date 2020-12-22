@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <div id="cegg_waiting_products" style="display:none; text-align: center;"> 
     <h2><?php _e('Scanning... Please wait...', 'content-egg'); ?></h2> 
     <p>

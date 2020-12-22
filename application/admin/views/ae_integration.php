@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <?php if (\ContentEgg\application\Plugin::isFree() || \ContentEgg\application\Plugin::isInactiveEnvato()): ?>
     <div class="cegg-maincol">
     <?php endif; ?>
@@ -6,20 +7,18 @@
         <?php settings_errors(); ?>
 
         <p>
-            <?php _e('You <a href="http://www.keywordrush.com/en/docs/content-egg/AffiliateEggIntegration.html">can activate</a> parsers of <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a> as modules of Content Egg.', 'content-egg'); ?>
-            <?php _e('For search by keyword, plugin will use search of original site.', 'content-egg'); ?>
+            <?php _e('You <a href="https://ce-docs.keywordrush.com/integrations/affiliateeggintegration">can activate</a> parsers of <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a> as modules of Content Egg.', 'content-egg'); ?>
         </p>
 
         <?php if (!ContentEgg\application\admin\AeIntegrationConfig::isAEIntegrationPosible()): ?>
             <p>
-                <?php _e('Here are the <a href="http://www.keywordrush.com/res/ae_supported_shops.txt">full list</a> of Affiliate Egg supported shops.', 'content-egg'); ?>
+                <?php _e('Here is the <a href="http://www.keywordrush.com/res/ae_supported_shops.txt">full list</a> of Affiliate Egg supported shops.', 'content-egg'); ?>
             </p>
-        
+
             <p>
                 <b><?php _e('For first step make next actions:', 'content-egg'); ?></b>
             <ol>
-                <li><?php _e('Install and activate <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
-                <li><?php _e('Version of Affiliate Egg must be greater than', 'content-egg'); ?> <?php echo ContentEgg\application\admin\AeIntegrationConfig::MIN_AE_VERSION; ?>
+                <li><?php _e('Install and activate <a href="https://www.keywordrush.com/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
                 </li>
             </ol>
             </p>

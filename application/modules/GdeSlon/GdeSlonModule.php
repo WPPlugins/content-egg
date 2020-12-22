@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\GdeSlon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\gdeslon\GdeSlonApi;
 use ContentEgg\application\components\ContentProduct;

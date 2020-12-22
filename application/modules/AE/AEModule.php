@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\AE;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\admin\AeIntegrationConfig;
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\components\ContentProduct;
@@ -10,7 +12,6 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\components\ContentManager;
 use \Keywordrush\AffiliateEgg\ParserManager;
-use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * AEModule class file
@@ -39,6 +40,7 @@ class AEModule extends AffiliateParserModule {
         return array(
             'name' => 'AE:' . $name,
             'description' => sprintf(__('Affiliate Egg parser for %s', 'content-egg'), $uri),
+            'docs_uri' => 'https://ce-docs.keywordrush.com/integrations/affiliateeggintegration#avoid-getting-blocked',
         );
     }
 
@@ -107,35 +109,40 @@ class AEModule extends AffiliateParserModule {
         // 1. Url passed?
         $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && TextHelper::getDomainWithoutSubdomain($this->getShopHost()) == TextHelper::getHostName($keyword);
 
-        if ($is_url_passed)
+        try
         {
-            $url = $keyword;
-            // parse product by url
-            if (!$is_catalog_url_passed)
+            if ($is_url_passed)
             {
-                try
+                $url = $keyword;
+                // parse product by url
+                if (!$is_catalog_url_passed)
                 {
                     $results[] = ParserManager::getInstance()->parseProduct($url);
-                } catch (\Exception $e)
-                {
-                    // error
+                    if ($results)
+                        return $this->prepareResults($results);
                 }
-                if ($results)
-                    return $this->prepareResults($results);
+
+                // try parse catalog             
+                $product_urls = ParserManager::getInstance()->parseCatalog($url, $entries_per_page);
+                if (!$product_urls)
+                    return array();
             }
 
-            // try parse catalog           
-            $product_urls = ParserManager::getInstance()->parseCatalog($url, $entries_per_page);
-            if (!$product_urls)
-                return array();
-        }
-
-        // 2. Parse catalog
-        if (!$is_url_passed)
+            // 2. Parse catalog
+            if (!$is_url_passed)
+            {
+                $product_urls = ParserManager::getInstance()->parseSearchCatalog($this->getMyShortId(), $keyword, $entries_per_page);
+                if (!$product_urls || !is_array($product_urls))
+                    return array();
+            }
+        } catch (\Exception $e)
         {
-            $product_urls = ParserManager::getInstance()->parseSearchCatalog($this->getMyShortId(), $keyword, $entries_per_page);
-            if (!$product_urls || !is_array($product_urls))
-                return array();
+            $code = $e->getCode();
+            $message = $e->getMessage();
+            if (in_array($code, array(503, 403)))
+                $message .= '. For more information please refer to https://ce-docs.keywordrush.com/integrations/affiliateeggintegration#avoid-getting-blocked';
+
+            throw new \Exception($message, $code);
         }
 
         // 3. Parse products
@@ -186,11 +193,14 @@ class AEModule extends AffiliateParserModule {
                 $content->stock_status = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
 
             $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink, (array) $content);
-
-            if (isset($r['rating']))
-                $content->rating = $r['rating'];
-
             $content->extra = new ExtraDataAE;
+
+            if (isset($r['extra']['rating']))
+            {
+                $content->rating = $r['extra']['rating'];
+                unset($r['extra']['rating']);
+            }
+
             if (isset($r['extra']['features']))
             {
                 foreach ($r['extra']['features'] as $f)
@@ -273,6 +283,8 @@ class AEModule extends AffiliateParserModule {
             // update image (amazon)
             if (!$this->config('save_img') && $r['img'])
                 $items[$i]['img'] = $r['img'];
+
+            $items[$i] = \apply_filters('cegg_ae_module_product_update', $items[$i], $r);
         }
         return $items;
     }

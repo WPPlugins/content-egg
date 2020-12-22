@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * Cpa class file
  *
@@ -74,7 +76,7 @@ class Cpa {
         // multiple deeplink
         if (strstr($deeplink, ';'))
             return $deeplink;
-        
+
         $cpa = array(
             'ad.admitad.com' => 'ulp',
             'modato.ru' => 'ulp', // lamoda admitad?
@@ -83,8 +85,8 @@ class Cpa {
             'www.cityads.ru' => 'url',
             'epnclick.ru' => 'to',
             'alipromo.com' => 'to', //epn.bz
-            //'click.linksynergy.com' => 'murl',
-            //'click.linksynergy.com' => 'RD_PARM1',
+                //'click.linksynergy.com' => 'murl',
+                //'click.linksynergy.com' => 'RD_PARM1',
         );
 
         $p = parse_url($deeplink);

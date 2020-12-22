@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs\gdeslon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\RestClient;
 
 /**

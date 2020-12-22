@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\LocalRedirect;

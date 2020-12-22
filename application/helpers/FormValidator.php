@@ -2,6 +2,7 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
 /**
  * FormValidator class file
  * 
@@ -13,7 +14,6 @@ namespace ContentEgg\application\helpers;
  * 
  * 
  */
-
 /**
  * CodeIgniter
  *
@@ -39,6 +39,14 @@ namespace ContentEgg\application\helpers;
  * @since		Version 1.0
  * @filesource
  */
+if (!defined('MB_ENABLED'))
+{
+    if (extension_loaded('mbstring'))
+        define('MB_ENABLED', TRUE);
+    else
+        define('MB_ENABLED', FALSE);
+}
+
 class FormValidator {
 
     /**
@@ -67,7 +75,6 @@ class FormValidator {
     }
 
     // --------------------------------------------------------------------
-
 
     /**
      * Minimum Length
@@ -129,7 +136,6 @@ class FormValidator {
         {
             $val = (int) $val;
         }
-
         return (MB_ENABLED === TRUE) ? (mb_strlen($str) === $val) : (strlen($str) === $val);
     }
 
@@ -202,7 +208,6 @@ class FormValidator {
     }
 
     // --------------------------------------------------------------------
-
     // --------------------------------------------------------------------
 
     /**

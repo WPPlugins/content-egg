@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Coupon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 
 /**
@@ -27,14 +29,13 @@ class CouponConfig extends AffiliateParserModuleConfig {
                 'description' => __('Hide expired coupons.', 'content-egg'),
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
-            ),            
+            ),
             'hide_future' => array(
                 'title' => __('Hide future', 'content-egg'),
                 'description' => __('Hide future coupons.', 'content-egg'),
                 'callback' => array($this, 'render_checkbox'),
                 'default' => false,
             ),
-            
         );
 
         $parent = parent::options();

@@ -1,4 +1,7 @@
-<?php if($disable_features) return; ?>
+<?php defined('\ABSPATH') || exit; ?>
+<?php use ContentEgg\application\admin\GeneralConfig; ?>
+
+<?php if ($disable_features) return; ?>
 
 <?php if (!empty($item['extra']['specificationList'])): ?>
 

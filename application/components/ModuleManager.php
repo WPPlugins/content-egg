@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use \ContentEgg\application\Plugin;
 use \ContentEgg\application\helpers\TextHelper;
 use \ContentEgg\application\admin\AeIntegrationConfig;
@@ -15,7 +17,7 @@ use \ContentEgg\application\admin\AeIntegrationConfig;
  */
 class ModuleManager {
 
-    const MODULES_DIR = 'application/modules';
+    const DEFAULT_MODULES_DIR = 'application/modules';
     const AE_MODULES_PREFIX = 'AE';
 
     private static $modules = array();
@@ -24,6 +26,7 @@ class ModuleManager {
     private static $instance = null;
     // hidden system modules
     private static $hidden_modules = array('AE');
+    private static $custom_modules = array('AE');
 
     public static function getInstance()
     {
@@ -40,7 +43,7 @@ class ModuleManager {
 
     public function adminInit()
     {
-        \add_action('parent_file', array($this, 'highlightAdminMenu'));
+        //\add_action('parent_file', array($this, 'highlightAdminMenu'));
         foreach ($this->getConfigurableModules() as $module)
         {
             $config = self::configFactory($module->getId());
@@ -57,25 +60,30 @@ class ModuleManager {
 
         if (substr($plugin_page, 0, strlen(Plugin::slug())) !== Plugin::slug())
             return $parent_file;
+        //\ContentEgg\prn($parent_file);
+        //\ContentEgg\prnx($plugin_page);
 
-        if (!$parent_file)
-            $plugin_page = Plugin::slug;
+        if ($parent_file == 'options.php' && $plugin_page == 'content-egg-settings-affiliate')
+            $plugin_page = 'content-egg-settings-affiliate';
+        
         return $parent_file;
     }
 
     private function initModules()
     {
-        // 1. Scan standart modules
-        $modules_ids = $this->scanForModules();
+        $modules_ids = $this->scanForDefaultModules();
+
+        if (defined('\CONTENT_EGG_CUSTOM_MODULES') && \CONTENT_EGG_CUSTOM_MODULES)
+            $modules_ids = array_merge($modules_ids, $this->scanForCustomModules());
+
         sort($modules_ids);
 
-        // 2. Aff Egg modules
         $ae_modules_ids = $this->getAffEggModules();
         sort($ae_modules_ids);
 
         $modules_ids = array_merge($modules_ids, $ae_modules_ids);
         $modules_ids = \apply_filters('content_egg_modules', $modules_ids);
-
+        
         // create modules
         foreach ($modules_ids as $module_id)
         {
@@ -91,11 +99,24 @@ class ModuleManager {
         }
     }
 
-    private function scanForModules($path = null)
+    private function scanForDefaultModules()
     {
-        if (!$path)
-            $path = \ContentEgg\PLUGIN_PATH . self::MODULES_DIR . DIRECTORY_SEPARATOR;
+        $path = \ContentEgg\PLUGIN_PATH . self::DEFAULT_MODULES_DIR . DIRECTORY_SEPARATOR;
+        return $this->scanForModules($path);
+    }
 
+    private function scanForCustomModules()
+    {
+        $path = \WP_CONTENT_DIR . DIRECTORY_SEPARATOR . \ContentEgg\CUSTOM_MODULES_DIR . DIRECTORY_SEPARATOR;
+        if (!is_dir($path))
+            return array();
+
+        self::$custom_modules = $this->scanForModules($path);
+        return self::$custom_modules;
+    }
+
+    private function scanForModules($path)
+    {
         $folder_handle = @opendir($path);
         if ($folder_handle === false)
             return;
@@ -136,30 +157,38 @@ class ModuleManager {
         return $result;
     }
 
+    public static function isCustomModule($module_id)
+    {
+        if (in_array($module_id, self::$custom_modules))
+            return true;
+        else
+            return false;
+    }
+
     public static function factory($module_id)
     {
         if (!isset(self::$modules[$module_id]))
         {
             $path_prefix = Module::getPathId($module_id);
-            $module_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Module';
+            if (self::isCustomModule($module_id))
+                $module_class = "\\ContentEggCustomModule\\" . $path_prefix . "\\" . $path_prefix . 'Module';
+            else
+                $module_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Module';
 
             if (class_exists($module_class, true) === false)
-            {
                 throw new \Exception("Unable to load module class: '{$module_class}'.");
-            }
 
             $module = new $module_class($module_id);
 
             if (!($module instanceof \ContentEgg\application\components\Module))
-            {
                 throw new \Exception("The module '{$module_id}' must inherit from Module.");
-            }
 
             if (Plugin::isFree() && !$module->isFree())
                 return false;
 
             self::$modules[$module_id] = $module;
         }
+        
         return self::$modules[$module_id];
     }
 
@@ -167,9 +196,8 @@ class ModuleManager {
     {
         $module = self::factory($module_id);
         if (!($module instanceof \ContentEgg\application\components\ParserModule))
-        {
             throw new \Exception("The parser module '{$module_id}' must inherit from ParserModule.");
-        }
+
         return $module;
     }
 
@@ -178,12 +206,14 @@ class ModuleManager {
         if (!isset(self::$configs[$module_id]))
         {
             $path_prefix = Module::getPathId($module_id);
-            $config_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Config';
+
+            if (self::isCustomModule($module_id))
+                $config_class = "\\ContentEggCustomModule\\" . $path_prefix . "\\" . $path_prefix . 'Config';
+            else
+                $config_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Config';
 
             if (class_exists($config_class, true) === false)
-            {
                 throw new \Exception("Unable to load module config class: '{$config_class}'.");
-            }
 
             $config = $config_class::getInstance($module_id);
 
@@ -276,17 +306,17 @@ class ModuleManager {
         return array_keys($this->getParserModulesByTypes($types, $only_active));
     }
 
-    public function getConfigurableModules()
+    public function getConfigurableModules($active_only = false)
     {
         $result = array();
-        foreach ($this->getModules() as $module)
+        foreach ($this->getModules($active_only) as $module)
         {
             if ($module->isConfigurable())
                 $result[] = $module;
         }
         return $result;
     }
-
+    
     public function moduleExists($module_id)
     {
         if (isset(self::$modules[$module_id]))

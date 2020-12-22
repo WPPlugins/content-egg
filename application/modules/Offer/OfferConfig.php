@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Offer;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 use ContentEgg\application\helpers\TextHelper;
 

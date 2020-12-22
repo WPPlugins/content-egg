@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Youtube;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModuleConfig;
 
 /**
@@ -94,7 +96,6 @@ class YoutubeConfig extends ParserModuleConfig {
             ),
         );
         $parent = parent::options();
-        unset($parent['featured_image']);
         return array_merge($parent, $optiosn);
     }
 

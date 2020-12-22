@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * ParserModuleConfig abstract class file
  *
@@ -26,7 +28,7 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig {
                 'section' => 'default',
             ),
         );
-
+        
         if ($this->getModuleInstance()->isItemsUpdateAvailable())
         {
             $options['ttl_items'] = array(
@@ -58,4 +60,7 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig {
                 parent::options(), $options
         );
     }
+
+
+
 }

@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <?php $is_woo = (\get_post_type($GLOBALS['post']->ID) == 'product') ? true : false; ?>
 <div ng-controllerTMP="<?php echo $module_id; ?>Controller">
 
@@ -46,9 +47,7 @@
                     <div class="row" style="padding: 5px;">
                         <div class="col-md-1 text-center" ng-if="data.img">
                             <img ng-if="data.img" ng-src="{{data.img}}" class="img-responsive" style="max-height: 100px;" 
-                                 ng-click="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>, selectedGroup_<?php echo $module_id; ?>, data.unique_id);"
-
-                                 />
+                                 ng-click="buildShortcode('<?php echo $module_id; ?>', selectedTemplate_<?php echo $module_id; ?>, selectedGroup_<?php echo $module_id; ?>, data.unique_id);" />
 
                             <small ng-show="data.price">
                                 <b>{{data.currencyCode}} {{data.price| number}}</b>
@@ -77,8 +76,16 @@
                                 <div class="col-md-6" style="padding-right:0px;">
                                     <input type="text" placeholder="<?php _e('Custom Deeplink', 'content-egg'); ?>" ng-model="data.extra.deeplink" class="form-control" style="margin-bottom: 5px;">
                                 </div>
-                            </div>                            
-                            <input type="text" placeholder="<?php _e('Product Image URL', 'content-egg'); ?>" ng-model="data.img" class="form-control" style="margin-bottom: 5px;">
+                            </div>            
+
+                            <div class="row" style="margin:0px;">
+                                <div class="col-md-6" style="padding:0px;">
+                                    <input type="text" placeholder="<?php _e('Product Image URL', 'content-egg'); ?>" ng-model="data.img" class="form-control" style="margin-bottom: 5px;">
+                                </div>
+                                <div class="col-md-6" style="padding-right:0px;">
+                                    <input type="text" placeholder="<?php _e('Merchant Logo URL (optional)', 'content-egg'); ?>" ng-model="data.logo" class="form-control" style="margin-bottom: 5px;">
+                                </div>
+                            </div>            
                             <div class="row" style="margin:0px;">
                                 <div class="col-md-3" style="padding:0px;">
                                     <input type="text" placeholder="<?php _e('Price', 'content-egg'); ?>" ng-model="data.price" class="form-control">

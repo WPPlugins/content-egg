@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Youtube;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ParserModule;
 use ContentEgg\application\libs\google\YouTubeSearch;
 use ContentEgg\application\components\Content;
@@ -23,6 +25,7 @@ class YoutubeModule extends ParserModule {
         return array(
             'name' => 'Youtube',
             'api_agreement' => 'http://code.google.com/apis/youtube/terms.html',
+            'docs_uri' => 'https://ce-docs.keywordrush.com/modules/content/youtube',
         );
     }
 
@@ -64,7 +67,6 @@ class YoutubeModule extends ParserModule {
             //$keyword = str_replace('-', ' ', $keyword);
             $client = new YouTubeSearch('json');
             $data = $client->search($keyword, $params);
-            unset($client);
         } catch (Exception $e)
         {
             throw new \Exception(strip_tags($e->getMessage()));
@@ -84,7 +86,7 @@ class YoutubeModule extends ParserModule {
             $content = new Content;
             $content->unique_id = $guid;
             $content->title = strip_tags($r['snippet']['title']);
-            $content->img = isset($r['snippet']['thumbnails']) ? $r['snippet']['thumbnails']['medium']['url'] : '';
+            $content->img = isset($r['snippet']['thumbnails']) ? $r['snippet']['thumbnails']['high']['url'] : '';
 
             if (isset($r['snippet']['description']) && !is_array($r['snippet']['description']))
             {

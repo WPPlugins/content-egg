@@ -1,3 +1,4 @@
+<?php defined('\ABSPATH') || exit; ?>
 <div ng-controllerTMP="<?php echo $module_id; ?>Controller" ng-init="indextab_<?php echo $module_id; ?> = activeResultTabs.<?php echo $module_id; ?> ? 0 : 1">
     <input type="hidden" name="cegg_data[<?php echo $module_id; ?>]" ng-value="models.<?php echo $module_id; ?>.added | json" /> 
     <input type="hidden" name="cegg_updateKeywords[<?php echo $module_id; ?>]" ng-value="updateKeywords.<?php echo $module_id; ?>" /> 
@@ -70,17 +71,17 @@
                                 <?php endif; ?>                                
                             </div>
                         </div>
-                        
+
                         <?php if ($module->isFeedModule() && $module->isImportTime()): ?>
                             <img ng-show="models.<?php echo $module_id; ?>.processing" src="<?php echo \ContentEgg\PLUGIN_RES . '/img/importing.gif' ?>" /> 
                             <span ng-show="models.<?php echo $module_id; ?>.processing">
-                                <?php _e('Loading data feed... Please wait...', 'content-egg');?>
+                                <?php _e('Loading data feed... Please wait...', 'content-egg'); ?>
                                 <?php //_e('It may take a minute or two.', 'content-egg');?>
                             </span>
                         <?php else: ?>
                             <img ng-show="models.<?php echo $module_id; ?>.processing" src="<?php echo \ContentEgg\PLUGIN_RES . '/img/loader.gif' ?>" />
-                        <?php endif;?>
-                        
+                        <?php endif; ?>
+
                     </div>
                     <div class="col-md-12 col-lg-6">
                         <div ng-show="!models.<?php echo $module_id; ?>.processing">

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\GoogleImages;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ExtraData;
 
 /**
@@ -12,7 +14,8 @@ use ContentEgg\application\components\ExtraData;
  * @copyright Copyright &copy; 2015 keywordrush.com
  */
 class ExtraDataGoogleImages extends ExtraData {
-    
+
     public $mime;
     public $image = array();
+
 }

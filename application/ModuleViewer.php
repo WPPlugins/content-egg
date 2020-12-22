@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleTemplateManager;
@@ -15,8 +17,8 @@ use ContentEgg\application\components\ContentProduct;
  * ModuleViewer class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link http://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 class ModuleViewer {
 
@@ -216,8 +218,13 @@ class ModuleViewer {
             $disable_features = $params['disable_features'];
         else
             $disable_features = 0;
+        
+        if (isset($params['btn_text']))
+            $btn_text = $params['btn_text'];
+        else
+            $btn_text = '';
 
-        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols, 'disable_features' => $disable_features));
+        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols, 'disable_features' => $disable_features, 'btn_text' => $btn_text));
     }
 
     public function viewBlockData(array $module_ids, $post_id = null, $params = array())
@@ -307,7 +314,6 @@ class ModuleViewer {
         if (!$data)
             return;
 
-        // title
         if (!empty($params['title']))
             $title = $params['title'];
         else
@@ -318,7 +324,7 @@ class ModuleViewer {
         else
             $cols = 0;
 
-        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'params' => $params, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order'], 'groups' => $params['groups']));
+        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'params' => $params, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order'], 'groups' => $params['groups'], 'btn_text' => $params['btn_text']));
     }
 
     private function spliceBlockData($data, $offset, $length)

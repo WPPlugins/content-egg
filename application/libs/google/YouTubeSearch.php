@@ -1,7 +1,7 @@
 <?php
 
 namespace ContentEgg\application\libs\google;
-
+defined( '\ABSPATH' ) || exit;
 use ContentEgg\application\libs\RestClient;
 
 /**

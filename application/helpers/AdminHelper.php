@@ -2,8 +2,10 @@
 
 namespace ContentEgg\application\helpers;
 
-use ContentEgg\application\admin\GeneralConfig;
+defined('\ABSPATH') || exit;
 
+use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\components\ModuleManager;
 
 /**
  * AdminHelper class file
@@ -17,9 +19,6 @@ class AdminHelper {
 
     public static function getCategoryList()
     {
-        $opt = array('name' => 'item[category]', 'id' => 'category', 'hide_empty' => false);
-
-        // categs + product categs
         $taxonomy = array('category');
 
         // @todo: widget is initialized before woo? taxonomy does not exist
@@ -35,6 +34,104 @@ class AdminHelper {
             $results[$category->term_id] = $category->name;
             if ($category->taxonomy == 'product_cat')
                 $results[$category->term_id] .= ' [product]';
+        }
+
+        return $results;
+    }
+
+    /**
+     * Tabs as sections
+     */
+    public static function doTabsSections($page)
+    {
+        global $wp_settings_sections, $wp_settings_fields;
+
+        if (!isset($wp_settings_sections[$page]))
+            return;
+
+        echo '<div id="cegg-tabs">';
+        echo '<ul>';
+        $i = 1;
+        foreach ((array) $wp_settings_sections[$page] as $section)
+        {
+            echo '<li><a href="#tabs-' . $i . '">' . $section['title'] . '</a></li>';
+            $i++;
+        }
+        echo '</ul>';
+        $i = 1;
+        foreach ((array) $wp_settings_sections[$page] as $section)
+        {
+            echo '<div id="tabs-' . $i . '">';
+            echo '<table class="form-table" role="presentation">';
+            \do_settings_fields($page, $section['id']);
+            echo '</table>';
+            echo '</div>';
+            $i++;
+        }
+        echo '</div>';
+        $script = 'jQuery(document).ready(function($){$(\'#cegg-tabs\').tabs();});';
+        echo '<script type="text/javascript">' . $script . '</script>';
+    }
+
+    public static function getProductModules()
+    {
+        $modules = ModuleManager::getInstance()->getConfigurableModules();
+        $results = array();
+        foreach ($modules as $module)
+        {
+            if ($module->isDeprecated() && !$module->isActive())
+                continue;
+
+            if ($module->isAffiliateParser() && $module->isProductParser() && !$module->isAeParser())
+                $results[] = $module;
+        }
+
+        return $results;
+    }
+
+    public static function getAeProductModules()
+    {
+        $modules = ModuleManager::getInstance()->getConfigurableModules();
+        $results = array();
+        foreach ($modules as $module)
+        {
+            if ($module->isDeprecated() && !$module->isActive())
+                continue;
+
+            if ($module->isAffiliateParser() && $module->isProductParser() && $module->isAeParser())
+                $results[] = $module;
+        }
+
+        return $results;
+    }
+
+    public static function getCouponModules()
+    {
+        $modules = ModuleManager::getInstance()->getConfigurableModules();
+        $results = array();
+        foreach ($modules as $module)
+        {
+            if ($module->isDeprecated() && !$module->isActive())
+                continue;
+
+            if ($module->isAffiliateParser() && $module->isCouponParser())
+                $results[] = $module;
+        }
+
+        return $results;
+    }
+
+    public static function getContentModules()
+    {
+        $modules = ModuleManager::getInstance()->getConfigurableModules();
+        $results = array();
+        foreach ($modules as $module)
+        {
+            if ($module->isDeprecated() && !$module->isActive())
+                continue;
+
+            if (!$module->isAffiliateParser())
+                $results[] = $module;
         }
 
         return $results;

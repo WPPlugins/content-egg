@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\Plugin;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
@@ -33,34 +35,33 @@ class ModuleApi {
         if (!\current_user_can('edit_posts'))
             throw new \Exception("Access denied.");
 
-        if (empty($_GET['module']))
-            throw new \Exception("Module is undefined.");
-
-        $module_id = TextHelper::clear($_GET['module']);
-
         \check_ajax_referer('contentegg-metabox', '_contentegg_nonce');
 
+        if (empty($_POST['module']))
+            die("Module is undefined.");
+
+        $module_id = TextHelper::clear($_POST['module']);
         $parser = ModuleManager::getInstance()->parserFactory($module_id);
 
         if (!$parser->isActive())
-            throw new \Exception("Parser module " . $parser->getId() . " is inactive.");
+            die("Parser module " . $parser->getId() . " is inactive.");
 
-        $query = stripslashes(InputHelper::get('query', ''));
+        $query = stripslashes(InputHelper::post('query', ''));
         $query = json_decode($query, true);
 
         if (!$query)
-            throw new \Exception("Error: 'query' parameter cannot be empty.");
+            die("Error: 'query' parameter cannot be empty.");
 
         if (empty($query['keyword']))
-            throw new \Exception("Error: 'keyword' parameter cannot be empty.");
+            die("Error: 'keyword' parameter cannot be empty.");
 
         if ($query['keyword'][0] == '[' || filter_var($query['keyword'], FILTER_VALIDATE_URL))
             $keyword = filter_var($query['keyword'], FILTER_SANITIZE_URL);
         else
             $keyword = TextHelper::clear_utf8($query['keyword']);
-        
-       if (!$keyword)
-            throw new \Exception("Error: 'keyword' parameter cannot be empty.");
+
+        if (!$keyword)
+            die("Error: 'keyword' parameter cannot be empty.");
 
         try
         {
@@ -72,8 +73,20 @@ class ModuleApi {
 
                 if ($item->description)
                 {
-                    $item->description = TextHelper::br2nl($item->description);
+                    if (!TextHelper::isHtmlTagDetected($item->description))
+                        $item->description = TextHelper::br2nl($item->description);
+
                     $item->description = TextHelper::removeExtraBreaks($item->description);
+                }
+
+                if (property_exists($item, 'price'))
+                {
+                    if (!(float) $item->price)
+                    {
+                        $item->price = 0;
+                        $item->priceOld = 0;
+                    } elseif (!(float) $item->priceOld)
+                        $item->priceOld = 0;
                 }
             }
             $this->formatJson(array('results' => $data, 'error' => ''));

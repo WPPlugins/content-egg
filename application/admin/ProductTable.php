@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\models\ProductModel;
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\components\ContentProduct;

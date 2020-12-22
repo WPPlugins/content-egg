@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\admin;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\InputHelper;
 use ContentEgg\application\helpers\TextHelper;
@@ -56,7 +58,7 @@ class EggMetabox {
         else
             $title .= ' Pro';
 
-        $title .= '&nbsp;(<a target="_blank" href="' . Plugin::pluginDocsUrl() . '/Shortcodes.html">' . __('help', 'content-egg') . '</a>)';
+        $title .= '&nbsp;<a target="_blank" href="' . Plugin::pluginDocsUrl() . '">' . __('user guide', 'content-egg') . '</a>';
 
 
         \add_meta_box('content_meta_box', $title, array($this, 'renderMetabox'), $post_type, 'normal', 'high');
@@ -106,7 +108,7 @@ class EggMetabox {
                 continue;
             foreach ($post_meta as $key => $meta)
             {
-                if (!empty($meta['description']))
+                if (!empty($meta['description']) && !TextHelper::isHtmlTagDetected($meta['description']))
                     $post_meta[$key]['description'] = TextHelper::br2nl($meta['description']);
 
                 if ($module->getId() == 'Coupon')
@@ -301,7 +303,7 @@ class EggMetabox {
         {
             foreach ($d as $key => $value)
             {
-                if ($key == 'description')
+                if ($key == 'description' && !TextHelper::isHtmlTagDetected($value))
                     $data[$i][$key] = TextHelper::nl2br($value);
                 if ($key == 'price')
                     $data[$i][$key] = (float) $value;

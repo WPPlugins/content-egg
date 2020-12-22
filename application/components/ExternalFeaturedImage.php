@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\FeaturedImage;
 
@@ -15,22 +17,46 @@ use ContentEgg\application\components\FeaturedImage;
 class ExternalFeaturedImage {
 
     const EXTERNAL_URL_META = '_cegg_thumbnail_external';
-    const EXTERNAL_URL_FAKE_ID = 'cegg_external_url';
+    const FAKE_INT_START = '99999';
 
     public static function initAction()
     {
         if (GeneralConfig::getInstance()->option('external_featured_images') == 'disabled')
             return;
 
-        \add_action('init', array(__CLASS__, 'getFakeThumbnailIds'));
-        
+        \add_filter('get_post_metadata', array(__CLASS__, 'getFakeThumbnailId'), 10, 4);
+
         if (\is_admin())
             \add_filter('admin_post_thumbnail_html', array(__CLASS__, 'adminThumbnail'));
-        
+
         \add_filter('wp_get_attachment_image_src', array(__CLASS__, 'replaceImageSrc'), 10, 4);
         \add_filter('woocommerce_product_get_image_id', array(__CLASS__, 'getFakeImageId'), 99, 2);
         \add_filter('post_thumbnail_html', array(__CLASS__, 'replaceThumbnail'), 10, 5);
+        \add_action('wpseo_add_opengraph_images', array(__CLASS__, 'addOpengraphImage'));
+        \add_action('woocommerce_structured_data_product', array(__CLASS__, 'addStructuredDataProduct'), 10, 2);
         \add_action('content_egg_save_data', array(__CLASS__, 'setImage'), 13, 4);
+    }
+
+    private static function generateFakeId($post_id)
+    {
+        $max_len = strlen(strval(PHP_INT_MAX)) - 1;
+        $post_id_len = strlen(strval($post_id));
+
+        $fake_id = self::FAKE_INT_START;
+        $fake_id .= str_repeat('0', $max_len - $post_id_len - strlen($fake_id));
+        $fake_id .= $post_id;
+        return $fake_id;
+    }
+
+    private static function getRealId($post_id)
+    {
+        if (strlen(strval($post_id)) != strlen(strval(PHP_INT_MAX)) - 1)
+            return false;
+
+        if (substr((string) $post_id, 0, strlen(self::FAKE_INT_START)) != self::FAKE_INT_START)
+            return false;
+
+        return (int) substr_replace((string) $post_id, '', 0, strlen(self::FAKE_INT_START));
     }
 
     public static function setImage($data, $module_id, $post_id, $is_last_iteration)
@@ -84,7 +110,7 @@ class ExternalFeaturedImage {
     public static function adminThumbnail($html)
     {
         global $post;
-        if (!$external_img = \get_post_meta($post->ID, self::EXTERNAL_URL_META, true))
+        if (empty($post) || !$external_img = \get_post_meta($post->ID, self::EXTERNAL_URL_META, true))
             return $html;
 
         if (empty($external_img['url']))
@@ -103,41 +129,29 @@ class ExternalFeaturedImage {
 
         $product_id = $product->get_id();
         if (\get_post_meta($product_id, self::EXTERNAL_URL_META, true))
-            return self::EXTERNAL_URL_FAKE_ID . '%' . $product_id;
+            return self::generateFakeId($product_id);
         else
             return $value;
     }
 
-    public static function getFakeThumbnailIds()
-    {
-        $post_types = GeneralConfig::getInstance()->option('post_types');
-        foreach ($post_types as $post_type)
-        {
-            \add_filter("get_{$post_type}_metadata", array(__CLASS__, 'getFakeThumbnailId'), 10, 4);
-        }
-    }
-
     public static function getFakeThumbnailId($value, $object_id, $meta_key, $single)
     {
-        if (GeneralConfig::getInstance()->option('external_featured_images') == 'enabled_internal_priority' && self::hasInternalImage($object_id))
-            return $value;
-
         if ($meta_key != '_thumbnail_id')
             return $value;
 
+        if (GeneralConfig::getInstance()->option('external_featured_images') == 'enabled_internal_priority' && self::hasInternalImage($object_id))
+            return $value;
+
         if (\get_post_meta($object_id, self::EXTERNAL_URL_META, true))
-            return self::EXTERNAL_URL_FAKE_ID . '%' . $object_id;
+            return self::generateFakeId($object_id);
         else
             return $value;
     }
 
     public static function replaceImageSrc($image, $attachment_id, $size, $icon)
     {
-        if (!strstr($attachment_id, self::EXTERNAL_URL_FAKE_ID . '%'))
+        if (!$post_id = self::getRealId($attachment_id))
             return $image;
-
-        $parts = explode('%', $attachment_id);
-        $post_id = $parts[1];
 
         if (!$external_img = \get_post_meta($post_id, self::EXTERNAL_URL_META, true))
             return $image;
@@ -197,11 +211,11 @@ class ExternalFeaturedImage {
         if (GeneralConfig::getInstance()->option('external_featured_images') == 'enabled_internal_priority' && self::hasInternalImage($post_id))
             return $html;
 
-        $url = $external_img['url'];        
+        $url = $external_img['url'];
         $alt = \get_post_field('post_title', $post_id);
         $class = 'cegg-external-img wp-post-image';
         $attr = array('alt' => $alt, 'class' => $class);
-        $attr = \apply_filters('wp_get_attachment_image_attributes', $attr, $size);
+        //$attr = \apply_filters('wp_get_attachment_image_attributes', $attr, $size);
         $attr = array_map('esc_attr', $attr);
         $html = sprintf('<img src="%s"', esc_url($url));
         foreach ($attr as $name => $value)
@@ -233,6 +247,38 @@ class ExternalFeaturedImage {
             return true;
         else
             return false;
+    }
+
+    public static function getExternalUrl($post_id)
+    {
+        $external_img = \get_post_meta($post_id, self::EXTERNAL_URL_META, true);
+        if (!$external_img || empty($external_img['url']))
+            return false;
+        else
+            return $external_img['url'];
+    }
+
+    public static function addOpengraphImage($object)
+    {
+        if (!$post_id = \get_the_ID())
+            return;
+
+        if (!$external_url = self::getExternalUrl($post_id))
+            return;
+
+        $object->add_image($external_url);
+    }
+
+    public static function addStructuredDataProduct($markup, $product)
+    {
+        if (!empty($markup['image']))
+            return $markup;
+
+        if (!$external_url = self::getExternalUrl($product->get_id()))
+            return $markup;
+
+        $markup['image'] = $external_url;
+        return $markup;
     }
 
 }

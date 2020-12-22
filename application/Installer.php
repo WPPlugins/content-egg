@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\Plugin;
 use ContentEgg\application\admin\LicConfig;
 use ContentEgg\application\models\AutoblogModel;
@@ -10,8 +12,8 @@ use ContentEgg\application\models\AutoblogModel;
  * Installer class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 class Installer {
 
@@ -117,9 +119,10 @@ class Installer {
         self::upgradeTables();
 
         if ($db_version < 33)
-        {
-            self::upgrade_v24_33();
-        }
+            self::upgrade_33();
+
+        if ($db_version < 50)
+            self::upgrade_v50();
 
         \update_option(Plugin::slug . '_db_version', self::dbVesrion());
     }
@@ -143,10 +146,16 @@ class Installer {
      * v 2.9.0 & 3.6.3
      * reinit schedule event
      */
-    private static function upgrade_v24_33()
+    private static function upgrade_33()
     {
         ModuleUpdateScheduler::clearScheduleEvent();
         ModuleUpdateScheduler::addScheduleEvent();
+    }
+
+    private static function upgrade_v50()
+    {
+        global $wpdb;
+        $wpdb->query('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'cegg_awin_product');
     }
 
     public function redirect_after_activation()

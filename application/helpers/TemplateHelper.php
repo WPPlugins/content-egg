@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\helpers;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\models\PriceHistoryModel;
 use ContentEgg\application\helpers\ArrayHelper;
@@ -9,13 +11,15 @@ use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\libs\amazon\AmazonLocales;
+use ContentEgg\application\modules\Amazon\AmazonConfig;
 
 /**
  * TemplateHelper class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  *
  */
 class TemplateHelper {
@@ -23,6 +27,7 @@ class TemplateHelper {
     const MERHANT_LOGO_DIR = 'ce-logos';
 
     static $global_id = 0;
+    static $logos = null;
 
     public static function formatPriceCurrency($price, $currencyCode, $before_symbol = '', $after_symbol = '')
     {
@@ -90,16 +95,8 @@ class TemplateHelper {
         }
     }
 
-    /**
-     * Возвращает количтсво дней, секунд и минут с текущего момента
-     * до окончания события
-     * @param string $end_time_gmt GNU формат даты
-     * @param bool $return_array вернуть в виде массива или форматированной строки?
-     * @return mixed false - если $timeleft < 0, массив или строку
-     */
     static public function getTimeLeft($end_time_gmt, $return_array = false)
     {
-
         $current_time = strtotime(gmdate("M d Y H:i:s"));
         $timeleft = strtotime($end_time_gmt) - $current_time;
         if ($timeleft < 0)
@@ -108,7 +105,6 @@ class TemplateHelper {
         $days_left = floor($timeleft / 86400);
         $hours_left = floor(($timeleft - $days_left * 86400) / 3600);
         $min_left = floor(($timeleft - $days_left * 86400 - $hours_left * 3600) / 60);
-// Если нужно вернуть в виде массива
         if ($return_array)
         {
             return array(
@@ -176,8 +172,12 @@ class TemplateHelper {
         return trim(preg_replace('/([A-Z])([a-z])/', ' $1$2', $attribute));
     }
 
-    public static function getAmazonLink(array $itemLinks, $description)
+    public static function getAmazonLink($itemLinks, $description)
     {
+        // api 5 fix
+        if (!is_array($itemLinks) || !$itemLinks)
+            return '';
+
         foreach ($itemLinks as $link)
         {
             if ($link['Description'] == $description)
@@ -205,7 +205,7 @@ class TemplateHelper {
         if ($time)
             $format .= ' ' . \get_option('time_format');
 
-// last update date stored in gmt, convert into local time
+        // last update date stored in gmt, convert into local time
         $timestamp = strtotime(\get_date_from_gmt(date('Y-m-d H:i:s', $timestamp)));
         return \date_i18n($format, $timestamp);
     }
@@ -415,9 +415,39 @@ class TemplateHelper {
         return CurrencyHelper::getInstance()->getName($currency);
     }
 
+    public static function getCustomLogo($domain)
+    {
+        if (self::$logos === null)
+        {
+            $logos = GeneralConfig::getInstance()->option('logos');
+            if (!$logos)
+                $logos = array();
+            foreach ($logos as $logo)
+            {
+                self::$logos[$logo['name']] = $logo['value'];
+            }
+        }
+
+        if (isset(self::$logos[$domain]))
+            return self::$logos[$domain];
+        else
+            return false;
+    }
+
     private static function getMerchantImageUrl(array $item, $prefix = '', $remote_url = null, $blank_on_error = false)
     {
         $default_ext = 'png'; // ???
+
+        if (!strpos($remote_url, 'www.google.com/s2/favicons?domain'))
+        {
+            // custom logos for Offer module
+            if (isset($item['module_id']) && $item['module_id'] == 'Offer' && !empty($item['logo']))
+                return $item['logo'];
+
+            // custom logos
+            if (isset($item['domain']) && $custom_logo = self::getCustomLogo($item['domain']))
+                return $custom_logo;
+        }
 
         if (!empty($item['domain']))
             $logo_file_name = $item['domain'];
@@ -430,7 +460,7 @@ class TemplateHelper {
         $logo_file_name .= '.' . $default_ext;
         $logo_file_name = $prefix . $logo_file_name;
 
-// check in distrib
+        // check in distrib
         if (file_exists(\ContentEgg\PLUGIN_PATH . 'res/logos/' . $logo_file_name))
             return \ContentEgg\PLUGIN_RES . '/logos/' . $logo_file_name;
 
@@ -440,18 +470,18 @@ class TemplateHelper {
         $logo_file = \trailingslashit($logo_dir) . $logo_file_name;
         $logo_url = $uploads['baseurl'] . '/' . self::MERHANT_LOGO_DIR . '/' . $logo_file_name;
 
-// logo exists
+        // logo exists
         if (file_exists($logo_file))
             return $logo_url;
 
-// download
+        // download
         if (!$remote_url)
             return $blank_on_error ? self::getBlankImg() : false;
         if ($logo_file_name = ImageHelper::downloadImg($remote_url, $logo_dir, $logo_file_name, '', true))
             return $uploads['baseurl'] . '/' . self::MERHANT_LOGO_DIR . '/' . $logo_file_name;
         else
         {
-// save blank to prevent new requests
+            // save blank to prevent new requests
             copy(\ContentEgg\PLUGIN_PATH . 'res/img/blank.gif', $logo_file);
             return $blank_on_error ? self::getBlankImg() : false;
         }
@@ -460,6 +490,13 @@ class TemplateHelper {
     public static function getMerhantLogoUrl(array $item, $blank_on_error = false)
     {
         $prefix = '';
+        if (!empty($item['module_id']))
+        {
+            $parser = ModuleManager::getInstance()->parserFactory($item['module_id']);
+            if ($parser->getConfigInstance()->option_exists('show_large_logos') && !filter_var($parser->config('show_large_logos'), FILTER_VALIDATE_BOOLEAN))
+                return $blank_on_error ? self::getBlankImg() : false;
+        }
+
         if (!empty($item['logo']))
             $remote_url = $item['logo'];
         elseif (!empty($item['domain']))
@@ -491,16 +528,16 @@ class TemplateHelper {
         if (!empty($item['domain']))
         {
             $name = ucfirst($item['domain']);
-            /*
-            if ($name == 'Amazon.in')
-                $name = 'Amazon';
-            elseif ($name == 'Amazon.com')
-                $name = 'Amazon';
-            */
-            if ($name == 'Flipkart.com')
-                   $name = 'Flipkart';
-        }
-        elseif (!empty($item['merchant']))
+
+            if ($name == 'Aliexpress.com')
+                $name = 'Aliexpress';
+            elseif ($name == 'Flipkart.com')
+                $name = 'Flipkart';
+            elseif ($name == 'Ebay.com')
+                $name = 'eBay.com';
+            elseif (strstr($name, 'Ebay.'))
+                $name = str_replace('Ebay.', 'eBay.', $name);
+        } elseif (!empty($item['merchant']))
             $name = $item['merchant'];
         else
             $name = '';
@@ -608,7 +645,7 @@ class TemplateHelper {
             if (!isset($currency_codes[$d['currencyCode']]))
                 $currency_codes[$d['currencyCode']] = 1;
             else
-                $currency_codes[$d['currencyCode']] ++;
+                $currency_codes[$d['currencyCode']]++;
         }
         arsort($currency_codes);
         $base_currency = key($currency_codes);
@@ -691,14 +728,14 @@ class TemplateHelper {
         return TemplateHelper::sortByPrice($all_items, $order);
     }
 
-    public static function buyNowBtnText($print = true, array $item = array())
+    public static function buyNowBtnText($print = true, array $item = array(), $forced_text = '')
     {
-        return self::btnText('btn_text_buy_now', __('Buy Now', 'content-egg-tpl'), $print, $item);
+        return self::btnText('btn_text_buy_now', __('BUY NOW', 'content-egg-tpl'), $print, $item, $forced_text);
     }
 
-    public static function couponBtnText($print = true, array $item = array())
+    public static function couponBtnText($print = true, array $item = array(), $forced_text = '')
     {
-        return self::btnText('btn_text_coupon', __('Shop Sale', 'content-egg-tpl'), $print, $item);
+        return self::btnText('btn_text_coupon', __('Shop Sale', 'content-egg-tpl'), $print, $item, $forced_text);
     }
 
     public static function getCurrentUserEmail()
@@ -735,11 +772,17 @@ class TemplateHelper {
         echo '<i class="cegg-disclaimer glyphicon glyphicon-info-sign" title="' . \esc_attr(self::getAmazonDisclaimer()) . '"></i>';
     }
 
-    public static function btnText($option_name, $default, $print = true, array $item = array())
+    public static function btnText($option_name, $default, $print = true, array $item = array(), $forced_text = '')
     {
-        $text = GeneralConfig::getInstance()->option($option_name);
-        if (!$text)
-            $text = $default;
+        if ($forced_text)
+            $text = $forced_text;
+        else
+        {
+            $text = GeneralConfig::getInstance()->option($option_name);
+            if (!$text)
+                $text = $default;
+        }
+
         $text = \esc_attr(self::replacePatterns($text, $item));
 
         if (!$print)
@@ -810,6 +853,15 @@ class TemplateHelper {
     {
         if (!isset($item['stock_status']))
             return '';
+
+        $show_status = GeneralConfig::getInstance()->option('show_stock_status');
+        if ($show_status == 'hide_status')
+            return '';
+        elseif ($show_status == 'show_outofstock' && $item['stock_status'] == ContentProduct::STOCK_STATUS_IN_STOCK)
+            return '';
+        elseif ($show_status == 'show_instock' && $item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+            return '';
+
         if ($item['stock_status'] == ContentProduct::STOCK_STATUS_IN_STOCK)
             return __('in stock', 'content-egg-tpl');
         elseif ($item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
@@ -832,6 +884,8 @@ class TemplateHelper {
             $all_items = TemplateHelper::sortAllByPrice($all_items);
 
         $groups = array_unique(array_column($all_items, 'group'));
+        $groups = array_filter($groups);
+
         if ($sort_groups)
         {
             $res = array();
@@ -843,7 +897,7 @@ class TemplateHelper {
             return $res;
         } else
         {
-            sort($groups);
+            natsort($groups);
             return $groups;
         }
     }
@@ -903,12 +957,130 @@ class TemplateHelper {
         if (!$hide)
             return array();
 
-        $allowed_hide = array('price', 'priceOld', 'domain', 'rating', 'title', 'stock_status', 'img', 'merchant');
+        $allowed_hide = array('price', 'priceOld', 'domain', 'rating', 'title', 'stock_status', 'img', 'merchant', 'description');
         $hide = TextHelper::getArrayFromCommaList($hide);
         if (in_array('price', $hide) && !in_array('priceOld', $hide))
             $hide[] = 'priceOld';
 
         return array_intersect($hide, $allowed_hide);
+    }
+
+    public static function printRel($echo = true)
+    {
+        if (!$rel = self::getRelValue())
+            return;
+
+        $res = ' rel="' . \esc_attr($rel) . '"';
+        if ($echo)
+            echo $res;
+        else
+            return $res;
+    }
+
+    public static function getRelValue()
+    {
+        $rel = GeneralConfig::getInstance()->option('rel_attribute');
+        return join(' ', $rel);
+    }
+
+    public static function printRating(array $item, $size = 'default')
+    {
+        if (!$item['rating'])
+            return;
+        if (!in_array($size, array('small', 'big', 'default')))
+            $size = 'default';
+
+        $rating = $item['rating'] * 20;
+        echo '<span class="egg-stars-container egg-stars-' . $size . ' egg-stars-' . $rating . '">★★★★★</span>';
+    }
+
+    public static function getButtonColor()
+    {
+        if (!$color = \wp_strip_all_tags(GeneralConfig::getInstance()->option('button_color')))
+            $color = '#d9534f';
+
+        return $color;
+    }
+
+    public static function getPriceColor()
+    {
+        if (!$color = \wp_strip_all_tags(GeneralConfig::getInstance()->option('price_color')))
+            $color = '#dc3545';
+
+        return $color;
+    }
+
+    public static function getButtonColorHower()
+    {
+        return TemplateHelper::adjustBrightness(TemplateHelper::getButtonColor(), -0.15);
+    }
+
+    public static function adjustBrightness($hexCode, $adjustPercent)
+    {
+        $hexCode = ltrim($hexCode, '#');
+
+        if (strlen($hexCode) == 3)
+            $hexCode = $hexCode[0] . $hexCode[0] . $hexCode[1] . $hexCode[1] . $hexCode[2] . $hexCode[2];
+
+        $hexCode = array_map('hexdec', str_split($hexCode, 2));
+
+        foreach ($hexCode as & $color)
+        {
+            $adjustableLimit = $adjustPercent < 0 ? $color : 255 - $color;
+            $adjustAmount = ceil($adjustableLimit * $adjustPercent);
+
+            $color = str_pad(dechex($color + $adjustAmount), 2, '0', STR_PAD_LEFT);
+        }
+
+        return '#' . implode($hexCode);
+    }
+
+    public static function findAmazonLocales(array $items)
+    {
+        $locales = array();
+        foreach ($items as $item)
+        {
+            if (!isset($item['extra']['locale']))
+                continue;
+            if (!in_array($item['extra']['locale'], $locales))
+                $locales[] = $item['extra']['locale'];
+        }
+        return $locales;
+    }
+
+    /*
+     * @link: https://webservices.amazon.com/paapi5/documentation/add-to-cart-form.html
+     */
+
+    public static function generateAddAllToCartUrl(array $items, $locale)
+    {
+        $url = 'https://www.' . AmazonLocales::getDomain($locale) . '/gp/aws/cart/add.html?';
+
+
+
+        $i = 1;
+        foreach ($items as $item)
+        {
+            if (!isset($item['extra']['locale']) || $item['extra']['locale'] != $locale)
+                continue;
+
+            if ($i > 1)
+                $url .= '&';
+            
+            $url .= 'ASIN.' . $i . '=' . $item['extra']['ASIN'] . '&Quantity.' . $i . '=1';
+            $i++;
+        }
+
+        $url .= '&AssociateTag=' . self::getAssociateTagForAmazonLocale($locale);
+        return $url;
+    }
+
+    public static function getAssociateTagForAmazonLocale($locale)
+    {
+        if ($locale == AmazonConfig::getInstance()->option('locale'))
+            return AmazonConfig::getInstance()->option('associate_tag');
+        else
+            return AmazonConfig::getInstance()->option('associate_tag_' . $locale);
     }
 
 }

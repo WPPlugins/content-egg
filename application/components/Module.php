@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\PluginAdmin;
@@ -21,6 +23,7 @@ abstract class Module {
     protected $is_active;
     protected $name;
     protected $api_agreement;
+    protected $docs_uri;
     protected $description;
     private $is_custom;
     private $is_configurable;
@@ -28,13 +31,9 @@ abstract class Module {
     public function __construct($module_id = null)
     {
         if ($module_id)
-        {
             $this->id = $module_id;
-        } else
-        {
-            $parts = explode('\\', get_class($this));
-            $this->id = $parts[count($parts) - 2];
-        }
+        else
+            $this->id = static::getIdStatic();
 
         $info = $this->info();
         if (!empty($info['name']))
@@ -45,6 +44,8 @@ abstract class Module {
             $this->api_agreement = $info['api_agreement'];
         if (!empty($info['description']))
             $this->description = $info['description'];
+        if (!empty($info['docs_uri']))
+            $this->docs_uri = $info['docs_uri'];
     }
 
     public function info()
@@ -159,7 +160,12 @@ abstract class Module {
         else
             $data = $_data;
 
-        include \ContentEgg\PLUGIN_PATH . 'application/modules/' . $this->getMyPathId() . '/views/' . TextHelper::clear($view_name) . '.php';
+        if (ModuleManager::isCustomModule($this->getId()))
+            $base = \WP_CONTENT_DIR . '/' . \ContentEgg\CUSTOM_MODULES_DIR . '/';
+        else
+            $base = \ContentEgg\PLUGIN_PATH . 'application/modules/';
+
+        include $base . $this->getMyPathId() . '/views/' . TextHelper::clear($view_name) . '.php';
     }
 
     public function getJsUri()
@@ -170,6 +176,11 @@ abstract class Module {
     public function getApiAgreement()
     {
         return $this->api_agreement;
+    }
+
+    public function getDocsUri()
+    {
+        return $this->docs_uri;
     }
 
     public function getDescription()
@@ -248,6 +259,22 @@ abstract class Module {
             return true;
         else
             return false;
+    }
+
+    public static function getIdStatic()
+    {
+        $parts = explode('\\', get_called_class());
+        return $parts[count($parts) - 2];
+    }
+
+    public function getStatusText()
+    {
+        if ($this->isActive() && $this->isDeprecated())
+            return 'deprecated';
+        elseif ($this->isActive())
+            return 'active';
+        else
+            return 'inactive';
     }
 
 }

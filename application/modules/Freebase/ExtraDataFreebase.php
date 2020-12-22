@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\Freebase;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ExtraData;
 
 /**

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\AdmitadProducts;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 
 /**

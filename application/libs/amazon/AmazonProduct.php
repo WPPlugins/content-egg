@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\libs\amazon;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\libs\RestClient;
 
 /**
@@ -197,7 +199,7 @@ class AmazonProduct extends RestClient {
         $decoded = $this->_decodeResponse($response);
         return $this->_parseResult($decoded);
     }
-    
+
     /**
      * Encode URL according to RFC 3986
      * @param string $str UTF-8 string

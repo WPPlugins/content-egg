@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 /**
  * ContentCoupon class file
  *
@@ -14,7 +16,7 @@ class ContentCoupon extends Content {
     public $code;
     public $startDate;
     public $endDate;
-    public $domain;  
+    public $domain;
     public $merchant;
     public $logo;
 

@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\TextHelper;
 
 /**
@@ -39,6 +41,9 @@ class LinkHandler {
         // lomadee fix. return if url already created
         if (!empty($item['url']) && strstr($item['url'], '/redir.lomadee.com/') && !strstr($item['url'], 'https://redir.lomadee.com/v2/deeplink?url='))
             return $item['url'];
+        // coupang fix. return if url already created
+        if (!empty($item['url']) && strstr($item['url'], 'https://coupa.ng/'))
+            return $item['url'];
 
         $deeplink = self::getMultiDeeplink($deeplink, $url);
 
@@ -55,12 +60,16 @@ class LinkHandler {
             $result = self::getProfitshareLink($url, $deeplink, $item);
         } elseif (substr(trim($deeplink), 0, 9) == '[lomadee]')
         {
-            // Trovaprezzi link creator
+            // Lomadee link creator
             $result = self::getLomadeeLink($url, $deeplink, $item);
         } elseif (substr(trim($deeplink), 0, 13) == '[trovaprezzi]')
         {
-            // Lomadee link creator
+            // Trovaprezzi link creator
             $result = self::getTrovaprezziLink($url, $deeplink, $item);
+        } elseif (substr(trim($deeplink), 0, 9) == '[coupang]')
+        {
+            // Coupang link creator
+            $result = self::getCoupangLink($url, $deeplink, $item);
         } elseif (strstr($deeplink, '{{') && strstr($deeplink, '}}'))
         {
             // template deeplink
@@ -105,9 +114,11 @@ class LinkHandler {
     {
         $template = str_replace('{{url}}', $url, $template);
         $template = str_replace('{{url_encoded}}', urlencode($url), $template);
+        $template = str_replace('{{url_base64}}', base64_encode($url), $template);
+        global $post;
+
         if ($item)
         {
-            global $post;
             if (isset($item['post_id']))
                 $post_id = $item['post_id'];
             elseif (!empty($post))
@@ -115,9 +126,20 @@ class LinkHandler {
             else
                 $post_id = 0;
             $template = str_replace('{{post_id}}', urlencode($post_id), $template);
+
             if (!empty($item['unique_id']))
                 $template = str_replace('{{item_unique_id}}', urlencode($item['unique_id']), $template);
         }
+
+        if (!empty($post))
+        {
+            $author_id = $post->post_author;
+            $user = \get_user_by('ID', $author_id);
+            $author_login = $user ? $user->data->user_login : '';
+            $template = str_replace('{{author_id}}', urlencode($author_id), $template);
+            $template = str_replace('{{author_login}}', urlencode($author_login), $template);
+        }
+
         return $template;
     }
 
@@ -130,7 +152,8 @@ class LinkHandler {
             return $url;
 
         $pattern = $parts[1];
-        $replacement = rtrim($parts[2], ']');
+        //$replacement = rtrim($parts[2], ']');
+        $replacement = substr($parts[2], 0, -1);
 
         // null character allows a premature regex end and "/../e" injection
         if (strpos($pattern, 0) !== false || !trim($pattern))
@@ -245,7 +268,7 @@ class LinkHandler {
         $path = preg_replace('/\.aspx$/', '', $path);
 
         $partnerId = rtrim($parts[1], ']');
-        $api_url = 'https://quickshop.shoppydoo.it/' . urlencode($partnerId) . '/' . urlencode($path) . '.aspx?format=json';
+        $api_url = 'https://quickshop.shoppydoo.it/' . urlencode($partnerId) . '/' . urlencode($path) . '.aspx?format=json&sort=price';
 
         $response = \wp_remote_get($api_url);
         if (\is_wp_error($response))
@@ -259,6 +282,54 @@ class LinkHandler {
             return $url;
         if (isset($result['offers'][0]['url']))
             return $result['offers'][0]['url'];
+        else
+            return $url;
+    }
+
+    public static function getCoupangLink($url, $regex, $item = array())
+    {
+
+        $regex = trim($regex);
+        $parts = explode('][', $regex);
+        if (count($parts) != 3)
+            return $url;
+
+        $ACCESS_KEY = $parts[1];
+        $SECRET_KEY = rtrim($parts[2], ']');
+
+        date_default_timezone_set("GMT+0");
+
+        $datetime = date("ymd") . 'T' . date("His") . 'Z';
+        $method = "POST";
+        $path = "/v2/providers/affiliate_open_api/apis/openapi/v1/deeplink";
+        $message = $datetime . $method . str_replace("?", "", $path);
+        $algorithm = "HmacSHA256";
+
+        $signature = hash_hmac('sha256', $message, $SECRET_KEY);
+
+        $authorization = "CEA algorithm=HmacSHA256, access-key=" . $ACCESS_KEY . ", signed-date=" . $datetime . ", signature=" . $signature;
+
+        $rurl = 'https://api-gateway.coupang.com' . $path;
+
+        $strjson = '{"coupangUrls": ["' . $url . '"]}';
+
+        $curl = curl_init();
+        curl_setopt($curl, CURLOPT_URL, $rurl);
+        curl_setopt($curl, CURLOPT_CUSTOMREQUEST, $method);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, array("Content-Type:  application/json;charset=UTF-8", "Authorization:" . $authorization));
+        curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
+        curl_setopt($curl, CURLOPT_POSTFIELDS, $strjson);
+        $output = curl_exec($curl);
+
+        if (!$output)
+            return $url;
+
+        $result = json_decode($output, true);
+
+        if (!$result)
+            return $url;
+        if (isset($result['data'][0]['shortenUrl']))
+            return $result['data'][0]['shortenUrl'];
         else
             return $url;
     }

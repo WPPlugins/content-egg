@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\models;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentProduct;
@@ -111,6 +113,11 @@ class ProductModel extends Model {
         {
             if (!$data = @unserialize($meta->meta_value))
                 continue;
+
+            // corrupted data?
+            if (!is_array($data))
+                continue;
+
             $all_products = array_merge($all_products, $this->processModuleData($data, $meta));
         }
         if ($all_products)

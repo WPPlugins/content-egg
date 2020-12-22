@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\AffilinetCoupons;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\AffiliateParserModule;
 use ContentEgg\application\libs\affilinet\AffilinetCoupons;
 use ContentEgg\application\components\ContentCoupon;
@@ -25,11 +27,11 @@ class AffilinetCouponsModule extends AffiliateParserModule {
             'description' => __('Adds coupons from Affili.net. You must have approval from each program separately.', 'content-egg'),
         );
     }
-    
+
     public function isDeprecated()
     {
         return true;
-    }    
+    }
 
     public function defaultTemplateName()
     {
@@ -57,13 +59,13 @@ class AffilinetCouponsModule extends AffiliateParserModule {
 
 
         if (isset($query_params['VoucherType']))
-            $options['VoucherType'] = (int)$query_params['VoucherType'];
+            $options['VoucherType'] = (int) $query_params['VoucherType'];
         else
-            $options['VoucherType'] = (int)$this->config('VoucherType');
+            $options['VoucherType'] = (int) $this->config('VoucherType');
         if (isset($query_params['VoucherCodeContent']))
-            $options['VoucherCodeContent'] = (int)$query_params['VoucherCodeContent'];
+            $options['VoucherCodeContent'] = (int) $query_params['VoucherCodeContent'];
         else
-            $options['VoucherCodeContent'] = (int)$this->config('VoucherCodeContent');
+            $options['VoucherCodeContent'] = (int) $this->config('VoucherCodeContent');
 
         $fields = array('ProgramId', 'MinimumOrderValue', 'SortDesc');
         foreach ($fields as $field)

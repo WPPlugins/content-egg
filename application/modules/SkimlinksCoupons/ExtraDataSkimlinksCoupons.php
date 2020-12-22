@@ -2,6 +2,8 @@
 
 namespace ContentEgg\application\modules\SkimlinksCoupons;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\components\ExtraData;
 
 /**

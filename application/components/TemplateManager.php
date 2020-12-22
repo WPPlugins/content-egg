@@ -2,8 +2,11 @@
 
 namespace ContentEgg\application\components;
 
+defined('\ABSPATH') || exit;
+
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * TemplateManager class file
@@ -16,6 +19,7 @@ abstract class TemplateManager {
 
     private $templates = null;
     private $last_render_data;
+    private static $product_style_enqueued = false;
 
     abstract public function getTempatePrefix();
 
@@ -222,12 +226,27 @@ abstract class TemplateManager {
 
     public function enqueueProductsStyle()
     {
+        if (self::$product_style_enqueued)
+            return;
+
         \wp_enqueue_style('egg-bootstrap');
         \wp_enqueue_style('egg-products');
 
-        $button_color = GeneralConfig::getInstance()->option('button_color');
-        $custom_css = ".egg-container .btn-success, .cegg-price-comparison .cegg-buttons_col{background-color:" . \wp_strip_all_tags($button_color) . " !important;} .egg-container .btn-success {border-color:" . \wp_strip_all_tags($button_color) . " !important;}";
+        if (!$background = \wp_strip_all_tags(GeneralConfig::getInstance()->option('button_color')))
+            $background = '#dc3545';
+        
+        if (!$price_color = \wp_strip_all_tags(GeneralConfig::getInstance()->option('price_color')))
+            $price_color = '#dc3545';
+
+        $border = TemplateHelper::adjustBrightness($background, -0.05);
+        $background_hover = TemplateHelper::adjustBrightness($background, -0.15);
+        $border_hover = TemplateHelper::adjustBrightness($background_hover, -0.05);
+
+        $custom_css = '.cegg-price-color {color: ' . $price_color . ';} .egg-container .btn-danger {background-color: ' . $background . ' !important;border-color: ' . $border . ' !important;} .egg-container .btn-danger:hover,.egg-container .btn-danger:focus,.egg-container .btn-danger:active {background-color: ' . $background_hover . ' !important;border-color: ' . $border_hover . ' !important;}';
+
         \wp_add_inline_style('egg-products', $custom_css);
+        self::$product_style_enqueued = true;
     }
+      
 
 }
