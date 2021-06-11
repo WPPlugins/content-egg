@@ -12,21 +12,23 @@ use \ContentEgg\application\admin\AeIntegrationConfig;
  * ModuleManager class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ModuleManager {
 
     const DEFAULT_MODULES_DIR = 'application/modules';
     const AE_MODULES_PREFIX = 'AE';
+    const FEED_MODULES_PREFIX = 'Feed';
+    const MAX_NUM_FEED_MODULES = 25;
 
     private static $modules = array();
     private static $active_modules = array();
     private static $configs = array();
     private static $instance = null;
     // hidden system modules
-    private static $hidden_modules = array('AE');
-    private static $custom_modules = array('AE');
+    private static $hidden_modules = array('AE', 'Feed');
+    private static $custom_modules = array();
 
     public static function getInstance()
     {
@@ -43,7 +45,6 @@ class ModuleManager {
 
     public function adminInit()
     {
-        //\add_action('parent_file', array($this, 'highlightAdminMenu'));
         foreach ($this->getConfigurableModules() as $module)
         {
             $config = self::configFactory($module->getId());
@@ -60,12 +61,10 @@ class ModuleManager {
 
         if (substr($plugin_page, 0, strlen(Plugin::slug())) !== Plugin::slug())
             return $parent_file;
-        //\ContentEgg\prn($parent_file);
-        //\ContentEgg\prnx($plugin_page);
 
         if ($parent_file == 'options.php' && $plugin_page == 'content-egg-settings-affiliate')
             $plugin_page = 'content-egg-settings-affiliate';
-        
+
         return $parent_file;
     }
 
@@ -78,12 +77,15 @@ class ModuleManager {
 
         sort($modules_ids);
 
+        $feed_modules_ids = $this->getFeedModules();
+        natsort($feed_modules_ids);
+
         $ae_modules_ids = $this->getAffEggModules();
         sort($ae_modules_ids);
 
-        $modules_ids = array_merge($modules_ids, $ae_modules_ids);
+        $modules_ids = array_merge($modules_ids, $feed_modules_ids, $ae_modules_ids);
         $modules_ids = \apply_filters('content_egg_modules', $modules_ids);
-        
+
         // create modules
         foreach ($modules_ids as $module_id)
         {
@@ -157,6 +159,27 @@ class ModuleManager {
         return $result;
     }
 
+    private function getFeedModules()
+    {
+        $result = array();
+
+        for ($i = 1; $i <= self::MAX_NUM_FEED_MODULES; $i++)
+        {
+            if (get_option('content-egg_Feed__' . $i))
+                $result[] = self::FEED_MODULES_PREFIX . '__' . $i;
+            else
+                break;
+        }
+        
+        if (count($result) < self::MAX_NUM_FEED_MODULES)
+        {
+            $num = count($result) + 1;
+            $result[] = self::FEED_MODULES_PREFIX . '__' . $num;
+        }
+        
+        return $result;
+    }
+
     public static function isCustomModule($module_id)
     {
         if (in_array($module_id, self::$custom_modules))
@@ -188,7 +211,7 @@ class ModuleManager {
 
             self::$modules[$module_id] = $module;
         }
-        
+
         return self::$modules[$module_id];
     }
 
@@ -316,7 +339,7 @@ class ModuleManager {
         }
         return $result;
     }
-    
+
     public function moduleExists($module_id)
     {
         if (isset(self::$modules[$module_id]))
@@ -341,7 +364,7 @@ class ModuleManager {
             $config = $module->getConfigInstance();
             $options[$config->option_name()] = $config->getOptionValues();
             //$opt_name = $module->getConfigInstance()->option_name();
-            //$options[$opt_name] = \get_option($opt_name);            
+            //$options[$opt_name] = \get_option($opt_name);
         }
         return $options;
     }
@@ -378,10 +401,27 @@ class ModuleManager {
     {
         $results = array();
         $modules = ModuleManager::getInstance()->getAffiliateParsers($only_active);
+        $feeds = array();
         foreach ($modules as $module_id => $module)
         {
-            $results[$module_id] = $module->getName();
+            /*
+            if ($module->isFeedParser())
+                $feeds[$module_id] = $module->getName();
+            else
+             * 
+             */
+                $results[$module_id] = $module->getName();
         }
+
+        /*
+        if ($feeds)
+        {
+            array_pop($feeds);
+            $results = array_merge($results, $feeds);
+        }
+         * 
+         */
+
         return $results;
     }
 

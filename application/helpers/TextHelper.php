@@ -148,12 +148,12 @@ class TextHelper {
         }
         if (!$exact)
         {
-            $spacepos = mb_strrpos($truncate, ' ', 'UTF-8');
+            $spacepos = mb_strrpos($truncate, ' ', 0, 'UTF-8');
             if ($html)
             {
                 $truncateCheck = mb_substr($truncate, 0, $spacepos, 'UTF-8');
-                $lastOpenTag = mb_strrpos($truncateCheck, '<', 'UTF-8');
-                $lastCloseTag = mb_strrpos($truncateCheck, '>', 'UTF-8');
+                $lastOpenTag = mb_strrpos($truncateCheck, '<', 0, 'UTF-8');
+                $lastCloseTag = mb_strrpos($truncateCheck, '>', 0, 'UTF-8');
                 if ($lastOpenTag > $lastCloseTag)
                 {
                     preg_match_all('/<[\w]+[^>]*>/s', $truncate, $lastTagMatches);
@@ -453,6 +453,7 @@ class TextHelper {
 
     public static function parseOriginalUrl($url, $go_param)
     {
+        $url = html_entity_decode($url);
         if (!$query = parse_url($url, PHP_URL_QUERY))
             return '';
         parse_str($query, $arr);
@@ -535,8 +536,22 @@ class TextHelper {
             return false;
     }
 
+    public static function splitAsins($str)
+    {
+        $asins = explode(',', TextHelper::commaList($str, ' ', ','));
+        $res = array();
+        foreach ($asins as $asin)
+        {
+            if (self::isAsin($asin))
+                $res[] = $asin;
+        }
+
+        return $res;
+    }
+
     public static function ratingPrepare($rating, $min_rating = 1, $max_rating = 5)
     {
+        $rating = (int) $rating;
         $rating = abs(round($rating));
         if ($rating < $min_rating || $rating > $max_rating)
             return null;
@@ -664,6 +679,21 @@ class TextHelper {
             return true;
         else
             return false;
+    }
+
+    public static function findOriginalUrl($url)
+    {
+        if (!$query = parse_url($url, PHP_URL_QUERY))
+            return '';
+
+        parse_str($query, $params);
+        foreach ($params as $param)
+        {
+            if (filter_var($param, FILTER_VALIDATE_URL))
+                return $param;
+        }
+
+        return false;
     }
 
 }

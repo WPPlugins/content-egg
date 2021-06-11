@@ -8,7 +8,7 @@ if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
 ?>
 
 <?php if ($title): ?>
-    <h3 class="cegg-shortcode-title"><?php echo esc_html($title); ?></h3>
+    <h3 class="cegg-shortcode-title"><?php echo \esc_html($title); ?></h3>
 <?php endif; ?>
 <?php foreach ($items as $item): ?>
 

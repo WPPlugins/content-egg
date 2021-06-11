@@ -3,7 +3,7 @@
 .egg-container .rating_small > span {display: inline-block;position: relative;font-size: 16px;color: #4285F4;}     
 .egg-container .rating_default > span {display: inline-block;position: relative;font-size: 22px;color: #4285F4;}          
 span.rating_small{white-space:nowrap}
-.egg-container .egg-stars-container {position: relative; display: inline-block; color: transparent; font-size: 20px; word-wrap: normal !important;}
+.egg-container .egg-stars-container {position: relative; display: inline-block; color: transparent; font-size: 20px; word-wrap: normal !important;overflow: hidden;}
 .egg-container .egg-stars-container:before {position: absolute;top: 0;left: 0;content: '★★★★★';color: lightgray;}
 .egg-container .egg-stars-container:after {position: absolute;top: 0;left: 0;content: '★★★★★';color: #fcc10a;overflow: hidden;}
 .egg-stars-0:after { width: 0%; } .egg-stars-10:after { width: 10%; } .egg-stars-20:after { width: 20%; } .egg-stars-30:after { width: 30%; } .egg-stars-40:after { width: 40%; } .egg-stars-50:after { width: 50%; } .egg-stars-60:after { width: 60%; } .egg-stars-70:after { width: 70%; } .egg-stars-80:after { width: 80%; } .egg-stars-90:after { width: 90%; } .egg-stars-100:after { width: 100%; }
@@ -54,9 +54,10 @@ span.rating_small{white-space:nowrap}
 .egg-container .row-products:hover {background-color: #f9f9f9;}
 .egg-container .row-products span.no-bold {font-size: 14px;font-weight: normal;}
 .cegg-list-no-prices .cegg-desc-cell {vertical-align: top !important;}
-.egg-container, .egg-list .row-products {clear: both; overflow: hidden;}
+.egg-container {clear: both;}
+.egg-list .row-products {clear: both;}
 .egg-list .row-products{margin-bottom:15px;margin-top:0}
-.egg-container .cegg-image-cell img{max-height: 100px; max-width: 130px}
+.egg-container .cegg-image-cell img{max-height: 100px; max-width: 130px;}
 .egg-container .cegg-image-cell{text-align:center}
 .cegg-image-container img{ vertical-align: top; max-width: 100%; height: auto; display: inline-block; max-height: 350px; }
 .egg-container .cegg-no-top-margin{margin-top:0 }
@@ -134,24 +135,39 @@ span.rating_small{white-space:nowrap}
 .egg-container .status-instock{color: #7ad03a;}
 .egg-container .status-outofstock{color: #777;}
 .egg-container .cegg-disclaimer .cegg-disclaimer-title {padding: 5px;cursor: default;  }
-.egg-container .cegg-disclaimer {cursor: help;}
+.egg-container .cegg-disclaimer {cursor: pointer; }
 .egg-container .cegg-cashback {color: #199402;}
 .cegg-features-table {word-wrap: break-word;}
 .cegg-btn-row {padding-right: 10px;}
 .cegg-price-outofstock {color: #777 !important;}
 
+
+.egg-ico-info-circle::before {
+    display: inline-block;
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-left: .1rem;
+    content: "";
+    vertical-align: -.125em;
+    background-repeat: no-repeat;
+    background-size: 1rem 1rem;    
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23777' viewBox='0 0 16 16'%3E%3Cpath d='M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z'/%3E%3Cpath d='m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z'/%3E%3C/svg%3E") no-repeat center center / 100% auto;;    
+    cursor: pointer;
+    color: #777;
+}
+
 @media (max-width: 768px) {
     .cegg-list-withlogos .cegg-btn-cell{text-align: center;}
     .cegg-price-tracker-panel .col-md-5{text-align: left;}
-    .egg-container .cegg-image-cell img{max-height: 80px; max-width: 80px;}
-    .egg-container .cegg-list-withlogos .cegg-image-cell img{max-height: 60px; max-width: 60px;}
+
+    .egg-container .cegg-list-withlogos .cegg-image-cell img{max-height: 60px; max-width: 60px;height:auto;}
     .egg-container .egg-listcontainer .row-products{display:flex;}
     .cegg-list-no-prices .row-products{display: table-row !important;}
     .egg-container .egg-listcontainer .row-products > div{padding:5px 0 10px 0;}
     .egg-listcontainer .cegg-price, .cegg-list-withlogos .cegg-price{font-size:18px;line-height:1;}
     .cegg-price-row strike{font-size: 15px;}
     .egg-container .row-products .btn {padding: 5px 2px; font-size: 12px; line-height: 1.3; border-radius: 3;}
-    .cegg-gridbox .cegg-thumb img {max-height: 150px; }
     .cegg-gridbox .producttitle, .cegg-gridbox .producttitle a {font-size: 14px;}
     .cegg-gridbox .cegg-price, .cegg-gridbox .cegg-price strike {font-size: 16px;}
     .cegg-gridbox .producttitle, .cegg-gridbox .producttitle .cegg-mb10 {margin-bottom: 5px;}

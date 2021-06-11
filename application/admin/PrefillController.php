@@ -17,7 +17,7 @@ use ContentEgg\application\models\AutoblogModel;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2020 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class PrefillController {
 
@@ -129,7 +129,7 @@ class PrefillController {
         }
 
         if (!$keyword)
-            $this->printResult($log . ' - ' . __('Impossible to determine a keyword', 'content-egg'));
+            $this->printResult($log . ' - ' . __('Unable to find keyword.', 'content-egg'));
 
         $log .= ' Keyword: "' . $keyword . '"';
 
@@ -220,9 +220,32 @@ class PrefillController {
             if (!$meta_name)
                 return '';
             $keyword = \get_post_meta($post_id, $meta_name, true);
-        } elseif (ModuleManager::getInstance()->moduleExists($keyword_source))
+        } elseif (substr($keyword_source, 0, 9) == '_keyword_')
         {
-            $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $keyword_source, true);
+            $module_id = substr($keyword_source, 9);
+            if (!ModuleManager::getInstance()->moduleExists($module_id))
+                return '';
+
+            $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, true);
+            
+        } elseif (substr($keyword_source, 0, 5) == '_ean_')
+        {
+            $module_id = substr($keyword_source, 5);
+            if (!ModuleManager::getInstance()->moduleExists($module_id))
+                return '';
+            
+            if (!$data = ContentManager::getViewData($module_id, $post_id))
+                return '';
+                    
+            foreach ($data as $d)
+            {
+                if (!empty($d['ean']))
+                {
+                    $keyword = $d['ean'];
+                    break;
+                }
+                
+            }
         }
 
         if (!filter_var($keyword, FILTER_VALIDATE_URL))

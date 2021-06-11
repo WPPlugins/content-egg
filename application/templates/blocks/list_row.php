@@ -3,20 +3,23 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 ?>
-<div class="cegg-list-logo-title cegg-mt5 cegg-mb5 visible-xs text-center">
+
+<div class="cegg-list-logo-title cegg-mt5 cegg-mb15 visible-xs text-center">
     <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>"><?php echo esc_html(TemplateHelper::truncate($item['title'], 100)); ?></a>
 </div>
 <div class="row-products">
     <div class="col-md-2 col-sm-2 col-xs-12 cegg-image-cell">
         <?php if ($item['img']): ?>
-            <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>"><img src="<?php echo $item['img']; ?>" alt="<?php echo \esc_attr($item['title']); ?>" /></a>
+            <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>">
+                <?php TemplateHelper::displayImage($item, 130, 100); ?>
+            </a>
         <?php endif; ?>
     </div>
     <div class="col-md-5 col-sm-5 col-xs-12 cegg-desc-cell hidden-xs">
         <div class="cegg-no-top-margin cegg-list-logo-title">
             <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>"><?php echo esc_html(TemplateHelper::truncate($item['title'], 100)); ?></a>
         </div>
-        
+
     </div>
     <div class="col-md-3 col-sm-3 col-xs-12 cegg-price-cell text-center">
         <div class="cegg-price-row">
@@ -28,32 +31,27 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <div class="text-muted"><strike><?php echo TemplateHelper::formatPriceCurrency($item['priceOld'], $item['currencyCode']); ?></strike></div>
             <?php endif; ?>
             <?php if ($stock_status = TemplateHelper::getStockStatusStr($item)): ?>
-                <div title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
+                <div title="<?php echo \esc_attr(sprintf(TemplateHelper::__('Last updated on %s'), TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
                     <?php echo \esc_html($stock_status); ?>
                 </div>
             <?php endif; ?>
 
             <?php if ($item['module_id'] == 'Amazon'): ?>
+
                 <?php if (!empty($item['extra']['totalNew']) && $item['extra']['totalNew'] > 1): ?>
                     <div class="cegg-font60 cegg-lineheight15">
-                        <?php echo $item['extra']['totalNew']; ?>
-                        <?php _e('new', 'content-egg-tpl'); ?> 
-                        <?php if ($item['extra']['lowestNewPrice']): ?>
-                            <?php _e('from', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currencyCode']); ?>
-                        <?php endif; ?>
+                        <?php echo sprintf(TemplateHelper::__('%d new from %s'), $item['extra']['totalNew'], TemplateHelper::formatPriceCurrency($item['extra']['lowestNewPrice'], $item['currencyCode'])); ?>
                     </div>
                 <?php endif; ?>
                 <?php if (!empty($item['extra']['totalUsed'])): ?>
                     <div class="cegg-font60 cegg-lineheight15">
-                        <?php echo $item['extra']['totalUsed']; ?>
-                        <?php _e('used', 'content-egg-tpl'); ?> <?php _e('from', 'content-egg-tpl'); ?>
-                        <?php echo TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currencyCode']); ?>
+                        <?php echo sprintf(TemplateHelper::__('%d used from %s'), $item['extra']['totalUsed'], TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currencyCode'])); ?>
                     </div>
                 <?php endif; ?>
 
                 <?php if (!empty($amazon_last_updated)): ?>
                     <div class="cegg-font60 cegg-lineheight15">
-                        <?php _e('as of', 'content-egg-tpl'); ?> <?php echo $amazon_last_updated; ?>
+                        <?php echo sprintf(TemplateHelper::__('as of %s'), $amazon_last_updated); ?>
                         <?php TemplateHelper::printAmazonDisclaimer(); ?>
                     </div>
                 <?php endif; ?>
@@ -65,11 +63,16 @@ use ContentEgg\application\helpers\TemplateHelper;
         <div class="cegg-btn-row">
             <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger btn-block"><span><?php TemplateHelper::buyNowBtnText(true, $item, $btn_text); ?></span></a> 
         </div>  
-        <?php if ($merchant = TemplateHelper::getMerhantName($item)): ?>
+        <?php if ($merchant = TemplateHelper::getMerchantName($item)): ?>
             <div class="text-center">
-                <small class="text-muted title-case"><?php echo \esc_html($merchant); ?></small>
+                <small class="text-muted title-case">
+                    <?php echo \esc_html($merchant); ?>
+                    <?php TemplateHelper::printShopInfo($item); ?>
+                </small>
             </div>
         <?php endif; ?>
+        
 
     </div>
 </div>
+

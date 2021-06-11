@@ -36,7 +36,7 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
 
     <?php if ($amazon_last_updated): ?>
         <div class="cegg-font60 cegg-lineheight15 text-right">
-            <?php _e('Last Amazon price update was:', 'content-egg-tpl'); ?> <?php echo $amazon_last_updated; ?>
+            <?php echo sprintf(TemplateHelper::__('Last Amazon price update was: %s'), $amazon_last_updated); ?>
             <?php TemplateHelper::printAmazonDisclaimer(); ?>
         </div>
     <?php endif; ?>                     

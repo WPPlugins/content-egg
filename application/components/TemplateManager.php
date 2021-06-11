@@ -12,8 +12,8 @@ use ContentEgg\application\helpers\TemplateHelper;
  * TemplateManager class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 abstract class TemplateManager {
 
@@ -231,6 +231,9 @@ abstract class TemplateManager {
 
         \wp_enqueue_style('egg-bootstrap');
         \wp_enqueue_style('egg-products');
+        
+        if (GeneralConfig::isShopInfoAvailable())
+            \wp_enqueue_script('bootstrap-popover');
 
         if (!$background = \wp_strip_all_tags(GeneralConfig::getInstance()->option('button_color')))
             $background = '#dc3545';

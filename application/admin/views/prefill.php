@@ -33,6 +33,8 @@ use ContentEgg\application\admin\GeneralConfig;
                         <option value="15000">15</option>
                         <option value="20000">20</option>
                         <option value="30000">30</option>
+                        <option value="0">0</option>
+                        
                     </select>
                     <p class="description"><?php _e('Delay in seconds between each post prefill.', 'content-egg'); ?></p>
 
@@ -42,7 +44,7 @@ use ContentEgg\application\admin\GeneralConfig;
                 <th scope="row"><label for="module_id"><?php _e('Add data for module', 'content-egg'); ?></label></th>
                 <td>
                     <select id="module_id">
-                        <?php foreach (ModuleManager::getInstance()->getParserModules() as $module): ?>
+                        <?php foreach (ModuleManager::getInstance()->getParserModules(true) as $module): ?>
                             <option value="<?php echo $module->getId(); ?>"><?php echo esc_html($module->getName()); ?></option>
                         <?php endforeach; ?>
                     </select>
@@ -52,12 +54,15 @@ use ContentEgg\application\admin\GeneralConfig;
                 <th scope="row"><label for="keyword_source"><?php _e('Keyword source', 'content-egg'); ?></label></th>
                 <td>
                     <select id="keyword_source">
-                        <option value="_density"><?php _e('Calculate as base of the density of keywords inside post', 'content-egg'); ?></option>                                                
-                        <option value="_title"><?php _e('Title for post', 'content-egg'); ?></option>
+                        <option value="_title"><?php _e('Post title', 'content-egg'); ?></option>
+                        <option value="_density"><?php _e('Keyword density', 'content-egg'); ?></option>                                                
                         <option value="_tags"><?php _e('Post tags', 'content-egg'); ?></option>
                         <option value="_custom_field"><?php _e('Arbitrary custom field', 'content-egg'); ?></option>
-                        <?php foreach (ModuleManager::getInstance()->getAffiliateParsers() as $module): ?>
-                            <option value="<?php echo $module->getId(); ?>"><?php _e('Copy from', 'content-egg'); ?> <?php echo esc_html($module->getName()); ?></option>
+                        <?php foreach (ModuleManager::getInstance()->getAffiliateParsers(true) as $module): ?>
+                            <option value="_keyword_<?php echo $module->getId(); ?>"><?php echo \esc_html($module->getName() . ': ' .  __('autoupdate keyword', 'content-egg')); ?> </option>
+                        <?php endforeach; ?>
+                        <?php foreach (ModuleManager::getInstance()->getAffiliateParsers(true) as $module): ?>
+                            <option value="_ean_<?php echo $module->getId(); ?>"><?php echo \esc_html($module->getName() . ': ' .  __('EAN', 'content-egg')); ?> </option>
                         <?php endforeach; ?>
                     </select>
                     <input style="display: none;" id="custom_field" type="text" class="regular-text" placeholder="<?php _e('Set the name of a custom field', 'content-egg'); ?>">
@@ -142,7 +147,7 @@ use ContentEgg\application\admin\GeneralConfig;
         <div>
             <br>
             <button class="button-primary" type="button" id="start_prefill"><?php _e('Start', 'content-egg'); ?></button>
-            <button class="button-primary" type="button" id="start_prefill_begin"><?php _e('Start over', 'content-egg'); ?></button>
+            <button class="button-primary" type="button" id="start_prefill_begin"><?php _e('Restart', 'content-egg'); ?></button>
             <button class="button-secondary" type="button" id="stop_prefill" disabled><?php _e('Stop', 'content-egg'); ?></button>
 
             <span id="ajaxWaiting__" style="display:none;"><img src="<?php echo \ContentEgg\PLUGIN_RES . '/img/ajax-loader.gif' ?>" /></span>

@@ -5,7 +5,6 @@
  */
 
 use ContentEgg\application\helpers\TemplateHelper;
-
 ?>
 
 
@@ -15,7 +14,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
         <?php foreach ($items as $key => $item): ?>           
 
-            <div class="cegg-list-logo-title cegg-mt10<?php if ($is_shortcode) echo ' visible-xs';?> text-center">
+            <div class="cegg-list-logo-title cegg-mb5 cegg-mt10<?php if ($is_shortcode) echo ' visible-xs';?> text-center">
                 <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>"><?php echo esc_html(TemplateHelper::truncate($item['title'], 100)); ?></a>
             </div>
         
@@ -46,7 +45,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
                         <?php if ($item['price']): ?>
                             
-                            <div title="<?php echo \esc_attr(__('as of', 'content-egg-tpl') . ' ' . TemplateHelper::dateFormatFromGmt($item['last_update'])); ?>" class="cegg-price cegg-price-color cegg-price-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?></div>
+                            <div title="<?php echo \esc_attr(sprintf(TemplateHelper::__('as of %s'), TemplateHelper::dateFormatFromGmt($item['last_update']))); ?>" class="cegg-price cegg-price-color cegg-price-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?></div>
                             
                             <?php if ($item['_price_movers']['discount_value'] > 0): ?>
                                 <span class="text-success">
@@ -60,7 +59,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <div class="<?php if ($is_shortcode) echo 'col-md-2 col-sm-2 ';?>col-xs-12 cegg-btn-cell">    
                     
                     <?php if ($item['_price_movers']['discount_percent'] > 0): ?>
-                        <div class="text-center product-discount-off"><?php echo $item['_price_movers']['discount_percent']; ?>% <?php _e('OFF', 'content-egg-tpl'); ?></div>
+                    <div class="text-center product-discount-off"><?php echo $item['_price_movers']['discount_percent']; ?>% <?php TemplateHelper::_e('OFF'); ?></div>
                     <?php endif; ?>                    
                     
                     <div class="cegg-btn-row">

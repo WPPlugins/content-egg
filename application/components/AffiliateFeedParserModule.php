@@ -39,12 +39,12 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         $this->product_model = $this->getProductModel();
 
         // download feed in background
-        \add_action('cegg_' . $this->getId() . '_init_products', array(get_called_class(), 'initProducts'));
+        \add_action('cegg_' . $this->getId() . '_init_products', array(get_called_class(), 'initProducts'), 10, 1);
     }
 
-    public static function initProducts()
+    public static function initProducts($module_id)
     {
-        $m = ModuleManager::factory(static::getIdStatic());
+        $m = ModuleManager::factory($module_id);
 
         try
         {
@@ -227,6 +227,8 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
 
     protected function processFeed($file)
     {
+        $encoding = $this->config('encoding', 'UTF-8');
+        
         $handle = fopen($file, "r");
         $fields = array();
         $products = array();
@@ -236,6 +238,9 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         $i = 0;
         while (($data = fgetcsv($handle, 0, $delimer)) !== false)
         {
+            if ($encoding == 'ISO-8859-1')
+                $data = array_map('utf8_encode', $data);
+            
             if (!$fields)
             {
                 $fields = $data;
@@ -245,8 +250,19 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
                 continue;
             $data = array_combine($fields, $data);
 
-            if (!$product = $this->feedProductPrepare($data))
+            try
+            {
+                $product = $this->feedProductPrepare($data);
+            } catch (\Exception $e)
+            {
+                $this->setLastImportError($e->getMessage());
+                fclose($handle);
+                return;
+            }
+
+            if (!$product)
                 continue;
+
             if (!empty($product['ean']))
                 $product['ean'] = TextHelper::fixEan($product['ean']);
             if ($in_stock_only && $product['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
@@ -273,7 +289,7 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
             return '';
 
         if ($last_import < 0)
-            return __('Product import is in progress.', 'content-egg');
+            return __('Product import is in progress', 'content-egg');
 
         if (time() - $last_import <= 43200)
             return sprintf(__('%s ago', '%s = human-readable time difference', 'content-egg'), \human_time_diff($last_import, time()));

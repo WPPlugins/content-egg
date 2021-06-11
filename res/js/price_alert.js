@@ -13,7 +13,7 @@ jQuery(document).ready(function ()
         });
     });
 
-    jQuery(".cegg-price-alert-wrap form").submit(function (event)
+    jQuery(".cegg-price-alert-wrap form").on("submit", function (event)
     {
         event.preventDefault();
         var $form = jQuery(this);

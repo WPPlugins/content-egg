@@ -30,7 +30,7 @@ if (!$title)
             <div class="col-sm-6 text-center cegg-image-container cegg-mb20">
                 <?php if ($item['img']): ?>
                     <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>">                    
-                        <img src="<?php echo $item['img']; ?>" alt="<?php echo \esc_attr($item['title']); ?>" />
+                        <?php TemplateHelper::displayImage($item, 350, 350); ?>                        
                     </a>
                 <?php endif; ?>
             </div>
@@ -52,7 +52,7 @@ if (!$title)
 
                 <?php if ($amazon_last_updated): ?>
                     <div class="cegg-font60 cegg-lineheight15 text-right">
-                        <?php _e('Last Amazon price update was:', 'content-egg-tpl'); ?> <?php echo $amazon_last_updated; ?>
+                        <?php echo sprintf(TemplateHelper::__('Last Amazon price update was: %s'), $amazon_last_updated); ?>
                         <?php TemplateHelper::printAmazonDisclaimer(); ?>
                     </div>
                 <?php endif; ?>                     

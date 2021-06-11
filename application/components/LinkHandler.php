@@ -156,7 +156,7 @@ class LinkHandler {
         $replacement = substr($parts[2], 0, -1);
 
         // null character allows a premature regex end and "/../e" injection
-        if (strpos($pattern, 0) !== false || !trim($pattern))
+        if (strpos($pattern, chr(0)) !== false || !trim($pattern))
             return $url;
 
         if ($result = @preg_replace($pattern, $replacement, $url))

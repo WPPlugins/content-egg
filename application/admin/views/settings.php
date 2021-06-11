@@ -7,7 +7,7 @@
         <h2>
             <?php _e('Content Egg Settings', 'content-egg'); ?>
             <?php if (\ContentEgg\application\Plugin::isPro()): ?>
-                <span class="cegg-pro-label">pro</span>
+            <span class="egg-label egg-label-pro">pro <small>v<?php echo \ContentEgg\application\Plugin::version(); ?></small></span>
             <?php else: ?>
                 <a target="_blank" class="page-title-action" href="<?php echo \ContentEgg\application\Plugin::pluginSiteUrl(); ?>">Go PRO</a>                
             <?php endif; ?>

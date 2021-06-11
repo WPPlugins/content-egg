@@ -57,7 +57,7 @@ $col_size = 12 / $cols;
                                 <div class="col-xs-2 cegg-product-discount">
                                     <span class="product-discount-value"><?php echo $item['_price_movers']['discount_percent']; ?><span class="product-discount-symbol">%</span></span>                
                                     <div class="product-discount-off">
-                                        <?php _e('OFF', 'content-egg-tpl'); ?>
+                                        <?php TemplateHelper::_e('OFF'); ?>
                                     </div>
                                 </div>
                             <?php endif; ?>
@@ -69,7 +69,7 @@ $col_size = 12 / $cols;
                                         <?php if ($item['_price_movers']['discount_value']): ?>
                                             <div class="text-muted"><strike title="<?php echo \esc_attr(TemplateHelper::getDaysAgo($item['_price_movers']['price_old_date'])); ?>"><?php echo TemplateHelper::formatPriceCurrency($item['_price_movers']['price_old'], $item['currencyCode']); ?></strike></div>
                                         <?php endif; ?>
-                                        <span title="<?php echo \esc_attr(__('as of', 'content-egg-tpl') . ' ' . TemplateHelper::dateFormatFromGmt($item['last_update'])); ?>" class="cegg-price cegg-price-color"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?></span>
+                                        <span title="<?php echo \esc_attr(sprintf(TemplateHelper::__('as of %s'), TemplateHelper::dateFormatFromGmt($item['last_update']))); ?>" class="cegg-price cegg-price-color"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode']); ?></span>
 
                                     <?php endif; ?>
 

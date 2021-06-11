@@ -58,7 +58,7 @@ abstract class ModuleConfig extends Config {
 
     public function add_admin_menu()
     {
-        \add_submenu_page('options.php', $this->getModuleId() . ' ' . __('settings', 'content-egg') . ' &lsaquo; Content Egg', '', 'manage_options', $this->page_slug(), array($this, 'settings_page'));
+        \add_submenu_page('options.php', $this->getModuleName() . ' ' . __('settings', 'content-egg') . ' &lsaquo; Content Egg', '', 'manage_options', $this->page_slug(), array($this, 'settings_page'));
     }
 
     public function settings_page()

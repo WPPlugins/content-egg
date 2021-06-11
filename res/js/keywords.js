@@ -10,28 +10,28 @@ jQuery(document).ready(function ($) {
     /** Suggestion tool */
     var sug_parser = 'sug_google';
     //sug parser source
-    jQuery("#sug_btn_group input").click(function () {
+    jQuery("#sug_btn_group input").on('click', function () {
         sug_parser = jQuery(this).val();
         if (jQuery('#sug_query').val())
             suggest(jQuery('#sug_query').val(), sug_parser);
     });
-    jQuery('#sug_query').keyup(function () {
+    jQuery('#sug_query').on('keyup', function () {
         suggest(jQuery(this).val(), sug_parser);
     });
     //--------------------------------------
 
 
     //add buttons
-    jQuery('#add_selected').click(function () {
+    jQuery('#add_selected').on('click', function () {
         add_selected()
     });
 
-    jQuery('#add_all').click(function () {
+    jQuery('#add_all').on('click', function () {
         add_all();
     });
 
     // keywords count
-    jQuery('#keywords').keyup(function (e) {
+    jQuery('#keywords').on('keyup', function (e) {
         var code = e.which;
         if (code == 13) {
             keywords_count();
@@ -39,37 +39,37 @@ jQuery(document).ready(function ($) {
     });
 
     //tools
-    jQuery('#tool_capitalise').click(function (event) {
+    jQuery('#tool_capitalise').on('click', function (event) {
         event.preventDefault();
         var keywords = jQuery('#keywords').val();
         jQuery('#keywords').val(keywords.capitalize());
     });
 
-    jQuery('#tool_sort').click(function (event) {
+    jQuery('#tool_sort').on('click', function (event) {
         event.preventDefault();
         var keywords = jQuery('#keywords').val();
         jQuery('#keywords').val(SortWords(keywords));
     });
 
-    jQuery('#tool_delete').click(function (event) {
+    jQuery('#tool_delete').on('click', function (event) {
         event.preventDefault();
         jQuery('#keywords').val('');
         keywords_count();
     });
 
-    jQuery('#tool_add_minus').click(function (event) {
+    jQuery('#tool_add_minus').on('click', function (event) {
         event.preventDefault();
         var keywords = jQuery('#keywords').val();
         jQuery('#keywords').val(addMinus(keywords));
     });
 
-    jQuery('#tool_del_minus').click(function (event) {
+    jQuery('#tool_del_minus').on('click', function (event) {
         event.preventDefault();
         var keywords = jQuery('#keywords').val();
         jQuery('#keywords').val(delMinus(keywords));
     });
 
-    jQuery('#tool_upper_first').click(function (event) {
+    jQuery('#tool_upper_first').on('click', function (event) {
         event.preventDefault();
         var keywords = jQuery('#keywords').val();
         jQuery('#keywords').val(upperFirst(keywords));
@@ -79,20 +79,20 @@ jQuery(document).ready(function ($) {
     /**
      * Hot Trends
      */
-    jQuery("#trend_google").click(function () {
+    jQuery("#trend_google").on('click', function () {
         jQuery("#trend_google").prop("disabled", true).addClass("ui-state-disabled");
         trend_google();
         jQuery('#trend_google').removeAttr('disabled').removeClass('ui-state-disabled');
     });
 
-    jQuery("#trend_goods").click(function () {
+    jQuery("#trend_goods").on('click', function () {
         jQuery("#trend_goods").prop("disabled", true).addClass("ui-state-disabled");
         amazon_trends();
         jQuery('#trend_goods').removeAttr('disabled').removeClass('ui-state-disabled');
     });
 
 
-    jQuery("#trend_keywords,#sug_keywords,#goods_keywords").change(function () {
+    jQuery("#trend_keywords,#sug_keywords,#goods_keywords").on('change', function () {
         var opt = jQuery(this).children(":selected");
         add_keyword(opt.val());
         opt.remove();

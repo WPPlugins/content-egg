@@ -12,8 +12,8 @@ use ContentEgg\application\components\ContentProduct;
  * ProductModel class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2018 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ProductModel extends Model {
 
@@ -129,6 +129,9 @@ class ProductModel extends Model {
         $products = array();
         foreach ($data as $unique_id => $d)
         {
+            if (!$unique_id)
+                continue;
+            
             $product = array(
                 'last_update' => '',
                 'stock_status' => ContentProduct::STOCK_STATUS_UNKNOWN,

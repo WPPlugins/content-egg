@@ -14,8 +14,8 @@ use ContentEgg\application\helpers\TemplateHelper;
  * EggShortcode class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class EggShortcode {
 
@@ -39,7 +39,7 @@ class EggShortcode {
 
     private function prepareAttr($atts)
     {
-        $a = \shortcode_atts(array(
+        $allowed_atts = array(
             'module' => null,
             'limit' => 0,
             'offset' => 0,
@@ -56,8 +56,11 @@ class EggShortcode {
             'products' => '',
             'product' => '',
             'hide' => '',
-            'btn_text' => '',            
-                ), $atts);
+            'btn_text' => '',
+        );
+        
+        $allowed_atts = \apply_filters('cegg_module_shortcode_atts', $allowed_atts);
+        $a = \shortcode_atts($allowed_atts, $atts);
 
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
@@ -72,7 +75,7 @@ class EggShortcode {
         $a['groups'] = \sanitize_text_field($a['groups']);
         $a['group'] = \sanitize_text_field($a['group']);
         $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);
-        $a['btn_text'] = wp_strip_all_tags($a['btn_text'], true);        
+        $a['btn_text'] = wp_strip_all_tags($a['btn_text'], true);
         if ($a['group'] && !$a['groups'])
             $a['groups'] = $a['group'];
         if ($a['groups'])
@@ -109,7 +112,7 @@ class EggShortcode {
             return;
 
         Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
-        return ModuleViewer::getInstance()->viewModuleData($module_id, $post_id, $a);
+        return ModuleViewer::getInstance()->viewModuleData($module_id, $post_id, $a, $content);
     }
 
     public static function arraySortByColumn(&$arr, $col, $dir = SORT_ASC)

@@ -13,8 +13,8 @@ use ContentEgg\application\helpers\TemplateHelper;
  * BlockShortcode class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link http://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class BlockShortcode {
 
@@ -36,7 +36,7 @@ class BlockShortcode {
 
     private function prepareAttr($atts)
     {
-        $a = \shortcode_atts(array(
+        $allowed_atts = array(
             'modules' => null,
             'template' => '',
             'post_id' => 0,
@@ -54,8 +54,11 @@ class BlockShortcode {
             'product' => '',
             'hide' => '',
             'show' => '',
-            'btn_text' => '',
-                ), $atts);
+            'btn_text' => ''
+        );
+
+        $allowed_atts = \apply_filters('cegg_block_shortcode_atts', $allowed_atts);
+        $a = \shortcode_atts($allowed_atts, $atts);
 
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
@@ -67,7 +70,7 @@ class BlockShortcode {
         $a['group'] = \sanitize_text_field($a['group']);
         $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);
         $a['show'] = strtolower(TextHelper::clear($a['show']));
-        $a['btn_text'] = wp_strip_all_tags($a['btn_text'], true);
+        $a['btn_text'] = \wp_strip_all_tags($a['btn_text'], true);
 
         if ($a['group'] && !$a['groups'])
             $a['groups'] = $a['group'];
@@ -158,7 +161,7 @@ class BlockShortcode {
             $module_ids = array_intersect($module_ids, $supported_module_ids);
         }
 
-        return ModuleViewer::getInstance()->viewBlockData($module_ids, $post_id, $a);
+        return ModuleViewer::getInstance()->viewBlockData($module_ids, $post_id, $a, $content);
     }
 
 }

@@ -12,7 +12,7 @@ function _cegg_print_module_item(array $modules)
             echo '<span class="label label-success">' . __('Active', 'content-egg') . '</span>';
         if ($module->isDeprecated())
             echo '<span class="label label-warning">' . __('Deprecated', 'content-egg') . '</span>';
-        if ($module->isNew())
+        if ($module->isNew() && !$module->isFeedParser())
             echo '<span class="label label-info">' . __('New', 'content-egg') . '</span>';
         echo '</a>';
     }
@@ -26,7 +26,10 @@ function _cegg_print_module_item(array $modules)
 
     <div class="wrap">
 
-        <h2><?php _e('Module Settings', 'content-egg'); ?></h2>
+        <h2>
+            <?php _e('Module Settings', 'content-egg'); ?>
+            <span class="egg-label egg-label-pro">pro <small>v<?php echo \ContentEgg\application\Plugin::version(); ?></small></span>
+        </h2>
 
 
         <h2 class="nav-tab-wrapper">
@@ -43,7 +46,7 @@ function _cegg_print_module_item(array $modules)
                 </a>
             <?php endforeach; ?>
         </h2>
-        
+
         <br />        
         <div class="egg-container">
             <div class="row">
@@ -67,6 +70,13 @@ function _cegg_print_module_item(array $modules)
                             </div>
                         </div>                     
                     <?php endif; ?>
+
+                    <div class="panel panel-default">
+                        <div class="panel-heading"><h3 class="panel-title"><?php _e('Feed modules', 'content-egg'); ?></h3></div>
+                        <div class="list-group">
+                            <?php _cegg_print_module_item(\ContentEgg\application\helpers\AdminHelper::getFeedProductModules()); ?>
+                        </div>
+                    </div>       
 
                     <div class="panel panel-default">
                         <div class="panel-heading"><h3 class="panel-title"><?php _e('Coupon modules', 'content-egg'); ?></h3></div>

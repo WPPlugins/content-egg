@@ -12,8 +12,8 @@ use ContentEgg\application\components\ModuleManager;
  * ModuleUpdateScheduler class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ModuleUpdateScheduler extends Scheduler {
 
@@ -36,7 +36,7 @@ class ModuleUpdateScheduler extends Scheduler {
         self::priceUpdate();
     }
 
-    private static function byKeywordUpdate()
+    public static function byKeywordUpdate()
     {
         global $wpdb;
 
@@ -49,15 +49,18 @@ class ModuleUpdateScheduler extends Scheduler {
         shuffle($module_ids);
         foreach ($module_ids as $module_id)
         {
-            $module = ModuleManager::getInstance()->factory($module_id);
-            $ttl = $module->config('ttl');
+            $post_ids = \apply_filters('cegg_keyword_update_posts', array(), $module_id);
 
-            $meta_key_keyword = self::addKeywordPrefix($module_id);
-            $meta_key_last_bykeyword_update = self::addByKeywordUpdatePrefix($module_id);
+            if (!$post_ids)
+            {
+                $module = ModuleManager::getInstance()->factory($module_id);
+                $ttl = $module->config('ttl');
+                $meta_key_keyword = self::addKeywordPrefix($module_id);
+                $meta_key_last_bykeyword_update = self::addByKeywordUpdatePrefix($module_id);
 
-            $limit = (int) \apply_filters('cegg_update_limit_keyword', self::BYKEYWORD_UPDATE_LIMIT_FOR_MODULE);
+                $limit = (int) \apply_filters('cegg_update_limit_keyword', self::BYKEYWORD_UPDATE_LIMIT_FOR_MODULE);
 
-            $sql = "SELECT last_bykeyword_update.post_id
+                $sql = "SELECT last_bykeyword_update.post_id
             FROM    {$wpdb->postmeta} last_bykeyword_update
             INNER JOIN  {$wpdb->postmeta} keyword 
             ON last_bykeyword_update.post_id = keyword.post_id
@@ -68,20 +71,22 @@ class ModuleUpdateScheduler extends Scheduler {
             ORDER BY    last_bykeyword_update.meta_value ASC
             LIMIT " . $limit;
 
-            $query = $wpdb->prepare($sql, $meta_key_keyword, $meta_key_last_bykeyword_update);
-            $results = $wpdb->get_results($query);
-            if (!$results)
+                $query = $wpdb->prepare($sql, $meta_key_keyword, $meta_key_last_bykeyword_update);
+                $post_ids = $wpdb->get_col($query);
+            }
+
+            if (!$post_ids)
                 continue;
 
             // update!
-            foreach ($results as $r)
+            foreach ($post_ids as $post_id)
             {
-                ContentManager::updateByKeyword($r->post_id, $module_id);
+                ContentManager::updateByKeyword($post_id, $module_id);
             }
         }
     }
 
-    private static function priceUpdate()
+    public static function priceUpdate()
     {
         global $wpdb;
 

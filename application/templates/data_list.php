@@ -5,11 +5,14 @@ use ContentEgg\application\helpers\TemplateHelper;
 
 if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
     \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
+
+\wp_enqueue_script('bootstrap-popover');
 ?>
 
 <div class="egg-container egg-list">
+    
     <?php if ($title): ?>
-        <h3><?php echo esc_html($title); ?></h3>
+        <h3><?php echo \esc_html($title); ?></h3>
     <?php endif; ?>
 
     <div class="egg-listcontainer">
@@ -22,7 +25,7 @@ if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
         <div class="row cegg-no-top-margin">
             <div class="col-md-12 text-right text-muted">
                 <small>
-                    <?php _e('Last updated on', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?>
+                    <?php echo sprintf(TemplateHelper::__('Last updated on %s'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id)); ?>
                     <?php TemplateHelper::printAmazonDisclaimer(); ?>                    
                 </small>
             </div>

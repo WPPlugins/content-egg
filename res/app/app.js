@@ -233,7 +233,7 @@ contentEgg.config(function ($sceDelegateProvider) {
 contentEgg.directive('onEnter', function () {
 
     var linkFn = function (scope, element, attrs) {
-        element.bind("keypress", function (event) {
+        element.on('keypress', function (event) {
             if (event.which === 13) {
                 scope.$apply(function () {
                     scope.$eval(attrs.onEnter);
@@ -258,7 +258,7 @@ contentEgg.directive('imageloaded', [
             link: function (scope, element, attrs) {
                 var cssClass = attrs.loadedclass;
 
-                element.bind('load', function (e) {
+                element.on('load', function (e) {
                     angular.element(element).addClass(cssClass);
                 });
             }
@@ -301,7 +301,7 @@ contentEgg.directive('ngConfirmClick', function () {
         priority: -1,
         restrict: 'A',
         link: function (scope, element, attrs) {
-            element.bind('click', function (e) {
+            element.on('click', function (e) {
                 var message = attrs.ngConfirmClick;
                 if (message && !confirm(message)) {
                     e.stopImmediatePropagation();

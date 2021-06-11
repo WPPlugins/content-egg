@@ -132,10 +132,13 @@ class WpHttpClient {
                 list($name, $value) = explode(':', $name, 2);
 
             // Make sure the name is valid if we are in strict mode
+            /*
             if (!preg_match('/^[a-zA-Z0-9-]+$/', $name))
             {
                 throw new \Exception("{$name} is not a valid HTTP header name");
             }
+             * 
+             */
 
             $normalized_name = strtolower($name);
 

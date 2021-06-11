@@ -30,7 +30,7 @@ $col_size = ceil(12 / $cols);
 
                             <div class="cegg-thumb">
                                 <?php if ($item['img']): ?>
-                                    <img src="<?php echo \esc_attr($item['img']) ?>" alt="<?php echo \esc_attr($item['title']); ?>" />
+                                    <?php TemplateHelper::displayImage($item, 170, 170); ?>
                                 <?php endif; ?>
                             </div>
 

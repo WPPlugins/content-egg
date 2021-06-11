@@ -1,10 +1,10 @@
 === Content Egg ===
 Contributors: keywordrush
-Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, pepperjamnetwork, udemy, envato, tradetracker, viglink, skimlinks
+Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.1
-Tested up to: 5.6
+Tested up to: 5.7.2
 Requires PHP: 5.4
-Stable tag: 5.1.0
+Stable tag: 5.2.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,11 +12,32 @@ All in one solution for creating affiliate websites.
 
 == Description ==
 
+= What is this plugin for? =
+
+* Product revews and niche blog
+* Price comparison site
+* Daily deals website
+* WooCommerce directories
+* Sites on autopilot
+
+Official website: [www.keywordrush.com](https://www.keywordrush.com/ "KeywordRush")
+Demo: [demo.keywordrush.com](https://demo.keywordrush.com/content-egg-pro-output-demo/ "Content Egg output demo")
+Documentation: [ce-docs.keywordrush.com](https://ce-docs.keywordrush.com/ "Content Egg output demo")
+
+= How it works? =
+
+* Activate your modules
+* Add offers
+* Start to earn
+
+[youtube https://www.youtube.com/watch?v=7oUazXI2-ic]
+
 = Plugin features =
 
 * Easily adding offers from different affiliate systems by keyword.
+* Special module to work with CSV feeds.
 * Search and add to post additional relevant content: videos, images, news, etc.
-* Autoblogging - monetizing and content auto pilot.
+* Autoblogging.
 * Multilanguage: make site on any language.
 * Automatic updating prices and offers.
 * WooCommerce products synchronization.
@@ -27,40 +48,38 @@ All in one solution for creating affiliate websites.
 * Price tracker and price alert.
 * Easy interface: add all content from post admin page.
 * Custom output templates.
+* Affiliate Egg integration.
 * Works with any theme.
 * Works through official API.
 * Works with Wordpress shortcodes. 
 
-[youtube https://www.youtube.com/watch?v=SdDfdJaVRlg]
+= Import products in Woocommerce from CSV =
 
-= How it works? =
+Content Egg has special module to work with product feeds.
 
-* You just enter a keyword and click "Search"
-* Plugin searches and displays the results to you.
-* Now you can choose what to add to the post and edit the results.
-* It's very simple and fast: multiple search and add data directly to the post editing page without reloading the page.
-* You can also setup autoblogging and plugin will create posts with relevant content by your schedule. 
+[youtube https://www.youtube.com/watch?v=dfs9ojO_OD8]
 
-> <strong>CE PRO version</strong><br>
+> <strong>Content Egg PRO version</strong><br>
 >Do you want to get even more? Pro version offers tons of additional modules and extended features. 
 >
->Modules of free version: CJ Links, Coupon, GdeSlon, GoogleImages, Offer, Pixabay, Related Keywords, RSS Fetcher, Skimlinks Coupons, Youtube.
+>Modules of free version: CSV Feed, CJ Links, Coupon, GdeSlon, GoogleImages, Offer, Pixabay, Related Keywords, RSS Fetcher, Skimlinks Coupons, Viglink, Youtube.
 >
->Additional modules of PRO version: Admitad Coupons, Aliexpress, Amazon (all locales), Avantlink, Bol.com, CJ.com products, Daisycon, Ebay, Envato, Flipkart, Impactradius, Kelkoogroup, Rakuten LinkShare, Linkwise, Lomadee.com, Optimisemedia, Paytm.com, Pepperjam, Shareasale, Tradedoubler, Tradetracker, Udemy, Viglink, Walmart, Bing Images, Flickr Images, Google Books, Google Images, Google News, Qwant Images, Twitter and more...
+>Additional modules of PRO version: Aliexpress, Amazon, Avantlink, AWIN, Bol.com, CityAds, CJ Products, Clickbank, Daisycon, eBay, Envato, Flipkart, Impactradius, Kelkoogroup, Rakuten LinkShare, Linkwise, Lomadee.com, Paytm.com, Pepperjam, Shareasale, Tradedoubler, Tradetracker, Udemy, Walmart, Webgains.
 >
->Visit us at [www.keywordrush.com/contentegg](https://www.keywordrush.com/contentegg "Content Egg Pro").
+>Visit us at [www.keywordrush.com/contentegg](https://www.keywordrush.com/contentegg "Content Egg PRO").
 
 = Autoblogging =
 
 Content Egg plugin can create sites on autopilot! Everything you need - it's just setup once autoblogging, type keywords and plugin will find products, images, videos and other content based on your schedule. 
-[youtube https://www.youtube.com/watch?v=i0vLXnLOB3I]
+
+[youtube https://www.youtube.com/watch?v=-TjUgbm0Oks]
 
 == Installation ==
 
 **Requirements**
 
-* PHP 5.4+ (note, Wordpress without plugin needs PHP 5.2.4+).
-* Wordpress 4.6.1+.
+* PHP version 5.4 or higher.
+* Wordpress 4.6.1 or higher.
 
 This section describes how to install the plugin and get it working.
 
@@ -69,24 +88,28 @@ This section describes how to install the plugin and get it working.
 1. Configure plugin settings 
 1. You can find manual how to configure each module - [Content Egg User Guide](https://ce-docs.keywordrush.com/)
 
-== Frequently Asked Questions ==
-
-= Is it difficult to make templates for the modules? =
-
-If you can do any Wordpress page templates – you can do also templates for Content Egg. It's just html code with output variables and macros.
-
 == Screenshots ==
 
-1. Searching keywords inside post
-2. Settings of modules
-3. Amazon product cart output template
-4. Amazon grid output template
-5. CJ Links output template
-6. Output template
-7. Price Tracker/Alert
+1. Modules
+2. Feed module settings
+3. Products search 
+4. Output demo 1
+5. Output demo 2
+6. Price history
 
 == Changelog ==
 
+= 5.2.0 =
+
+* New: Feed module to work with custom CSV feeds.
+* New: Viglink module.
+* New: Merchant settings: Shop info.
+* New: Block template: Top listing.
+* New: Price alert email templates.
+* New: Price alerts option: General alert for all products in a post.
+* New: Frontend text settings.
+* Improvement: Compatibility with WooCommerce 5.1.0.
+* Improvement: Glyphicons are no longer used on frontend. 
 
 = 5.1.0 =
 

@@ -16,7 +16,13 @@
 <?php
 $message = '';
 if ($table->current_action() == 'delete' && !empty($_GET['id']))
-    $message = '<div class="updated below-h2" id="message"><p>' . sprintf(__('Deleted tasks for autoblogging: ', 'content-egg') . ' %d', count($_GET['id'])) . '</p></div>';
+{
+    if (is_array($_GET['id']))
+        $count = count($_GET['id']);
+    else
+        $count = 1;
+    $message = '<div class="updated below-h2" id="message"><p>' . sprintf(__('Deleted tasks for autoblogging: ', 'content-egg') . ' %d', $count) . '</p></div>';
+}
 if ($table->current_action() == 'run')
     $message = '<div class="updated below-h2" id="message"><p>' . __('Autoblogging finished tasks', 'content-egg') . '</p></div>';
 ?>

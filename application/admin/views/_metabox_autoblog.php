@@ -23,16 +23,15 @@ use ContentEgg\application\helpers\AdminHelper;
             </th>
             <td>
                 <select id="status" name="item[status]">
-                    <option value="1"<?php if ($item['status']) echo ' selected="selected"'; ?>><?php _e('Works', 'content-egg'); ?></option>
-                    <option value="0"<?php if (!$item['status']) echo ' selected="selected"'; ?>><?php _e('Stoped', 'content-egg'); ?></option>
+                    <option value="1"<?php if ($item['status']) echo ' selected="selected"'; ?>><?php _e('Enabled', 'content-egg'); ?></option>
+                    <option value="0"<?php if (!$item['status']) echo ' selected="selected"'; ?>><?php _e('Disabled', 'content-egg'); ?></option>
                 </select>
-                <p class="description"><?php _e('You can stop autoblogging.', 'content-egg'); ?></p>                                
             </td>
         </tr>        
 
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="run_frequency"><?php _e('Work frequency', 'content-egg'); ?></label>
+                <label for="run_frequency"><?php _e('Recurrency', 'content-egg'); ?></label>
             </th>
             <td>
                 <select id="run_frequency" name="item[run_frequency]">
@@ -44,7 +43,7 @@ use ContentEgg\application\helpers\AdminHelper;
                     <option value="604800"<?php if ($item['run_frequency'] == 604800) echo ' selected="selected"'; ?>><?php _e('Once a week', 'content-egg'); ?></option>
                     <option value="1209600"<?php if ($item['run_frequency'] == 1209600) echo ' selected="selected"'; ?>><?php _e('Once in 2 weeks', 'content-egg'); ?></option>
                 </select>  
-                <p class="description"><?php _e('How often autoblogging will run this task', 'content-egg'); ?></p>                
+                <p class="description"><?php _e('How often autoblogging will run this task.', 'content-egg'); ?></p>                
             </td>
         </tr> 
         <?php if (!$batch): ?>
@@ -189,44 +188,42 @@ use ContentEgg\application\helpers\AdminHelper;
 
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="keywords_per_run"><?php _e('Keywords for handle', 'content-egg'); ?></label>
+                <label for="keywords_per_run"><?php _e('Process keywords', 'content-egg'); ?></label>
             </th>
             <td>
                 <input id="keywords_per_run" name="item[keywords_per_run]" value="<?php echo esc_attr($item['keywords_per_run']) ?>"
                        type="number" class="small-text">
-                <p class="description"><?php _e('How many keywords to process at once. We don\'t recommend to use more than 5 keywords.', 'content-egg'); ?></p>
+                <p class="description"><?php _e('How many keywords to process at a time.', 'content-egg'); ?></p>
             </td>
         </tr>
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="template_title"><?php _e('Title template', 'content-egg'); ?></label>
+                <label for="template_title"><?php _e('Post title template ', 'content-egg'); ?></label>
             </th>
             <td>
 
                 <input id="template_title" name="item[template_title]" value="<?php echo esc_attr($item['template_title']) ?>"
                        type="text" class="regular-text ltr">
                 <p class="description">
-                    <?php _e('Template for title of post', 'content-egg'); ?>
                     <?php _e('Use tags:', 'content-egg'); ?> %KEYWORD%, %KEYWORD.ModuleID%, %PRODUCT.title%, %PRODUCT.price%, %PRODUCT.merchant%, %PRODUCT.domain%, %PRODUCT.manufacturer%,...<br>
                     <?php _e('For display data of plugin use special tags, for example:', 'content-egg'); ?> %Amazon.title%.<br>
                     <?php _e('You also can set index number for access to data of plugin', 'content-egg'); ?> %Amazon.0.price%.<br>
-                    <?php _e('You can use "formulas" with synonyms, of which one will be selected with a random option, for example, {Discount|Sale|Cheap}.', 'content-egg'); ?>
+                    <?php _e('You can use spin syntax with synonyms, for example, {Discount|Sale|Cheap}.', 'content-egg'); ?>
                 </p>                
             </td>
         </tr>          
 
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="template_body"><?php _e('Template for post.', 'content-egg'); ?></label>
+                <label for="template_body"><?php _e('Post body template ', 'content-egg'); ?></label>
             </th>
             <td>
 
                 <textarea rows="4" id="template_body" name="item[template_body]"><?php echo esc_html($item['template_body']) ?></textarea>
                 <p class="description">
-                    <?php _e('Template for body of post.', 'content-egg'); ?><br>
-                    <?php _e('You can use shortcodes, for example:', 'content-egg'); ?>                    
+                    <?php _e('You can use CE shortcodes like:', 'content-egg'); ?>                    
                     [content-egg module=Amazon template=grid]<br>
-                    <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>
+                    <?php _e('Spin syntax and all tags from title template, will also work here.', 'content-egg'); ?><br>
 
                 </p>                
             </td>
@@ -237,7 +234,7 @@ use ContentEgg\application\helpers\AdminHelper;
             </th>
             <td>                
                 <div class="cegg-checkboxgroup">
-                    <?php foreach (ModuleManager::getInstance()->getParserModules(false) as $module): ?>
+                    <?php foreach (ModuleManager::getInstance()->getParserModules(true) as $module): ?>
                         <div class="cegg-checkbox">
                             <label><input <?php if (in_array($module->getId(), $item['include_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[include_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
@@ -256,7 +253,7 @@ use ContentEgg\application\helpers\AdminHelper;
             </th>
             <td>                
                 <div class="cegg-checkboxgroup">
-                    <?php foreach (ModuleManager::getInstance()->getParserModules(false) as $module): ?>
+                    <?php foreach (ModuleManager::getInstance()->getParserModules(true) as $module): ?>
                         <div class="cegg-checkbox">
                             <label><input <?php if (in_array($module->getId(), $item['exclude_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[exclude_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
@@ -300,19 +297,6 @@ use ContentEgg\application\helpers\AdminHelper;
 
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="user_id"><?php _e('User', 'content-egg'); ?></label>
-            </th>
-            <td>
-                <?php
-                \wp_dropdown_users(array('name' => 'item[user_id]',
-                    'who' => 'authors', 'id' => 'user_id', 'selected' => $item['user_id']));
-                ?>
-                <p class="description"><?php _e('This user will be author of posts.', 'content-egg'); ?></p>                
-            </td>
-        </tr> 
-
-        <tr class="form-field">
-            <th valign="top" scope="row">
                 <label for="category"><?php _e('Category ', 'content-egg'); ?></label>
             </th>
             <td>
@@ -331,7 +315,7 @@ use ContentEgg\application\helpers\AdminHelper;
 
 
                 <p class="description">
-                    <?php _e('Default category for posts.', 'content-egg'); ?>
+                    <?php _e('Default category.', 'content-egg'); ?>
                     <?php if ($batch): ?>
                         <?php _e('"Create Automatically" means, that categories will be created based on data of CSV file with keywords and categories.', 'content-egg'); ?>                    
                     <?php endif; ?>
@@ -339,6 +323,18 @@ use ContentEgg\application\helpers\AdminHelper;
             </td>
         </tr>      
 
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="user_id"><?php _e('User', 'content-egg'); ?></label>
+            </th>
+            <td>
+                <?php
+                \wp_dropdown_users(array('name' => 'item[user_id]',
+                    'who' => 'authors', 'id' => 'user_id', 'selected' => $item['user_id']));
+                ?>
+                <p class="description"><?php _e('This user will be author of posts.', 'content-egg'); ?></p>                
+            </td>
+        </tr>        
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="dynamic_categories"><?php _e('Dynamic categories', 'content-egg'); ?></label>
@@ -381,7 +377,7 @@ use ContentEgg\application\helpers\AdminHelper;
             </th>
             <td>                
                 <div class="cegg-checkboxgroup">
-                    <?php foreach (ModuleManager::getInstance()->getAffiliateParsers(false) as $module): ?>
+                    <?php foreach (ModuleManager::getInstance()->getAffiliateParsers(true) as $module): ?>
                         <div class="cegg-checkbox">
                             <label><input <?php if (in_array($module->getId(), $item['autoupdate_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[autoupdate_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
@@ -398,7 +394,7 @@ use ContentEgg\application\helpers\AdminHelper;
             </th>
             <td>                
                 <div class="cegg-checkboxgroup">
-                    <?php foreach (ModuleManager::getInstance()->getParserModules(false) as $module): ?>
+                    <?php foreach (ModuleManager::getInstance()->getParserModules(true) as $module): ?>
                         <div class="cegg-checkbox">
                             <label><input <?php if (in_array($module->getId(), $item['required_modules'])) echo 'checked'; ?> value="<?php echo esc_attr($module->getId()); ?>" type="checkbox" name="item[required_modules][]" /><?php echo $module->getName(); ?></label>
                         </div>
@@ -437,7 +433,7 @@ use ContentEgg\application\helpers\AdminHelper;
                        type="text" class="regular-text ltr">
                 <p class="description">
                     <?php _e('Comma separated list of tags.', 'content-egg'); ?>
-                    <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>
+                    <?php _e('Spin syntax and also all tags from title template, will also work here.', 'content-egg'); ?><br>
                 </p>                
             </td>
         </tr>
@@ -479,7 +475,7 @@ use ContentEgg\application\helpers\AdminHelper;
                     <?php endfor; ?>
                 </div>
                 <p class="description">
-                    <?php _e('"Formulas", and also all tags from title template, will also work here.', 'content-egg'); ?><br>
+                    <?php _e('Spin syntax and also all tags from title template, will also work here.', 'content-egg'); ?><br>
                 </p>                  
             </td>
         </tr>

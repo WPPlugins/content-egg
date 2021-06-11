@@ -6,20 +6,27 @@
         <h2><?php _e('Integration with Affiliate Egg', 'content-egg') ?></h2>
         <?php settings_errors(); ?>
 
-        <p>
-            <?php _e('You <a href="https://ce-docs.keywordrush.com/integrations/affiliateeggintegration">can activate</a> parsers of <a href="http://www.keywordrush.com/en/affiliateegg">Affiliate Egg</a> as modules of Content Egg.', 'content-egg'); ?>
-        </p>
+        <?php if (!ContentEgg\application\admin\AeIntegrationConfig::isAEIntegrationPosible()): ?>
+
+            <p>
+                <a target="_blank" href="https://www.keywordrush.com/affiliateegg">Affiliate Egg</a> is another plugin our team offers for adding affiliate products to your website. The biggest advantages of Affiliate Egg:
+            </p>
+            <ul>
+                <ol>No API access required. Extracts data directly from store websites.</ol>
+                <ol>Can create custom parsers for almost any store.</ol>
+                <ol>Affiliate Egg parsers can be connected as separate Content Egg plugin modules. This will allow for product price updates, price comparisons, all templates, and other Content Egg features.</ol>
+            </ul>
+            <p>
+                You can activate AE parsers as separate modules for Content Egg.
+            </p>
+            <a target="_blank" href="https://ce-docs.keywordrush.com/modules/affiliate-egg-integration"><?php _e('Read more...', 'content-egg'); ?></a>
+        <?php endif; ?>
 
         <?php if (!ContentEgg\application\admin\AeIntegrationConfig::isAEIntegrationPosible()): ?>
             <p>
-                <?php _e('Here is the <a href="http://www.keywordrush.com/res/ae_supported_shops.txt">full list</a> of Affiliate Egg supported shops.', 'content-egg'); ?>
-            </p>
-
-            <p>
-                <b><?php _e('For first step make next actions:', 'content-egg'); ?></b>
+                <b><?php _e('Follow these steps to get started', 'content-egg'); ?>:</b>
             <ol>
-                <li><?php _e('Install and activate <a href="https://www.keywordrush.com/affiliateegg">Affiliate Egg</a>', 'content-egg'); ?></li>
-                </li>
+                <li><?php echo sprintf(__('Install and activate <a target="_blank" href="%s">Affiliate Egg Pro</a>', 'content-egg'), 'https://www.keywordrush.com/affiliateegg'); ?></li>
             </ol>
             </p>
         <?php else: ?>

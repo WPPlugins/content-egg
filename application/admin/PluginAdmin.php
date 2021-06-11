@@ -9,14 +9,16 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ModuleApi;
+use ContentEgg\application\components\LManager;
 use ContentEgg\application\components\FeaturedImage;
+use ContentEgg\application\ModuleUpdateScheduler;
 
 /**
  * PluginAdmin class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2020 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class PluginAdmin {
 
@@ -43,13 +45,17 @@ class PluginAdmin {
         {
             \add_filter('plugin_row_meta', array($this, 'add_plugin_row_meta'), 10, 2);
         }
+        
+        AdminNotice::getInstance()->adminInit();
+        if (!Plugin::isFree())
+            LManager::getInstance()->adminInit();
+        
         if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()) || Plugin::isEnvato())
         {
             GeneralConfig::getInstance()->adminInit();
             ModuleManager::getInstance()->adminInit();
             new ModuleSettingsContoller;
             new ProductController;
-            AdminNotice::getInstance()->adminInit();
             new EggMetabox;
             new ModuleApi;
             new FeaturedImage;
@@ -58,15 +64,19 @@ class PluginAdmin {
             new ToolsController;
             new ImportExportController;
             AeIntegrationConfig::getInstance()->adminInit();
+            ModuleUpdateScheduler::addScheduleEvent();         
         }
+
         if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))
             EnvatoConfig::getInstance()->adminInit();
         elseif (Plugin::isPro())
             LicConfig::getInstance()->adminInit();
+        
         if (Plugin::isPro() && Plugin::isActivated())
         {
             new \ContentEgg\application\Autoupdate(Plugin::version(), plugin_basename(\ContentEgg\PLUGIN_FILE), Plugin::getApiBase(), Plugin::slug);
         }
+        
     }
 
     function admin_load_scripts()
@@ -84,8 +94,9 @@ class PluginAdmin {
             'are_you_shure' => __('Are you sure?', 'content-egg'),
             'sitelang' => GeneralConfig::getInstance()->option('lang'),
         ));
+        
+        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css', null, '' . Plugin::version());        
 
-        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css', null, 'vaa' . Plugin::version());
     }
 
     public function add_plugin_row_meta(array $links, $file)
@@ -108,7 +119,6 @@ class PluginAdmin {
         if (Plugin::isPro())
             $title .= ' Pro';
         \add_menu_page($title, $title, 'publish_posts', Plugin::slug, null, $icon_svg);
-
     }
 
     public static function render($view_name, $_data = null)

@@ -10,14 +10,14 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\ModuleViewer;
 use ContentEgg\application\components\ContentManager;
-use ContentEgg\application\helpers\InputHelper;
+use ContentEgg\application\Translator;
 
 /**
  * ProductSearch class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2017 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ProductSearch extends VirtualPage {
 
@@ -71,7 +71,7 @@ class ProductSearch extends VirtualPage {
         if ($total)
             return GeneralConfig::getInstance()->option('search_page_tpl');
         else
-            return __('Sorry. No products found.', 'content-egg-tpl');
+            return Translator::translate('Sorry. No products found.');
     }
 
     public function getTemplate()
@@ -116,7 +116,7 @@ class ProductSearch extends VirtualPage {
 
     public function getTitle()
     {
-        return sprintf(__('Search Results for "%s"', 'content-egg-tpl'), $this->keyword);
+        return sprintf(Translator::translate('Search Results for "%s"'), $this->keyword);
     }
 
 }

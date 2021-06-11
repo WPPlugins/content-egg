@@ -11,7 +11,7 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2019 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 abstract class FeedProductModel extends Model {
 
@@ -77,6 +77,21 @@ abstract class FeedProductModel extends Model {
     {
         $sql = $this->getDb()->prepare('SELECT * FROM ' . $this->tableName() . ' WHERE id = %s LIMIT 1', $id);
         return $this->getDb()->get_row($sql, \ARRAY_A);
+    }
+
+    public function getAllUrls()
+    {
+        return $this->getDb()->get_col('SELECT orig_url FROM ' . $this->tableName());
+    }
+
+    public function getEans()
+    {
+        return $this->getDb()->get_col('SELECT ean FROM ' . $this->tableName() . ' WHERE ean != ""');
+    }
+
+    public function getDublicateEans()
+    {
+        return $this->getDb()->get_col('SELECT ean, COUNT(*) c FROM ' . $this->tableName() . ' WHERE ean != "" GROUP BY ean HAVING c > 1');
     }
 
 }

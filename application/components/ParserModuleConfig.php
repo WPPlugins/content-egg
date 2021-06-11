@@ -31,15 +31,14 @@ abstract class ParserModuleConfig extends ModuleConfig {
                 ),
             ),
             'embed_at' => array(
-                'title' => __('Add', 'content-egg'),
-                'description' => __('The place for content of module. Shortcodes will work in any place regardless of the setting.', 'content-egg'),
+                'title' => __('Auto-embedding', 'content-egg'),
                 'callback' => array($this, 'render_dropdown'),
                 'dropdown_options' => array(
+                    'shortcode' => __('Shortcodes only', 'content-egg'),
                     'post_bottom' => __('At the end of the post', 'content-egg'),
                     'post_top' => __('At the beginning of the post', 'content-egg'),
-                    'shortcode' => __('Shortcodes only', 'content-egg'),
                 ),
-                'default' => 'post_bottom',
+                'default' => 'shortcode',
                 'section' => 'default',
             ),
             'priority' => array(

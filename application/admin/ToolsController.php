@@ -9,13 +9,14 @@ use ContentEgg\application\helpers\FileHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
+use ContentEgg\application\helpers\InputHelper;
 
 /**
  * ToolsController class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2017 keywordrush.com
+ * @link httsp://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ToolsController {
 
@@ -35,14 +36,13 @@ class ToolsController {
             return;
 
         if (!empty($_GET['action']) && $_GET['action'] == 'subscribers-export')
-        {
             $this->actionSubscribersExport();
-        }
 
         if (!empty($_GET['action']) && $_GET['action'] == 'offer-urls-export')
-        {
             $this->actionOfferUrlsExport();
-        }
+
+        if (!empty($_GET['action']) && $_GET['action'] == 'feed-export')
+            $this->actionFeedDataExport();
     }
 
     public function actionSubscribersExport()
@@ -134,6 +134,37 @@ class ToolsController {
         $filename = $module_id . '-data-' . date('d-m-Y') . '.csv';
         FileHelper::sendDownloadHeaders($filename);
         echo FileHelper::array2Csv($csv_arr);
+        exit;
+    }
+
+    public function actionFeedDataExport()
+    {
+        if (!\current_user_can('administrator'))
+            die('You do not have permission to view this page.');
+
+        if (isset($_GET['module']))
+            $module_id = TextHelper::clear($_GET['module']);
+        else
+            die('Module param can not be empty.');
+
+        if (!ModuleManager::getInstance()->moduleExists($module_id))
+            die('The module does not exist.');
+
+        $field = InputHelper::get('field', 'url');
+
+        $module = ModuleManager::getInstance()->factory($module_id);
+        $model = $module->getProductModel();
+
+        if ($field == 'ean')
+            $results = $model->getEans();
+        elseif ($field == 'ean_dublicate')
+            $results = $model->getDublicateEans();
+        else
+            $results = $model->getAllUrls();
+
+        $filename = $module->getName() . '-' . $field . '-' . date('d-m-Y') . '.txt';
+        FileHelper::sendDownloadHeaders($filename);
+        echo join("\r\n", $results);
         exit;
     }
 

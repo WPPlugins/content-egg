@@ -27,7 +27,7 @@ class AdminNotice {
             'autoblog_csv_file_error' => __('Error while handling file with keywords.', 'content-egg'),
             'autoblog_batch_created' => __('Tasks for autoblogging are saved.', 'content-egg') . ' %%ID%%.',
             'license_reset_error' => __('License can\'t be deactivated. Write to support of plugin.', 'content-egg'),
-            'license_reset_success' => __('License was deactivated. You must deactivate and delete plugin from current domain to enable it on another one.', 'content-egg'),
+            'license_reset_success' => __('The license has been deactivated.', 'content-egg') . ' ' . __('You must deactivate and delete Content Egg from your current domain to use plugin on a new domain.', 'content-egg'),
         );
     }
 

@@ -51,7 +51,7 @@ class ParserClient {
             'sslverify' => false,
             'redirection' => 3,
             'timeout' => 10,
-            'user-agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.16; rv:83.0) Gecko/20100101 Firefox/83.0',
+            'user-agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.16; rv:86.0) Gecko/20100101 Firefox/86.0',
         );
         if ($opts)
             $_opts = $opts + $_opts;
@@ -61,7 +61,6 @@ class ParserClient {
             //Get WP http client
             self::$_httpClient = new WpHttpClient();
             self::$_httpClient->setHeaders('Accept-Charset', 'ISO-8859-1,utf-8');
-
             self::$_httpClient->setUserAgent($_opts['user-agent']);
             self::$_httpClient->setRedirection($_opts['redirection']);
             self::$_httpClient->setTimeout($_opts['timeout']);

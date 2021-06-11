@@ -4,8 +4,10 @@
     <div class="cegg-maincol">
     <?php endif; ?>
     <div class="wrap">
-        <h2><?php _e('Module Settings', 'content-egg'); ?></h2>
-
+        <h2>
+            <?php _e('Module Settings', 'content-egg'); ?>
+            <span class="egg-label egg-label-pro">pro <small>v<?php echo \ContentEgg\application\Plugin::version(); ?></small></span>
+        </h2>
 
         <h2 class="nav-tab-wrapper">
             <a href="?page=content-egg-modules" class="nav-tab<?php if (!empty($_GET['page']) && $_GET['page'] == 'content-egg-modules') echo ' nav-tab-active'; ?>">
@@ -26,7 +28,11 @@
             <div class="cegg-maincol">
 
                 <h3>
-                    <?php echo \esc_html(sprintf(__('%s Settings', 'content-egg'), $module->getName())); ?>
+                    <?php if ($module->isFeedParser() && !$module->isActive()): ?>
+                        <?php _e('Add new feed module', 'content-egg'); ?>
+                    <?php else: ?>
+                        <?php echo \esc_html(sprintf(__('%s Settings', 'content-egg'), $module->getName())); ?>
+                    <?php endif; ?>
                     <?php if ($docs_uri = $module->getDocsUri()) echo sprintf('<a target="_blank" class="page-title-action" href="%s">' . __('Documentation', 'content-egg') . '</a>', $docs_uri); ?>
                 </h3>
 
@@ -84,16 +90,28 @@
 
                     <?php if (!empty($module) && $module->isFeedModule()): ?>
                         <?php if ($last_date = $module->getLastImportDateReadable()): ?>
-                            <li><?php echo sprintf(__('Last feed import: %s.'), $last_date); ?></li>
-                            <li><?php echo sprintf(__('Total products: %d.'), $module->getProductCount()); ?></li>
+                            <?php $prod_count = $module->getProductCount(); ?>
+                            <li><?php echo sprintf(__('Last feed import: %s.', 'content-egg'), $last_date); ?></li>
+                            <li><?php echo sprintf(__('Total products: %d.', 'content-egg'), $prod_count); ?></li>
                         <?php endif; ?>
-                        <li title="<?php echo \esc_attr(__('Your unzipped feed must be smaller than this.', 'content-egg')); ?>"><?php echo sprintf(__('WordPress memory limit: %s'), WP_MAX_MEMORY_LIMIT); ?>
+                        <li title="<?php echo \esc_attr(__('Your unzipped feed must be smaller than this.', 'content-egg')); ?>"><?php echo sprintf(__('WordPress memory limit: %s', 'content-egg'), \WP_MAX_MEMORY_LIMIT); ?>
                             (<a href="https://wordpress.org/support/article/editing-wp-config-php/#increasing-memory-allocated-to-php" target="_blank">?</a>)
                         </li>                                        
                         <?php if ($last_error = $module->getLastImportError()): ?>
-                            <li style="color: red;"><?php echo sprintf(__('Last error: %s'), $last_error); ?></li>
-                            <?php endif; ?>       
+                            <li style="color: red;"><?php echo sprintf(__('Last error: %s', 'content-egg'), $last_error); ?></li>
+                        <?php endif; ?>    
+
+                        <?php if ($last_date && $prod_count): ?>
+                            <hr /><br />
+                            <div><a target="_blank" class="page-title-action" href="<?php echo \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-tools&action=feed-export&field=url&module=' . urlencode($module->getId())); ?>"><?php _e('Export product URLs', 'content-egg') ?></a></div>
+                            <br />
+                            <div><a target="_blank" class="page-title-action" href="<?php echo \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-tools&action=feed-export&field=ean&module=' . urlencode($module->getId())); ?>"><?php _e('Export product EANs', 'content-egg') ?></a></div>                           
+                            <br />
+                            <div><a target="_blank" class="page-title-action" href="<?php echo \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-tools&action=feed-export&field=ean_dublicate&module=' . urlencode($module->getId())); ?>"><?php _e('Export dublicate EANs', 'content-egg') ?></a></div>                           
                         <?php endif; ?>
+
+                    <?php endif; ?>
+
                 </div>
             </div>
         </div>

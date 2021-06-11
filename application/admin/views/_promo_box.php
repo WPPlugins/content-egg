@@ -19,7 +19,7 @@
                 <li>No work with CSV data feeds</li>
             </ul>
             <p>
-                <a target="_blank" class="button-cegg-banner" href="https://www.keywordrush.com/externalimporter">View...</a>
+                <a target="_blank" class="button-cegg-banner" href="https://www.keywordrush.com/externalimporter?utm_source=cegg&utm_medium=referral&utm_campaign=plugin">View...</a>
             </p>
 
 

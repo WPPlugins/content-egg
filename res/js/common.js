@@ -1,5 +1,5 @@
 jQuery(document).ready(function ($) {
-    $(".content-egg-delete").click(function () {
+    $(".content-egg-delete").on('click', function () {
         if (!confirm(contenteggL10n.are_you_shure)) {
             return false;
         }

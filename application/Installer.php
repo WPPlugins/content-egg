@@ -13,7 +13,7 @@ use ContentEgg\application\models\AutoblogModel;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2020 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class Installer {
 
@@ -124,6 +124,9 @@ class Installer {
         if ($db_version < 50)
             self::upgrade_v50();
 
+        if ($db_version < 53)
+            self::upgrade_v53();
+
         \update_option(Plugin::slug . '_db_version', self::dbVesrion());
     }
 
@@ -157,6 +160,12 @@ class Installer {
         global $wpdb;
         $wpdb->query('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'cegg_awin_product');
     }
+    
+    private static function upgrade_v53()
+    {
+        global $wpdb;
+        $wpdb->query('DROP TABLE IF EXISTS ' . $wpdb->prefix . 'cegg_daisycon_product');
+    }    
 
     public function redirect_after_activation()
     {

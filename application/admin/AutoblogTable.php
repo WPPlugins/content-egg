@@ -64,9 +64,9 @@ class AutoblogTable extends MyListTable {
     function column_status($item)
     {
         if ($item['status'])
-            return '<span style="color:green">' . __('Works', 'content-egg') . '</span>';
+            return '<span style="color:green">' . __('Enabled', 'content-egg') . '</span>';
         else
-            return '<span style="color:red">' . __('Stoped', 'content-egg') . '</span>';
+            return '<span style="color:red">' . __('Disabled', 'content-egg') . '</span>';
     }
 
     function column_keywords($item)

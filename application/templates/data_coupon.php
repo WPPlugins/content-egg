@@ -23,22 +23,22 @@ use ContentEgg\application\helpers\TemplateHelper;
                     <?php endif; ?>
                     <?php if (!empty($item['extra']['discount'])): ?>
                         <span class="label label-danger">
-                            <?php echo esc_html($item['extra']['discount']); ?> <?php _e('OFF', 'content-egg-tpl') ?>
+                            <?php echo esc_html($item['extra']['discount']); ?> <?php TemplateHelper::_e('OFF') ?>
                         </span>&nbsp;
                     <?php endif; ?>
 
                     <?php if ($module_id == 'TradedoublerCoupons' && $item['extra']['discountAmount']): ?>
                         <span class="label label-danger">
                             <?php if (!(bool) $item['extra']['isPercentage']) echo TemplateHelper::currencyTyping($item['extra']['currencyId']); ?><?php echo esc_html($item['extra']['discountAmount']); ?><?php if ((bool) $item['extra']['isPercentage']) echo '%'; ?> 
-                            <?php _e('OFF', 'content-egg-tpl') ?>
+                            <?php TemplateHelper::_e('OFF') ?>
                         </span>
                     <?php endif; ?>
 
                     <?php if ($item['startDate']): ?>
-                        <span class="text-muted small text-center"><em><?php _e('Start date:', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($item['startDate']); ?></em></span>
+                        <span class="text-muted small text-center"><em><?php echo sprintf(TemplateHelper::__('Start date: %s'), TemplateHelper::formatDate($item['startDate'])); ?></em></span>
                     <?php endif; ?>    
                     <?php if ($item['endDate']): ?>
-                        <span class="text-muted small text-center"><em><?php _e('End date:', 'content-egg-tpl'); ?> <?php echo TemplateHelper::formatDate($item['endDate']); ?></em></span>
+                        <span class="text-muted small text-center"><em><?php echo sprintf(TemplateHelper::__('End date: %s'), TemplateHelper::formatDate($item['endDate'])); ?></em></span>
                     <?php endif; ?>    
                 </div>
                 <div class="col-md-3 col-sm-3 col-xs-12 offer_price cegg-price-cell">

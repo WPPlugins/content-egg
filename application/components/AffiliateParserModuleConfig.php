@@ -48,9 +48,9 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig {
             'description' => '',
             'callback' => array($this, 'render_dropdown'),
             'dropdown_options' => array(
-                'visit' => __('By page view', 'content-egg'),
-                'cron' => __('By schedule (WP cron)', 'content-egg'),
-                'visit_cron' => __('By page view and by schedule', 'content-egg'),
+                'visit' => __('Page view', 'content-egg'),
+                'cron' => __('Cron', 'content-egg'),
+                'visit_cron' => __('Page view + Cron', 'content-egg'),
             ),
             'default' => 'visit',
         );

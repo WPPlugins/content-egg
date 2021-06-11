@@ -82,7 +82,7 @@ class AdminHelper {
             if ($module->isDeprecated() && !$module->isActive())
                 continue;
 
-            if ($module->isAffiliateParser() && $module->isProductParser() && !$module->isAeParser())
+            if ($module->isAffiliateParser() && $module->isProductParser() && !$module->isAeParser()  && !$module->isFeedParser())
                 $results[] = $module;
         }
 
@@ -104,6 +104,22 @@ class AdminHelper {
 
         return $results;
     }
+    
+    public static function getFeedProductModules()
+    {
+        $modules = ModuleManager::getInstance()->getConfigurableModules();
+        $results = array();
+        foreach ($modules as $module)
+        {
+            if ($module->isDeprecated() && !$module->isActive())
+                continue;
+
+            if ($module->isAffiliateParser() && $module->isProductParser() && $module->isFeedParser())
+                $results[] = $module;
+        }
+
+        return $results;
+    }    
 
     public static function getCouponModules()
     {

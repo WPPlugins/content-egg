@@ -64,7 +64,7 @@ class AutoblogController {
 
         if ($GLOBALS['pagenow'] == 'admin.php' && !empty($_GET['page']) && $_GET['page'] == 'content-egg-autoblog-edit')
         {
-            \wp_enqueue_script('contentegg-keywords', \ContentEgg\PLUGIN_RES . '/js/keywords.js', array('jquery'), '1asa' . Plugin::version());
+            \wp_enqueue_script('contentegg-keywords', \ContentEgg\PLUGIN_RES . '/js/keywords.js', array('jquery'), '' . Plugin::version());
             // tabs
             \wp_enqueue_script('jquery-ui-tabs');
             \wp_enqueue_script('jquery-ui-button');

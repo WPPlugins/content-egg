@@ -16,8 +16,8 @@ use ContentEgg\application\admin\GeneralConfig;
  * PriceAlert class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class PriceAlert {
 
@@ -56,7 +56,7 @@ class PriceAlert {
 
     public function registerJs()
     {
-        \wp_enqueue_script('cegg-price-alert', \ContentEgg\PLUGIN_RES . '/js/price_alert.js', array('jquery'));
+        \wp_enqueue_script('cegg-price-alert', \ContentEgg\PLUGIN_RES . '/js/price_alert.js', array('jquery'), Plugin::version());
         \wp_localize_script('cegg-price-alert', 'ceggPriceAlert', array(
             'ajaxurl' => \admin_url('admin-ajax.php'),
             'nonce' => \wp_create_nonce('cegg-price-alert')
@@ -148,20 +148,37 @@ class PriceAlert {
                 ), \get_permalink($alert['post_id']));
         $uri .= '#' . urlencode($alert['unique_id']);
 
-        $body = '<p>' . __('Hello,', 'content-egg-tpl') . '<br></p>';
-        $body .= '<p>' . sprintf(__('You have successfully set a price drop alert for %s.', 'content-egg-tpl'), $product_title) . '</p>';
-        $body .= '<p>' . __('We will not send you any price alerts until you verified your email address.', 'content-egg-tpl');
-        $body .= ' ' . sprintf(__('Please open this link to validate your email address:<br> <a href="%s">%s</a>', 'content-egg-tpl'), \esc_url($uri), \esc_url($uri)) . '</p>';
-        $body .= '<p>' . sprintf(__('If you don\'t want to receive any price alerts from us in the future, <a href="%s">please click here</a>.', 'content-egg-tpl'), $unsubscribe_url) . '</p>';
+        if ($template = GeneralConfig::getInstance()->option('email_template_activation'))
+        {
+            $tags = array(
+                '%POST_ID%' => $alert['post_id'],
+                '%POST_URL%' => \get_permalink($alert['post_id']),
+                '%POST_TITLE%' => \get_the_title($alert['post_id']),
+                '%PRODUCT_TITLE%' => $product_title,
+                '%VALIDATE_URL%' => \esc_url($uri),
+                '%UNSUBSCRIBE_URL%' => $unsubscribe_url,
+            );
+            $body = self::buildTemplate($template, $tags);
+        } else
+        {
+            $body = '<p>' . __('Hello,', 'content-egg-tpl') . '<br></p>';
+            $body .= '<p>' . sprintf(__('You have successfully set a price drop alert for %s.', 'content-egg-tpl'), $product_title) . '</p>';
+            $body .= '<p>' . __('We will not send you any price alerts until you verified your email address.', 'content-egg-tpl');
+            $body .= ' ' . sprintf(__('Please open this link to validate your email address:<br> <a href="%s">%s</a>', 'content-egg-tpl'), \esc_url($uri), \esc_url($uri)) . '</p>';
+            $body .= '<p>' . sprintf(__('If you don\'t want to receive any price alerts from us in the future, <a href="%s">please click here</a>.', 'content-egg-tpl'), $unsubscribe_url) . '</p>';
+        }
 
         $body .= $this->getEmailSignature();
-
+        
         self::mail($email, $subject, $body);
     }
 
     private function getEmailSignature()
     {
-        return "<pre class=\"moz-signature\" cols=\"72\">--\r\n" . sprintf(__('Thank You,', 'content-egg-tpl') . "\r\n" . __('The %s Team', 'content-egg-tpl') . "\r\n%s", \get_bloginfo('name'), get_home_url()) . "</pre>";
+        if ($signature = GeneralConfig::getInstance()->option('email_signature'))
+            return $signature;
+        else
+            return "<pre class=\"moz-signature\" cols=\"72\">--\r\n" . sprintf(__('Thank You,', 'content-egg-tpl') . "\r\n" . __('The %s Team', 'content-egg-tpl') . "\r\n%s", \get_bloginfo('name'), \get_home_url()) . "</pre>";
     }
 
     private function jsonResult($message, $status = 'success')
@@ -266,10 +283,10 @@ class PriceAlert {
     public function tickboxInlineScript()
     {
         echo '<script>
-            jQuery(window).load(function()
+            jQuery(window).on("load", function()
             {
-                jQuery("body").append("<div style=\"display:none;\" id=\"cegg-price-alert-tickbox\"><p>' . \esc_js($this->tickbox_message) . '<div style=\"text-align:center; padding-top: 30px;padding-right: 20px;\"><input value=\"' . esc_js(__('  Ok  ', 'content-egg-tpl')) . '\" type=\"button\" onclick=\"javascript:tb_remove()\"></div></p></div>");
-                tb_show("' . esc_js($this->tickbox_subject) . '", "#TB_inline?height=200&amp;width=300&amp;inlineId=cegg-price-alert-tickbox", false);
+                jQuery("body").append("<div style=\"display:none;\" id=\"cegg-price-alert-tickbox\"><p>' . \esc_js($this->tickbox_message) . '<div style=\"text-align:center; padding-top: 30px;padding-right: 20px;\"><input value=\"' . \esc_js(__('  Ok  ', 'content-egg-tpl')) . '\" type=\"button\" onclick=\"javascript:tb_remove()\"></div></p></div>");
+                tb_show("' . \esc_js($this->tickbox_subject) . '", "/?TB_inline&amp;height=200&amp;width=300&amp;inlineId=cegg-price-alert-tickbox", false);
             });</script>';
     }
 
@@ -316,23 +333,25 @@ class PriceAlert {
             if (!$previous_price || (float) $previous_price <= (float) $d['price']) //!!!!!
                 continue;
 
-            // Subscribers exist?
-            $params = array(
-                'where' => array('unique_id=%s AND module_id=%s AND status=%d AND price >= %f', array($d['unique_id'], $module_id, PriceAlertModel::STATUS_ACTIVE, $d['price'])),
-            );
-            $subscribers = PriceAlertModel::model()->findAll($params);
-            if (!$subscribers)
+            $price_alert_mode = GeneralConfig::getInstance()->option('price_alert_mode');
+            if ($price_alert_mode == 'post')
+                $where = array('post_id=%s AND status=%d AND price >= %f', array($post_id, PriceAlertModel::STATUS_ACTIVE, $d['price']));
+            else
+                $where = array('unique_id=%s AND module_id=%s AND status=%d AND price >= %f', array($d['unique_id'], $module_id, PriceAlertModel::STATUS_ACTIVE, $d['price']));
+
+            if (!$subscribers = PriceAlertModel::model()->findAll(array('where' => $where)))
                 continue;
 
-            $total += count($total);
+            // remove dublicates by email column
+            $subscribers = array_reverse(array_values(array_column(array_reverse($subscribers), null, 'email')));
+
+            $total += count($subscribers);
             $this->sendAlertEmails($subscribers, $d, $post_id);
         }
 
         // clean up & optimize
         if ($total && rand(1, 5) == 5)
-        {
             PriceAlertModel::model()->cleanOld(PriceAlertModel::CLEAN_DELETED_DAYS);
-        }
     }
 
     private function sendAlertEmails($alerts, $product, $post_id)
@@ -356,20 +375,39 @@ class PriceAlert {
             $saved_amount = TemplateHelper::formatPriceCurrency($saved_amount, $product['currencyCode']);
             $saved_percentage = round(100 - (100 * $product['price']) / $alert['start_price'], 2);
 
-            $body = '<p>' . __('Good news!', 'content-egg-tpl') . '<br></p>';
-            $body .= '<p>' . __('The price target you set for the item has been reached.', 'content-egg-tpl');
-            $body .= '<p>' . sprintf(__('<a href="%s">Save %s (%s%%) on %s</a>', 'content-egg-tpl'), $post_url, $saved_amount, $saved_percentage, $product_title);
-            $body .= '<ul>';
-            $body .= '<li>' . sprintf(__('Desired Price: %s', 'content-egg-tpl'), $desired_price) . '</li>';
-            $body .= '<li>' . sprintf(__('Current Price: <strong>%s</strong>', 'content-egg-tpl'), $current_price)
-                    . ' (' . __('as of', 'content-egg-tpl') . ' ' . TemplateHelper::getLastUpdateFormatted($alert['module_id'], $post_id) . ')</li>';
-            $body .= '<li>' . sprintf(__('Price dropped from %s to %s', 'content-egg-tpl'), $start_price, $current_price) . '</li>';
-            $body .= '</ul><br>';
-            $body .= sprintf(__('<a href="%s">More info...</a>', 'content-egg-tpl'), $post_url);
-            $body .= '</p><br>';
+            if ($template = GeneralConfig::getInstance()->option('email_template_alert'))
+            {
+                $tags = array(
+                    '%POST_ID%' => $post_id,
+                    '%POST_URL%' => $post_url,
+                    '%POST_TITLE%' => \get_the_title($post_id),
+                    '%PRODUCT_TITLE%' => $product_title,
+                    '%SAVED_AMOUNT%' => $saved_amount,
+                    '%SAVED_PERCENTAGE%' => $saved_percentage,
+                    '%DESIRED_PRICE%' => $desired_price,
+                    '%CURRENT_PRICE%' => $current_price,
+                    '%START_PRICE%' => $start_price,
+                    '%UPDATE_DATE%' => TemplateHelper::getLastUpdateFormatted($alert['module_id'], $post_id),
+                    '%UNSUBSCRIBE_URL%' => $unsubscribe_url,
+                );
+                $body = self::buildTemplate($template, $tags);
+            } else
+            {
+                $body = '<p>' . __('Good news!', 'content-egg-tpl') . '<br></p>';
+                $body .= '<p>' . __('The price target you set for the item has been reached.', 'content-egg-tpl');
+                $body .= '<p>' . sprintf(__('<a href="%s">Save %s (%s%%) on %s</a>', 'content-egg-tpl'), $post_url, $saved_amount, $saved_percentage, $product_title);
+                $body .= '<ul>';
+                $body .= '<li>' . sprintf(__('Desired Price: %s', 'content-egg-tpl'), $desired_price) . '</li>';
+                $body .= '<li>' . sprintf(__('Current Price: <strong>%s</strong>', 'content-egg-tpl'), $current_price)
+                        . ' (' . __('as of', 'content-egg-tpl') . ' ' . TemplateHelper::getLastUpdateFormatted($alert['module_id'], $post_id) . ')</li>';
+                $body .= '<li>' . sprintf(__('Price dropped from %s to %s', 'content-egg-tpl'), $start_price, $current_price) . '</li>';
+                $body .= '</ul><br>';
+                $body .= sprintf(__('<a href="%s">More info...</a>', 'content-egg-tpl'), $post_url);
+                $body .= '</p><br>';
 
-            $body .= '<p>' . sprintf(__('This present alert has now expired. You may <a href="%s">create a new alert</a> for this item.', 'content-egg-tpl'), $post_url);
-            $body .= '<br>' . sprintf(__('If you don\'t want to receive any price alerts from us in the future, <a href="%s">please click here</a>.', 'content-egg-tpl'), $unsubscribe_url) . '</p>';
+                $body .= '<p>' . sprintf(__('This present alert has now expired. You may <a href="%s">create a new alert</a> for this item.', 'content-egg-tpl'), $post_url);
+                $body .= '<br>' . sprintf(__('If you don\'t want to receive any price alerts from us in the future, <a href="%s">please click here</a>.', 'content-egg-tpl'), $unsubscribe_url) . '</p>';
+            }
             $body .= $this->getEmailSignature();
 
             // send alert email
@@ -389,7 +427,6 @@ class PriceAlert {
 
         if (!GeneralConfig::getInstance()->option('price_alert_enabled'))
             return false;
-        //get_option( 'wp_page_for_privacy_policy' )
 
         if ($unique_id && $module_id)
         {
@@ -397,6 +434,11 @@ class PriceAlert {
                 return false;
         }
         return true;
+    }
+
+    public static function buildTemplate($template, array $tags)
+    {
+        return str_ireplace(array_keys($tags), array_values($tags), $template);
     }
 
 }

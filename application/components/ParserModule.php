@@ -8,13 +8,14 @@ use ContentEgg\application\helpers\ImageHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\LocalRedirect;
 use ContentEgg\application\admin\GeneralConfig;
+use ContentEgg\application\Plugin;
 
 /**
  * ParserModule abstract class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 abstract class ParserModule extends Module {
 
@@ -133,11 +134,39 @@ abstract class ParserModule extends Module {
         {
             foreach ($data as $key => $d)
             {
-                $data[$key]['aff_url'] = $d['url']; // url without redirect
+                if (isset($d['url']))
+                    $data[$key]['aff_url'] = $d['url']; // url without redirect
+                
                 $data[$key]['url'] = LocalRedirect::createRedirectUrl($d);
             }
         }
         return $data;
     }
+    
+    public function getAccessToken($force = false)
+    {
+        $transient_name = Plugin::slug() . '-' . $this->getId() . '-access_token';
+        $token = \get_transient($transient_name);
+        if (!$token || $force)
+        {
+            try
+            {
+                list($token, $expires_in) = $this->requestAccessToken();
+            } catch (\Exception $e)
+            {
+                return false;
+            }
+            \set_transient($transient_name, $token, (int) $expires_in);
+        }
+        return $token;
+    }   
+    
+    public function isFeedParser()
+    {
+        if ($this->getIdStatic() == ModuleManager::FEED_MODULES_PREFIX)
+            return true;
+        else
+            return false;
+    }      
 
 }

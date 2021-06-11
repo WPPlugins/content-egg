@@ -78,6 +78,8 @@ class ModuleUpdateVisit {
                 continue;
 
             $keyword = \get_post_meta($post->ID, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
+            $keyword = \apply_filters('cegg_keyword_update', $keyword, $post->ID, $module->getId());
+            
             if (!$keyword)
                 continue;
 

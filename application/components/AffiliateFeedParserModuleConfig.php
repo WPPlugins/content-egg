@@ -51,7 +51,7 @@ abstract class AffiliateFeedParserModuleConfig extends AffiliateParserModuleConf
                 'description' => __('Partial URL match', 'content-egg')
                 . '<p class="description">' . __('You can use part of a URL to search for products by URL.', 'content-egg') . '</p>',
                 'callback' => array($this, 'render_checkbox'),
-                'default' => false,
+                'default' => true,
                 'section' => 'default',
             ),
             'save_img' => array(
@@ -61,8 +61,8 @@ abstract class AffiliateFeedParserModuleConfig extends AffiliateParserModuleConf
                 'default' => false,
                 'section' => 'default',
         )));
-
-        $options['update_mode']['dropdown_options'] = array('cron' => __('By schedule (WP cron)', 'content-egg'));
+        
+        $options['update_mode']['dropdown_options'] = array('cron' => __('Cron', 'content-egg'));
         $options['update_mode']['default'] = 'cron';
         $options['update_mode']['validator'][] = array(
             'call' => array($this, 'emptyLastImportDate'),
@@ -78,8 +78,11 @@ abstract class AffiliateFeedParserModuleConfig extends AffiliateParserModuleConf
 
         // download feed in background
         $hook = 'cegg_' . $this->getModuleId() . '_init_products';
+        
         if ($this->option('is_active') && !\wp_next_scheduled($hook))
-            \wp_schedule_single_event(time(), $hook);
+        {
+            \wp_schedule_single_event(time() + 1, $hook, array('module_id' => $this->getModuleId()));
+        }
 
         return true;
     }

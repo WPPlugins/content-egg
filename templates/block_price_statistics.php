@@ -28,7 +28,7 @@ else
 
 <div class="egg-container">
     <?php if ($title): ?>
-        <h3><?php echo esc_html($title); ?></h3>
+        <h3><?php echo \esc_html($title); ?></h3>
     <?php endif; ?>
 
     <div class="well-lg">

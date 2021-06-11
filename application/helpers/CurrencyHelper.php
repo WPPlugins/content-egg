@@ -267,8 +267,8 @@ class CurrencyHelper {
             'TRY' => array(
                 'currency_symbol' => 'TL',
                 'currency_pos' => 'right_space',
-                'thousand_sep' => ',',
-                'decimal_sep' => '.',
+                'thousand_sep' => '.',
+                'decimal_sep' => ',',
                 'num_decimals' => 2,
                 'name' => 'Turkish Lira',
             ),

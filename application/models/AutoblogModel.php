@@ -15,8 +15,8 @@ use ContentEgg\application\admin\GeneralConfig;
  * AutoblogModel class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2020 keywordrush.com
  */
 class AutoblogModel extends Model {
 
@@ -142,6 +142,7 @@ class AutoblogModel extends Model {
             $this->save($autoblog_save);
             return false;
         }
+
         // pre save autoblog
         $this->save($autoblog_save);
 
@@ -163,7 +164,10 @@ class AutoblogModel extends Model {
                 $post_id = $this->createPost($keyword, $autoblog);
             } catch (\Exception $e)
             {
-                $error_mess = TemplateHelper::formatDatetime(time(), 'timestamp') . ' [' . $keyword . '] - ';
+                $error_mess = TemplateHelper::formatDatetime(time(), 'timestamp');
+                if (strlen($keyword) < 100)
+                    $error_mess .= ' [' . $keyword . ']';
+                $error_mess .= ' - ';
                 $autoblog['last_error'] = $error_mess . $e->getMessage();
             }
 
@@ -356,14 +360,12 @@ class AutoblogModel extends Model {
                 $categ_id = self::createWooNestedCategories($main_product['categoryPath']);
             else
                 $categ_id = self::createNestedCategories($main_product['categoryPath']);
-            
         } elseif (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] && $main_product['category'])
         {
             if ($autoblog['post_type'] == 'product')
                 $categ_id = self::createWooCategory($main_product['category']);
             else
                 $categ_id = self::createCategory($main_product['category']);
-            
         } else
             $categ_id = $autoblog['category'];
 
@@ -391,7 +393,10 @@ class AutoblogModel extends Model {
         if (\get_post_type($post_id) == 'product')
         {
             // external by default
-            \wp_set_object_terms($post_id, 'external', 'product_type');
+            //\wp_set_object_terms($post_id, 'external', 'product_type');
+            $classname = \WC_Product_Factory::get_product_classname($post_id, 'external');
+            $product = new $classname($post_id);
+            $product->save();
 
             if (\term_exists($categ_id, 'product_cat'))
                 \wp_set_object_terms($post_id, (int) $categ_id, 'product_cat');
@@ -442,7 +447,7 @@ class AutoblogModel extends Model {
             if (stristr($pattern, '%RANDOM'))
             {
                 preg_match('/%RANDOM\((\d+),(\d+)\)%/', $pattern, $rmatches);
-                if ($matches)
+                if ($rmatches)
                     $replace[$pattern] = rand((int) $rmatches[1], (int) $rmatches[2]);
                 else
                     $replace[$pattern] = rand(0, 9999999);

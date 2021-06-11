@@ -10,7 +10,7 @@ jQuery(document).ready(function ($) {
     updateProgress(0);
     getPostIds();
 
-    jQuery('#start_prefill_begin').click(function () {
+    jQuery('#start_prefill_begin').on('click', function () {
         if (cegg_in_action) {
             return false;
         }
@@ -36,7 +36,7 @@ jQuery(document).ready(function ($) {
         prefill();
     });
 
-    jQuery('#start_prefill').click(function () {
+    jQuery('#start_prefill').on('click', function () {
         if (cegg_in_action) {
             return false;
         }
@@ -57,7 +57,7 @@ jQuery(document).ready(function ($) {
         prefill();
     });
 
-    jQuery('#stop_prefill').click(function () {
+    jQuery('#stop_prefill').on('click', function () {
         cegg_p_stop = 1;
         cegg_xxx.abort();
         jQuery('#start_prefill').prop('disabled', false);
@@ -68,7 +68,7 @@ jQuery(document).ready(function ($) {
     });
 
     jQuery(function () {
-        jQuery('#keyword_source').change(function () {
+        jQuery('#keyword_source').on('change', function () {
             if (jQuery('#keyword_source').val() == '_custom_field') {
                 jQuery('#custom_field').show();
             } else {

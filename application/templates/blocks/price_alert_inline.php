@@ -22,7 +22,7 @@ $privacy_url = TemplateHelper::getPrivacyUrl();
     <?php if ($title): ?>
         <div class="price-alert-title cegg-mb10"><?php echo \esc_html($title); ?></div>
     <?php else: ?>
-        <div class="price-alert-title cegg-mb5"><?php _e('Wait For A Price Drop', 'content-egg-tpl'); ?></div>
+        <div class="price-alert-title cegg-mb5"><?php TemplateHelper::_e('Wait For A Price Drop'); ?></div>
     <?php endif; ?>
     <div class="row cegg-no-bottom-margin">
         <form class="navbar-form">
@@ -30,22 +30,22 @@ $privacy_url = TemplateHelper::getPrivacyUrl();
             <input type="hidden" name="unique_id" value="<?php echo \esc_attr($item['unique_id']); ?>">
             <input type="hidden" name="post_id" value="<?php echo \esc_attr(get_the_ID()); ?>">                                
             <div class="col-md-6">
-                <label class="sr-only" for="cegg-email-<?php echo \esc_attr($item['unique_id']); ?>"><?php _e('Your Email', 'content-egg-tpl'); ?></label>
-                <input value="<?php echo \esc_attr(TemplateHelper::getCurrentUserEmail()); ?>" type="email" class="<?php echo esc_attr($input_class); ?> form-control" name="email" id="cegg-email-<?php echo \esc_attr($item['unique_id']); ?>" placeholder="<?php _e('Your Email', 'content-egg-tpl'); ?>" required>
+                <label class="sr-only" for="cegg-email-<?php echo \esc_attr($item['unique_id']); ?>"><?php TemplateHelper::_e('Your Email'); ?></label>
+                <input value="<?php echo \esc_attr(TemplateHelper::getCurrentUserEmail()); ?>" type="email" class="<?php echo esc_attr($input_class); ?> form-control" name="email" id="cegg-email-<?php echo \esc_attr($item['unique_id']); ?>" placeholder="<?php TemplateHelper::_e('Your Email'); ?>" required>
             </div>     
             <div class="col-md-6">
-                <label class="sr-only" for="cegg-price-<?php echo \esc_attr($item['unique_id']); ?>"><?php _e('Desired Price', 'content-egg-tpl'); ?></label>
+                <label class="sr-only" for="cegg-price-<?php echo \esc_attr($item['unique_id']); ?>"><?php TemplateHelper::_e('Desired Price'); ?></label>
                 <div class="input-group">
                     <?php $cur_position = TemplateHelper::getCurrencyPos($item['currencyCode']); ?>
                     <?php if ($cur_position == 'left' || $cur_position == 'left_space'): ?>
                         <div class="input-group-addon"><?php echo TemplateHelper::getCurrencySymbol($item['currencyCode']); ?></div>
                     <?php endif; ?>
-                    <input value="<?php echo $desired_price; ?>" type="number" class="<?php echo \esc_attr($input_class); ?> form-control" name="price" id="cegg-price-<?php echo \esc_attr($item['unique_id']); ?>" placeholder="<?php _e('Desired Price', 'content-egg-tpl'); ?>" step="any" required>
+                    <input value="<?php echo $desired_price; ?>" type="number" class="<?php echo \esc_attr($input_class); ?> form-control" name="price" id="cegg-price-<?php echo \esc_attr($item['unique_id']); ?>" placeholder="<?php TemplateHelper::_e('Desired Price'); ?>" step="any" required>
                     <?php if ($cur_position == 'right' || $cur_position == 'right_space'): ?>
                         <div class="input-group-addon"><?php echo TemplateHelper::getCurrencySymbol($item['currencyCode']); ?></div>
                     <?php endif; ?>
                     <span class="input-group-btn">
-                        <button class="btn btn-warning <?php echo \esc_attr($btn_class); ?>" type="submit"><?php _e('SET ALERT', 'content-egg-tpl'); ?></button>
+                        <button class="btn btn-warning <?php echo \esc_attr($btn_class); ?>" type="submit"><?php TemplateHelper::_e('SET ALERT'); ?></button>
                     </span>
 
                 </div>                                          
@@ -55,11 +55,12 @@ $privacy_url = TemplateHelper::getPrivacyUrl();
                     <div style="display: none;" class="price-alert-agree-wrap">
                         <label class="price-alert-agree-label">
                             <input type="checkbox" name="accepted" value="1" id="cegg_alert_accepted" required />
-                            <?php echo sprintf(__('I agree to the <a target="_blank" href="%s">Privacy Policy</a>.', 'content-egg-tpl'), esc_attr($privacy_url)); ?>
+                            <?php $privacy_link = '<a target="_blank" href="' . \esc_attr($privacy_url) . '">' . TemplateHelper::__('Privacy Policy') . '</a>'; ?>
+                            <?php echo sprintf(TemplateHelper::__('I agree to the %s.'), $privacy_link); ?>
                         </label>
                     </div>
                 <?php endif; ?>
-                <div class="text-muted small cegg-mt5"><?php _e('You will receive a notification when the price drops.', 'content-egg-tpl'); ?></div>        
+                <div class="text-muted small cegg-mt5"><?php TemplateHelper::_e('You will receive a notification when the price drops.'); ?></div>        
             </div>
         </form>
     </div>

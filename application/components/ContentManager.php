@@ -17,8 +17,8 @@ use ContentEgg\application\helpers\TextHelper;
  * ContentManager class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ContentManager {
 
@@ -160,8 +160,10 @@ class ContentManager {
             if ($key == 'img')
                 $data = \esc_url_raw($data);
             else
+            {
                 $data = \wp_sanitize_redirect($data);
-            $data = filter_var($data, FILTER_SANITIZE_URL);
+                $data = filter_var($data, FILTER_SANITIZE_URL);
+            }
         } elseif ($key === 'description')
             $data = TextHelper::sanitizeHtml($data);
         elseif ($key === 'linkHtml')
@@ -209,6 +211,13 @@ class ContentManager {
         }
 
         $data = self::$_view_data[$data_id];
+
+
+        foreach ($data as $key => $d)
+        {
+            if (!$key)
+                unset($data[$key]);
+        }
 
         // out of stock products
         $outofstock_product = GeneralConfig::getInstance()->option('outofstock_product');
@@ -273,7 +282,7 @@ class ContentManager {
     public static function dataPreviewPrepare(array $data, $module_id, $post_id, $params = array())
     {
         $is_ssl = \is_ssl();
-        $http_home_url = str_replace('https://', 'http://', \home_url('/'));
+        //$http_home_url = str_replace('https://', 'http://', \home_url('/'));
         foreach ($data as $key => $d)
         {
             if (empty($data[$key]['extra']) || !is_array($data[$key]['extra']))
@@ -289,8 +298,8 @@ class ContentManager {
             elseif (empty($d['logo']) && isset($d['extra']['logo']))
                 $data[$key]['logo'] = $d['extra']['logo'];
 
-            // https fix for local images
-            if ($is_ssl && strstr($d['img'], $http_home_url))
+            // https fix for all images
+            if ($is_ssl && isset($data[$key]['img']))
                 $data[$key]['img'] = str_replace('http://', '//', $d['img']);
 
             if (isset($d['percentageSaved']))
@@ -303,15 +312,15 @@ class ContentManager {
 
             if (empty($d['rating']) && isset($d['extra']['data']['rating']))
                 $data[$key]['rating'] = $d['extra']['data']['rating'];
-            
+
             if (isset($data[$key]['rating']))
             {
-                $data[$key]['rating'] = (float) $data[$key]['rating'];                
+                $data[$key]['rating'] = (float) $data[$key]['rating'];
                 if ($data[$key]['rating'] < 0 || $data[$key]['rating'] > 5)
                     $data[$key]['rating'] = 0;
-                $data[$key]['rating'] = round(($data[$key]['rating'] * 2) / 2);                
+                $data[$key]['rating'] = round(($data[$key]['rating'] * 2) / 2);
             }
-            
+
             $data[$key]['post_id'] = $post_id;
             $data[$key]['module_id'] = $module_id;
         }
@@ -336,6 +345,8 @@ class ContentManager {
     public static function updateByKeyword($post_id, $module_id)
     {
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module_id, true);
+        $keyword = \apply_filters('cegg_keyword_update', $keyword, $post_id, $module_id);
+
         if (!$keyword)
             return;
 
@@ -521,8 +532,10 @@ class ContentManager {
             $is_review_post_type = false;
 
         if (\get_post_type($post_id) == 'product')
+        {
             $is_woo_product = true;
-        else
+            $comment_data['comment_type'] = 'review';
+        } else
             $is_woo_product = false;
 
         $comments_keys_map = array();
@@ -580,11 +593,11 @@ class ContentManager {
             }
         }
 
+        if ($is_woo_product)
+            \update_post_meta($post_id, '_wc_review_count', count($normalized_comments));
+
         if ($is_woo_product && class_exists('\WC_Comments'))
-        {
-            // Ensure product average rating and review count is kept up to date.
             \WC_Comments::clear_transients($post_id);
-        }
     }
 
     public static function getMainProduct($modules_data, $main_product_selector = 'min_price')

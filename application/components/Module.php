@@ -210,14 +210,14 @@ abstract class Module {
 
     public static function getPathId($module_id)
     {
-        // AE module?
+        // AE or Feed module?
         $parts = explode('__', $module_id);
         return $parts[0];
     }
 
     public function getShortId($module_id)
     {
-        // AE module?
+        // AE or Feed module?
         $parts = explode('__', $module_id);
         if (count($parts) == 2)
             return $parts[1];

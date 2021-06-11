@@ -14,7 +14,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php endif; ?>
 
             <?php if ($item['img']): ?>
-                <img src="<?php echo \esc_attr($item['img']) ?>" alt="<?php echo \esc_attr($item['title']); ?>" />
+                <?php TemplateHelper::displayImage($item, 190, 170); ?>
             <?php endif; ?>
         </div>
 
@@ -40,7 +40,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php endif; ?>
                 
             <?php if ($item['stock_status'] == -1): ?>
-                <div title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
+                <div title="<?php echo \esc_attr(sprintf(TemplateHelper::__('Last updated on %s'), TemplateHelper::getLastUpdateFormatted($item['module_id'], $post_id))); ?>" class="cegg-lineheight15 stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
                     <?php echo \esc_html(TemplateHelper::getStockStatusStr($item)); ?>
                 </div>
             <?php endif; ?>

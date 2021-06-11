@@ -11,7 +11,7 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2020 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 abstract class AffiliateParserModule extends ParserModule {
 
@@ -40,7 +40,7 @@ abstract class AffiliateParserModule extends ParserModule {
         else
             return false;
     }      
-
+    
     public function isItemsUpdateAvailable()
     {
         return false;

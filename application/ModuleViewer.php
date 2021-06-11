@@ -124,7 +124,7 @@ class ModuleViewer {
         return $content;
     }
 
-    public function viewModuleData($module_id, $post_id = null, $params = array())
+    public function viewModuleData($module_id, $post_id = null, $params = array(), $content = '')
     {
         if (!$post_id)
         {
@@ -224,10 +224,10 @@ class ModuleViewer {
         else
             $btn_text = '';
 
-        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols, 'disable_features' => $disable_features, 'btn_text' => $btn_text));
+        return $tpl_manager->render($template, array('items' => $data, 'title' => $title, 'keyword' => $keyword, 'post_id' => $post_id, 'module_id' => $module_id, 'cols' => $cols, 'disable_features' => $disable_features, 'btn_text' => $btn_text, 'atts' => $params, 'content' => $content));
     }
 
-    public function viewBlockData(array $module_ids, $post_id = null, $params = array())
+    public function viewBlockData(array $module_ids, $post_id = null, $params = array(), $content = '')
     {
         if (!$post_id)
         {
@@ -324,7 +324,7 @@ class ModuleViewer {
         else
             $cols = 0;
 
-        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'params' => $params, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order'], 'groups' => $params['groups'], 'btn_text' => $params['btn_text']));
+        return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'params' => $params, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order'], 'groups' => $params['groups'], 'btn_text' => $params['btn_text'], 'atts' => $params, 'content' => $content));
     }
 
     private function spliceBlockData($data, $offset, $length)

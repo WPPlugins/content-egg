@@ -13,21 +13,27 @@ use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\libs\amazon\AmazonLocales;
 use ContentEgg\application\modules\Amazon\AmazonConfig;
+use ContentEgg\application\Translator;
 
 /**
  * TemplateHelper class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2020 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  *
  */
 class TemplateHelper {
 
     const MERHANT_LOGO_DIR = 'ce-logos';
+    const IMG_SMALL = 'small';
+    const IMG_MEDIUM = 'medium';
+    const IMG_LARGE = 'large';
+    const IMG_ORIGINAL = 'original';
 
     static $global_id = 0;
     static $logos = null;
+    static $shop_info = null;
 
     public static function formatPriceCurrency($price, $currencyCode, $before_symbol = '', $after_symbol = '')
     {
@@ -359,7 +365,7 @@ class TemplateHelper {
             'data' => $prices,
             'xkey' => 'date',
             'ykeys' => array('price'),
-            'labels' => array(__('Price', 'content-egg-tpl')),
+            'labels' => array(Translator::__('Price')),
         );
         $options = array_merge($data, $options);
 
@@ -523,6 +529,11 @@ class TemplateHelper {
         return self::getMerchantImageUrl($item, $prefix, $remote_url, $blank_on_error);
     }
 
+    public static function getMerchantName(array $item, $print = false)
+    {
+        return self::getMerhantName($item, $print);
+    }
+
     public static function getMerhantName(array $item, $print = false)
     {
         if (!empty($item['domain']))
@@ -534,9 +545,9 @@ class TemplateHelper {
             elseif ($name == 'Flipkart.com')
                 $name = 'Flipkart';
             elseif ($name == 'Ebay.com')
-                $name = 'eBay.com';
+                $name = 'eBay'; //it's should be ONLY "eBay" without ".com"
             elseif (strstr($name, 'Ebay.'))
-                $name = str_replace('Ebay.', 'eBay.', $name);
+                $name = $name = 'eBay';
         } elseif (!empty($item['merchant']))
             $name = $item['merchant'];
         else
@@ -632,6 +643,7 @@ class TemplateHelper {
     {
         if (!$order)
             $order = 'asc';
+
         if (!in_array($order, array('asc', 'desc')))
             $order = 'asc';
 
@@ -659,8 +671,13 @@ class TemplateHelper {
                 if (!$rate)
                     $rate = 1;
                 $data[$key]['converted_price'] = (float) $d['price'] * $rate;
-            } else
+            } elseif (isset($d['price']))
                 $data[$key]['converted_price'] = (float) $d['price'];
+            else
+            {
+                $data[$key]['converted_price'] = 0;
+                $data[$key]['price'] = 0;
+            }
         }
 
         // modules priority
@@ -679,42 +696,42 @@ class TemplateHelper {
         }
 
         // sort by price and priority
-        if ($order == 'asc')
-        {
-            usort($data, function($a, $b) use($modules_priority) {
-                if (!$a['price'] && !$b['price'])
+        usort($data, function($a, $b) use($modules_priority) {
+
+            if (!$a['price'] && !$b['price'])
+                return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+
+            if (!$a['converted_price'])
+                return 1;
+
+            if (!$b['converted_price'])
+                return -1;
+
+            if ($a['converted_price'] == $b['converted_price'])
+                return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+
+            if ($modules_priority[$a['module_id']] != $modules_priority[$b['module_id']])
+            {
+                if ($a['converted_price'] >= 30 && $b['converted_price'] >= 30 && abs($a['converted_price'] - $b['converted_price']) < 1)
+                {
                     return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
+                }
+            }
+            return ($a['converted_price'] < $b['converted_price']) ? -1 : 1;
+        });
 
-                if (!$a['converted_price'])
-                    return 1;
-                if (!$b['converted_price'])
-                    return -1;
+        if ($order == 'desc')
+            array_reverse($data);
 
-                if ($a['converted_price'] == $b['converted_price'])
-                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
-
-                return ($a['converted_price'] < $b['converted_price']) ? -1 : 1;
-            });
-        } else
-        {
-            usort($data, function($a, $b) use($modules_priority) {
-                if (!$a['price'] && !$b['price'])
-                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
-
-                if (!$a['converted_price'])
-                    return 1;
-                if (!$b['converted_price'])
-                    return -1;
-                if ($a['converted_price'] == $b['converted_price'])
-                    return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
-
-                return ($a['converted_price'] < $b['converted_price']) ? 1 : -1;
-            });
-        }
         return $data;
     }
 
     public static function sortAllByPrice(array $data, $order = 'asc')
+    {
+        return TemplateHelper::sortByPrice(self::mergeAll($data), $order);
+    }
+
+    public static function mergeAll(array $data)
     {
         $all_items = array();
         foreach ($data as $module_id => $items)
@@ -725,7 +742,7 @@ class TemplateHelper {
                 $all_items[] = $item_ar;
             }
         }
-        return TemplateHelper::sortByPrice($all_items, $order);
+        return $all_items;
     }
 
     public static function buyNowBtnText($print = true, array $item = array(), $forced_text = '')
@@ -753,23 +770,26 @@ class TemplateHelper {
         $d = $etime / (24 * 60 * 60);
 
         if ($d < 1)
-            return __('today', 'content-egg-tpl');
+            return Translator::__('today');
         $d = ceil($d);
 
         if ($d > 1)
-            return sprintf(__('%d days ago', 'content-egg-tpl'), $d);
+            return sprintf(Translator::__('%d days ago'), $d);
         else
-            return sprintf(__('%d day ago', 'content-egg-tpl'), $d);
+            return sprintf(Translator::__('%d day ago'), $d);
     }
 
     public static function getAmazonDisclaimer()
     {
-        return __('Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.', 'content-egg-tpl');
+        if ($d = GeneralConfig::getInstance()->option('disclaimer_text'))
+            return $d;
+        else
+            return __('As an Amazon associate I earn from qualifying purchases.', 'content-egg-tpl') . ' ' . __('Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product.', 'content-egg-tpl');
     }
 
     public static function printAmazonDisclaimer()
     {
-        echo '<i class="cegg-disclaimer glyphicon glyphicon-info-sign" title="' . \esc_attr(self::getAmazonDisclaimer()) . '"></i>';
+        echo '<i class="egg-ico-info-circle cegg-disclaimer" ' . self::buildTagParams(array('title' => self::getAmazonDisclaimer())) . '></i>';
     }
 
     public static function btnText($option_name, $default, $print = true, array $item = array(), $forced_text = '')
@@ -863,9 +883,9 @@ class TemplateHelper {
             return '';
 
         if ($item['stock_status'] == ContentProduct::STOCK_STATUS_IN_STOCK)
-            return __('in stock', 'content-egg-tpl');
+            return TemplateHelper::__('in stock');
         elseif ($item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
-            return __('out of stock', 'content-egg-tpl');
+            return TemplateHelper::__('out of stock');
         else
             return '';
     }
@@ -885,6 +905,7 @@ class TemplateHelper {
 
         $groups = array_unique(array_column($all_items, 'group'));
         $groups = array_filter($groups);
+        $groups = array_values($groups);
 
         if ($sort_groups)
         {
@@ -1056,8 +1077,6 @@ class TemplateHelper {
     {
         $url = 'https://www.' . AmazonLocales::getDomain($locale) . '/gp/aws/cart/add.html?';
 
-
-
         $i = 1;
         foreach ($items as $item)
         {
@@ -1066,7 +1085,7 @@ class TemplateHelper {
 
             if ($i > 1)
                 $url .= '&';
-            
+
             $url .= 'ASIN.' . $i . '=' . $item['extra']['ASIN'] . '&Quantity.' . $i . '=1';
             $i++;
         }
@@ -1081,6 +1100,195 @@ class TemplateHelper {
             return AmazonConfig::getInstance()->option('associate_tag');
         else
             return AmazonConfig::getInstance()->option('associate_tag_' . $locale);
+    }
+
+    public static function __($str)
+    {
+        return Translator::translate($str);
+    }
+
+    public static function _e($str)
+    {
+        echo Translator::translate($str);
+    }
+
+    public static function displayImage(array $item, $max_width, $max_height, array $params = array())
+    {
+        if (!isset($item['img']))
+            return;
+
+        $params['src'] = self::getOptimizedImage($item, $max_width, $max_height);
+
+        if (isset($item['title']))
+            $params['alt'] = $item['title'];
+
+        if ($sizes = self::getImageSizesRatio($item, $max_width, $max_height))
+            $params = array_merge($params, $sizes);
+
+        echo '<img ' . self::buildTagParams($params) . ' />';
+    }
+
+    public static function buildTagParams($params = array())
+    {
+        $res = '';
+        $i = 0;
+        foreach ($params as $key => $value)
+        {
+            if ($i > 0)
+                $res .= ' ';
+            $res .= \esc_attr($key) . '="' . \esc_attr($value) . '"';
+            $i++;
+        }
+        return $res;
+    }
+
+    public static function getImageSizesRatio(array $item, $max_width, $max_height)
+    {
+        if ($item['module_id'] == 'Amazon' && strpos($item['img'], 'https://m.media-amazon.com') !== false)
+        {
+            if (!isset($item['extra']['primaryImages']))
+                return array();
+
+            $width = $item['extra']['primaryImages']['Large']['Width'];
+            $height = $item['extra']['primaryImages']['Large']['Height'];
+
+            if (!$max_width)
+                $max_width = $width;
+            if (!$max_height)
+                $max_height = $height;
+
+            $ratio = $width / $height;
+
+            if ($ratio > 1 && $width > $max_width)
+                return array('width' => round($max_width), 'height' => round($max_width / $ratio));
+            else
+                return array('width' => round($max_height * $ratio), 'height' => round($max_height));
+        }
+
+        return array();
+    }
+
+    public static function getOptimizedImage(array $item, $max_width, $max_height)
+    {
+
+        if ($item['module_id'] == 'Amazon' && strpos($item['img'], 'https://m.media-amazon.com') !== false)
+        {
+            if (!isset($item['extra']['primaryImages']))
+                return $item['img'];
+
+            if ($max_height <= 160)
+                return $item['extra']['primaryImages']['Medium']['URL'];
+            elseif ($max_height <= 75)
+                return $item['extra']['primaryImages']['Small']['URL'];
+            else
+                return $item['img'];
+        }
+
+        return $item['img'];
+    }
+
+    public static function generateStaticRatings($count, $post_id = null)
+    {
+        if (!$post_id)
+        {
+            global $post;
+            if (!empty($post->ID))
+                $post_id = $post->ID;
+            else
+                $post_id = $count;
+        }
+
+        $ratings = array();
+        mt_srand($post_id);
+        $rating = 10;
+        for ($i = 0; $i < $count; $i++)
+        {
+            if ($i <= 3)
+                $rand = mt_rand(0, 6) / 10;
+            elseif ($count > 9 && $i > 4)
+                $rand = mt_rand(0, 3) / 10;
+            elseif ($i > 8)
+                $rand = mt_rand(0, 4) / 10;
+            else
+                $rand = mt_rand(0, 10) / 10;
+
+            $rating = round($rating - $rand, 2);
+            $ratings[] = $rating;
+        }
+
+        return $ratings;
+    }
+
+    public static function printProgressRing($value)
+    {
+        if ($value <= 0)
+            return;
+
+        $p = round($value * 100 / 10);
+        $r1 = round($p * 314 / 100);
+        $r2 = 314 - $r1;
+
+        echo '<svg width="75" height="75" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#E1E1E1" stroke-width="12"/><circle cx="60" cy="60" r="50" transform="rotate(-90 60 60)" fill="none" stroke-dashoffset="314" stroke-dasharray="314"  stroke="dodgerblue" stroke-width="12" ><animate attributeName="stroke-dasharray" dur="3s" values="0,314;' . $r1 . ',' . $r2 . '" fill="freeze" /></circle><text x="60" y="63" fill="black" text-anchor="middle" dy="7" font-size="27">' . $value . '</text></svg>';
+    }
+
+    public static function getChance($position, $max = 1)
+    {
+        global $post;
+        if (!empty($post->ID))
+            $post_id = $post->ID;
+        else
+            $post_id = time();
+        mt_srand($post_id + $position);
+        return mt_rand(0, 1);
+    }
+
+    public static function getShopInfo(array $item)
+    {
+        if (!isset($item['domain']))
+            return;
+
+        $domain = $item['domain'];
+
+        if (self::$shop_info === null)
+        {
+            $merchants = GeneralConfig::getInstance()->option('merchants');
+            if (!$merchants)
+                $merchants = array();
+            foreach ($merchants as $merchant)
+            {
+                self::$shop_info[$merchant['name']] = $merchant['shop_info'];
+            }
+        }
+
+        if (isset(self::$shop_info[$domain]))
+            return self::$shop_info[$domain];
+        else
+            return '';
+    }
+
+    public static function printShopInfo(array $item, array $p = array())
+    {
+        if (!$shop_info = self::getShopInfo($item))
+            return;
+
+        $params = array(
+            'data-toggle' => 'cegg-popover',
+            'data-html' => 'true',
+            'data-placement' => 'left',
+            'data-title' => self::getMerhantName($item),
+            'data-content' => $shop_info,
+            'tabindex' => '0',
+            'data-trigger' => 'focus',
+        );
+
+        $params = array_merge($params, $p);
+
+        self::displayInfoIcon($params);
+    }
+
+    public static function displayInfoIcon($params = array())
+    {
+        echo '<i class="egg-ico-info-circle" ' . self::buildTagParams($params) . '></i>';
     }
 
 }

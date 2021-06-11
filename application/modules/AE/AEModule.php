@@ -17,8 +17,8 @@ use \Keywordrush\AffiliateEgg\ParserManager;
  * AEModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class AEModule extends AffiliateParserModule {
 
@@ -40,7 +40,7 @@ class AEModule extends AffiliateParserModule {
         return array(
             'name' => 'AE:' . $name,
             'description' => sprintf(__('Affiliate Egg parser for %s', 'content-egg'), $uri),
-            'docs_uri' => 'https://ce-docs.keywordrush.com/integrations/affiliateeggintegration#avoid-getting-blocked',
+            'docs_uri' => 'https://ce-docs.keywordrush.com/modules/affiliate-egg-integration#avoid-getting-blocked',
         );
     }
 

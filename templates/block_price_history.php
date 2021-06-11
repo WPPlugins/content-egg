@@ -17,7 +17,7 @@ $all_items = TemplateHelper::sortAllByPrice($data);
 $item = $all_items[0];
 $module_id = $item['module_id'];
 if (!$title)
-    $title = __('Price History for', 'content-egg-tpl') . ' ' . TextHelper::truncate($item['title'], 100);
+    $title = TemplateHelper::__('Price History for') . ' ' . TextHelper::truncate($item['title'], 100);
 ?>
 
 <div class="egg-container">

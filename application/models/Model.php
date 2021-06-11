@@ -268,5 +268,6 @@ abstract class Model {
             $this->getDb()->query($query);
         }
     }
+    
 
 }

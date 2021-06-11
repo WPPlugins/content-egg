@@ -153,7 +153,7 @@ class ProductTable extends MyListTable {
 
     private function print_modules_dropdown()
     {
-        $modules = ModuleManager::getInstance()->getAffiliteModulesList();
+        $modules = ModuleManager::getInstance()->getAffiliteModulesList(true);
         $selected_module_id = !empty($_GET['module_id']) ? TextHelper::clear(\wp_unslash($_GET['module_id'])) : '';
 
         echo '<select name="module_id" id="dropdown_module_id"><option value="">' . \esc_html__('Filter by module', 'content-egg') . '</option>';

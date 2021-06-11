@@ -98,7 +98,7 @@ class AmazonConfig extends AffiliateParserModuleConfig {
                 'section' => 'default',
             ),
             'entries_per_page_update' => array(
-                'title' => __('Results for updates ', 'content-egg'),
+                'title' => __('Results for updates and autoblogging', 'content-egg'),
                 'description' => __('Number of results for automatic updates and autoblogging.', 'content-egg') . ' ' .
                 __('It needs a bit more time to get more than 10 results in one request', 'content-egg'),
                 'callback' => array($this, 'render_input'),

@@ -36,16 +36,16 @@ defined('\ABSPATH') || exit;
 
                                     <?php if ($item['price']): ?>
                                         <span class="cegg-price">
-                                            <small><?php _e('Price', 'content-egg-tpl'); ?>:</small> <span class="cegg-price-color"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<span class="cegg-currency">', '</span>'); ?></span>
+                                            <small><?php TemplateHelper::_e('Price'); ?>:</small> <span class="cegg-price-color"><?php echo TemplateHelper::formatPriceCurrency($item['price'], $item['currencyCode'], '<span class="cegg-currency">', '</span>'); ?></span>
                                         </span>
                                     <?php endif; ?>
                                     <?php if (isset($item['stock_status']) && $item['stock_status'] == \ContentEgg\application\components\ContentProduct::STOCK_STATUS_OUT_OF_STOCK): ?>
-                                        <mark title="<?php echo \esc_attr(sprintf(__('Last updated on %s', 'content-egg-tpl'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id))); ?>" class="stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
+                                    <mark title="<?php echo \esc_attr(sprintf(TemplateHelper::__('Last updated on %s'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id))); ?>" class="stock-status status-<?php echo \esc_attr(TemplateHelper::getStockStatusClass($item)); ?>">
                                             <?php echo \esc_html(TemplateHelper::getStockStatusStr($item)); ?>
                                         </mark>
                                     <?php endif; ?>                            
                                     <?php if ($item['price']): ?>
-                                        <br><small class="text-muted"><?php _e('as of', 'content-egg-tpl'); ?> <?php echo TemplateHelper::getLastUpdateFormatted($module_id, $post_id); ?></small>
+                                        <br><small class="text-muted"><?php echo sprintf(TemplateHelper::__('as of %s'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id)); ?></small>
                                     <?php endif; ?>
                                 </div>
                                 <div class="col-md-5 col-sm-5 col-xs-12 text-muted">

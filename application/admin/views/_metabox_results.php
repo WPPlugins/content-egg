@@ -82,8 +82,7 @@ $isAffiliateParser = $module->isAffiliateParser();
                         <div style="padding:4px 0 8px 0;margin:0;">
                             <span class="text-muted">
                                 <span ng-show="data.last_update"><i class="glyphicon glyphicon-time"></i> <abbr title="<?php _e('Last updated:', 'content-egg'); ?> {{data.last_update * 1000| date:'medium'}}">{{data.last_update * 1000| date:'shortDate'}}</abbr></span>
-                                <mark ng-show="data.stock_status" ng-class="{
-                                                'outofstock': data.stock_status == - 1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
+                                <mark ng-show="data.stock_status == -1 || data.stock_status == 1" ng-class="{'outofstock': data.stock_status == -1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
                             </span>
                         </div>
                     <?php endif; ?>
