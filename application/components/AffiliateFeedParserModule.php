@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2019 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 abstract class AffiliateFeedParserModule extends AffiliateParserModule {
 
@@ -228,7 +228,7 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
     protected function processFeed($file)
     {
         $encoding = $this->config('encoding', 'UTF-8');
-        
+
         $handle = fopen($file, "r");
         $fields = array();
         $products = array();
@@ -240,9 +240,11 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         {
             if ($encoding == 'ISO-8859-1')
                 $data = array_map('utf8_encode', $data);
-            
+
             if (!$fields)
             {
+                // remove bom
+                $data = str_replace("\xEF\xBB\xBF", '', $data);
                 $fields = $data;
                 continue;
             }

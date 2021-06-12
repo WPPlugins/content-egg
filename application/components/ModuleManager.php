@@ -171,7 +171,12 @@ class ModuleManager {
                 break;
         }
         
-        if (count($result) < self::MAX_NUM_FEED_MODULES)
+        if (Plugin::isFree())
+            $max = 3;
+        else
+            $max = self::MAX_NUM_FEED_MODULES;
+        
+        if (count($result) < $max)
         {
             $num = count($result) + 1;
             $result[] = self::FEED_MODULES_PREFIX . '__' . $num;

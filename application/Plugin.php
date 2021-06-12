@@ -17,7 +17,7 @@ use ContentEgg\application\components\ExternalFeaturedImage;
  */
 class Plugin {
 
-    const version = '5.2.0';
+    const version = '5.2.1';
     const db_version = 53;
     const wp_requires = '4.6.1';
     const slug = 'content-egg';

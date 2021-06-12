@@ -327,7 +327,6 @@ class FeedModule extends AffiliateFeedParserModule {
             if (isset($data[$feed_field]))
                 $mapped_data[$field] = $data[$feed_field];
         }
-
         return $mapped_data;
     }
 
