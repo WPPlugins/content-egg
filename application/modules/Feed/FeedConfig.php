@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class FeedConfig extends AffiliateFeedParserModuleConfig {
 
@@ -42,7 +42,7 @@ class FeedConfig extends AffiliateFeedParserModuleConfig {
             ),
             'feed_url' => array(
                 'title' => __('Feed download URL', 'content-egg') . ' <span class="cegg_required">*</span>',
-                'description' => __('CSV format only.', 'content-egg') . ' ' .
+                'description' => __('CSV or XML format.', 'content-egg') . ' ' .
                 sprintf(__('Make sure your unzipped feed size is less than %s.', 'content-egg'), \WP_MAX_MEMORY_LIMIT),
                 'callback' => array($this, 'render_input'),
                 'default' => '',
@@ -60,6 +60,16 @@ class FeedConfig extends AffiliateFeedParserModuleConfig {
                     ),
                 ),
             ),
+            'feed_format' => array(
+                'title' => __('Feed format', 'content-egg') . ' <span class="cegg_required">*</span>',
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'csv' => __('CSV', 'content-egg'),
+                    'xml' => 'XML',
+                    'json' => 'JSON',
+                ),
+                'default' => 'csv',
+            ),            
             'archive_format' => array(
                 'title' => __('Archive format', 'content-egg') . ' <span class="cegg_required">*</span>',
                 'callback' => array($this, 'render_dropdown'),
@@ -116,8 +126,7 @@ class FeedConfig extends AffiliateFeedParserModuleConfig {
                         'message' => __('Please fill out all required mapping fields.', 'content-egg'),
                     ),
                 ),
-            ),
-            
+            ),            
             'deeplink' => array(
                 'title' => __('Deeplink', 'content-egg'),
                 'description' => __('Set this option only if your feed does not contain affiliate links.', 'content-egg'),
@@ -139,7 +148,10 @@ class FeedConfig extends AffiliateFeedParserModuleConfig {
         $value = isset($args['value'][$field_name]) ? $args['value'][$field_name] : '';
 
         $display_name = $field_name;
-        if (self::isMappingFieldRequared($field_name))
+        
+        if ($field_name == 'product node')
+            $display_name .= ' ' . __('(required for XML/JSON feed only)', 'content-egg');
+        elseif (self::isMappingFieldRequared($field_name))
             $display_name .= ' ' . __('(required)', 'content-egg');
         else
             $display_name .= ' ' . __('(optional)', 'content-egg');
@@ -171,6 +183,7 @@ class FeedConfig extends AffiliateFeedParserModuleConfig {
     public static function mappingFields()
     {
         return array(
+            'product node' => false,
             'id' => true,
             'title' => true,
             'description' => true,

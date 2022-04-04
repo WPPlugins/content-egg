@@ -67,14 +67,8 @@ class ProductModel extends Model {
 
     public function scanProducts()
     {
-        $module_ids = array_keys(ModuleManager::getInstance()->getAffiliateParsers(true, true));
-        $meta_keys = array();
-        foreach ($module_ids as $module_id)
-        {
-            $meta_keys[] = "'" . \esc_sql(ContentManager::META_PREFIX_DATA . $module_id) . "'";
-        }
-
         $per_page = 100;
+        $meta_keys = $this->getCeMetaKeys();        
         $sql_part = $this->getDb()->postmeta . ' WHERE meta_key IN (' . join(',', $meta_keys) . ') LIMIT ' . $per_page;
         $sql = 'SELECT SQL_CALC_FOUND_ROWS * FROM ' . $sql_part;
         $products = $this->getDb()->get_results($sql);
@@ -87,6 +81,18 @@ class ProductModel extends Model {
             $sql = 'SELECT * FROM ' . $sql_part . ' OFFSET ' . $offset;
             $this->processProducts($this->getDb()->get_results($sql));
         }
+    }
+    
+    private function getCeMetaKeys()
+    {
+        $module_ids = array_keys(ModuleManager::getInstance()->getAffiliateParsers(true, true));
+        $meta_keys = array();
+        foreach ($module_ids as $module_id)
+        {
+            $meta_keys[] = "'" . \esc_sql(ContentManager::META_PREFIX_DATA . $module_id) . "'";
+        }
+
+        return $meta_keys;
     }
 
     public function maybeScanProducts($forced = false)

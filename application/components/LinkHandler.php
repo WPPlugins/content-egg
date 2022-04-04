@@ -255,7 +255,8 @@ class LinkHandler {
          * This token expires in 12 hours!  Therefore   you need to set your script to update your feed at least 
          * once each 11 hours  , in order to guarantee the correct click tracking!  
          */
-        if (time() - $item['last_update'] < 11 * 3600)
+        
+        if (strstr($item['url'], 'splash?impression') && time() - $item['last_update'] < 111 * 3600)
             return $item['url'];
 
         $regex = trim($regex);
@@ -263,12 +264,24 @@ class LinkHandler {
         if (count($parts) != 2)
             return $url;
 
+        /*
         $path = parse_url($url, PHP_URL_PATH);
         $path = trim($path, "/");
         $path = preg_replace('/\.aspx$/', '', $path);
-
+        $path = explode('/', $path);
+        $path = end($path);
+        $path = explode('-', $path);
+        $path = end($path);
+        $keyword = $path;
+         * 
+         */
+        
+        $keyword = $item['title'];
+        $keyword = strtolower($keyword);
+        $keyword = str_replace(' ', '_', $keyword);
+        
         $partnerId = rtrim($parts[1], ']');
-        $api_url = 'https://quickshop.shoppydoo.it/' . urlencode($partnerId) . '/' . urlencode($path) . '.aspx?format=json&sort=price';
+        $api_url = 'https://quickshop.shoppydoo.it/' . urlencode($partnerId) . '/' . urlencode($keyword) . '.aspx?format=json&sort=price';
 
         $response = \wp_remote_get($api_url);
         if (\is_wp_error($response))

@@ -13,10 +13,11 @@
                 <span ng-show="result.domain" class="text-muted">&nbsp;&nbsp;<img src="https://www.google.com/s2/favicons?domain={{result.domain}}"> {{result.domain}}</span>
                 <span ng-show="result.features.length">&nbsp;&nbsp;<small class="text-muted"><?php _e('Attributes:', 'content-egg'); ?> {{result.features.length}}</small></span>
                 <span ng-show="result.ean">&nbsp;&nbsp;<small class="text-muted"><?php _e('EAN:', 'content-egg'); ?> {{result.ean}}</small></span>
-                <?php if ($module_id == 'Amazon'): ?>
+                <?php if ($module_id == 'Amazon' || $module_id == 'AmazonNoApi' || $module_id == 'Ebay2'): ?>
                     <span class="text-muted">
                         <br>
                         <small class="text-primary" ng-show="result.extra.IsPrimeEligible">PRIME</small>
+                        <small class="text-primary" ng-show="result.extra.priorityListing">Priority listing</small>
                         <small class="text-success" ng-show="result.extra.IsEligibleForSuperSaverShipping">Free Shipping<span ng-show="result.extra.IsAmazonFulfilled"> by Amazon</span></small>
                     </span>            
                 <?php endif; ?>

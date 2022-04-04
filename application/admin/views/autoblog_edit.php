@@ -30,8 +30,8 @@
             </p>    
         </div>    
         <form action="<?php echo add_query_arg('noheader', 'true'); ?>" id="form" method="POST"<?php if ($batch) echo ' enctype="multipart/form-data" accept-charset="utf-8"'; ?>>
-            <input type="hidden" name="nonce" value="<?php echo $nonce; ?>"/>
-            <input type="hidden" name="item[id]" value="<?php echo $item['id']; ?>"/>
+            <input type="hidden" name="nonce" value="<?php echo \esc_attr($nonce); ?>"/>
+            <input type="hidden" name="item[id]" value="<?php echo \esc_attr($item['id']); ?>"/>
             <div class="metabox-holder" id="poststuff">
                 <div id="post-body">
                     <div id="post-body-content">

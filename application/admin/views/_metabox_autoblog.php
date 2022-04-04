@@ -81,8 +81,8 @@ use ContentEgg\application\helpers\AdminHelper;
                                         ?>
                                     </ul>
                                     <div id="fragment-1">
-                                        
-                                        
+
+
                                         <div id="sug_btn_group" class="btn-group" data-toggle="buttons-radio" style="margin-bottom: 10px;">
                                             <input id="sug_google" name="sug_radio" value="sug_google" type="radio" checked="checked"><label for="sug_google">Google</label>
                                             <input id="sug_amazon" name="sug_radio" value="sug_amazon" type="radio"><label for="sug_amazon">Amazon</label>
@@ -330,7 +330,7 @@ use ContentEgg\application\helpers\AdminHelper;
             <td>
                 <?php
                 \wp_dropdown_users(array('name' => 'item[user_id]',
-                    'who' => 'authors', 'id' => 'user_id', 'selected' => $item['user_id']));
+                    'capability' => array('edit_posts'), 'id' => 'user_id', 'selected' => $item['user_id']));
                 ?>
                 <p class="description"><?php _e('This user will be author of posts.', 'content-egg'); ?></p>                
             </td>

@@ -49,14 +49,14 @@ use ContentEgg\application\helpers\TemplateHelper;
                     </div>
                 <?php endif; ?>
 
-                <?php if (!empty($amazon_last_updated)): ?>
-                    <div class="cegg-font60 cegg-lineheight15">
-                        <?php echo sprintf(TemplateHelper::__('as of %s'), $amazon_last_updated); ?>
-                        <?php TemplateHelper::printAmazonDisclaimer(); ?>
-                    </div>
-                <?php endif; ?>
-            <?php endif; ?>
 
+            <?php endif; ?>
+            <?php if ($item['module_id'] == 'Amazon' || $item['module_id'] == 'AmazonNoApi'): ?>
+                <div class="cegg-font60 cegg-lineheight15">
+                    <?php echo sprintf(TemplateHelper::__('as of %s'), TemplateHelper::dateFormatFromGmt($item['last_update'])); ?>
+                    <?php TemplateHelper::printAmazonDisclaimer(); ?>
+                </div>
+            <?php endif; ?>
         </div> 
     </div>                    
     <div class="col-md-2 col-sm-2 col-xs-12 cegg-btn-cell">        
@@ -71,7 +71,7 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </small>
             </div>
         <?php endif; ?>
-        
+
 
     </div>
 </div>

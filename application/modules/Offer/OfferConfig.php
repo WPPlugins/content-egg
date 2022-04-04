@@ -6,6 +6,7 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\AffiliateParserModuleConfig;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\helpers\CurrencyHelper;
 
 /**
  * OfferConfig class file
@@ -18,6 +19,8 @@ class OfferConfig extends AffiliateParserModuleConfig {
 
     public function options()
     {
+        $currencies = CurrencyHelper::getCurrenciesList();
+        
         $options = array(
             'save_img' => array(
                 'title' => __('Save images', 'content-egg'),
@@ -37,6 +40,12 @@ class OfferConfig extends AffiliateParserModuleConfig {
                     ),
                 ),
             ),
+            'default_currency' => array(
+                'title' => __('Default currency', 'content-egg'),
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array_combine($currencies, $currencies),
+                'default' => 'USD',
+            ),            
         );
         $parent = parent::options();
         unset($parent['ttl']);

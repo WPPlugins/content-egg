@@ -11,7 +11,7 @@ __('Sorted offers list with store logos', 'content-egg-tpl');
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\helpers\TextHelper;
 
-if (isset($data['Amazon']))
+if (isset($data['Amazon']) || isset($data['AmazonNoApi']))
     \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
 
 $all_items = TemplateHelper::sortAllByPrice($data, $order);
@@ -69,13 +69,13 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                                     <?php echo sprintf(TemplateHelper::__('%d used from %s'), $item['extra']['totalUsed'], TemplateHelper::formatPriceCurrency($item['extra']['lowestUsedPrice'], $item['currencyCode'])); ?>
                                 </div>
                             <?php endif; ?>
+                        <?php endif; ?>
 
-                            <?php if ($amazon_last_updated): ?>
-                                <div class="cegg-font60 cegg-lineheight15">
-                                    <?php echo sprintf(TemplateHelper::__('as of %s'), $amazon_last_updated); ?>
-                                    <?php TemplateHelper::printAmazonDisclaimer(); ?>
-                                </div>
-                            <?php endif; ?>
+                        <?php if ($item['module_id'] == 'Amazon' || $item['module_id'] == 'AmazonNoApi'): ?>
+                            <div class="cegg-font60 cegg-lineheight15">
+                                <?php echo sprintf(TemplateHelper::__('as of %s'), TemplateHelper::dateFormatFromGmt($item['last_update'])); ?>
+                                <?php TemplateHelper::printAmazonDisclaimer(); ?>
+                            </div>
                         <?php endif; ?>
 
                     </div> 
@@ -84,15 +84,15 @@ $amazon_last_updated = TemplateHelper::getLastUpdateFormattedAmazon($data);
                     <div class="cegg-btn-row">
                         <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger btn-block"><span><?php TemplateHelper::buyNowBtnText(true, $item, $btn_text); ?></span></a> 
                     </div>  
-        <?php if ($merchant = TemplateHelper::getMerchantName($item)): ?>
-            <div class="text-center">
-                <small class="text-muted title-case">
-                    <?php echo \esc_html($merchant); ?>
-                    <?php TemplateHelper::printShopInfo($item); ?>
-                </small>
-            </div>
-        <?php endif; ?>
-                    
+                    <?php if ($merchant = TemplateHelper::getMerchantName($item)): ?>
+                        <div class="text-center">
+                            <small class="text-muted title-case">
+                                <?php echo \esc_html($merchant); ?>
+                                <?php TemplateHelper::printShopInfo($item); ?>
+                            </small>
+                        </div>
+                    <?php endif; ?>
+
                 </div>
             </div>
         <?php endforeach; ?>

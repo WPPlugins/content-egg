@@ -12,13 +12,14 @@ use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\components\BlockTemplateManager;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ContentProduct;
+use ContentEgg\application\helpers\TemplateHelper;
 
 /**
  * ModuleViewer class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com
- * @copyright Copyright &copy; 2020 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ModuleViewer {
 
@@ -84,11 +85,6 @@ class ModuleViewer {
         else
             $post_id = -1;
 
-        /*
-          if (!is_single() && !is_page)
-          return $content;
-         * 
-         */
         $top_modules_priorities = array();
         $bottom_modules_priorities = array();
         foreach (ModuleManager::getInstance()->getModules(true) as $module_id => $module)
@@ -168,6 +164,15 @@ class ModuleViewer {
                 }
             }
         }
+        
+        // sort
+        if (!empty($params['sort']))
+        {
+            if ($params['sort'] == 'reverse')
+                $data = array_reverse ($data);
+            elseif ($params['sort'] == 'price' || $params['sort'] == 'discount')
+                $data = TemplateHelper::sortByPrice($data, $params['order'], $params['sort']);
+        }
 
         $module = ModuleManager::factory($module_id);
         $keyword = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
@@ -218,7 +223,7 @@ class ModuleViewer {
             $disable_features = $params['disable_features'];
         else
             $disable_features = 0;
-        
+
         if (isset($params['btn_text']))
             $btn_text = $params['btn_text'];
         else
@@ -281,6 +286,8 @@ class ModuleViewer {
             if (!isset($params['shortcoded']) || (bool) $params['shortcoded'])
                 Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
         }
+        
+        
         if (!$data)
             return;
 

@@ -14,8 +14,8 @@ use ContentEgg\application\components\ContentProduct;
  * OfferModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class OfferModule extends AffiliateParserModule {
 
@@ -70,7 +70,7 @@ class OfferModule extends AffiliateParserModule {
                 $custom = $item['extra']['priceXpath'];
             else
                 $custom = '';
-            
+
             if (!isset($item['extra']['priceXpath']))
                 $item['extra']['priceXpath'] = '';
             if (!$priceXpath = $this->getXpath($item['domain'], $item['extra']['priceXpath']))
@@ -96,17 +96,17 @@ class OfferModule extends AffiliateParserModule {
                 $items[$key]['extra']['last_error'] = $e->getMessage();
                 continue;
             }
-            
+
             if ($items[$key]['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
                 $items[$key]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
-            
+
             if (!$price)
             {
                 $items[$key]['extra']['last_error'] = 'XPath is unable to find price value.';
                 continue;
             }
-            
-            // assign new price   
+
+            // assign new price
             $items[$key]['price'] = (float) TextHelper::parsePriceAmount($price);
         }
         return $items;
@@ -128,10 +128,13 @@ class OfferModule extends AffiliateParserModule {
             $item['priceOld'] = (float) TextHelper::parsePriceAmount($item['priceOld']);
             $item['rating'] = TextHelper::ratingPrepare($item['rating']);
 
-            if (!$item['extra']['deeplink'] && $original_domain = TextHelper::findOriginalDomain($item['orig_url']))
-                $item['domain'] = $original_domain;
-            else
-                $item['domain'] = TextHelper::getHostName($item['orig_url']);
+            if (!$item['domain'])
+            {
+                if (!$item['extra']['deeplink'] && $original_domain = TextHelper::findOriginalDomain($item['orig_url']))
+                    $item['domain'] = $original_domain;
+                else
+                    $item['domain'] = TextHelper::getHostName($item['orig_url']);
+            }
 
             if (!$item['title'])
                 continue;

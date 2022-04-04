@@ -9,7 +9,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2019 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 abstract class AffiliateFeedParserModuleConfig extends AffiliateParserModuleConfig {
 
@@ -61,8 +61,13 @@ abstract class AffiliateFeedParserModuleConfig extends AffiliateParserModuleConf
                 'default' => false,
                 'section' => 'default',
         )));
-        
-        $options['update_mode']['dropdown_options'] = array('cron' => __('Cron', 'content-egg'));
+
+        $options['update_mode']['dropdown_options'] = array(
+            'cron' => __('Cron', 'content-egg') . ' (' . __('recommended', 'content-egg') . ')',
+            'visit' => __('Page view', 'content-egg'),
+            'visit_cron' => __('Page view + Cron', 'content-egg'),
+        );
+
         $options['update_mode']['default'] = 'cron';
         $options['update_mode']['validator'][] = array(
             'call' => array($this, 'emptyLastImportDate'),
@@ -78,7 +83,7 @@ abstract class AffiliateFeedParserModuleConfig extends AffiliateParserModuleConf
 
         // download feed in background
         $hook = 'cegg_' . $this->getModuleId() . '_init_products';
-        
+
         if ($this->option('is_active') && !\wp_next_scheduled($hook))
         {
             \wp_schedule_single_event(time() + 1, $hook, array('module_id' => $this->getModuleId()));

@@ -13,7 +13,7 @@ $search_index = $module->config('search_index');
 <?php if (count($locales) > 1): ?>
     <select class="input-sm col-md-4" ng-model="query_params.Amazon.locale" ng-init="query_params.Amazon.locale = '<?php echo $default_locale; ?>'">
         <?php foreach ($locales as $value => $name): ?>
-            <option value="<?php echo $value; ?>"><?php echo $name; ?></option>
+            <option value="<?php echo \esc_attr($value); ?>"><?php echo \esc_html($name); ?></option>
         <?php endforeach; ?>
     </select>
 <?php endif; ?>

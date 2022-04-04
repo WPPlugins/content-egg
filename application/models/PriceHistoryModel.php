@@ -280,7 +280,14 @@ class PriceHistoryModel extends Model {
             ORDER BY pchange ' . $order . '
             LIMIT ' . $limit;
         $results = $this->getDb()->get_results($sql, \ARRAY_A);
-        return $results;
+
+        $return = array();
+        foreach ($results as $i => $r)
+        {
+            if (\get_post_status($r['post_id']) == 'publish')
+                $return[] = $r;
+        }
+        return $return;
     }
 
 }

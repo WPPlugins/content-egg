@@ -8,8 +8,8 @@ use ContentEgg\application\helpers\TextHelper;
  * RestClient class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  *
  * Simple Rest Client
  * @todo: PUT/DELETE Request
@@ -17,6 +17,7 @@ use ContentEgg\application\helpers\TextHelper;
 class RestClient {
 
     protected static $timeout = 15; //sec
+    protected static $useragent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:93.0) Gecko/20100101 Firefox/93.0';
 
     /**
      * Endpoint uri of this web service
@@ -82,7 +83,7 @@ class RestClient {
             'sslverify' => false,
             'redirection' => 5,
             'timeout' => static::$timeout,
-            'user-agent' => 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10.15; rv:88.0) Gecko/20100101 Firefox/88.0',
+            'user-agent' => static::$useragent,
         );
         if ($opts)
             $_opts = $opts + $_opts;
@@ -118,6 +119,11 @@ class RestClient {
     {
         $this->_custom_header = $headers;
     }
+    
+    public function addCustomHeaders($headers = array())
+    {
+        $this->_custom_header = array_merge($this->_custom_header, $headers);
+    }    
 
     /**
      * Performs an HTTP GET request

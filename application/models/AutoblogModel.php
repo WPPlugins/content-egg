@@ -16,7 +16,7 @@ use ContentEgg\application\admin\GeneralConfig;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class AutoblogModel extends Model {
 
@@ -259,7 +259,7 @@ class AutoblogModel extends Model {
             $module = ModuleManager::getInstance()->factory($module_id);
             try
             {
-                $data = $module->doRequest($module_keywords[$module_id], $autoblog, true);
+                $data = $module->doMultipleRequests($module_keywords[$module_id], $autoblog, true);
             } catch (\Exception $e)
             {
                 // error

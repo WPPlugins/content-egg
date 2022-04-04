@@ -4,7 +4,7 @@ defined('\ABSPATH') || exit;
 use ContentEgg\application\helpers\TemplateHelper;
 ?>
 
-<div class="row-products row">
+<div class="row-products row" id="my-comparison-block">
     <div class="col-md-2 col-sm-2 col-xs-3 cegg-image-cell">
 
         <div class="cegg-position-container2">

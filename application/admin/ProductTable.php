@@ -14,8 +14,8 @@ use ContentEgg\application\components\ModuleManager;
  * ProductTable class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2018 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class ProductTable extends MyListTable {
 
@@ -57,6 +57,8 @@ class ProductTable extends MyListTable {
         $edit_link = \get_edit_post_link($item['post_id']) . '#' . $item['module_id'] . '-' . $item['unique_id'];
         $actions = array(
             'post_id' => sprintf(__('Post ID: %d', 'content-egg'), $item['post_id']),
+            'view' => sprintf('<a href="%s">%s</a>', \get_post_permalink($item['post_id']), __('View', 'content-egg')),
+            
             'edit' => sprintf('<a href="%s">%s</a>', \esc_url($edit_link), __('Edit', 'content-egg')),
         );
         if ($item['url'])
@@ -199,7 +201,7 @@ class ProductTable extends MyListTable {
 
         if (isset($_GET['module_id']) && $_GET['module_id'] !== '')
         {
-            $module_id = TextHelper::clear(\wp_unslash($_GET['module_id']));
+            $module_id = TextHelper::clear(\sanitize_text_field(\wp_unslash($_GET['module_id'])));
             if (ModuleManager::getInstance()->moduleExists($module_id))
             {
                 if ($where)
@@ -223,7 +225,7 @@ class ProductTable extends MyListTable {
         foreach ($statuses as $status_id => $status_name)
         {
             $total = ProductModel::model()->count('stock_status = ' . (int) $status_id);
-            $class = (isset($_REQUEST['stock_status']) && $_REQUEST['stock_status'] !== '' && (int) $_REQUEST['stock_status'] == $status_id) ? ' class="current"' : '';
+            $class = (isset($_REQUEST['stock_status']) && $_REQUEST['stock_status'] !== '' && \sanitize_text_field($_REQUEST['stock_status']) == $status_id) ? ' class="current"' : '';
             $status_links[$status_id] = '<a href="' . $admin_url . '&stock_status=' . (int) $status_id . '"' . $class . '>' . \esc_html($status_name);
             $status_links[$status_id] .= sprintf(' <span class="count">(%s)</span></a>', \number_format_i18n($total));
         }

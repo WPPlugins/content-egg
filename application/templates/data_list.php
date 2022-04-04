@@ -3,7 +3,7 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 
-if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
+if (TemplateHelper::isModuleDataExist($items, 'Amazon', 'AmazonNoApi'))
     \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
 
 \wp_enqueue_script('bootstrap-popover');
@@ -21,7 +21,7 @@ if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
         <?php endforeach; ?>
     </div>   
 
-    <?php if ($module_id == 'Amazon'): ?>
+    <?php if ($module_id == 'Amazon' || $module_id == 'AmazonNoApi'): ?>
         <div class="row cegg-no-top-margin">
             <div class="col-md-12 text-right text-muted">
                 <small>

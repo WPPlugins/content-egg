@@ -15,7 +15,7 @@ use ContentEgg\application\Plugin;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 abstract class ParserModule extends Module {
 
@@ -168,5 +168,50 @@ abstract class ParserModule extends Module {
         else
             return false;
     }      
-
+    
+    public function doMultipleRequests($keyword, $query_params = array(), $is_autoupdate = false)
+    {        
+        if (!\apply_filters('cegg_disable_multiple_keywords', false))
+            $keywords = explode(',', $keyword, 10);
+        else
+            $keywords = array($keyword);
+        
+        $keywords = array_map('trim', $keywords);
+            
+        $results = array();
+        foreach ($keywords as $i => $keyword)
+        {
+            if ($i && $this->getId() == 'Amazon')
+                sleep (1);
+            
+            $results = array_merge($results, $this->doRequest($keyword, $query_params, $is_autoupdate));
+        }
+        
+        $results = self::filterDuplicateItems($results);
+        return $results;
+    }
+    
+    private static function filterDuplicateItems(array $items)
+    {
+        $results = array();
+        foreach ($items as $item)
+        {
+            $dup = false;
+            foreach ($results as $result)
+            {
+                if ($item->unique_id == $result->unique_id)
+                {
+                    $dup = true;
+                    break;
+                }
+            }
+            
+            if (!$dup)
+                $results[] = $item;
+            
+        }
+        
+        return $results;
+    }
+    
 }

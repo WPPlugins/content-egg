@@ -52,10 +52,11 @@ class Installer {
         self::requirements();
 
         ModuleUpdateScheduler::addScheduleEvent();
-        if (AutoblogModel::isActiveAutoblogs())
-            AutoblogScheduler::addScheduleEvent();
         \add_option(Plugin::slug . '_do_activation_redirect', true);
+        \add_option(Plugin::slug . '_first_activation_date', time());
         self::upgradeTables();
+        if (AutoblogModel::isActiveAutoblogs())
+            AutoblogScheduler::addScheduleEvent();        
     }
 
     public static function deactivate()

@@ -8,8 +8,8 @@ defined('\ABSPATH') || exit;
  * Config class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 abstract class Config {
 
@@ -48,8 +48,11 @@ abstract class Config {
         $this->page_slug = $this->page_slug();
     }
 
-    public function option($opt_name)
+    public function option($opt_name, $default = null)
     {
+        if ($default !== null && !$this->option_exists($opt_name))
+            return $default;
+
         return $this->get_current($opt_name);
     }
 
@@ -140,7 +143,7 @@ abstract class Config {
                 $params['render_after'] = $field['render_after'];
             if (empty($field['section']))
                 $field['section'] = 'default';
-            
+
             // section
             if (!isset($sections[$field['section']]))
             {
@@ -234,23 +237,33 @@ abstract class Config {
 
     public function render_checkbox_list($args)
     {
-        echo '<div class="cegg-checkboxgroup">';
-        foreach ($args['checkbox_options'] as $value => $name)
+        if (empty($args['checkbox_options']))
         {
-            if (in_array($value, $args['value']))
-                $checked = ' checked="checked" ';
-            else
-                $checked = '';
+            echo '-';
+            return;
+        }
 
-            echo '<div class="cegg-checkbox">';
-            echo '<label for="' . esc_attr($args['label_for'] . '-' . $value) . '">';
-            echo '<input type="checkbox" name="' . esc_attr($args['option_name']) . '['
-            . esc_attr($args['name']) . '][' . esc_attr($value) . ']" id="'
-            . esc_attr($args['label_for'] . '-' . $value), '"'
-            . $checked . ' value="' . esc_attr($value) . '" />';
-            echo esc_html($name);
-            echo '</label>';
-            echo '</div>';
+        echo '<div class="cegg-checkboxgroup">';
+
+        if ($args['checkbox_options'] && is_array($args['checkbox_options']))
+        {
+            foreach ($args['checkbox_options'] as $value => $name)
+            {
+                if (in_array($value, $args['value']))
+                    $checked = ' checked="checked" ';
+                else
+                    $checked = '';
+
+                echo '<div class="cegg-checkbox">';
+                echo '<label for="' . esc_attr($args['label_for'] . '-' . $value) . '">';
+                echo '<input type="checkbox" name="' . esc_attr($args['option_name']) . '['
+                . esc_attr($args['name']) . '][' . esc_attr($value) . ']" id="'
+                . esc_attr($args['label_for'] . '-' . $value), '"'
+                . $checked . ' value="' . esc_attr($value) . '" />';
+                echo esc_html($name);
+                echo '</label>';
+                echo '</div>';
+            }
         }
         echo '</div>';
         if ($args['description'])

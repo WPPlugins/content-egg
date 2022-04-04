@@ -47,6 +47,7 @@ class RssParser extends RestClient {
             $this->setUri($uri);
         } else
             throw new \Exception('No valid URI scheme was provided. ');
+        
 
         $path = '';
         if (isset($url_parts['path']))

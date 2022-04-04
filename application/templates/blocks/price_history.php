@@ -42,8 +42,8 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <td><?php echo TemplateHelper::formatDate($price['date']); ?></td>
             </tr>
         </table>
-        <?php $since = TemplateHelper::priceHistorySinceDate($item['unique_id'], $module_id); ?>
-        <div class='text-right text-muted'><?php echo sprintf(__('Since %s'), TemplateHelper::formatDate($since)); ?></div>
+        <?php $since = TemplateHelper::priceHistorySinceDate($item['unique_id'], $module_id);  ?>
+        <div class='text-right text-muted'><?php echo sprintf(TemplateHelper::__('Since %s'), TemplateHelper::formatDate($since)); ?></div>
     </div>
     <div class='col-md-5'>
         <h4><?php TemplateHelper::_e('Last price changes'); ?></h4>

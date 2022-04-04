@@ -33,9 +33,9 @@ $message = '';
 
 
         <form id="cegg-products-table" method="GET">
-            <input type="hidden" name="page" value="<?php echo \esc_attr($_REQUEST['page']); ?>"/>
+            <input type="hidden" name="page" value="content-egg-product"/>
             <?php if (isset($_REQUEST['stock_status'])): ?>
-                <input type="hidden" name="stock_status" value="<?php echo \esc_attr($_REQUEST['stock_status']); ?>"/>
+                <input type="hidden" name="stock_status" value="<?php echo \esc_attr(\sanitize_text_field($_REQUEST['stock_status'])); ?>"/>
             <?php endif; ?>
             <?php $table->views(); ?>
             <?php $table->search_box(__('Search products', 'content-egg'), 'key'); ?>

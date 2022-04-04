@@ -211,7 +211,7 @@ $barcodes = array(
             </div>
             <?php foreach ($current_items as $item): ?>
                 <div class="col-xs-6 col-md-5 text-center">
-                    <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger"><?php TemplateHelper::buyNowBtnText(); ?></a>
+                    <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>" class="btn btn-danger"><?php TemplateHelper::buyNowBtnText(true, $item); ?></a>
                 </div>
             <?php endforeach; ?>
         </div>  

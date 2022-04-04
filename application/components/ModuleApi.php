@@ -13,8 +13,8 @@ use ContentEgg\application\helpers\InputHelper;
  * ModuleApi class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class ModuleApi {
 
@@ -65,7 +65,7 @@ class ModuleApi {
 
         try
         {
-            $data = $parser->doRequest($keyword, $query);
+            $data = $parser->doMultipleRequests($keyword, $query);
             foreach ($data as $key => $item)
             {
                 if (!$item->unique_id)

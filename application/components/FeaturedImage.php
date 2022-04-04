@@ -14,8 +14,8 @@ use ContentEgg\application\components\ExternalFeaturedImage;
  * FeaturedImage class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class FeaturedImage {
 
@@ -144,6 +144,7 @@ class FeaturedImage {
     {
         require_once(ABSPATH . 'wp-admin/includes/image.php');
 
+        $title = \sanitize_text_field($title);
         $filetype = \wp_check_filetype(basename($img_file), null);
         $attachment = array(
             'guid' => $img_file,
@@ -155,6 +156,9 @@ class FeaturedImage {
         $attach_id = \wp_insert_attachment($attachment, $img_file, $post_id);
         $attach_data = \wp_generate_attachment_metadata($attach_id, $img_file);
         \wp_update_attachment_metadata($attach_id, $attach_data);
+        if ($title)
+            \update_post_meta($attach_id, '_wp_attachment_image_alt', $title);        
+
         return \set_post_thumbnail($post_id, $attach_id);
     }
 

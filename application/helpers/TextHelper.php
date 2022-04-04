@@ -8,8 +8,8 @@ defined('\ABSPATH') || exit;
  * TextHelper class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2014 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class TextHelper {
 
@@ -158,7 +158,7 @@ class TextHelper {
                 {
                     preg_match_all('/<[\w]+[^>]*>/s', $truncate, $lastTagMatches);
                     $lastTag = array_pop($lastTagMatches[0]);
-                    $spacepos = mb_strrpos($truncate, $lastTag, 'UTF-8') + mb_strlen($lastTag, 'UTF-8');
+                    $spacepos = mb_strrpos($truncate, $lastTag, 0, 'UTF-8') + mb_strlen($lastTag, 'UTF-8');
                 }
                 $bits = mb_substr($truncate, $spacepos, null, 'UTF-8');
                 preg_match_all('/<\/([a-z]+)>/', $bits, $droppedTags, PREG_SET_ORDER);
@@ -234,8 +234,7 @@ class TextHelper {
     public static function clear_utf8($str)
     {
         $str = str_replace('/', ' ', $str);
-        $str = str_replace(',', ' ', $str);
-        $str = preg_replace("/[^\pL\s\d\-\.\+_]+/ui", '', $str);
+        $str = preg_replace("/[^\pL\s\d\-\.\+_\,]+/ui", '', $str);
         $str = preg_replace("/\s+/ui", ' ', $str);
         return $str;
     }
@@ -496,23 +495,23 @@ class TextHelper {
      */
     public static function isEan($barcode)
     {
-        $barcode = self::fixEan($barcode);
+            $barcode = self::fixEan($barcode);
 
-        if (!preg_match("/^[0-9]{13}$/", $barcode))
+            if (!preg_match("/^[0-9]{13}$/", $barcode))
+                return false;
+
+            $digits = (string) $barcode;
+            $even_sum = $digits[1] + $digits[3] + $digits[5] +
+                    $digits[7] + $digits[9] + $digits[11];
+            $even_sum_three = $even_sum * 3;
+            $odd_sum = $digits[0] + $digits[2] + $digits[4] +
+                    $digits[6] + $digits[8] + $digits[10];
+            $total_sum = $even_sum_three + $odd_sum;
+            $next_ten = (ceil($total_sum / 10)) * 10;
+            $check_digit = $next_ten - $total_sum;
+            if ($check_digit == $digits[12])
+                return true;
             return false;
-
-        $digits = (string) $barcode;
-        $even_sum = $digits[1] + $digits[3] + $digits[5] +
-                $digits[7] + $digits[9] + $digits[11];
-        $even_sum_three = $even_sum * 3;
-        $odd_sum = $digits[0] + $digits[2] + $digits[4] +
-                $digits[6] + $digits[8] + $digits[10];
-        $total_sum = $even_sum_three + $odd_sum;
-        $next_ten = (ceil($total_sum / 10)) * 10;
-        $check_digit = $next_ten - $total_sum;
-        if ($check_digit == $digits[12])
-            return true;
-        return false;
     }
 
     public static function fixEan($barcode)
@@ -551,7 +550,7 @@ class TextHelper {
 
     public static function ratingPrepare($rating, $min_rating = 1, $max_rating = 5)
     {
-        $rating = (int) $rating;
+        $rating = (float) $rating;
         $rating = abs(round($rating));
         if ($rating < $min_rating || $rating > $max_rating)
             return null;
@@ -695,5 +694,5 @@ class TextHelper {
 
         return false;
     }
-
+   
 }

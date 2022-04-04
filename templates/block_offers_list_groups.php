@@ -23,7 +23,7 @@ if (!$groups = TemplateHelper::getGroupsList($data, $groups))
     <ul class="nav nav-tabs">
         <?php foreach ($groups as $i => $group): ?>
             <?php $group_ids[$i] = TemplateHelper::generateGlobalId('cegg-list-'); ?>
-            <li<?php if ($i == 0): ?> class="active"<?php endif; ?>><a data-toggle="egg-tab" href="#<?php echo \esc_attr($group_ids[$i]); ?>"><?php echo \esc_html($group); ?></a></li>
+            <li<?php if ($i == 0): ?> class="active"<?php endif; ?>><a style="cursor: pointer" data-toggle="egg-tab" data-target="#<?php echo \esc_attr($group_ids[$i]); ?>"><?php echo \esc_html($group); ?></a></li>
         <?php endforeach; ?>
     </ul>
     <div class="tab-content">

@@ -37,14 +37,19 @@ $ratings = TemplateHelper::generateStaticRatings(count($all_items));
                     <?php endif; ?>
                 </div>
                 <div class="col-md-6 col-sm-6 col-xs-6 cegg-desc-cell">
-                    
-                    <?php if ($i == 0 && TemplateHelper::getChance($i)): ?>
-                        <span class="label label-success">&check; <?php echo __('Best choice', 'content-egg-tpl'); ?></span>
-                    <?php elseif ($i == 1 && TemplateHelper::getChance($i)): ?>
-                        <span class="label label-success"><?php echo __('Recommended', 'content-egg-tpl'); ?></span>
-                    <?php elseif ($i == 2 && TemplateHelper::getChance($i)): ?>
-                        <span class="label label-success"><?php echo __('High quality', 'content-egg-tpl'); ?></span>
+
+                    <?php if (strstr($item['description'], 'class="label')): ?>
+                        <?php echo $item['description']; ?>
+                    <?php else: ?>
+                        <?php if ($i == 0 && TemplateHelper::getChance($i)): ?>
+                            <span class="label label-success">&check; <?php echo __('Best choice', 'content-egg-tpl'); ?></span>
+                        <?php elseif ($i == 1 && TemplateHelper::getChance($i)): ?>
+                            <span class="label label-success"><?php echo __('Recommended', 'content-egg-tpl'); ?></span>
+                        <?php elseif ($i == 2 && TemplateHelper::getChance($i)): ?>
+                            <span class="label label-success"><?php echo __('High quality', 'content-egg-tpl'); ?></span>
+                        <?php endif; ?>
                     <?php endif; ?>
+
                     <div class="cegg-no-top-margin cegg-list-logo-title">
                         <a<?php TemplateHelper::printRel(); ?> target="_blank" href="<?php echo $item['url']; ?>"><?php echo \esc_html(TemplateHelper::truncate($item['title'], 100)); ?></a>
                     </div>

@@ -3,7 +3,7 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 
-if (TemplateHelper::isModuleDataExist($items, 'Amazon'))
+if (TemplateHelper::isModuleDataExist($items, 'Amazon', 'AmazonNoApi'))
     \wp_enqueue_script('cegg-frontend', \ContentEgg\PLUGIN_RES . '/js/frontend.js', array('jquery'));
 
 
@@ -36,5 +36,14 @@ $col_size = ceil(12 / $cols);
         </div>
     </div>
 
-
+    <?php if ($module_id == 'Amazon' || $module_id == 'AmazonNoApi'): ?>
+        <div class="row cegg-no-top-margin">
+            <div class="col-md-12 text-right text-muted">
+                <small>
+                    <?php echo sprintf(TemplateHelper::__('Last updated on %s'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id)); ?>
+                    <?php TemplateHelper::printAmazonDisclaimer(); ?>                    
+                </small>
+            </div>
+        </div>        
+    <?php endif; ?>
 </div>

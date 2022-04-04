@@ -297,7 +297,7 @@ class GeneralConfig extends Config {
                     'absint',
                     array(
                         'call' => array('\ContentEgg\application\helpers\FormValidator', 'less_than_equal_to'),
-                        'arg' => 365,
+                        'arg' => 1875,
                         'message' => sprintf(__('The field "%s" can\'t be more than %d.', 'content-egg'), __('Price history', 'content-egg'), 365),
                     ),
                 ),

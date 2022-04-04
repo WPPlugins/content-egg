@@ -73,7 +73,11 @@
                                 <div class="col-md-6" style="padding:0px;">
                                     <input type="text" placeholder="<?php _e('Product URL', 'content-egg'); ?> (<?php _e('required', 'content-egg'); ?>)" ng-model="data.orig_url" class="form-control" style="margin-bottom: 5px;">
                                 </div>
-                                <div class="col-md-6" style="padding-right:0px;">
+                                <div class="col-md-2" style="padding-right:0px;">
+                                    <input type="text" placeholder="<?php _e('Domain', 'content-egg'); ?>" ng-model="data.domain" class="form-control" style="margin-bottom: 5px;">
+                                
+                                </div>
+                                <div class="col-md-4" style="padding-right:0px;">
                                     <input type="text" placeholder="<?php _e('Custom Deeplink', 'content-egg'); ?>" ng-model="data.extra.deeplink" class="form-control" style="margin-bottom: 5px;">
                                 </div>
                             </div>            
@@ -94,7 +98,8 @@
                                     <input type="text" placeholder="<?php _e('Old Price', 'content-egg'); ?>" ng-model="data.priceOld" class="form-control">
                                 </div>
                                 <div class="col-md-1" style="padding-right:0px;">
-                                    <select class="form-control" ng-model="data.currencyCode">
+                                    
+                                    <select class="form-control" ng-model="data.currencyCode" ng-init="data.currencyCode = data.currencyCode || '<?php echo $module->getConfigInstance()->option('default_currency');?>'">
                                         <?php foreach (\ContentEgg\application\helpers\CurrencyHelper::getCurrenciesList() as $currency): ?>
                                             <option value="<?php echo \esc_attr($currency); ?>"><?php echo \esc_html($currency); ?></option>
                                         <?php endforeach; ?>

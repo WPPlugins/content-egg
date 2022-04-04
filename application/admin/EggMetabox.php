@@ -11,14 +11,15 @@ use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\components\ContentCoupon;
 use ContentEgg\application\components\ExtraData;
+use ContentEgg\application\components\LManager;
 use ContentEgg\application\Plugin;
 
 /**
  * EggMetabox class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  */
 class EggMetabox {
 
@@ -26,6 +27,9 @@ class EggMetabox {
 
     public function __construct()
     {
+        if (Plugin::isActivated() && LManager::isNulled())
+            return;
+        
         \add_action('add_meta_boxes', array($this, 'addMetabox'));
         \add_action('save_post', array($this, 'saveMeta'));
     }
@@ -76,7 +80,11 @@ class EggMetabox {
 
         PluginAdmin::render('metabox_general');
 
-        foreach (ModuleManager::getInstance()->getModules(true) as $module)
+        $modules = ModuleManager::getInstance()->getModules(true);
+        $module_ids = \apply_filters('content_egg_metabox_modules', array_keys($modules));
+        $modules = array_intersect_key($modules, array_flip($module_ids));
+        
+        foreach ($modules as $module)
         {
             $module->enqueueScripts();
             $module->renderMetaboxModule();
@@ -152,7 +160,6 @@ class EggMetabox {
 
         // blank Coupon
         $coupon = new ContentCoupon;
-        //$content->extra = new ExtraDataC;
         $this->addAppParam('contentCoupon', $coupon);
     }
 

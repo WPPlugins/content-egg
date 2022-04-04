@@ -13,14 +13,14 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 abstract class AffiliateFeedParserModule extends AffiliateParserModule {
 
     const TRANSIENT_LAST_IMPORT_DATE = 'cegg_products_last_import_';
-    const PRODUCTS_TTL = 86400;
+    const PRODUCTS_TTL = 43200;
     const MULTIPLE_INSERT_ROWS = 50;
-    const IMPORT_TIME_LIMT = 300;
+    const IMPORT_TIME_LIMT = 600;
     const DATAFEED_DIR_NAME = 'cegg-datafeeds';
     const TRANSIENT_LAST_IMPORT_ERROR = 'cegg_last_import_error_';
 
@@ -139,10 +139,15 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         return false;
     }
 
+    public static function getProductsTtl()
+    {
+        return \apply_filters('cegg_feed_products_ttl', self::PRODUCTS_TTL);
+    }
+
     public function isImportTime()
     {
         $last_export = $this->getLastImportDate();
-        if (!$last_export || (time() - $last_export > self::PRODUCTS_TTL))
+        if (!$last_export || (time() - $last_export > self::getProductsTtl()))
             return true;
         else
             return false;
@@ -227,6 +232,17 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
 
     protected function processFeed($file)
     {
+        $format = $this->config('feed_format', 'csv');
+        if ($format == 'xml')
+            $this->processFeedXml($file);
+        elseif ($format == 'json')
+            $this->processFeedJson($file);
+        else
+            $this->processFeedCsv($file);
+    }
+
+    protected function processFeedCsv($file)
+    {
         $encoding = $this->config('encoding', 'UTF-8');
 
         $handle = fopen($file, "r");
@@ -242,14 +258,21 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
                 $data = array_map('utf8_encode', $data);
 
             if (!$fields)
-            {
-                // remove bom
                 $data = str_replace("\xEF\xBB\xBF", '', $data);
+
+            $data = array_map(function($item) {
+                return trim($item, ' \'"');
+            }, $data);
+
+            if (!$fields)
+            {
                 $fields = $data;
                 continue;
             }
+
             if (count($fields) != count($data))
                 continue;
+
             $data = array_combine($fields, $data);
 
             try
@@ -257,6 +280,8 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
                 $product = $this->feedProductPrepare($data);
             } catch (\Exception $e)
             {
+                if ($i > 10)
+                    continue;
                 $this->setLastImportError($e->getMessage());
                 fclose($handle);
                 return;
@@ -267,8 +292,10 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
 
             if (!empty($product['ean']))
                 $product['ean'] = TextHelper::fixEan($product['ean']);
+
             if ($in_stock_only && $product['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
                 continue;
+
             $products[] = $product;
             $i++;
             if ($i % static::MULTIPLE_INSERT_ROWS == 0)
@@ -279,8 +306,164 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
         }
         if ($products)
             $this->product_model->multipleInsert($products, static::MULTIPLE_INSERT_ROWS);
+    }
 
-        fclose($handle);
+    protected function processFeedXml($file)
+    {
+        $uniqueNode = $this->getProductNode();
+        if (!$uniqueNode)
+            $uniqueNode = 'offer';
+
+        $streamer = \ContentEgg\application\vendor\XmlStringStreamer\XmlStringStreamer::createUniqueNodeParser($file, array('uniqueNode' => $uniqueNode));
+        $in_stock_only = $this->config('in_stock', false);
+        $i = 0;
+        $products = array();
+
+        libxml_use_internal_errors(true);
+
+        $encoding = $this->config('encoding', 'UTF-8');
+
+        while ($node_string = $streamer->getNode())
+        {
+            if ($encoding != 'UTF-8')
+                $node_string = iconv($encoding, 'UTF-8//TRANSLIT//IGNORE', $node_string);
+
+            $node = simplexml_load_string($node_string);
+            if ($node === false)
+            {
+                $err_mess = 'Cannot load xml source.';
+
+                if ($error = libxml_get_last_error())
+                    $err_mess .= $error->message;
+
+                $this->setLastImportError($err_mess);
+
+                return;
+            }
+
+            $data = $this->mapXmlData($node);
+
+            try
+            {
+                $product = $this->feedProductPrepare($data);
+            } catch (\Exception $e)
+            {
+                if ($i > 10)
+                    continue;
+
+                $this->setLastImportError($e->getMessage());
+                return;
+            }
+
+            if (!$product)
+                continue;
+
+            if (!empty($product['ean']))
+                $product['ean'] = TextHelper::fixEan($product['ean']);
+
+            if ($in_stock_only && $product['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                continue;
+
+            $products[] = $product;
+            $i++;
+            if ($i % static::MULTIPLE_INSERT_ROWS == 0)
+            {
+                $this->product_model->multipleInsert($products, static::MULTIPLE_INSERT_ROWS);
+                $products = array();
+            }
+        }
+
+        if ($i == 0)
+            $this->setLastImportError('Product node not found.');
+
+        if ($products)
+            $this->product_model->multipleInsert($products, static::MULTIPLE_INSERT_ROWS);
+    }
+
+    protected function processFeedJson($file)
+    {
+        $encoding = $this->config('encoding', 'UTF-8');
+        $in_stock_only = $this->config('in_stock', false);
+
+        $json = file_get_contents($file);
+        $json_arr = json_decode($json, true);
+
+        if (!$json_arr)
+        {
+            $this->setLastImportError(trim('Cannot decode JSON source. ' . json_last_error_msg()));
+            return;
+        }
+
+        $node = $this->getProductNode();
+        
+        if (!$node && is_array($json_arr))
+        {
+            $node = 'offer';
+            $json_arr = array($node => $json_arr);
+        }
+
+        if (!isset($json_arr[$node]) || !is_array($json_arr[$node]))
+        {
+            $this->setLastImportError('The product node "' . \esc_html($node) . '" does not exist.');
+            return;
+        }
+
+        $i = 0;
+        foreach ($json_arr[$node] as $data)
+        {
+            if ($encoding == 'ISO-8859-1')
+                $data = array_map('utf8_encode', $data);
+
+            try
+            {
+                $product = $this->feedProductPrepare($data);
+            } catch (\Exception $e)
+            {
+                if ($i > 10)
+                    continue;
+                $this->setLastImportError($e->getMessage());
+                return;
+            }
+
+            if (!$product)
+                continue;
+
+            if (!empty($product['ean']))
+                $product['ean'] = TextHelper::fixEan($product['ean']);
+
+            if ($in_stock_only && $product['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                continue;
+
+            $products[] = $product;
+            $i++;
+            if ($i % static::MULTIPLE_INSERT_ROWS == 0)
+            {
+                $this->product_model->multipleInsert($products, static::MULTIPLE_INSERT_ROWS);
+                $products = array();
+            }
+            $i++;
+        }
+        if ($products)
+            $this->product_model->multipleInsert($products, static::MULTIPLE_INSERT_ROWS);
+    }
+
+    protected function mapXmlData($node)
+    {
+        $data = array();
+        $mapping = $this->config('mapping');
+        $fields = array_values($mapping);
+        $attributes = $node->attributes();
+        foreach ($fields as $field)
+        {
+            if (isset($attributes[$field]))
+                $data[$field] = (string) $attributes[$field];
+            elseif (isset($node->{$field}))
+                $data[$field] = (string) $node->{$field};
+            else
+                continue;
+        }
+
+        return $data;
     }
 
     public function getLastImportDateReadable()
@@ -410,6 +593,15 @@ abstract class AffiliateFeedParserModule extends AffiliateParserModule {
             if ($wp_filesystem->exists($path) && time() - filemtime($path) > 3600)
                 $wp_filesystem->delete($path, true);
         }
+    }
+
+    public function getProductNode()
+    {
+        $mapping = $this->config('mapping');
+        if (!empty($mapping['product node']))
+            return $mapping['product node'];
+        else
+            return false;
     }
 
 }

@@ -16,7 +16,7 @@ use ContentEgg\application\components\LinkHandler;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class FeedModule extends AffiliateFeedParserModule {
 
@@ -35,11 +35,11 @@ class FeedModule extends AffiliateFeedParserModule {
     {
         return '5.2.0';
     }
-    
+
     public function isFree()
     {
         return true;
-    }    
+    }
 
     public function getParserType()
     {
@@ -90,7 +90,7 @@ class FeedModule extends AffiliateFeedParserModule {
 
         return $url;
     }
-    
+
     protected function feedProductPrepare(array $data)
     {
         $mapped_data = $this->mapProduct($data);
@@ -111,11 +111,12 @@ class FeedModule extends AffiliateFeedParserModule {
             return false;
 
         if (isset($mapped_data['sale price']) && (float) $mapped_data['sale price'])
-            $product['price'] = (float) $mapped_data['sale price'];
+            $product['price'] = (float) TextHelper::parsePriceAmount($mapped_data['sale price']);
         else
-            $product['price'] = (float) $mapped_data['price'];
+            $product['price'] = (float)  TextHelper::parsePriceAmount($mapped_data['price']);
 
         $product['stock_status'] = ContentProduct::STOCK_STATUS_UNKNOWN;
+
         if (!empty($mapped_data['availability']))
         {
             $availability = strtolower($mapped_data['availability']);
@@ -123,7 +124,7 @@ class FeedModule extends AffiliateFeedParserModule {
                 $product['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
             else
                 $product['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
-        } elseif (!empty($mapped_data['is in stock']))
+        } elseif (isset($mapped_data['is in stock']) && $mapped_data['is in stock'] !== '')
         {
             if (filter_var($mapped_data['is in stock'], FILTER_VALIDATE_BOOLEAN))
                 $product['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
@@ -169,7 +170,6 @@ class FeedModule extends AffiliateFeedParserModule {
                 $options['price_max'] = (float) $query_params['price_max'];
 
             $results = $this->product_model->searchByKeyword($keyword, $limit, $options);
-            
         }
         if (!$results)
             return array();
@@ -189,7 +189,7 @@ class FeedModule extends AffiliateFeedParserModule {
                 unset($items[$key]);
                 continue;
             }
-            
+
             $product = $this->product_model->searchById($item['unique_id']);
             if (!$product)
             {
@@ -217,9 +217,9 @@ class FeedModule extends AffiliateFeedParserModule {
                 $items[$key]['price'] = (float) $r['price'];
                 $items[$key]['priceOld'] = 0;
             }
-            
+
             if ($deeplink)
-                $items[$key]['url'] = LinkHandler::createAffUrl($items[$key]['orig_url'], $deeplink, $item);            
+                $items[$key]['url'] = LinkHandler::createAffUrl($items[$key]['orig_url'], $deeplink, $item);
         }
 
         return $items;
@@ -229,7 +229,7 @@ class FeedModule extends AffiliateFeedParserModule {
     {
         $data = array();
         $deeplink = $this->config('deeplink');
-        
+
         foreach ($results as $product)
         {
             if (!$r = unserialize($product['product']))
@@ -251,6 +251,11 @@ class FeedModule extends AffiliateFeedParserModule {
             } else
                 $content->price = (float) $r['price'];
             
+            if ($content->price)
+                $content->price = round($content->price, 2);
+            
+            if ($content->priceOld)
+                $content->priceOld = round($content->priceOld, 2);
 
             if (isset($r['currency']) && strlen($r['currency']))
                 $content->currencyCode = $r['currency'];
@@ -280,7 +285,7 @@ class FeedModule extends AffiliateFeedParserModule {
 
             if ($deeplink)
                 $content->url = LinkHandler::createAffUrl($content->orig_url, $deeplink, (array) $content);
-            
+
             $data[] = $content;
         }
         return $data;
@@ -309,15 +314,15 @@ class FeedModule extends AffiliateFeedParserModule {
     public function viewDataPrepare($data)
     {
         if (!$deeplink = $this->config('deeplink'))
-            return $data;
-        
+            return parent::viewDataPrepare($data);
+
         foreach ($data as $key => $d)
         {
             $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d);
         }
         return parent::viewDataPrepare($data);
-    }    
-    
+    }
+
     public function mapProduct(array $data)
     {
         $mapped_data = array();

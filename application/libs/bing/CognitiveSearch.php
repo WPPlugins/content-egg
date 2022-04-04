@@ -11,17 +11,16 @@ use ContentEgg\application\libs\RestClient;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @copyright Copyright &copy; 2021 keywordrush.com
  * 
- * @link: https://msdn.microsoft.com/en-us/library/dn760794.aspx#parameters
- * @link: https://msdn.microsoft.com/en-us/library/mt604056.aspx
+ * @link: https://www.microsoft.com/en-us/bing/apis/bing-image-search-api
  *
  */
 require_once dirname(__FILE__) . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . 'RestClient.php';
 
 class CognitiveSearch extends RestClient {
 
-    const API_URI_BASE = 'https://api.cognitive.microsoft.com/bing/v7.0';
+    const API_URI_BASE = 'https://api.bing.microsoft.com/v7.0';
 
     private $subscription_key = null;
     protected $_responseTypes = array(
@@ -66,7 +65,7 @@ class CognitiveSearch extends RestClient {
     public function autosuggest($query, $params = array())
     {
         $params['q'] = $query;
-        $response = $this->restGet('/Suggestions', $params);
+        $response = $this->restGet('/suggestions', $params);
         return $this->_decodeResponse($response);
     }
 

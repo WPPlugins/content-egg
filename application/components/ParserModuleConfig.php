@@ -113,6 +113,8 @@ abstract class ParserModuleConfig extends ModuleConfig {
         {
             if (strpos($option['title'], '*'))
                 $keys[] = $key;
+            
+            $options[$key]['title'] = str_replace('**', '', $option['title']);
         }
 
         $res = array();

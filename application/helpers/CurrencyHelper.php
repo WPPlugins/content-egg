@@ -8,8 +8,8 @@ defined('\ABSPATH') || exit;
  * Currency class file
  * 
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  * 
  */
 class CurrencyHelper {
@@ -98,6 +98,8 @@ class CurrencyHelper {
                     'es' => 'right',
                     'fr' => 'right',
                     'it' => 'right',
+                    'fi' => 'right',
+                    'sk' => 'right',
                 ),
                 'thousand_sep' => '.',
                 'decimal_sep' => ',',
@@ -520,7 +522,40 @@ class CurrencyHelper {
                 'num_decimals' => 0,
                 'name' => 'Swedish Krona',
             ),
-        );
+            'PHP' => array(
+                'currency_symbol' => '₱',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 0,
+                'name' => 'Philippine Peso',
+            ),  
+            'JOD' => array(
+                'currency_symbol' => 'JOD',
+                'currency_pos' => 'right',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Jordanian Dinar',
+            ),            
+            'NOK' => array(
+                'currency_symbol' => 'NOK',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'Norske kroner',
+            ), 
+			'NZD' => array(
+                'currency_symbol' => 'NZ $',
+                'currency_pos' => 'left',
+                'thousand_sep' => ',',
+                'decimal_sep' => '.',
+                'num_decimals' => 2,
+                'name' => 'New Zealand dollar',
+            ),                       
+                        
+        ); 
     }
 
     public function setLocale($locale)

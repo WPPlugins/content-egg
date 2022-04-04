@@ -54,7 +54,9 @@ class BlockShortcode {
             'product' => '',
             'hide' => '',
             'show' => '',
-            'btn_text' => ''
+            'btn_text' => '',
+            'locale' => '',
+            'add_query_arg' => '',
         );
 
         $allowed_atts = \apply_filters('cegg_block_shortcode_atts', $allowed_atts);
@@ -71,6 +73,8 @@ class BlockShortcode {
         $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);
         $a['show'] = strtolower(TextHelper::clear($a['show']));
         $a['btn_text'] = \wp_strip_all_tags($a['btn_text'], true);
+        $a['add_query_arg'] = \sanitize_text_field(\wp_strip_all_tags($a['add_query_arg'], true));
+        $a['locale'] = TextHelper::clear($a['locale']);
 
         if ($a['group'] && !$a['groups'])
             $a['groups'] = $a['group'];
@@ -80,8 +84,10 @@ class BlockShortcode {
             $a['products'] = $a['product'];
         if ($a['products'])
             $a['products'] = TextHelper::getArrayFromCommaList($a['products']);
+        if ($a['add_query_arg'])
+            parse_str($a['add_query_arg'], $a['add_query_arg']);
 
-        $allowed_sort = array('price');
+        $allowed_sort = array('price', 'discount', 'reverse');
         $allowed_order = array('asc', 'desc');
         $a['sort'] = strtolower($a['sort']);
         $a['order'] = strtolower($a['order']);
@@ -89,6 +95,8 @@ class BlockShortcode {
             $a['sort'] = '';
         if (!in_array($a['order'], $allowed_order))
             $a['order'] = '';
+        if ($a['sort'] == 'discount' && !$a['order'])
+            $a['order'] = 'desc';
 
         if ($a['modules'])
         {
@@ -145,21 +153,15 @@ class BlockShortcode {
         }
 
         if ($headers && !empty($headers['shortcoded']))
-        {
-            // convert string to boolean
             $a['shortcoded'] = filter_var($headers['shortcoded'], FILTER_VALIDATE_BOOLEAN);
-        }
 
-        // Module IDs from shortcode param. Validated.
         if ($a['modules'])
             $module_ids = $a['modules'];
         else
             $module_ids = ModuleManager::getInstance()->getParserModulesIdList(true);
 
         if ($supported_module_ids)
-        {
             $module_ids = array_intersect($module_ids, $supported_module_ids);
-        }
 
         return ModuleViewer::getInstance()->viewBlockData($module_ids, $post_id, $a, $content);
     }

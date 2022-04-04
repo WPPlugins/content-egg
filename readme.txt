@@ -2,9 +2,9 @@
 Contributors: keywordrush
 Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.1
-Tested up to: 5.7.2
+Tested up to: 5.9
 Requires PHP: 5.4
-Stable tag: 5.2.1
+Stable tag: 5.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ All in one solution for creating affiliate websites.
 
 = What is this plugin for? =
 
-* Product revews and niche blog
+* Product reviews and niche blog
 * Price comparison site
 * Daily deals website
 * WooCommerce directories
@@ -99,6 +99,27 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 5.3.0 =
+
+* New: Multiple keyword search.
+* New: REST API for module data.
+* New: Feed module: Support for XML format.
+* New: Feed module: Deeplink.
+* New: Feed module: Feed encoding option.
+* New: Feed module: JSON feed format.
+* New: Module shortcodes: sort parameter.
+* New: Offer modules: Default currency option.
+* New: Shortcode parameters: add_query_arg.
+* Improvement: Locale filter for block shortcodes.
+* Improvement: Feed modules: Feeds will be updated twice a day.
+* Improvement: Feed modules: Update by page view.
+* Improvement: Offer modules: Domain editing capability.
+* Improvement: Alt tag for featured images.
+* Fix: AMP styles.
+* Fix: Feed modules: WooCommerce sync.
+* Fix: Feed modules: Stock status.
+* Fix: Fixed theoretical security issue (XSS) in admin dashboard.
+
 = 5.2.0 =
 
 * New: Feed module to work with custom CSV feeds.
@@ -141,6 +162,7 @@ This section describes how to install the plugin and get it working.
 * Fix: External featured images: WP 5.4+ support.
 
 = 5.0.0 =
+
 * New: Offer Module: Global XPath and Deeplink settings.
 * New: Offer Module: Multiple XPath queries.
 * New: Offer Module: Display the last occurred error.
@@ -162,10 +184,12 @@ This section describes how to install the plugin and get it working.
 * Deprecated: Amazon module: https://www.keywordrush.com/docs/content-egg/Amazon.html#amazon_apiv4_deprecated
 
 = 4.9.9 =
+
 * New: Lomadee link builder. Syntax for Deeplink: [lomadee][sourceId]
 * Improvement: CJ modules: Developer keys have been deprecated. Please use personal access tokens instead.
 
 = 4.9.8 =
+
 * New: Product management tool.
 * New: Option 'Out of Stock products' - how to deal with Out of Stock products.
 * New: Accept privacy policy checkbox for price drop alert.
@@ -184,12 +208,14 @@ This section describes how to install the plugin and get it working.
 * Fix: GdeSlon module multiple Shop ID filter.
 
 = 4.5.0 =
+
 * New: GdeSlon module.
 * New: Price alert subscription report: added delete URL and unsubscribe URL.
 * Fix: Dublicate images during update by keyword.
 * Fix: Currency converter to EUR.
 
 = 4.4.3 =
+
 * New: Price Movers widget.
 * New: Price Movers shortcode: [content-egg-price-movers].
 * New: Currency shortcode parameter to convert all prices to one currency: [content-egg-block template=offers_grid currency=EUR]
@@ -202,6 +228,7 @@ This section describes how to install the plugin and get it working.
 * New: Ability to edit Domain field for products.
 
 = 4.3.0 =
+
 * New: Google Images module.
 * New: Coupon module: Hide expired coupons option.
 * New: Coupon module: Hide future coupons option.
@@ -212,6 +239,7 @@ This section describes how to install the plugin and get it working.
 * Fix: CJ Links module.
 
 = 4.2.0 =
+
 * New: Coupon module.
 * New: Show price update date for WooCommerce products.
 * New: Ability to edit product attributes.
@@ -228,13 +256,16 @@ This section describes how to install the plugin and get it working.
 * Deprecated: Admitad Products module.
 
 = 4.0.0 =
+
 * New: Skimlinks Coupons module.
 
 = 3.9.1 =
+
 * Fix: Admitad module.
 * Fix: Autoblogging default category.
 
 = 3.9.0 =
+
 * New: WooCommerce products synchronization.
 * New: WooCommerce attributes synchronization (global and custom).
 * New: WooCommerce autoblogging.
@@ -255,6 +286,7 @@ This section describes how to install the plugin and get it working.
 * Fix: Subscribers CSV export.
 
 = 3.7.0 =
+
 * New: Price filter in search form.
 * New: Price filter for autoupdate (Amazon, Ebay, Aliexpress).
 * New: Amazon.com.mx support.
@@ -262,6 +294,7 @@ This section describes how to install the plugin and get it working.
 * New: Prefill from Arbitrary custom field keyword source.
 
 = 3.6.0 =
+
 * New: Autoblogging: Minimum reviews required.
 * New: Autoblogging: Dynamic categories.
 * Improvement: Offer module: Old price.
@@ -271,6 +304,7 @@ This section describes how to install the plugin and get it working.
 * Improvement: Loco Translate ready.
 
 = 3.5.0 =
+
 * New: Frontend product search.
 * New: Buy now button text / Coupon button text options.
 * Improvement: Prefix for catalog url: [catalog limit=3]
@@ -279,6 +313,7 @@ This section describes how to install the plugin and get it working.
 * Fix: Amazon price update if more than 10 items on page.
 
 = 3.4.0 =
+
 * New: Short redirect url.
 * New: Custom redirect prefix.
 * New: Settings for From Name and From Email.
@@ -289,6 +324,7 @@ This section describes how to install the plugin and get it working.
 * Improvement: Dynamically changed Deeplinks.
 
 = 3.2.0 =
+
 * New: Block template: Price statistics.
 * New: Ability to add reviews as post comments for AE modules.
 * New: Rating field for Offer module.
@@ -298,6 +334,7 @@ This section describes how to install the plugin and get it working.
 * Fix: Product keyword tool.
 
 = 3.0.0 =
+
 * New: Offer module - manually create offer from any site with price update.
 * New: BingImages - new Cognitive Services API.
 * New: RelatedKeywords - new Cognitive Services API.
@@ -311,6 +348,7 @@ This section describes how to install the plugin and get it working.
 * New: Source language in English.
 
 = 2.9.0 =
+
 * New: Products update via cron job.
 * New: Next, offset, limit params for block shortcode [content-egg-block template=offers_list next=3].
 * New: Merchant visible url.
@@ -320,6 +358,7 @@ This section describes how to install the plugin and get it working.
 * Improvement: Module templates.
 
 = 2.8.0 = 
+
 * New: Price tracker.
 * New: Price alert.
 * New: Title shortcode param [content-egg module=Amazon title="My Title"].
@@ -328,29 +367,35 @@ This section describes how to install the plugin and get it working.
 * Fix: Same Amazon ASIN in different locales.
 
 = 2.7.0 = 
+
 * New: Admitad Products module.
 * New: 301 local redirect for outbound affiliate links.
 
 = 2.6.0 = 
+
 * New: Autoblogging batch creation.
 * Improvement: Fill utility now works for all post types that are checked in the general CE settings.
 * Improvement: Fill utility now works for post statuses: 'publish', 'future'.
 
 = 2.5.0 = 
+
 * New: Affiliate Egg plugin integration.
 * Fix: Bug Fixes.
 
 = 2.4.0 = 
+
 * New: Ability to add modules to existing posts.
 * New: Locale parameter for amazon shortcode: [content-egg module=Amazon locale=US]
 * Deprecated: Freebase module. Freebase API has been officially closed.
 
 = 2.3.0 =
+
 * New: Amazon module: Custom associate tag.
 * New: Amazon module: 50 results now available.
 * New: Drag and drop for order of items.
 
 = 2.2.0 =
+
 * New: Pixabay module.
 * New: Import/export settings.
 * New: Keyword parsers for autoblogging.
@@ -360,10 +405,12 @@ This section describes how to install the plugin and get it working.
 * New: Amazon module: Rewrite image urls when using https.
 
 = 2.1.0 =
+
 * Fix: Amazon decode url.
 * Removed: Google Images module. Google Images Search API has been officially closed.
 
 = 2.0.1 =
+
 * New: Related Keywords module.
 * New: RSS Fetcher module.
 * New: Post Types option.
@@ -375,23 +422,28 @@ This section describes how to install the plugin and get it working.
 * Removed: Amazon customer reviews parser has become unstable and is no longer available.
 
 = 1.9.0 =
+
 * New: Autoblogging!
 * New: Priority option for modules.
 * New: "Compare" template for Amazon.
 * Improvement: Module templates.
 
 = 1.8.0 =
+
 * New: Affilinet Coupons module.
 * New: Content egg block shortcodes.
 * Fix: Amazon IN/BR locale products search.
 
 = 1.7.1 = 
+
 * New: CJ Links module.
 * Enhancement: Module templates.
 * Fix: Admin panel interface.
 
 = 1.6.1 = 
+
 * Fix: Error in uninstallation process.
 
 = 1.6.0 =
+
 * Initial release.

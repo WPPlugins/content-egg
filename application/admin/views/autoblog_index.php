@@ -47,7 +47,7 @@ if ($table->current_action() == 'run')
         </div>    
 
         <form id="eggs-table" method="GET">
-            <input type="hidden" name="page" value="<?php echo $_REQUEST['page'] ?>"/>
+            <input type="hidden" name="page" value="content-egg-autoblog"/>
             <?php $table->display() ?>
         </form>
     </div>

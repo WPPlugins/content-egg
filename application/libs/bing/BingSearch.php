@@ -30,7 +30,6 @@ class BingSearch extends RestClient {
      * @var array Response Format Types
      */
     protected $_responseTypes = array(
-        //'xml', //@todo: требуется доработка
         'json'
     );
 
@@ -107,7 +106,6 @@ class BingSearch extends RestClient {
 
         $add_url = '';
 
-        // Все параметры (кроме начинающихся с $) заключим в одинарные кавычки
         foreach ($_query as $k => $q)
         {
             if (!strstr($k, '$'))

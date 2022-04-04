@@ -180,7 +180,11 @@ class ContentManager {
 
     public static function isDataExists($post_id, $module_id)
     {
-        return (bool) \get_post_meta($post_id, self::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module_id, true);
+        if (\get_post_meta($post_id, ContentManager::META_PREFIX_DATA . $module_id, true))
+            return true;
+        else
+            return false;
+        //return (bool) \get_post_meta($post_id, self::META_PREFIX_LAST_BYKEYWORD_UPDATE . $module_id, true);
     }
 
     public static function getData($post_id, $module_id)
@@ -234,12 +238,23 @@ class ContentManager {
             }
         }
 
-        // locale fix...
+        // locale filter
         if (!empty($params['locale']))
         {
+            if (strstr($module_id, 'Amazon') && $params['locale'] == 'GB')
+                $params['locale'] = 'UK';
+
             foreach ($data as $key => $d)
             {
-                if (isset($d['extra']['locale']) && strtolower($d['extra']['locale']) != strtolower($params['locale']))
+                if (!isset($d['extra']['locale']))
+                    continue;
+
+                $product_locale = $d['extra']['locale'];
+
+                if ($module_id == 'Ebay2')
+                    $product_locale = str_replace('EBAY_', '', $product_locale);
+
+                if (strtolower($product_locale) != strtolower($params['locale']))
                     unset($data[$key]);
             }
         }
@@ -262,6 +277,16 @@ class ContentManager {
                 {
                     $data[$key]['priceOld'] = $d['priceOld'] * $rate;
                 }
+            }
+        }
+
+        // add_query_arg
+        if (!empty($params['add_query_arg']))
+        {
+            foreach ($data as $key => $d)
+            {
+                if (isset($d['url']))
+                    $data[$key]['url'] = \add_query_arg($params['add_query_arg'], $data[$key]['url']);
             }
         }
 
@@ -336,10 +361,18 @@ class ContentManager {
     public static function getProductbyUniqueId($unique_id, $module_id, $post_id, $params = array())
     {
         $data = self::getViewData($module_id, $post_id, $params);
-        if ($data && isset($data[$unique_id]))
-            return $data[$unique_id];
-        else
+        if (!$data)
             return null;
+
+        if (isset($data[$unique_id]))
+            return $data[$unique_id];
+        
+        foreach ($data as $id => $d)
+        {
+            if ($unique_id == TextHelper::clearId($id))
+                return $data[$id];
+        }
+        return null;
     }
 
     public static function updateByKeyword($post_id, $module_id)
@@ -361,7 +394,7 @@ class ContentManager {
 
         try
         {
-            $data = $module->doRequest($keyword, $updateParams, true);
+            $data = $module->doMultipleRequests($keyword, $updateParams, true);
 
             // nodata!
             if (!$data)

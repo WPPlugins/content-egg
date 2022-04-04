@@ -14,8 +14,8 @@ use ContentEgg\application\admin\GeneralConfig;
  * LocalRedirect class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2017 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class LocalRedirect {
 
@@ -67,7 +67,9 @@ class LocalRedirect {
         if (!$url)
             return;
 
-        \wp_redirect(esc_url_raw($url), 301);
+        $code = (int) \apply_filters('cegg_local_redirect_code', 301);
+
+        \wp_redirect(esc_url_raw($url), $code);
         exit;
     }
 

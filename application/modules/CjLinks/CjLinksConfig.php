@@ -82,7 +82,8 @@ class CjLinksConfig extends AffiliateParserModuleConfig {
             ),
             'advertiser_ids' => array(
                 'title' => __('Advertisers', 'content-egg'),
-                'description' => 'Вы можете задать Adverticer ID (CID) через запятую для ограничения поиска только по этим рекламодателям. Введите "joined", чтобы искать по всем вашим рекламодателям.',
+                'description' => __('A comma separated list of Advertiser IDs (CID). Restrict search results based on these IDs', 'content-egg') .
+                ' ' . __('or set this option to "joined" (this value restricts the search to advertisers with which you have a relationship).', 'content-egg'),
                 'callback' => array($this, 'render_input'),
                 'default' => 'joined',
                 'validator' => array(

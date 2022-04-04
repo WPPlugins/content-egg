@@ -98,7 +98,7 @@ class ToolsController {
             die('You do not have permission to view this page.');
 
         if (isset($_GET['module']))
-            $module_id = TextHelper::clear($_GET['module']);
+            $module_id = TextHelper::clear(\sanitize_text_field($_GET['module']));
         else
             die('Module param can not be empty.');
 
@@ -143,7 +143,7 @@ class ToolsController {
             die('You do not have permission to view this page.');
 
         if (isset($_GET['module']))
-            $module_id = TextHelper::clear($_GET['module']);
+            $module_id = TextHelper::clear(\sanitize_text_field($_GET['module']));
         else
             die('Module param can not be empty.');
 

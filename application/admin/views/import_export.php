@@ -28,7 +28,7 @@
         <h3><?php _e('Load settings', 'content-egg'); ?></h3>
         <p><?php _e('Copy settings from another site and click on  "Import".', 'content-egg'); ?></p>
         <form id="form" method="POST">
-            <input type="hidden" name="nonce" value="<?php echo $nonce; ?>"/>
+            <input type="hidden" name="nonce" value="<?php echo \esc_attr($nonce); ?>"/>
             <textarea name="import_str" rows="8" cols="70"></textarea>                        
             <p><input type="submit" value="<?php _e('Import', 'content-egg'); ?>" id="config_submit" class="button-primary" name="submit"></p>
         </form>

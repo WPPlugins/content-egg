@@ -57,7 +57,7 @@ use ContentEgg\application\helpers\TemplateHelper;
             <span class="text-muted">
                 <small>
                     <?php echo sprintf(TemplateHelper::__('as of %s'), TemplateHelper::getLastUpdateFormatted($module_id, $post_id)); ?>
-                    <?php if ($module_id == 'Amazon') TemplateHelper::printAmazonDisclaimer(); ?>
+                    <?php if ($module_id == 'Amazon' || $module_id == 'AmazonNoApi') TemplateHelper::printAmazonDisclaimer(); ?>
                 </small>
             </span>                    
         </div>

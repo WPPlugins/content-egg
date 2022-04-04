@@ -12,7 +12,6 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\libs\amazon\AmazonLocales;
-use ContentEgg\application\modules\Amazon\AmazonConfig;
 use ContentEgg\application\Translator;
 
 /**
@@ -218,10 +217,13 @@ class TemplateHelper {
 
     public static function getLastUpdateFormattedAmazon(array $data, $time = true)
     {
-        if (!isset($data['Amazon']))
+        if (isset($data['Amazon']))
+            $item = current($data['Amazon']);
+        elseif (isset($data['AmazonNoApi']))
+            $item = current($data['AmazonNoApi']);
+        else
             return false;
 
-        $item = current($data['Amazon']);
         if (empty($item['last_update']))
             return false;
 
@@ -566,7 +568,6 @@ class TemplateHelper {
         if (is_dir($logo_dir))
             return $logo_dir;
 
-// create
         if (\wp_mkdir_p($logo_dir))
             return $logo_dir;
         else
@@ -639,13 +640,13 @@ class TemplateHelper {
         return ucfirst($merchant);
     }
 
-    public static function sortByPrice(array $data, $order = 'asc')
+    public static function sortByPrice(array $data, $order = 'asc', $field = 'price')
     {
-        if (!$order)
-            $order = 'asc';
-
         if (!in_array($order, array('asc', 'desc')))
             $order = 'asc';
+
+        if (!in_array($field, array('price', 'discount')))
+            $field = 'price';
 
         // convert all prices to one currency
         $currency_codes = array();
@@ -663,21 +664,36 @@ class TemplateHelper {
         $base_currency = key($currency_codes);
         foreach ($data as $key => $d)
         {
-            if (isset($d['stock_status']) && $d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
-                $data[$key]['converted_price'] = 0;
-            elseif (!empty($d['currencyCode']) && $d['currencyCode'] != $base_currency)
-            {
+            $rate = 1;
+            if (!empty($d['currencyCode']) && $d['currencyCode'] != $base_currency)
                 $rate = CurrencyHelper::getCurrencyRate($d['currencyCode'], $base_currency);
-                if (!$rate)
-                    $rate = 1;
-                $data[$key]['converted_price'] = (float) $d['price'] * $rate;
-            } elseif (isset($d['price']))
-                $data[$key]['converted_price'] = (float) $d['price'];
-            else
+            if (!$rate)
+                $rate = 1;
+
+            if (isset($d['price']))
+            {
+                if ($field == 'discount')
+                {
+                    if (!empty($d['priceOld']))
+                        $data[$key]['converted_price'] = (float) ($d['priceOld'] - $d['price']) * $rate;
+                    else
+                        $data[$key]['converted_price'] = 0.00001;
+                } else
+                    $data[$key]['converted_price'] = (float) $d['price'] * $rate;
+            } else
             {
                 $data[$key]['converted_price'] = 0;
                 $data[$key]['price'] = 0;
+                if ($field == 'discount')
+                    $data[$key]['converted_price'] = 99999999999;
             }
+            if (isset($d['stock_status']) && $d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+            {
+                if ($field == 'discount')
+                    $data[$key]['converted_price'] = -1;
+                else
+                    $data[$key]['converted_price'] = 0;                    
+            }            
         }
 
         // modules priority
@@ -697,7 +713,7 @@ class TemplateHelper {
 
         // sort by price and priority
         usort($data, function($a, $b) use($modules_priority) {
-
+            
             if (!$a['price'] && !$b['price'])
                 return $modules_priority[$a['module_id']] - $modules_priority[$b['module_id']];
 
@@ -721,14 +737,14 @@ class TemplateHelper {
         });
 
         if ($order == 'desc')
-            array_reverse($data);
+            $data = array_reverse($data);
 
         return $data;
     }
 
-    public static function sortAllByPrice(array $data, $order = 'asc')
+    public static function sortAllByPrice(array $data, $order = 'asc', $field = 'price')
     {
-        return TemplateHelper::sortByPrice(self::mergeAll($data), $order);
+        return TemplateHelper::sortByPrice(self::mergeAll($data), $order, $field);
     }
 
     public static function mergeAll(array $data)
@@ -1090,16 +1106,18 @@ class TemplateHelper {
             $i++;
         }
 
-        $url .= '&AssociateTag=' . self::getAssociateTagForAmazonLocale($locale);
+        $url .= '&AssociateTag=' . self::getAssociateTagForAmazonLocale($locale, $item['module_id']);
         return $url;
     }
 
-    public static function getAssociateTagForAmazonLocale($locale)
+    public static function getAssociateTagForAmazonLocale($locale, $module_id = 'Amazon')
     {
-        if ($locale == AmazonConfig::getInstance()->option('locale'))
-            return AmazonConfig::getInstance()->option('associate_tag');
+        if ($module_id == 'AmazonNoApi')
+            $module = ModuleManager::factory('AmazonNoApi');
         else
-            return AmazonConfig::getInstance()->option('associate_tag_' . $locale);
+            $module = ModuleManager::factory('Amazon');
+
+        return $module->getAssociateTagForLocale($locale);
     }
 
     public static function __($str)

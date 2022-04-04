@@ -10,6 +10,7 @@ use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ModuleApi;
 use ContentEgg\application\components\LManager;
+use ContentEgg\application\components\ReviewNotice;
 use ContentEgg\application\components\FeaturedImage;
 use ContentEgg\application\ModuleUpdateScheduler;
 
@@ -45,11 +46,14 @@ class PluginAdmin {
         {
             \add_filter('plugin_row_meta', array($this, 'add_plugin_row_meta'), 10, 2);
         }
-        
+
         AdminNotice::getInstance()->adminInit();
         if (!Plugin::isFree())
             LManager::getInstance()->adminInit();
-        
+
+        if (Plugin::isFree())
+            ReviewNotice::getInstance()->adminInit();
+
         if (Plugin::isFree() || (Plugin::isPro() && Plugin::isActivated()) || Plugin::isEnvato())
         {
             GeneralConfig::getInstance()->adminInit();
@@ -64,19 +68,22 @@ class PluginAdmin {
             new ToolsController;
             new ImportExportController;
             AeIntegrationConfig::getInstance()->adminInit();
-            ModuleUpdateScheduler::addScheduleEvent();         
+            ModuleUpdateScheduler::addScheduleEvent();
         }
 
         if (Plugin::isEnvato() && !Plugin::isActivated() && !\get_option(Plugin::slug . '_env_install'))
             EnvatoConfig::getInstance()->adminInit();
         elseif (Plugin::isPro())
             LicConfig::getInstance()->adminInit();
-        
+
         if (Plugin::isPro() && Plugin::isActivated())
         {
             new \ContentEgg\application\Autoupdate(Plugin::version(), plugin_basename(\ContentEgg\PLUGIN_FILE), Plugin::getApiBase(), Plugin::slug);
         }
-        
+
+
+        //$module = ModuleManager::factory('Feed__2');
+        //$module->importProducts('http://localhost:8888/feed-test.xml');
     }
 
     function admin_load_scripts()
@@ -94,9 +101,8 @@ class PluginAdmin {
             'are_you_shure' => __('Are you sure?', 'content-egg'),
             'sitelang' => GeneralConfig::getInstance()->option('lang'),
         ));
-        
-        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css', null, '' . Plugin::version());        
 
+        \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css', null, '' . Plugin::version());
     }
 
     public function add_plugin_row_meta(array $links, $file)

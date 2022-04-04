@@ -134,7 +134,7 @@ class AutoblogController {
         {
             $item = array();
             $item['id'] = (int) $_POST['item']['id'];
-            $item['name'] = trim(strip_tags($_POST['item']['name']));
+            $item['name'] = trim(\sanitize_text_field($_POST['item']['name']));
             $item['status'] = absint($_POST['item']['status']);
             $item['keywords_per_run'] = absint($_POST['item']['keywords_per_run']);
             $item['run_frequency'] = absint($_POST['item']['run_frequency']);
@@ -240,7 +240,7 @@ class AutoblogController {
     }
 
     private function createAutoblog($item)
-    {
+    {        
         $item['keywords'] = TextHelper::prepareKeywords($item['keywords']);
 
         // save
@@ -371,4 +371,20 @@ class AutoblogController {
         PluginAdmin::getInstance()->render('_metabox_autoblog', array('item' => $item, 'batch' => $batch));
     }
 
+    
+    private static function createTable()
+    {
+        $models = array('AutoblogModel');
+        $sql = '';
+        foreach ($models as $model)
+        {
+            $m = "\\ContentEgg\\application\\models\\" . $model;
+            $sql .= $m::model()->getDump();
+            $sql .= "\r\n";
+        }
+        require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
+
+        dbDelta($sql);
+    }    
+    
 }
