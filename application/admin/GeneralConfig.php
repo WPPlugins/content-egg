@@ -590,10 +590,10 @@ class GeneralConfig extends Config {
         $value = isset($args['value'][$i]['value']) ? $args['value'][$i]['value'] : '';
 
         echo '<input name="' . \esc_attr($args['option_name']) . '['
-        . \esc_attr($args['name']) . '][' . $i . '][name]" value="'
+        . \esc_attr($args['name']) . '][' . esc_attr($i) . '][name]" value="'
         . \esc_attr($name) . '" class="text" placeholder="' . \esc_attr(__('Domain name', 'content-egg')) . '"  type="text"/>';
         echo '<input name="' . \esc_attr($args['option_name']) . '['
-        . \esc_attr($args['name']) . '][' . $i . '][value]" value="'
+        . \esc_attr($args['name']) . '][' . esc_attr($i) . '][value]" value="'
         . \esc_attr($value) . '" class="regular-text ltr" placeholder="' . \esc_attr(__('Logo URL', 'content-egg')) . '"  type="text"/>';
     }
 
@@ -612,7 +612,7 @@ class GeneralConfig extends Config {
             echo '</div>';
         }
         if ($args['description'])
-            echo '<p class="description">' . $args['description'] . '</p>';
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
     }
 
     public function formatLogoFields($values)
@@ -667,7 +667,7 @@ class GeneralConfig extends Config {
             echo '</div>';
         }
         if ($args['description'])
-            echo '<p class="description">' . $args['description'] . '</p>';
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
     }
 
     public function frontendTextsSanitize($values)
@@ -687,11 +687,11 @@ class GeneralConfig extends Config {
         $value = isset($args['value'][$i]['shop_info']) ? $args['value'][$i]['shop_info'] : '';
 
         echo '<input style="margin-bottom: 5px;" name="' . \esc_attr($args['option_name']) . '['
-        . \esc_attr($args['name']) . '][' . $i . '][name]" value="'
+        . \esc_attr($args['name']) . '][' . esc_attr($i) . '][name]" value="'
         . \esc_attr($name) . '" class="regular-text ltr" placeholder="' . \esc_attr(__('Domain name', 'content-egg')) . '"  type="text"/>';
 
         echo '<textarea rows="2" name="' . \esc_attr($args['option_name']) . '['
-        . \esc_attr($args['name']) . '][' . $i . '][shop_info]" value="'
+        . \esc_attr($args['name']) . '][' . esc_attr($i) . '][shop_info]" value="'
         . \esc_attr($value) . '" class="large-text code" placeholder="' . \esc_attr(__('Shop info', 'content-egg')) . '"  type="text">' . \esc_html($value) . '</textarea>';
     }
 
@@ -710,7 +710,7 @@ class GeneralConfig extends Config {
             echo '</div>';
         }
         if ($args['description'])
-            echo '<p class="description">' . $args['description'] . '</p>';
+            echo '<p class="description">' . esc_html($args['description']). '</p>';
     }
 
     public function formatMerchantFields($values)

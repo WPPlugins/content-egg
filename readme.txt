@@ -4,7 +4,7 @@ Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasal
 Requires at least: 4.6.1
 Tested up to: 5.9
 Requires PHP: 5.4
-Stable tag: 5.3.0
+Stable tag: 5.4.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,10 @@ This section describes how to install the plugin and get it working.
 6. Price history
 
 == Changelog ==
+
+= 5.4.0 =
+
+* Fix: WordPress coding standards.
 
 = 5.3.0 =
 

@@ -19,7 +19,7 @@ use ContentEgg\application\ModuleUpdateScheduler;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class PluginAdmin {
 
@@ -91,7 +91,7 @@ class PluginAdmin {
         if ($GLOBALS['pagenow'] != 'admin.php' || empty($_GET['page']))
             return;
 
-        $page_pats = explode('-', $_GET['page']);
+        $page_pats = explode('-', sanitize_key(wp_unslash($_GET['page'])));
 
         if (count($page_pats) < 2 || $page_pats[0] . '-' . $page_pats[1] != 'content-egg')
             return;

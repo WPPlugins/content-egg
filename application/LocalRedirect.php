@@ -6,7 +6,6 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
-use ContentEgg\application\helpers\InputHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\GeneralConfig;
 
@@ -51,8 +50,12 @@ class LocalRedirect {
                 $goce = $match[1];
             else
                 $goce = '';
-        } else
-            $goce = InputHelper::get(self::getPrefix());
+        } elseif (isset($_GET[self::getPrefix()]))
+        {
+            $goce = sanitize_text_field(wp_unslash($_GET[self::getPrefix()]));
+        }
+        else
+            return;
 
         if (!$goce)
             return;
@@ -69,7 +72,7 @@ class LocalRedirect {
 
         $code = (int) \apply_filters('cegg_local_redirect_code', 301);
 
-        \wp_redirect(esc_url_raw($url), $code);
+        \wp_redirect(wp_sanitize_redirect($url), $code); // phpcs:ignore
         exit;
     }
 

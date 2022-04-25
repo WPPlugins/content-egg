@@ -2,7 +2,7 @@
 
 namespace ContentEgg\application\components;
 
-defined('\ABSPATH') || exit;
+defined( '\ABSPATH' ) || exit;
 
 /**
  * BlockTemplateManager class file
@@ -13,77 +13,73 @@ defined('\ABSPATH') || exit;
  */
 class BlockTemplateManager extends TemplateManager {
 
-    const TEMPLATE_DIR = 'templates';
-    const CUSTOM_TEMPLATE_DIR = 'content-egg-templates';
-    const TEMPLATE_PREFIX = 'block_';
+	const TEMPLATE_DIR = 'templates';
+	const CUSTOM_TEMPLATE_DIR = 'content-egg-templates';
+	const TEMPLATE_PREFIX = 'block_';
 
-    private $module_id;
-    private static $instance = null;
+	private $module_id;
+	private static $instance = null;
 
-    public static function getInstance()
-    {
-        if (self::$instance === null)
-        {
-            self::$instance = new self;
-        }
-        return self::$instance;
-    }
+	public static function getInstance() {
+		if ( self::$instance === null ) {
+			self::$instance = new self;
+		}
 
-    private function __construct()
-    {
-        
-    }
+		return self::$instance;
+	}
 
-    public function getTempatePrefix()
-    {
-        return self::TEMPLATE_PREFIX;
-    }
+	private function __construct() {
 
-    public function getTempateDir()
-    {
-        return \ContentEgg\PLUGIN_PATH . self::TEMPLATE_DIR;
-    }
+	}
 
-    public function getCustomTempateDirs()
-    {
-        return array(
-            'child-theme' => \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, //child theme		
-            'theme' => \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, // theme
-            'custom' => \WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR,
-        );
-    }
+	public function getTempatePrefix() {
+		return self::TEMPLATE_PREFIX;
+	}
 
-    public function getModuleId()
-    {
-        return $this->module_id;
-    }
+	public function getTempateDir() {
+		return \ContentEgg\PLUGIN_PATH . self::TEMPLATE_DIR;
+	}
 
-    public function getTemplatesList($short_mode = false)
-    {
-        $templates = parent::getTemplatesList($short_mode);
-        $templates = \apply_filters('content_egg_block_templates', $templates);
-        return $templates;
-    }
+	public function getCustomTempateDirs() {
+		return array(
+			'child-theme' => \get_stylesheet_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, //child theme
+			'theme'       => \get_template_directory() . '/' . self::CUSTOM_TEMPLATE_DIR, // theme
+			'custom'      => \WP_CONTENT_DIR . '/' . self::CUSTOM_TEMPLATE_DIR,
+		);
+	}
 
-    public function render($view_name, array $_data = array())
-    {
-        if (!self::isCustomTemplate($view_name))
-            $this->enqueueProductsStyle();
-        return parent::render($view_name, $_data);
-    }
+	public function getModuleId() {
+		return $this->module_id;
+	}
 
-    public function getPartialViewPath($view_name, $block = false)
-    {
-        $file = parent::getPartialViewPath($view_name, $block);
-        if ($file)
-            return $file;
+	public function getTemplatesList( $short_mode = false ) {
+		$templates = parent::getTemplatesList( $short_mode );
+		$templates = \apply_filters( 'content_egg_block_templates', $templates );
 
-        // allow render general block templates as partial
-        $file = $this->getViewPath($view_name);
-        if ($file)
-            return $file;
-        else
-            return false;
-    }
+		return $templates;
+	}
+
+	public function render( $view_name, array $_data = array() ) {
+		if ( ! self::isCustomTemplate( $view_name ) ) {
+			$this->enqueueProductsStyle();
+		}
+
+		return parent::render( $view_name, $_data );
+	}
+
+	public function getPartialViewPath( $view_name, $block = false ) {
+		$file = parent::getPartialViewPath( $view_name, $block );
+		if ( $file ) {
+			return $file;
+		}
+
+		// allow render general block templates as partial
+		$file = $this->getViewPath( $view_name );
+		if ( $file ) {
+			return $file;
+		} else {
+			return false;
+		}
+	}
 
 }

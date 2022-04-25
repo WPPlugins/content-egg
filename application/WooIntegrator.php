@@ -543,7 +543,9 @@ class WooIntegrator {
 
             $date = TemplateHelper::dateFormatFromGmt($item['last_update'], true);
 
-            echo '<span class="price_updated">' . sprintf(Translator::__('Last updated on %s'), $date) . '</span>';
+            echo '<span class="price_updated">';
+			echo esc_html(sprintf(Translator::__('Last updated on %s'), $date));
+			echo '</span>';
         }
     }
 
@@ -562,7 +564,9 @@ class WooIntegrator {
             if (empty($item['extra']['pricePerUnitDisplay']))
                 return;
 
-            echo '<div class="cegg_price_per_unit">' . sprintf(Translator::__('Price per unit: %s'), $item['extra']['pricePerUnitDisplay']) . '</div>';
+            echo '<div class="cegg_price_per_unit">';
+			echo esc_html(sprintf(Translator::__('Price per unit: %s'), $item['extra']['pricePerUnitDisplay']));
+			echo '</div>';
         }
     }
 
