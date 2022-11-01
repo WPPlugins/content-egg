@@ -13,10 +13,11 @@ use ContentEgg\application\AutoblogScheduler;
  * AutoblogController class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
-class AutoblogController {
+class AutoblogController
+{
 
     const slug = 'content-egg-autoblog';
 
@@ -65,7 +66,6 @@ class AutoblogController {
         if ($GLOBALS['pagenow'] == 'admin.php' && !empty($_GET['page']) && $_GET['page'] == 'content-egg-autoblog-edit')
         {
             \wp_enqueue_script('contentegg-keywords', \ContentEgg\PLUGIN_RES . '/js/keywords.js', array('jquery'), '' . Plugin::version());
-            // tabs
             \wp_enqueue_script('jquery-ui-tabs');
             \wp_enqueue_script('jquery-ui-button');
             \wp_enqueue_style('contentegg-admin-ui-css', \ContentEgg\PLUGIN_RES . '/css/jquery-ui.min.css', false, Plugin::version());
@@ -83,6 +83,9 @@ class AutoblogController {
     {
         if (!empty($_GET['action']) && $_GET['action'] == 'run' && !empty($_GET['id']))
         {
+            if (!isset($_GET['_wpnonce']) || !\wp_verify_nonce(sanitize_key($_GET['_wpnonce']), 'cegg_autoblog_run'))
+                die('Invalid nonce');
+
             @set_time_limit(180);
             AutoblogModel::model()->run((int) $_GET['id']);
         }
@@ -109,6 +112,7 @@ class AutoblogController {
             'user_id' => \get_current_user_id(),
             'template_body' => '',
             'template_title' => '%KEYWORD%',
+            'template_slug' => '',
             'keywords' => array(),
             'category' => \get_option('default_category'),
             'include_modules' => array(),
@@ -130,32 +134,32 @@ class AutoblogController {
 
         if (!empty($_POST['nonce']) && \wp_verify_nonce(sanitize_key($_POST['nonce']), basename(__FILE__)) && !empty($_POST['item']))
         {
-	        $pitem = isset( $_POST['item'] ) ? wp_unslash( $_POST['item'] ) : array(); // phpcs:ignore
+            $pitem = isset($_POST['item']) ? wp_unslash($_POST['item']) : array(); // phpcs:ignore
             $item = array();
-	        $item['id'] = isset($pitem['id']) ? absint ($pitem['id']) : 0;
-	        $item['name'] = isset($pitem['name']) ? \sanitize_text_field($pitem['name']) : '';
-	        $item['status'] = isset($pitem['status']) ? absint($pitem['status']) : '';
-	        $item['keywords_per_run'] = isset($pitem['keywords_per_run']) ? absint($pitem['keywords_per_run']) : 1;
-	        $item['run_frequency'] = isset($pitem['run_frequency']) ? absint($pitem['run_frequency']) : '';
-	        $item['post_status'] = isset($pitem['post_status']) ? absint($pitem['post_status']) : '';
-	        $item['user_id'] = isset($pitem['user_id']) ? absint($pitem['user_id']) : '';
-	        $item['template_body'] = isset($pitem['template_body']) ? \wp_kses_post($pitem['template_body']) : '';
-	        $item['template_title'] = isset($pitem['template_title']) ? trim(\sanitize_text_field($pitem['template_title'])) : '';
-	        $item['post_type'] = isset($pitem['post_type']) ? sanitize_key($pitem['post_type']) : null;
-	        $item['category'] = isset($pitem['category']) ? intval( $pitem['category']) : null;
-	        $item['include_modules'] = isset($pitem['include_modules']) ? array_map('sanitize_text_field', $pitem['include_modules']) : array();
-	        $item['exclude_modules'] = isset($pitem['exclude_modules']) ? array_map('sanitize_text_field', $pitem['exclude_modules']) : array();
-	        $item['required_modules'] = isset($pitem['required_modules']) ? array_map('sanitize_text_field', $pitem['required_modules']) : array();
-	        $item['autoupdate_modules'] = isset($pitem['autoupdate_modules']) ? array_map('sanitize_text_field', $pitem['autoupdate_modules']) : array();
-	        $item['min_modules_count'] = isset($pitem['min_modules_count']) ? absint($pitem['min_modules_count']) : '';
-	        $item['keywords'] = isset($pitem['keywords']) ? array_map('sanitize_text_field', explode("\r\n", $pitem['keywords'])) : null;
-	        $item['custom_field_names'] = isset($pitem['custom_field_names']) ? array_map('sanitize_key', $pitem['custom_field_names']) : array();
-	        $item['custom_field_values'] = isset($pitem['custom_field_values']) ? array_map('sanitize_text_field', $pitem['custom_field_values']) : array();
-	        $item['main_product'] = isset($pitem['main_product']) ? sanitize_key($pitem['main_product']) : 'min_price';
-	        $item['tags'] = isset($pitem['tags']) ? sanitize_text_field(TextHelper::commaList($pitem['tags'])) : '';
-	        $item['config'] = isset($pitem['config']) ? $pitem['config'] : '';
-	        $item['product_condition'] = isset($pitem['product_condition']) ? sanitize_text_field($pitem['product_condition']) : '';
-
+            $item['id'] = isset($pitem['id']) ? absint($pitem['id']) : 0;
+            $item['name'] = isset($pitem['name']) ? \sanitize_text_field($pitem['name']) : '';
+            $item['status'] = isset($pitem['status']) ? absint($pitem['status']) : '';
+            $item['keywords_per_run'] = isset($pitem['keywords_per_run']) ? absint($pitem['keywords_per_run']) : 1;
+            $item['run_frequency'] = isset($pitem['run_frequency']) ? absint($pitem['run_frequency']) : '';
+            $item['post_status'] = isset($pitem['post_status']) ? absint($pitem['post_status']) : '';
+            $item['user_id'] = isset($pitem['user_id']) ? absint($pitem['user_id']) : '';
+            $item['template_body'] = isset($pitem['template_body']) ? \wp_kses_post($pitem['template_body']) : '';
+            $item['template_title'] = isset($pitem['template_title']) ? trim(\sanitize_text_field($pitem['template_title'])) : '';
+            $item['template_slug'] = isset($pitem['template_slug']) ? trim(\sanitize_text_field($pitem['template_slug'])) : '';
+            $item['post_type'] = isset($pitem['post_type']) ? sanitize_key($pitem['post_type']) : null;
+            $item['category'] = isset($pitem['category']) ? intval($pitem['category']) : null;
+            $item['include_modules'] = isset($pitem['include_modules']) ? array_map('sanitize_text_field', $pitem['include_modules']) : array();
+            $item['exclude_modules'] = isset($pitem['exclude_modules']) ? array_map('sanitize_text_field', $pitem['exclude_modules']) : array();
+            $item['required_modules'] = isset($pitem['required_modules']) ? array_map('sanitize_text_field', $pitem['required_modules']) : array();
+            $item['autoupdate_modules'] = isset($pitem['autoupdate_modules']) ? array_map('sanitize_text_field', $pitem['autoupdate_modules']) : array();
+            $item['min_modules_count'] = isset($pitem['min_modules_count']) ? absint($pitem['min_modules_count']) : '';
+            $item['keywords'] = isset($pitem['keywords']) ? array_map('sanitize_text_field', explode("\r\n", $pitem['keywords'])) : null;
+            $item['custom_field_names'] = isset($pitem['custom_field_names']) ? array_map('sanitize_key', $pitem['custom_field_names']) : array();
+            $item['custom_field_values'] = isset($pitem['custom_field_values']) ? array_map('sanitize_text_field', $pitem['custom_field_values']) : array();
+            $item['main_product'] = isset($pitem['main_product']) ? sanitize_key($pitem['main_product']) : 'min_price';
+            $item['tags'] = isset($pitem['tags']) ? sanitize_text_field(TextHelper::commaList($pitem['tags'])) : '';
+            $item['config'] = isset($pitem['config']) ? $pitem['config'] : '';
+            $item['product_condition'] = isset($pitem['product_condition']) ? sanitize_text_field($pitem['product_condition']) : '';
 
             $redirect_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-autoblog');
             if ($batch)
@@ -169,7 +173,6 @@ class AutoblogController {
                     $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_batch_created', 'success', $created_count);
             } else
             {
-                // single create mode
                 $item['id'] = $this->createAutoblog($item);
 
                 if ($item['id'])
@@ -178,22 +181,24 @@ class AutoblogController {
                     $redirect_url = AdminNotice::add2Url($redirect_url, 'autoblog_create_error', 'error');
             }
 
-            // redirect to table list
             \wp_safe_redirect($redirect_url);
             exit;
         } else
         {
             // view page
-            if (isset($_GET['dublicate_id']))
+            if (isset($_GET['duplicate_id']))
             {
-                $dublicate = AutoblogModel::model()->findByPk((int) $_GET['dublicate_id']);
-                if ($dublicate)
+                if (!isset($_GET['_wpnonce']) || !\wp_verify_nonce(sanitize_key($_GET['_wpnonce']), 'cegg_autoblog_duplicate'))
+                    die('Invalid nonce');
+
+                $duplicate = AutoblogModel::model()->findByPk((int) $_GET['duplicate_id']);
+                if ($duplicate)
                 {
                     foreach ($default as $key => $val)
                     {
-                        if (!isset($dublicate))
+                        if (!isset($duplicate[$key]))
                             continue;
-                        $item[$key] = $dublicate[$key];
+                        $item[$key] = $duplicate[$key];
                         if (is_array($val))
                             $item[$key] = unserialize($item[$key]);
                     }
@@ -202,6 +207,7 @@ class AutoblogController {
                     $item = $default;
             } else
                 $item = $default;
+
             if (isset($_GET['id']))
             {
                 $item = AutoblogModel::model()->findByPk((int) $_GET['id']);
@@ -238,13 +244,10 @@ class AutoblogController {
     }
 
     private function createAutoblog($item)
-    {        
+    {
         $item['keywords'] = TextHelper::prepareKeywords($item['keywords']);
-
-        // save
         $item['id'] = AutoblogModel::model()->save($item);
 
-        // add sheduler
         if ($item['status'])
         {
             AutoblogScheduler::addScheduleEvent('hourly', time() + 900);
@@ -262,7 +265,6 @@ class AutoblogController {
 
         $file_name = sanitize_text_field(wp_unslash($_FILES['item']['name']['keywords_file']));
 
-        // Get the file type of the upload        
         $supported_types = array('text/csv', 'text/plain');
         $arr_file_type = \wp_check_filetype(basename($file_name));
         $uploaded_type = $arr_file_type['type'];
@@ -270,7 +272,7 @@ class AutoblogController {
         if (!in_array($uploaded_type, $supported_types))
             return false;
 
-        $handle = fopen($file_path, "r");
+        $handle = fopen($_FILES['item']['tmp_name']['keywords_file'], "r");
         if (!$handle)
             return false;
 
@@ -283,14 +285,11 @@ class AutoblogController {
         {
             $num = count($data);
 
-            // first line
             if ($i == 0)
             {
-                // remove UTF-8 BOM
                 if (substr($data[0], 0, 3) == pack("CCC", 0xef, 0xbb, 0xbf))
                     $data[0] = substr($data[0], 3);
 
-                // only keywords list
                 if ($num == 1 && $item['category'] == -1)
                 {
                     $item['category'] = \get_option('default_category');
@@ -329,10 +328,8 @@ class AutoblogController {
                 $c_name = \sanitize_text_field($c_name);
                 $new_item = $item;
 
-                // need create category
                 if ($item['category'] == -1)
                 {
-                    // If the category already exists, it is not duplicated.The ID of the original existing category is returned without error. 
                     $c_id = \wp_create_category($c_name);
                     if (!$c_id)
                         continue;
@@ -352,9 +349,6 @@ class AutoblogController {
         return $created_count;
     }
 
-    /**
-     * This function renders our custom meta box
-     */
     public function metaboxAutoblogCreateHandler($item)
     {
         if (!isset($item['batch']))
@@ -367,7 +361,6 @@ class AutoblogController {
         PluginAdmin::getInstance()->render('_metabox_autoblog', array('item' => $item, 'batch' => $batch));
     }
 
-    
     private static function createTable()
     {
         $models = array('AutoblogModel');
@@ -381,6 +374,6 @@ class AutoblogController {
         require_once(ABSPATH . 'wp-admin/includes/upgrade.php');
 
         dbDelta($sql);
-    }    
-    
+    }
+
 }

@@ -7,6 +7,7 @@ defined('\ABSPATH') || exit;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\helpers\CurrencyHelper;
 use ContentEgg\application\components\ExternalFeaturedImage;
+use ContentEgg\application\components\AggregateOffer;
 
 /**
  * Plugin class file
@@ -17,8 +18,8 @@ use ContentEgg\application\components\ExternalFeaturedImage;
  */
 class Plugin {
 
-    const version = '5.4.0';
-    const db_version = 54;
+    const version = '5.5.0';
+    const db_version = 55;
     const wp_requires = '4.6.1';
     const slug = 'content-egg';
     const short_slug = 'cegg';
@@ -64,9 +65,10 @@ class Plugin {
             ModuleUpdateScheduler::initAction();
             WooIntegrator::initAction();
             ExternalFeaturedImage::initAction();
+            AggregateOffer::initAction();
             if (!self::isFree())
                 DataRestController::getInstance()->init();
-                
+
             new ProductSearchWidget;
             new PriceMoversWidget;
         }
@@ -74,12 +76,13 @@ class Plugin {
 
     public function registerScripts()
     {
-        \wp_register_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.min.css', array(), '' . Plugin::version());
+        \wp_register_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.min.css', array(), '' . Plugin::version() . 'd11');
         \wp_register_script('bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/js/bootstrap.min.js', array('jquery'), null, false);
         \wp_register_script('bootstrap-tab', \ContentEgg\PLUGIN_RES . '/bootstrap/js/tab.js', array('jquery'), null, false);
         \wp_register_script('bootstrap-tooltip', \ContentEgg\PLUGIN_RES . '/bootstrap/js/tooltip.js', array('jquery'), null, false);
+        \wp_register_script('bootstrap-modal', \ContentEgg\PLUGIN_RES . '/bootstrap/js/modal.js', array('jquery'), null, false);
         \wp_register_script('bootstrap-popover', \ContentEgg\PLUGIN_RES . '/bootstrap/js/popover.js', array('bootstrap-tooltip'), null, false);
-        \wp_register_style('egg-products', \ContentEgg\PLUGIN_RES . '/css/products.css', array(), '' . Plugin::version());
+        \wp_register_style('egg-products', \ContentEgg\PLUGIN_RES . '/css/products.css', array(), '' . Plugin::version() . 'b');
         \wp_register_script('raphaeljs', \ContentEgg\PLUGIN_RES . '/js/morrisjs/raphael.min.js', array('jquery'));
         \wp_register_script('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morrisjs/morris.min.js', array('raphaeljs'));
         \wp_register_style('morrisjs', \ContentEgg\PLUGIN_RES . '/js/morrisjs/morris.min.css');

@@ -200,6 +200,8 @@ use ContentEgg\application\helpers\AdminHelper;
             <th valign="top" scope="row">
                 <label for="template_title"><?php esc_html_e('Post title template ', 'content-egg'); ?></label>
             </th>
+
+
             <td>
 
                 <input id="template_title" name="item[template_title]" value="<?php echo esc_attr($item['template_title']) ?>"
@@ -213,9 +215,10 @@ use ContentEgg\application\helpers\AdminHelper;
             </td>
         </tr>          
 
+
         <tr class="form-field">
             <th valign="top" scope="row">
-                <label for="template_body"><?php esc_html_e('Post body template ', 'content-egg'); ?></label>
+                <label for="template_body"><?php esc_html_e('Post text template ', 'content-egg'); ?></label>
             </th>
             <td>
 
@@ -228,6 +231,19 @@ use ContentEgg\application\helpers\AdminHelper;
                 </p>                
             </td>
         </tr>  
+        <tr class="form-field">
+            <th valign="top" scope="row">
+                <label for="template_slug"><?php esc_html_e('Slug template ', 'content-egg'); ?></label>
+            </th>
+            <td>
+                <input id="template_title" name="item[template_slug]" value="<?php echo esc_attr($item['template_slug']) ?>"
+                       type="text" class="regular-text ltr">
+                <p class="description">
+                    <?php esc_html_e('You can leave this field blank or use tags:', 'content-egg'); ?> %KEYWORD%, %PRODUCT.title%,...<br>
+                </p>                
+            </td>
+        </tr>            
+
         <tr class="form-field">
             <th valign="top" scope="row">
                 <label for="include_modules"><?php esc_html_e('Only selected modules', 'content-egg'); ?></label>

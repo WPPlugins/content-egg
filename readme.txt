@@ -2,9 +2,9 @@
 Contributors: keywordrush
 Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.1
-Tested up to: 5.9
+Tested up to: 6.0
 Requires PHP: 5.4
-Stable tag: 5.4.0
+Stable tag: 5.5.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -98,6 +98,17 @@ This section describes how to install the plugin and get it working.
 6. Price history
 
 == Changelog ==
+
+
+= 5.5.0 =
+
+* New: Block template: Button with price comparison popup.
+* New: Block template: Product card with price comparison popup.
+* New: Option to add AggregateOffer to product structured data.
+* New: Autoblog: Slug template.
+* New: Feed module: Exact phrase search.
+* Improvement: Extra product data for for autoblogging tags.
+* Improvement: Group matching by keyword search: keyword -> group name.
 
 = 5.4.0 =
 

@@ -197,7 +197,7 @@ class EggMetabox {
         \wp_enqueue_script('contentegg-metabox-service', \ContentEgg\PLUGIN_RES . '/app/ModuleService.js', array('contentegg-metabox-app'), Plugin::version());
 
         // Bootstrap
-        \wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.min.css', array(), Plugin::version());
+        \wp_enqueue_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.min.css', array(), Plugin::version() . 'd11');
         \wp_enqueue_style('egg-glyphicons', \ContentEgg\PLUGIN_RES . '/bootstrap/css/glyphicons.css', array(), Plugin::version());
         \wp_enqueue_script('bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/js/bootstrap.min.js', array('jquery'), Plugin::version());
 
@@ -252,13 +252,16 @@ class EggMetabox {
             $stripslashes = true;
 
         // keywords for automatic updates
+        $keywords = array();
         if (isset($_POST['cegg_updateKeywords']))
         {
-            $keywords = sanitize_text_field(wp_unslash($_POST['cegg_updateKeywords']));
+            $keywords = array_map('sanitize_text_field', wp_unslash($_POST['cegg_updateKeywords']));
         }
+        
+        $update_params = array();
         if (isset($_POST['cegg_updateParams']))
         {
-            $update_params = sanitize_text_field(wp_unslash($_POST['cegg_updateParams']));
+            $update_params = array_map('sanitize_text_field', wp_unslash($_POST['cegg_updateParams']));
         }
 
         foreach ($keywords as $module_id => $keyword)

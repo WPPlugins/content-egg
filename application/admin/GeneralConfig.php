@@ -16,7 +16,7 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2022 keywordrush.com
  */
 class GeneralConfig extends Config {
 
@@ -77,6 +77,8 @@ class GeneralConfig extends Config {
             'today' => __('today', 'content-egg-tpl'),
             '%d day ago' => __('%d day ago', 'content-egg-tpl'),
             '%d days ago' => __('%d days ago', 'content-egg-tpl'),
+            'Shop %d Offers' => __('Shop %d Offers', 'content-egg-tpl'),
+            'from' => __('from', 'content-egg-tpl'),
         );
     }
 
@@ -143,7 +145,7 @@ class GeneralConfig extends Config {
 
         $export_url = \get_admin_url(\get_current_blog_id(), 'admin.php?page=content-egg-tools&action=subscribers-export');
 
-        return array(
+        $options = array(
             'lang' => array(
                 'title' => __('Website language', 'content-egg'),
                 'description' => __('The frontend language.', 'content-egg'),
@@ -277,6 +279,18 @@ class GeneralConfig extends Config {
                 'validator' => array(
                     'strip_tags',
                 ),
+                'section' => __('WooCommerce', 'content-egg'),
+            ),
+            'aggregate_offer' => array(
+                'title' => __('Aggregate offer', 'content-egg'),
+                'description' => __('Add AggregateOffer to product structured data. This can be used for price comparison sites.', 'content-egg') .
+                '<p class="description">' . __('', 'content-egg') . '</p>',
+                'callback' => array($this, 'render_dropdown'),
+                'dropdown_options' => array(
+                    'disabled' => __('Disabled', 'content-egg'),
+                    'enabled' => __('Enabled', 'content-egg'),
+                ),
+                'default' => 'disabled',
                 'section' => __('WooCommerce', 'content-egg'),
             ),
             'filter_bots' => array(
@@ -554,6 +568,10 @@ class GeneralConfig extends Config {
                 'section' => __('Merchants', 'content-egg'),
             ),
         );
+
+        $options = \apply_filters('cegg_general_config', $options);
+
+        return $options;
     }
 
     public static function getDefaultLang()
@@ -694,6 +712,8 @@ class GeneralConfig extends Config {
         . \esc_attr($args['name']) . '][' . esc_attr($i) . '][shop_info]" value="'
         . \esc_attr($value) . '" class="large-text code" placeholder="' . \esc_attr(__('Shop info', 'content-egg')) . '"  type="text">' . \esc_html($value) . '</textarea>';
     }
+    
+
 
     public function render_merchants_block($args)
     {
@@ -710,7 +730,7 @@ class GeneralConfig extends Config {
             echo '</div>';
         }
         if ($args['description'])
-            echo '<p class="description">' . esc_html($args['description']). '</p>';
+            echo '<p class="description">' . esc_html($args['description']) . '</p>';
     }
 
     public function formatMerchantFields($values)
@@ -736,6 +756,8 @@ class GeneralConfig extends Config {
 
         return $results;
     }
+    
+   
 
     public static function isShopInfoAvailable()
     {

@@ -21,7 +21,8 @@ use ContentEgg\application\helpers\TemplateHelper;
  * @link http://www.keywordrush.com
  * @copyright Copyright &copy; 2021 keywordrush.com
  */
-class ModuleViewer {
+class ModuleViewer
+{
 
     private static $instance = null;
     private $module_data_pointer = array();
@@ -160,16 +161,20 @@ class ModuleViewer {
                 foreach ($params['hide'] as $hide)
                 {
                     if (isset($d[$hide]))
+                    {
+                        if ($hide == 'title')
+                            $data[$key]['_alt'] = $data[$key][$hide];
                         $data[$key][$hide] = '';
+                    }
                 }
             }
         }
-        
+
         // sort
         if (!empty($params['sort']))
         {
             if ($params['sort'] == 'reverse')
-                $data = array_reverse ($data);
+                $data = array_reverse($data);
             elseif ($params['sort'] == 'price' || $params['sort'] == 'discount')
                 $data = TemplateHelper::sortByPrice($data, $params['order'], $params['sort']);
         }
@@ -286,8 +291,8 @@ class ModuleViewer {
             if (!isset($params['shortcoded']) || (bool) $params['shortcoded'])
                 Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
         }
-        
-        
+
+
         if (!$data)
             return;
 

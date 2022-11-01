@@ -74,15 +74,15 @@ $isAffiliateParser = $module->isAffiliateParser();
                             </select>
                         </div>
                         <div>                        
-                            <span ng-show="data.domain"><img src="https://www.google.com/s2/favicons?domain={{data.domain}}"> {{data.domain}}</span><span ng-hide="data.domain"><?php esc_html_e('Go to ', 'content-egg'); ?></span> 
-                            <a title="<?php echo esc_attr( __('Go to', 'content-egg')); ?>" href="{{data.url}}" target="_blank">
+                            <span ng-show="data.domain"><img src="https://www.google.com/s2/favicons?domain=https://{{data.domain}}"> {{data.domain}}</span><span ng-hide="data.domain"><?php esc_html_e('Go to ', 'content-egg'); ?></span> 
+                            <a title="<?php echo esc_attr(__('Go to', 'content-egg')); ?>" href="{{data.url}}" target="_blank">
                                 <i class="glyphicon glyphicon-share"></i>
                             </a>
                         </div>
                         <div style="padding:4px 0 8px 0;margin:0;">
                             <span class="text-muted">
                                 <span ng-show="data.last_update"><i class="glyphicon glyphicon-time"></i> <abbr title="<?php esc_html_e('Last updated:', 'content-egg'); ?> {{data.last_update * 1000| date:'medium'}}">{{data.last_update * 1000| date:'shortDate'}}</abbr></span>
-                                <mark ng-show="data.stock_status == -1 || data.stock_status == 1" ng-class="{'outofstock': data.stock_status == -1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
+                                <mark ng-show="data.stock_status == - 1 || data.stock_status == 1" ng-class="{'outofstock': data.stock_status == - 1, 'instock': data.stock_status == 1}">{{data.stock_status| stockStatus}}</mark>
                             </span>
                         </div>
                     <?php endif; ?>

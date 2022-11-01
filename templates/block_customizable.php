@@ -44,6 +44,9 @@ use ContentEgg\application\helpers\TemplateHelper;
             case 'stock_status':
                 echo esc_html(TemplateHelper::getStockStatusStr($item));
                 break;
+            case 'description':
+                echo wp_kses_post($item['description']);
+                break;
             case 'url':
                 echo esc_url_raw($item['url']);
                 break;
