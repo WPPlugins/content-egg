@@ -11,10 +11,11 @@ use ContentEgg\application\Plugin;
  * AeIntegrationConfig class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2016 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class AeIntegrationConfig extends Config {
+class AeIntegrationConfig extends Config
+{
 
     const MIN_AE_VERSION = '7.1.0';
 
@@ -31,13 +32,11 @@ class AeIntegrationConfig extends Config {
     public function add_admin_menu()
     {
         \add_submenu_page(Plugin::slug, __('Affiliate Egg integration', 'content-egg') . ' &lsaquo; Content Egg', __('Affiliate Egg integration', 'content-egg'), 'manage_options', $this->page_slug(), array($this, 'settings_page'));
-        
+
+        global $submenu;
+
         if (Plugin::isFree() && !Plugin::isEnvato())
-        {
-            global $submenu;
-            $submenu['content-egg'][] = array('<b style="color: #00C0AC;">Go PRO</b>', 'manage_options', Plugin::pluginSiteUrl());
-        }
-        
+            $submenu['content-egg'][] = array('<b style="color: #75b798;">Go PRO</b>', 'manage_options', Plugin::pluginSiteUrl());
     }
 
     protected function options()
@@ -80,5 +79,4 @@ class AeIntegrationConfig extends Config {
 
         return true;
     }
-
 }

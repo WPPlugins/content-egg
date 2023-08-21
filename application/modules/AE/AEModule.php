@@ -13,14 +13,18 @@ use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\components\ContentManager;
 use \Keywordrush\AffiliateEgg\ParserManager;
 
+use function ContentEgg\prn;
+use function ContentEgg\prnx;
+
 /**
  * AEModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2022 keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class AEModule extends AffiliateParserModule {
+class AEModule extends AffiliateParserModule
+{
 
     public function __construct($module_id = null)
     {
@@ -37,13 +41,13 @@ class AEModule extends AffiliateParserModule {
         $name = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getShopName($this->getMyShortId());
         $uri = $this->getShopHost();
         $shop = \Keywordrush\AffiliateEgg\ShopManager::getInstance()->getItem($this->getMyShortId());
-        if (method_exists($shop, 'isDeprecated') && $shop->isDeprecated())
+        if ($shop && method_exists($shop, 'isDeprecated') && $shop->isDeprecated())
         {
             $name .= ' (deprecated)';
         }
 
         return array(
-            'name' => 'AE:' . $name,
+            'name' => $name . ' [AE]',
             'description' => sprintf(__('Affiliate Egg parser for %s', 'content-egg'), $uri),
             'docs_uri' => 'https://ce-docs.keywordrush.com/modules/affiliate-egg-integration#avoid-getting-blocked',
         );
@@ -89,12 +93,9 @@ class AEModule extends AffiliateParserModule {
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
         if ($is_autoupdate)
-        {
             $entries_per_page = $this->config('entries_per_page_update');
-        } else
-        {
+        else
             $entries_per_page = $this->config('entries_per_page');
-        }
 
         $results = array();
 
@@ -109,7 +110,8 @@ class AEModule extends AffiliateParserModule {
             if ($matches[1])
             {
                 $catalog_atts = \shortcode_atts($catalog_default, \shortcode_parse_atts($matches[1]));
-            } else
+            }
+            else
             {
                 $catalog_atts = $catalog_default;
             }
@@ -120,7 +122,6 @@ class AEModule extends AffiliateParserModule {
 
         // 1. Url passed?
         $is_url_passed = filter_var($keyword, FILTER_VALIDATE_URL) && TextHelper::getDomainWithoutSubdomain($this->getShopHost()) == TextHelper::getHostName($keyword);
-
         try
         {
             if ($is_url_passed)
@@ -139,9 +140,7 @@ class AEModule extends AffiliateParserModule {
                 // try parse catalog
                 $product_urls = ParserManager::getInstance()->parseCatalog($url, $entries_per_page);
                 if (!$product_urls)
-                {
                     return array();
-                }
             }
 
             // 2. Parse catalog
@@ -149,11 +148,10 @@ class AEModule extends AffiliateParserModule {
             {
                 $product_urls = ParserManager::getInstance()->parseSearchCatalog($this->getMyShortId(), $keyword, $entries_per_page);
                 if (!$product_urls || !is_array($product_urls))
-                {
                     return array();
-                }
             }
-        } catch (\Exception $e)
+        }
+        catch (\Exception $e)
         {
             $code = $e->getCode();
             $message = $e->getMessage();
@@ -172,7 +170,8 @@ class AEModule extends AffiliateParserModule {
             try
             {
                 $results[] = ParserManager::getInstance()->parseProduct($url);
-            } catch (\Exception $e)
+            }
+            catch (\Exception $e)
             {
                 continue;
             }
@@ -201,6 +200,9 @@ class AEModule extends AffiliateParserModule {
             $content->domain = TextHelper::getHostName($r['orig_url']);
             //$content->merchant = TemplateHelper::getNameFromDomain($content->domain);
             $content->img = $r['img'];
+            if (!empty($r['orig_img_large']))
+                $content->img_large = $r['orig_img_large'];
+
             $content->title = $r['title'];
             $content->description = $r['description'];
             $content->price = $r['price'];
@@ -212,12 +214,12 @@ class AEModule extends AffiliateParserModule {
             if ($r['in_stock'])
             {
                 $content->stock_status = ContentProduct::STOCK_STATUS_IN_STOCK;
-            } else
+            }
+            else
             {
                 $content->stock_status = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
             }
 
-            $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink, (array) $content);
             $content->extra = new ExtraDataAE;
 
             if (isset($r['extra']['rating']))
@@ -245,9 +247,11 @@ class AEModule extends AffiliateParserModule {
             }
             if (isset($r['extra']['images']))
             {
+                $content->images = $r['extra']['images'];
                 $content->extra->images = $r['extra']['images'];
                 unset($r['extra']['images']);
             }
+
             if (isset($r['extra']['category']))
             {
                 $content->category = $r['extra']['category'];
@@ -260,7 +264,16 @@ class AEModule extends AffiliateParserModule {
                 unset($r['extra']['categoryPath']);
             }
 
+            if (isset($r['extra']['sku']))
+            {
+                $content->sku = $r['extra']['sku'];
+                unset($r['extra']['sku']);
+            }
+
             $content->extra->data = $r['extra'];
+
+            // must be after extra field
+            $content->url = LinkHandler::createAffUrl($r['orig_url'], $deeplink, (array) $content);
 
             $data[] = $content;
         }
@@ -283,7 +296,8 @@ class AEModule extends AffiliateParserModule {
             try
             {
                 $r = ParserManager::getInstance()->parseProduct($item['orig_url']);
-            } catch (\Exception $e)
+            }
+            catch (\Exception $e)
             {
                 if ($e->getCode() == 404 || $e->getCode() == 410)
                 {
@@ -301,7 +315,8 @@ class AEModule extends AffiliateParserModule {
             if ($r['in_stock'])
             {
                 $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_IN_STOCK;
-            } else
+            }
+            else
             {
                 $items[$i]['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
             }
@@ -366,5 +381,4 @@ class AEModule extends AffiliateParserModule {
     {
         PluginAdmin::render('_metabox_search_results', array('module_id' => $this->getId()));
     }
-
 }

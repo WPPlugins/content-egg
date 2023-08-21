@@ -19,9 +19,10 @@ use ContentEgg\application\Translator;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class WooIntegrator {
+class WooIntegrator
+{
 
     const META_WOO_SYNC_MODULE_UNIQUE_ID = '_cegg_woo_sync_muid';
 
@@ -41,6 +42,9 @@ class WooIntegrator {
         if (GeneralConfig::getInstance()->option('woocommerce_echo_price_per_unit'))
             \add_action('woocommerce_single_product_summary', array(__CLASS__, 'echoPricePerUnit'), 20);
 
+        if (GeneralConfig::getInstance()->option('outofstock_woo') == 'hide_price')
+            \add_filter('woocommerce_get_price_html', array(__CLASS__, 'hideOutOfStockPrice'), 10, 2);
+
         if (GeneralConfig::getInstance()->option('woocommerce_btn_text'))
         {
             \add_filter('woocommerce_product_single_add_to_cart_text', array(__CLASS__, 'customButtonText'), 10, 2);
@@ -57,10 +61,10 @@ class WooIntegrator {
 
     public static function wooHandler($data, $module_id, $post_id, $is_last_iteration)
     {
-        if (\get_post_type($post_id) != 'product' || !$product = \wc_get_product($post_id))
+        if (!$is_last_iteration)
             return;
 
-        if (!$is_last_iteration)
+        if (\get_post_type($post_id) != 'product' || !$product = \wc_get_product($post_id))
             return;
 
         // Get all post data
@@ -144,7 +148,8 @@ class WooIntegrator {
                 if (\apply_filters('cegg_dont_sync_sale_price', false))
                 {
                     $product->set_regular_price($item['price'] * $currency_rate);
-                } else
+                }
+                else
                 {
                     if (!\apply_filters('cegg_dont_touch_retail_price', false))
                         $product->set_regular_price($item['priceOld'] * $currency_rate);
@@ -152,24 +157,22 @@ class WooIntegrator {
                     if (!\apply_filters('cegg_dont_touch_sale_price', false))
                         $product->set_sale_price($item['price'] * $currency_rate);
                 }
-            } else
+            }
+            else
             {
-                /*
-                 * If my initial import from Products filled in all the correct Retail values, 
-                 * I don’t want them touched.  Retail should never really be changed regardless 
-                 * of the new lowest price.
-                 */
                 if ($product->get_regular_price() && \apply_filters('cegg_dont_touch_retail_price', false))
                 {
                     $product->set_sale_price($item['price'] * $currency_rate);
-                } else
+                }
+                else
                 {
                     $product->set_regular_price($item['price'] * $currency_rate);
                     if (!\apply_filters('cegg_dont_touch_sale_price', false))
                         $product->set_sale_price(null);
                 }
             }
-        } else
+        }
+        else
         {
             $product->set_price(null);
             $product->set_regular_price(null);
@@ -185,12 +188,24 @@ class WooIntegrator {
                 $product->set_stock_status('instock');
         }
 
-        if ($item['description'] && !$product->get_description() && !\apply_filters('cegg_disable_description_sync', false))
+        $sync_description = GeneralConfig::getInstance()->option('woocommerce_sync_description');
+
+        if ($item['description'] && $sync_description && !\apply_filters('cegg_disable_description_sync', false))
         {
-            if (\apply_filters('cegg_sync_full_description', false))
+            if ($sync_description == 'full' && !$product->get_description() && \apply_filters('cegg_sync_full_description', true))
                 $product->set_description($item['description']);
-            elseif (!$product->get_short_description() && !\apply_filters('cegg_dont_touch_short_description', false))
+            elseif ($sync_description == 'short' && !$product->get_short_description() && !\apply_filters('cegg_dont_touch_short_description', false))
                 $product->set_short_description($item['description']);
+        }
+
+        if (empty($item['short_description']) && !\apply_filters('cegg_auto_short_description', false))
+        {
+            $item['short_description'] = TextHelper::trimExcerpt($item['description']);
+        }
+
+        if (!empty($item['short_description']) && $sync_description == 'full' && !\apply_filters('cegg_dont_touch_short_description', false))
+        {
+            $product->set_short_description($item['short_description']);
         }
 
         $product->set_date_modified(time());
@@ -201,10 +216,52 @@ class WooIntegrator {
         if ($product->get_type() == 'external' && \apply_filters('cegg_sync_woo_url_allowed', true))
             $product->set_product_url($item['url']);
 
+        // brand taxonomy (Rehub feature)
+        if (self::isRehubTheme())
+        {
+            $sync_brand = GeneralConfig::getInstance()->option('sync_brand');
+            if ($sync_brand == 'brand' && \apply_filters('cegg_sync_brand', true) && $item['manufacturer'])
+                \wp_set_object_terms($post_id, \sanitize_text_field($item['manufacturer']), 'store', true);
+            elseif ($sync_brand == 'store' && \apply_filters('cegg_sync_store', true) && $item['domain'])
+                \wp_set_object_terms($post_id, \sanitize_text_field($item['domain']), 'store', true);
+        }
+
+        if (isset($item['stock_status']))
+        {
+            $outofstock_woo = GeneralConfig::getInstance()->option('outofstock_woo');
+            if ($item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK && $outofstock_woo == 'hide_product')
+                $product->set_catalog_visibility('hidden');
+            elseif ($outofstock_woo == 'hide_product')
+                $product->set_catalog_visibility('visible');
+        }
+
         // update meta
         self::setMetaSyncUniqueId($post_id, $module_id, $item['unique_id']);
 
-        return $product->save();
+        $res = $product->save();
+
+        if (GeneralConfig::getInstance()->option('sync_ean') == 'enabled' && self::isEanForWoocommerceActive())
+        {
+            $field = \apply_filters('cegg_alg_ean_field', '_alg_ean');
+            if (!empty($item['ean']))
+                \update_post_meta($post_id, $field, $item['ean']);
+            else
+                \delete_post_meta($post_id, $field);
+        }
+
+        if (GeneralConfig::getInstance()->option('sync_isbn') == 'enabled' && self::isEanForWoocommerceActive())
+        {
+            $field = \apply_filters('cegg_alg_isbn_field', '_alg_isbn');
+            if (!empty($item['isbn']))
+                \update_post_meta($post_id, $field, $item['isbn']);
+            else
+                \delete_post_meta($post_id, $field);
+        }
+
+        if (isset($item['stock_status']) && $item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK && $outofstock_woo == 'move_to_trash')
+            \wp_trash_post($product->get_id());
+
+        return $res;
     }
 
     public static function wooCreateAttr(array $item, $module_id, $post_id)
@@ -246,7 +303,7 @@ class WooIntegrator {
                 $f_name = \wc_clean($prepared['name']);
 
                 // Taxonomy Attribute
-                // @see: class-wc-admin-attributes.php -> process_add_attribute() 
+                // @see: class-wc-admin-attributes.php -> process_add_attribute()
                 $attr_data = array(
                     'attribute_label' => $f_name,
                     'attribute_name' => $f_slug,
@@ -264,19 +321,21 @@ class WooIntegrator {
                     {
                         $taxonomy = TextHelper::truncate($taxonomy, 32, '', 'UTF-8', true);
                         \register_taxonomy(
-                                $taxonomy, apply_filters('woocommerce_taxonomy_objects_' . $taxonomy, array('product')), apply_filters('woocommerce_taxonomy_args_' . $taxonomy, array(
-                            'hierarchical' => true,
-                            'show_ui' => false,
-                            'query_var' => true,
-                            'rewrite' => false,
-                                ))
+                            $taxonomy,
+                            apply_filters('woocommerce_taxonomy_objects_' . $taxonomy, array('product')),
+                            apply_filters('woocommerce_taxonomy_args_' . $taxonomy, array(
+                                'hierarchical' => true,
+                                'show_ui' => false,
+                                'query_var' => true,
+                                'rewrite' => false,
+                            ))
                         );
                         $registered_taxonomy_count++;
                     }
 
                     $f_value_array = self::value2Array($f_value);
 
-                    // Creates the term and taxonomy relationship if it doesn't already exist.                    
+                    // Creates the term and taxonomy relationship if it doesn't already exist.
                     // It may be confusing but the returned array consists of term_taxonomy_ids instead of term_ids.
                     \wp_set_object_terms($product->get_id(), $f_value_array, $taxonomy);
 
@@ -287,9 +346,11 @@ class WooIntegrator {
                             $term_ids[] = $term_info['term_id'];
                     }
                     $term_ids = array_map('intval', $term_ids);
-                } else
+                }
+                else
                     $attr_id = 0;
-            } else
+            }
+            else
             {
                 // Local Attribute
                 $attr_id = 0;
@@ -386,7 +447,7 @@ class WooIntegrator {
         /**
          * Modifiers
          */
-        // 16 M; 8 GB; 1.5 GB; 8MP; 30 fps; 2 m; 0.5600 kg; 6,37 кг        
+        // 16 M; 8 GB; 1.5 GB; 8MP; 30 fps; 2 m; 0.5600 kg; 6,37 кг
         if (preg_match('/^([0-9]*[.,]?[0-9]+)[\s+]?([\p{L}]+)$/u', $value, $matches))
         {
             $name = $name . ' (' . $matches[2] . ')';
@@ -540,7 +601,6 @@ class WooIntegrator {
             if (empty($item['last_update']))
                 return;
 
-
             $date = TemplateHelper::dateFormatFromGmt($item['last_update'], true);
 
             echo '<span class="price_updated">';
@@ -581,4 +641,36 @@ class WooIntegrator {
         return TemplateHelper::btnText('woocommerce_btn_text', $default, false, $item);
     }
 
+    public static function isRehubTheme()
+    {
+        return (in_array(basename(\get_template_directory()), array('rehub', 'rehub-theme'))) ? true : false;
+    }
+
+    public static function isEanForWoocommerceActive()
+    {
+        $active_plugins = apply_filters('active_plugins', get_option('active_plugins'));
+        if (
+            in_array('ean-for-woocommerce/ean-for-woocommerce.php', $active_plugins)
+            || in_array('ean-for-woocommerce-pro/ean-for-woocommerce-pro.php', $active_plugins)
+        )
+            return true;
+        else
+            return false;
+    }
+
+    public static function hideOutOfStockPrice($price, $that)
+    {
+        global $post;
+
+        if (\is_product() && $post->ID)
+        {
+            if (!$item = self::getSyncItem($post->ID))
+                return $price;
+
+            if (isset($item['stock_status']) && $item['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+                return '';
+        }
+
+        return $price;
+    }
 }

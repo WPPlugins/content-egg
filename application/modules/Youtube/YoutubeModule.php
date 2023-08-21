@@ -2,7 +2,7 @@
 
 namespace ContentEgg\application\modules\Youtube;
 
-defined( '\ABSPATH' ) || exit;
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\ParserModule;
 use ContentEgg\application\libs\google\YouTubeSearch;
@@ -11,16 +11,20 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\admin\GeneralConfig;
 
+use function ContentEgg\prnx;
+
 /**
  * YoutubeModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class YoutubeModule extends ParserModule {
+class YoutubeModule extends ParserModule
+{
 
-	public function info() {
+	public function info()
+	{
 		return array(
 			'name'          => 'Youtube',
 			'api_agreement' => 'http://code.google.com/apis/youtube/terms.html',
@@ -28,80 +32,88 @@ class YoutubeModule extends ParserModule {
 		);
 	}
 
-	public function getParserType() {
+	public function getParserType()
+	{
 		return self::PARSER_TYPE_VIDEO;
 	}
 
-	public function isFree() {
+	public function isFree()
+	{
 		return true;
 	}
 
-	public function doRequest( $keyword, $query_params = array(), $is_autoupdate = false ) {
-
+	public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
+	{
 		$params = array();
 
-		if ( $is_autoupdate ) {
-			$params['maxResults'] = $this->config( 'entries_per_page_update' );
-		} else {
-			$params['maxResults'] = $this->config( 'entries_per_page' );
-		}
+		if ($is_autoupdate)
+			$params['maxResults'] = $this->config('entries_per_page_update');
+		else
+			$params['maxResults'] = $this->config('entries_per_page');
 
-		$params['relevanceLanguage'] = GeneralConfig::getInstance()->option( 'lang' );
-		$params['key']               = $this->config( 'api_key' );
+		if (!empty($query_params['relevanceLanguage']))
+			$params['relevanceLanguage'] = $query_params['relevanceLanguage'];
+		else
+			$params['relevanceLanguage'] = GeneralConfig::getInstance()->option('lang');
 
-		if ( ! empty( $query_params['order'] ) ) {
+		$params['key'] = $this->config('api_key');
+
+		if (!empty($query_params['order']))
 			$params['order'] = $query_params['order'];
-		} else {
-			$params['order'] = $this->config( 'order' );
-		}
+		else
+			$params['order'] = $this->config('order');
 
-		if ( ! empty( $query_params['license'] ) ) {
+		if (!empty($query_params['license']))
 			$params['videoLicense'] = $query_params['license'];
-		} else {
-			$params['videoLicense'] = $this->config( 'license' );
-		}
+		else
+			$params['videoLicense'] = $this->config('license');
 
-		try {
+		try
+		{
 			//$keyword = str_replace('-', ' ', $keyword);
-			$client = new YouTubeSearch( 'json' );
-			$data   = $client->search( $keyword, $params );
-		} catch ( Exception $e ) {
-			throw new \Exception( strip_tags( $e->getMessage() ) );
+			$client = new YouTubeSearch('json');
+			$data   = $client->search($keyword, $params);
+		}
+		catch (\Exception $e)
+		{
+			throw new \Exception(strip_tags($e->getMessage()));
 		}
 
-		if ( ! isset( $data['items'] ) || ! isset( $data['items'][0] ) ) {
+		if (!isset($data['items']) || !isset($data['items'][0]))
 			$data['items'] = array();
-		}
+
+		$data['items'] = array_slice($data['items'], 0, $params['maxResults']);
 
 		$results = array();
-		foreach ( $data['items'] as $r ) {
-			if ( ! isset( $r['id']['videoId'] ) ) {
+		foreach ($data['items'] as $r)
+		{
+			if (!isset($r['id']['videoId']))
 				continue;
-			}
 
 			$guid = $r['id']['videoId'];
 
 			$content            = new Content;
 			$content->unique_id = $guid;
-			$content->title     = strip_tags( $r['snippet']['title'] );
-			$content->img       = isset( $r['snippet']['thumbnails'] ) ? $r['snippet']['thumbnails']['high']['url'] : '';
+			$content->title     = strip_tags($r['snippet']['title']);
+			$content->img       = isset($r['snippet']['thumbnails']) ? $r['snippet']['thumbnails']['high']['url'] : '';
 
-			if ( isset( $r['snippet']['description'] ) && ! is_array( $r['snippet']['description'] ) ) {
-				$content->description = strip_tags( $r['snippet']['description'] );
-				if ( $max_size = $this->config( 'description_size' ) ) {
-					$content->description = TextHelper::truncate( $content->description, $max_size );
-				}
-			} else {
-				$content->description = '';
+			if (isset($r['snippet']['description']) && !is_array($r['snippet']['description']))
+			{
+				$content->description = strip_tags($r['snippet']['description']);
+				if ($max_size = $this->config('description_size'))
+					$content->description = TextHelper::truncate($content->description, $max_size);
 			}
+			else
+				$content->description = '';
+
 			$content->url = 'https://www.youtube.com/watch?v=' . $r['id']['videoId'];
 
 			$extra                = new ExtraDataYoutube;
-			$extra->author        = strip_tags( $r['snippet']['channelTitle'] );
-			$extra->date          = strtotime( $r['snippet']['publishedAt'] );
+			$extra->author        = strip_tags($r['snippet']['channelTitle']);
+			$extra->date          = strtotime($r['snippet']['publishedAt']);
 			$extra->guid          = $guid;
-			$extra->category      = isset( $r['snippet']['category'][1] ) ? $r['snippet']['category'][1] : '';
-			$extra->channel_title = isset( $r['snippet']['channelTitle'] ) ? $r['snippet']['channelTitle'] : '';
+			$extra->category      = isset($r['snippet']['category'][1]) ? $r['snippet']['category'][1] : '';
+			$extra->channel_title = isset($r['snippet']['channelTitle']) ? $r['snippet']['channelTitle'] : '';
 
 			$content->extra = $extra;
 			$results[]      = $content;
@@ -110,21 +122,23 @@ class YoutubeModule extends ParserModule {
 		return $results;
 	}
 
-	public function enqueueScripts() {
-		\wp_enqueue_script( 'cegg-youtube', \plugins_url( 'application/modules/Youtube/js/module.js', \ContentEgg\PLUGIN_FILE ), array( 'contentegg-metabox-app' ), null, false );
+	public function enqueueScripts()
+	{
+		\wp_enqueue_script('cegg-youtube', \plugins_url('application/modules/Youtube/js/module.js', \ContentEgg\PLUGIN_FILE), array('contentegg-metabox-app'), null, false);
 	}
 
-	public function renderResults() {
-		PluginAdmin::render( '_metabox_results', array( 'module_id' => $this->getId() ) );
+	public function renderResults()
+	{
+		PluginAdmin::render('_metabox_results', array('module_id' => $this->getId()));
 	}
 
-	public function renderSearchResults() {
-		//PluginAdmin::render('_metabox_search_results_images', array('module_id' => $this->getId()));
-		$this->render( 'search_results', array( 'module_id' => $this->getId() ) );
+	public function renderSearchResults()
+	{
+		$this->render('search_results', array('module_id' => $this->getId()));
 	}
 
-	public function renderSearchPanel() {
-		$this->render( 'search_panel', array( 'module_id' => $this->getId() ) );
+	public function renderSearchPanel()
+	{
+		$this->render('search_panel', array('module_id' => $this->getId()));
 	}
-
 }

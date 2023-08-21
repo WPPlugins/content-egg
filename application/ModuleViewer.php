@@ -14,20 +14,24 @@ use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\helpers\TemplateHelper;
 
+use function ContentEgg\prn;
+use function ContentEgg\prnx;
+
 /**
  * ModuleViewer class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
 class ModuleViewer
 {
-
     private static $instance = null;
     private $module_data_pointer = array();
     private $block_data_pointer = array();
     private $data = array();
+
+    private static $total_items = 0;
 
     public static function getInstance()
     {
@@ -39,12 +43,11 @@ class ModuleViewer
 
     private function __construct()
     {
-        
     }
 
     public function init()
     {
-        // priority = 12 because do_shortcode() is registered as a default filter on 'the_content' with a priority of 11. 
+        // priority = 12 because do_shortcode() is registered as a default filter on 'the_content' with a priority of 11.
         \add_filter('the_content', array($this, 'viewData'), 12);
     }
 
@@ -196,7 +199,8 @@ class ModuleViewer
                 $params['next'] = count($data);
 
             $this->module_data_pointer[$post_id][$module_id] += $params['next'];
-        } elseif (!empty($params['limit']))
+        }
+        elseif (!empty($params['limit']))
         {
             if (!isset($params['offset']))
                 $params['offset'] = 0;
@@ -204,6 +208,7 @@ class ModuleViewer
             $data = array_splice($data, $params['offset'], $params['limit']);
             $this->module_data_pointer[$post_id][$module_id] = $params['offset'] + $params['limit'];
         }
+
         if (!$data)
             return;
 
@@ -256,7 +261,7 @@ class ModuleViewer
             {
                 foreach ($module_data as $key => $d)
                 {
-                    if (!$d['group'] || !in_array($d['group'], $params['groups']))
+                    if (empty($d['group']) || !in_array($d['group'], $params['groups']))
                         unset($module_data[$key]);
                 }
             }
@@ -292,6 +297,24 @@ class ModuleViewer
                 Shortcoded::getInstance($post_id)->setShortcodedModule($module_id);
         }
 
+        // remove duplicates
+        if (!empty($params['remove_duplicates_by']))
+        {
+            if ($duplicate_ids = ContentManager::findDuplicateIds($data, $params['remove_duplicates_by']))
+            {
+                foreach ($data as $module_id => $module_data)
+                {
+                    foreach ($module_data as $unique_id => $d)
+                    {
+                        if (in_array($unique_id, $duplicate_ids))
+                            unset($data[$module_id][$unique_id]);
+                    }
+
+                    if (!count($data[$module_id]))
+                        unset($data[$module_id]);
+                }
+            }
+        }
 
         if (!$data)
             return;
@@ -305,24 +328,29 @@ class ModuleViewer
         // next, limit, offset
         if (!isset($this->block_data_pointer[$post_id]))
             $this->block_data_pointer[$post_id] = array();
+
         if (!empty($params['next']))
         {
             if (!isset($this->block_data_pointer[$post_id][$template]))
                 $this->block_data_pointer[$post_id][$template] = 0;
 
-            $data = $this->spliceBlockData($data, $this->block_data_pointer[$post_id][$template], $params['next']);
+            $data = $this->spliceBlockData($data, $this->block_data_pointer[$post_id][$template], $params['next'], $params['order'], $params['sort']);
             $count = $this->countBlockData($data);
             if ($count < $params['next'])
                 $params['next'] = $count;
             $this->block_data_pointer[$post_id][$template] += $params['next'];
-        } elseif (!empty($params['limit']))
+        }
+        elseif (!empty($params['limit']))
         {
             if (!isset($params['offset']))
                 $params['offset'] = 0;
 
-            $data = $this->spliceBlockData($data, $params['offset'], $params['limit']);
+            $data = $this->spliceBlockData($data, $params['offset'], $params['limit'], $params['order'], $params['sort']);
             $this->block_data_pointer[$post_id][$module_id] = $params['offset'] + $params['limit'];
         }
+        elseif (!empty($params['order']) || !empty($params['sort']))
+            $this->spliceBlockData($data, 0, 999999, $params['order'], $params['sort']);
+
         if (!$data)
             return;
 
@@ -339,8 +367,20 @@ class ModuleViewer
         return $tpl_manager->render($params['template'], array('data' => $data, 'post_id' => $post_id, 'params' => $params, 'title' => $title, 'cols' => $cols, 'sort' => $params['sort'], 'order' => $params['order'], 'groups' => $params['groups'], 'btn_text' => $params['btn_text'], 'atts' => $params, 'content' => $content));
     }
 
-    private function spliceBlockData($data, $offset, $length)
+    private function spliceBlockData($data, $offset, $length, $order = null, $sort = null)
     {
+        if ($order || $sort)
+        {
+            if (!$sort)
+                $sort = 'price';
+
+            if (!$order)
+                $order = 'ask';
+
+            if ($sort == 'price' || $sort == 'discount')
+                return $this->spliceBlockDataSorted($data, $offset, $length, $order, $sort);
+        }
+
         $results = array();
         $count = 0;
         $results_count = 0;
@@ -358,10 +398,28 @@ class ModuleViewer
                 $results[$module_id][$key] = $data;
                 $count++;
                 $results_count++;
+
                 if ($results_count >= $length)
                     return $results;
             }
         }
+        return $results;
+    }
+
+    private function spliceBlockDataSorted($data, $offset, $length, $order = 'ask', $sort = 'price')
+    {
+        $all_items = TemplateHelper::sortAllByPrice($data, $order, $sort);
+        $all_items = array_splice($all_items, $offset, $length);
+
+        $results = array();
+        foreach ($all_items as $item)
+        {
+            if (!isset($results[$item['module_id']]))
+                $results[$item['module_id']] = array();
+
+            $results[$item['module_id']][$item['unique_id']] = $item;
+        }
+
         return $results;
     }
 
@@ -374,5 +432,4 @@ class ModuleViewer
         }
         return $count;
     }
-
 }

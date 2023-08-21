@@ -4,6 +4,7 @@ namespace ContentEgg\application;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ModuleTemplateManager;
 use ContentEgg\application\components\Shortcoded;
@@ -15,10 +16,10 @@ use ContentEgg\application\helpers\TemplateHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class EggShortcode {
-
+class EggShortcode
+{
     const shortcode = 'content-egg';
 
     private static $instance = null;
@@ -46,6 +47,7 @@ class EggShortcode {
             'next' => 0,
             'template' => '',
             'locale' => '',
+            'ean' => '',
             'title' => '',
             'post_id' => 0,
             'cols' => 0,
@@ -57,11 +59,12 @@ class EggShortcode {
             'product' => '',
             'hide' => '',
             'btn_text' => '',
-            'add_query_arg' => '',   
+            'add_query_arg' => '',
             'sort' => '',
-            'order' => '',            
+            'order' => '',
+            'keyword' => '',
         );
-        
+
         $allowed_atts = \apply_filters('cegg_module_shortcode_atts', $allowed_atts);
         $a = \shortcode_atts($allowed_atts, $atts);
 
@@ -78,8 +81,11 @@ class EggShortcode {
         $a['groups'] = \sanitize_text_field($a['groups']);
         $a['group'] = \sanitize_text_field($a['group']);
         $a['hide'] = TemplateHelper::hideParamPrepare($a['hide']);
+        $a['ean'] = TemplateHelper::eanParamPrepare($a['ean']);
         $a['btn_text'] = \wp_strip_all_tags($a['btn_text'], true);
         $a['add_query_arg'] = \sanitize_text_field(\wp_strip_all_tags($a['add_query_arg'], true));
+        $a['keyword'] = \sanitize_text_field(html_entity_decode($a['keyword']));
+
         if ($a['group'] && !$a['groups'])
             $a['groups'] = $a['group'];
         if ($a['groups'])
@@ -100,28 +106,46 @@ class EggShortcode {
             $a['order'] = '';
         if ($a['sort'] == 'discount' && !$a['order'])
             $a['order'] = 'desc';
-        
+
         if ($a['template'] && $a['module'])
-        {
             $a['template'] = ModuleTemplateManager::getInstance($a['module'])->prepareShortcodeTempate($a['template']);
-        } else
+        else
             $a['template'] = '';
+
+        if ($a['keyword'] && !$a['groups'])
+        {
+            if (strstr($a['keyword'], '->'))
+            {
+
+                list($keywords, $groups) = ContentManager::prepareMultipleKeywords($a['keyword']);
+                $a['groups'] = $groups;
+            }
+            else
+                $a['groups'] = array($a['keyword']);
+        }
+
         return $a;
     }
 
-    public function viewData($atts, $content = "")
+    public function viewData($atts, $content)
     {
         $a = $this->prepareAttr($atts);
 
         if (empty($a['module']))
             return;
 
+        $post_id = null;
         if (empty($a['post_id']))
         {
             global $post;
-            $post_id = $post->ID;
-        } else
+            if (!empty($post))
+                $post_id = $post->ID;
+        }
+        else
             $post_id = $a['post_id'];
+
+        if (!$post_id)
+            return array();
 
         $module_id = $a['module'];
         if (!ModuleManager::getInstance()->isModuleActive($module_id))
@@ -141,5 +165,4 @@ class EggShortcode {
 
         array_multisort($sort_col, $dir, $arr);
     }
-
 }

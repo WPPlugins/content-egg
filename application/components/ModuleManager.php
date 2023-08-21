@@ -7,15 +7,18 @@ defined('\ABSPATH') || exit;
 use \ContentEgg\application\Plugin;
 use \ContentEgg\application\helpers\TextHelper;
 use \ContentEgg\application\admin\AeIntegrationConfig;
+use \ContentEgg\application\components\LManager;
+use \ContentEgg\application\helpers\ArrayHelper;
 
 /**
  * ModuleManager class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2021 keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class ModuleManager {
+class ModuleManager
+{
 
     const DEFAULT_MODULES_DIR = 'application/modules';
     const AE_MODULES_PREFIX = 'AE';
@@ -83,13 +86,9 @@ class ModuleManager {
             $modules_ids = array_merge($modules_ids, $this->scanForCustomModules());
         }
 
-        sort($modules_ids);
-
         $feed_modules_ids = $this->getFeedModules();
-        natsort($feed_modules_ids);
 
         $ae_modules_ids = $this->getAffEggModules();
-        sort($ae_modules_ids);
 
         $modules_ids = array_merge($modules_ids, $feed_modules_ids, $ae_modules_ids);
         $modules_ids = \apply_filters('content_egg_modules', $modules_ids);
@@ -100,6 +99,13 @@ class ModuleManager {
             // create module
             self::factory($module_id);
         }
+
+        uasort(self::$modules, function ($a, $b)
+        {
+            return strcmp($a->getName(), $b->getName());
+        });
+
+        self::$modules = \apply_filters('content_egg_modules_init', self::$modules);
 
         // fill active modules
         foreach (self::$modules as $module)
@@ -141,7 +147,7 @@ class ModuleManager {
 
         $founded_modules = array();
 
-        while (( $m_dir = readdir($folder_handle) ) !== false)
+        while (($m_dir = readdir($folder_handle)) !== false)
         {
             if ($m_dir == '.' || $m_dir == '..')
             {
@@ -166,7 +172,7 @@ class ModuleManager {
         return $founded_modules;
     }
 
-    private function getAffEggModules()
+    public function getAffEggModules()
     {
         if (!AeIntegrationConfig::isAEIntegrationPosible())
         {
@@ -187,8 +193,11 @@ class ModuleManager {
         return $result;
     }
 
-    private function getFeedModules()
+    public function getFeedModules()
     {
+        if (Plugin::isActivated() && LManager::isNulled())
+            return array();
+
         $result = array();
 
         for ($i = 1; $i <= self::MAX_NUM_FEED_MODULES; $i++)
@@ -196,7 +205,8 @@ class ModuleManager {
             if (get_option('content-egg_Feed__' . $i))
             {
                 $result[] = self::FEED_MODULES_PREFIX . '__' . $i;
-            } else
+            }
+            else
             {
                 break;
             }
@@ -205,7 +215,8 @@ class ModuleManager {
         if (Plugin::isFree())
         {
             $max = 3;
-        } else
+        }
+        else
         {
             $max = self::MAX_NUM_FEED_MODULES;
         }
@@ -224,7 +235,8 @@ class ModuleManager {
         if (in_array($module_id, self::$custom_modules))
         {
             return true;
-        } else
+        }
+        else
         {
             return false;
         }
@@ -238,7 +250,8 @@ class ModuleManager {
             if (self::isCustomModule($module_id))
             {
                 $module_class = "\\ContentEggCustomModule\\" . $path_prefix . "\\" . $path_prefix . 'Module';
-            } else
+            }
+            else
             {
                 $module_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Module';
             }
@@ -250,7 +263,7 @@ class ModuleManager {
 
             $module = new $module_class($module_id);
 
-            if (!( $module instanceof \ContentEgg\application\components\Module ))
+            if (!($module instanceof \ContentEgg\application\components\Module))
             {
                 throw new \Exception("The module '{$module_id}' must inherit from Module.");
             }
@@ -269,7 +282,7 @@ class ModuleManager {
     public static function parserFactory($module_id)
     {
         $module = self::factory($module_id);
-        if (!( $module instanceof \ContentEgg\application\components\ParserModule ))
+        if (!($module instanceof \ContentEgg\application\components\ParserModule))
         {
             throw new \Exception("The parser module '{$module_id}' must inherit from ParserModule.");
         }
@@ -286,7 +299,8 @@ class ModuleManager {
             if (self::isCustomModule($module_id))
             {
                 $config_class = "\\ContentEggCustomModule\\" . $path_prefix . "\\" . $path_prefix . 'Config';
-            } else
+            }
+            else
             {
                 $config_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Config';
             }
@@ -300,13 +314,14 @@ class ModuleManager {
 
             if (self::factory($module_id)->isParser())
             {
-                if (!( $config instanceof \ContentEgg\application\components\ParserModuleConfig ))
+                if (!($config instanceof \ContentEgg\application\components\ParserModuleConfig))
                 {
                     throw new \Exception("The parser module config '{$config_class}' must inherit from ParserModuleConfig.");
                 }
-            } else
+            }
+            else
             {
-                if (!( $config instanceof \ContentEgg\application\components\ModuleConfig ))
+                if (!($config instanceof \ContentEgg\application\components\ModuleConfig))
                 {
                     throw new \Exception("The module config '{$config_class}' must inherit from ModuleConfig.");
                 }
@@ -323,7 +338,8 @@ class ModuleManager {
         if ($only_active)
         {
             return self::$active_modules;
-        } else
+        }
+        else
         {
             return self::$modules;
         }
@@ -371,9 +387,21 @@ class ModuleManager {
         return $parsers;
     }
 
-    public function getParserModulesIdList($only_active = false)
+    public function getParserModulesIdList($only_active = false, $by_priority = false)
     {
-        return array_keys($this->getParserModules($only_active));
+        $modules = $this->getParserModules($only_active);
+
+        if (!$by_priority)
+            return array_keys($modules);
+
+        $module_priorities = array();
+        foreach ($modules as $module)
+        {
+            $module_priorities[$module->getId()] = $module->config('priority');
+        }
+
+        $module_priorities = ArrayHelper::asortStable($module_priorities);
+        return array_keys($module_priorities);
     }
 
     public function getParserModulesByTypes($types, $only_active = true)
@@ -408,6 +436,7 @@ class ModuleManager {
     public function getConfigurableModules($active_only = false)
     {
         $result = array();
+
         foreach ($this->getModules($active_only) as $module)
         {
             if ($module->isConfigurable())
@@ -424,7 +453,8 @@ class ModuleManager {
         if (isset(self::$modules[$module_id]))
         {
             return true;
-        } else
+        }
+        else
         {
             return false;
         }
@@ -435,7 +465,8 @@ class ModuleManager {
         if (isset(self::$active_modules[$module_id]))
         {
             return true;
-        } else
+        }
+        else
         {
             return false;
         }
@@ -448,8 +479,6 @@ class ModuleManager {
         {
             $config = $module->getConfigInstance();
             $options[$config->option_name()] = $config->getOptionValues();
-            //$opt_name = $module->getConfigInstance()->option_name();
-            //$options[$opt_name] = \get_option($opt_name);
         }
 
         return $options;
@@ -497,28 +526,11 @@ class ModuleManager {
     {
         $results = array();
         $modules = ModuleManager::getInstance()->getAffiliateParsers($only_active);
-        $feeds = array();
         foreach ($modules as $module_id => $module)
         {
-            /*
-              if ($module->isFeedParser())
-              $feeds[$module_id] = $module->getName();
-              else
-             *
-             */
             $results[$module_id] = $module->getName();
         }
 
-        /*
-          if ($feeds)
-          {
-          array_pop($feeds);
-          $results = array_merge($results, $feeds);
-          }
-         *
-         */
-
         return $results;
     }
-
 }

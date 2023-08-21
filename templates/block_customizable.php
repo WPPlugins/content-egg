@@ -4,7 +4,7 @@
  * Name: Customizable (use with "show" parameter)
  * Modules:
  * Module Types: PRODUCT
- * 
+ *
  */
 
 __('Customizable (use with "show" parameter)', 'content-egg-tpl');
@@ -12,8 +12,8 @@ __('Customizable (use with "show" parameter)', 'content-egg-tpl');
 use ContentEgg\application\helpers\TemplateHelper;
 ?>
 
-<?php foreach ($data as $module_id => $items): ?>
-    <?php foreach ($items as $item): ?>
+<?php foreach ($data as $module_id => $items) : ?>
+    <?php foreach ($items as $item) : ?>
         <?php
 
         switch ($params['show'])
@@ -50,11 +50,13 @@ use ContentEgg\application\helpers\TemplateHelper;
             case 'url':
                 echo esc_url_raw($item['url']);
                 break;
+            case 'last_update':
+                echo esc_html(TemplateHelper::getLastUpdateFormatted($item['module_id']));
+                break;
             default:
                 break;
         }
         ?>
 
-    <?php endforeach; ?>  
-<?php endforeach; ?>  
-
+    <?php endforeach; ?>
+<?php endforeach; ?>

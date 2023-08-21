@@ -2,9 +2,9 @@
 Contributors: keywordrush
 Tags: content, affiliate, autoblogging, affilinet, coupons, linkshare, shareasale, amazon, flickr, youtube, commission junction, aliexpress, cj, images, wikipedia, freebase, ecommerce, links, shortcode, monetize, search engine optimization, ebay, zanox, moneymaking, price comparison, google images, timesaving, clickbank, linkshare, pixabay, admitad, affilitewindow, optimisemedia, tradedoubler, flipkart, paytm, price alert, tracker, impactradius, pepperjam, udemy, envato, tradetracker, viglink, skimlinks
 Requires at least: 4.6.1
-Tested up to: 6.0
+Tested up to: 6.3
 Requires PHP: 5.4
-Stable tag: 5.5.0
+Stable tag: 6.0.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,9 +20,11 @@ All in one solution for creating affiliate websites.
 * WooCommerce directories
 * Sites on autopilot
 
-Official website: [www.keywordrush.com](https://www.keywordrush.com/ "KeywordRush")
+Official website: [www.keywordrush.com/contentegg](https://www.keywordrush.com/contentegg "Content Egg Pro WP Plugin")
 Demo: [demo.keywordrush.com](https://demo.keywordrush.com/content-egg-pro-output-demo/ "Content Egg output demo")
 Documentation: [ce-docs.keywordrush.com](https://ce-docs.keywordrush.com/ "Content Egg output demo")
+AI Power: [www.keywordrush.com/toomuchniche](https://www.keywordrush.com/toomuchniche "Too Much Niche WP Plugin")
+
 
 = How it works? =
 
@@ -99,6 +101,43 @@ This section describes how to install the plugin and get it working.
 
 == Changelog ==
 
+= 6.0.0 =
+
+* New: Global autoupdate keywords.
+* New: EAN synchronization for WooCommerce.
+* New: ISBN synchronization for WooCommerce.
+* New: Autoblogging: Avoid product duplicates by EAN/ISBN.
+* New: Feed modules: XML mapping: xPath syntax is allowed. 
+* New: Feed module: Exact phrase search.
+* New: Feed module: Strict mode for full text search.
+* New: Feed module: Option to search products in stock only.
+* New: Feed modules: Short description mapping.
+* New: Feed modules: ISBN field mapping.
+* New: Shop coupons (experimental feature).
+* New: Block shortcode parameter: remove_duplicates_by="product field name".
+* New: Shop info popup type: Modal dialog or popover.
+* New: WooCommerce settings: Sync description (disabled by default).
+* New: Module shortcodes: keyword parameter.
+* New: Option to process out of stock products for WooCommerce.
+* New: Pass-through query parameters to redirect links.
+* New: Custom sorting for global shortcodes.
+* New: Shortcodes: Filtering products by EANs.
+* New: Product tags can be used for Deeplink settings.
+* New: Brand taxonomy synchronization for Rehub theme.
+* New: "Update prices" button on post edit pages.
+* New: "Refresh listings" button on post edit pages.
+* New: Displaying EAN codes on post edit pages.
+* New: Option to add Product/AggregateOffer markup to posts. 
+* Improvement: Extra product data for for autoblogging tags.
+* Improvement: Block shortcodes: Sorting is applied before limit/offset.
+* Improvement: Frontend search: Support for the latest WP version.
+* Improvement: Feed modules: Price filter is applied to EAN search.
+* Improvement: Update cron starts every 10 minutes.
+* Improvement: Internal update limits have been increased.
+* Improvement: More fields for schema markup.
+* Improvement: Shop info settings: TinyMCE editor.
+* Improvement: Shop info settings: Shortcode support.
+* Improvement: The module priority is considered when selecting a featured image.
 
 = 5.5.0 =
 

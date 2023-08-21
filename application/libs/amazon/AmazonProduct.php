@@ -2,7 +2,7 @@
 
 namespace ContentEgg\application\libs\amazon;
 
-defined( '\ABSPATH' ) || exit;
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\libs\RestClient;
 
@@ -11,8 +11,8 @@ use ContentEgg\application\libs\RestClient;
  * Modified version of Services_Amazon pear class
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  *
  * @link http://docs.amazonwebservices.com/AWSECommerceService/latest/DG/ Amazon Product Advertising API
  */
@@ -56,7 +56,8 @@ use ContentEgg\application\libs\RestClient;
  * @link      http://pear.php.net/package/Services_Amazon/
  * @filesource
  */
-class AmazonProduct extends RestClient {
+class AmazonProduct extends RestClient
+{
 
 	const API_VERSION = '2011-08-01';
 
@@ -75,15 +76,17 @@ class AmazonProduct extends RestClient {
 
 	//private static $_httpClient;
 
-	public function __construct( $access_key_id, $secret_access_key, $associate_tag ) {
+	public function __construct($access_key_id, $secret_access_key, $associate_tag)
+	{
 		$this->_access_key_id     = $access_key_id;
 		$this->_secret_access_key = $secret_access_key;
-		$this->setAssociateTag( $associate_tag );
-		$this->setLocale( 'us' );
-		$this->setResponseType( 'xml' );
+		$this->setAssociateTag($associate_tag);
+		$this->setLocale('us');
+		$this->setResponseType('xml');
 	}
 
-	public function setAssociateTag( $associate_tag ) {
+	public function setAssociateTag($associate_tag)
+	{
 		$this->_associate_tag = $associate_tag;
 	}
 
@@ -95,7 +98,8 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/Locales.html
 	 */
-	public function setLocale( $locale ) {
+	public function setLocale($locale)
+	{
 		// не все urls соответствуют документации
 		// @link: http://docs.aws.amazon.com/AWSECommerceService/latest/DG/AnatomyOfaRESTRequest.html
 		$urls = array(
@@ -113,11 +117,12 @@ class AmazonProduct extends RestClient {
 			'mx' => 'http://webservices.amazon.com.mx/onca/xml',
 			'au' => 'http://webservices.amazon.com.au/onca/xml',
 		);
-		if ( ! isset( $urls[ $locale ] ) ) {
-			throw new \Exception( 'Invalid amazon locale' );
+		if (!isset($urls[$locale]))
+		{
+			throw new \Exception('Invalid amazon locale');
 		}
 		$this->_locale = $locale;
-		$this->setUri( $urls[ $locale ] );
+		$this->setUri($urls[$locale]);
 
 		return true;
 	}
@@ -127,7 +132,8 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @param integer $time A timestamp
 	 */
-	public function setTimestamp( $time ) {
+	public function setTimestamp($time)
+	{
 		$this->_timestamp = $time;
 	}
 
@@ -153,15 +159,16 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @return array The array of information returned by the query
 	 */
-	public function ItemSearch( $search_index, $options = array() ) {
+	public function ItemSearch($search_index, $options = array())
+	{
 		$params                = $options;
 		$params['Operation']   = 'ItemSearch';
 		$params['SearchIndex'] = $search_index;
 
-		$response = $this->signedGet( '', $params );
-		$decoded  = $this->_decodeResponse( $response );
+		$response = $this->signedGet('', $params);
+		$decoded  = $this->_decodeResponse($response);
 
-		return $this->_parseResult( $decoded );
+		return $this->_parseResult($decoded);
 	}
 
 	/**
@@ -185,20 +192,22 @@ class AmazonProduct extends RestClient {
 	 * @return array The array of information returned by the query
 	 * @see ItemSearch()
 	 */
-	function ItemLookup( $item_id, $options = array() ) {
+	function ItemLookup($item_id, $options = array())
+	{
 		$params              = $options;
 		$params['Operation'] = 'ItemLookup';
-		if ( is_array( $item_id ) ) {
-			$item_id = implode( ',', $item_id );
+		if (is_array($item_id))
+		{
+			$item_id = implode(',', $item_id);
 		}
 		// One or more (up to ten) positive integers that uniquely identify an item.
 		// The meaning of the number is specified by IdType.
 		$params['ItemId'] = $item_id;
 
-		$response = $this->signedGet( '', $params );
-		$decoded  = $this->_decodeResponse( $response );
+		$response = $this->signedGet('', $params);
+		$decoded  = $this->_decodeResponse($response);
 
-		return $this->_parseResult( $decoded );
+		return $this->_parseResult($decoded);
 	}
 
 	/**
@@ -208,8 +217,9 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @return string Encoded string
 	 */
-	private function _urlencode( $str ) {
-		return str_replace( '%7E', '~', rawurlencode( $str ) );
+	private function _urlencode($str)
+	{
+		return str_replace('%7E', '~', rawurlencode($str));
 	}
 
 	/**
@@ -220,13 +230,19 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @return string hash
 	 */
-	private function _hash( $string_to_sign, $secret_access_key ) {
-		if ( function_exists( 'hash_hmac' ) ) {
-			return hash_hmac( 'sha256', $string_to_sign, $secret_access_key, true );
-		} elseif ( function_exists( 'mhash' ) ) {
-			return mhash( MHASH_SHA256, $string_to_sign, $secret_access_key );
-		} else {
-			throw new \Exception( 'hash_hmac or mhash function is required.' );
+	private function _hash($string_to_sign, $secret_access_key)
+	{
+		if (function_exists('hash_hmac'))
+		{
+			return hash_hmac('sha256', $string_to_sign, $secret_access_key, true);
+		}
+		elseif (function_exists('mhash'))
+		{
+			return mhash(MHASH_SHA256, $string_to_sign, $secret_access_key);
+		}
+		else
+		{
+			throw new \Exception('hash_hmac or mhash function is required.');
 		}
 	}
 
@@ -239,41 +255,45 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @return string URL
 	 */
-	function _buildUrl( $params ) {
+	function _buildUrl($params)
+	{
 		$params['Service']        = 'AWSECommerceService';
 		$params['AWSAccessKeyId'] = $this->_access_key_id;
-		if ( ! empty( $this->_associate_tag ) ) {
+		if (!empty($this->_associate_tag))
+		{
 			$params['AssociateTag'] = $this->_associate_tag;
 		}
-		$params['Timestamp'] = gmdate( 'Y-m-d\TH:i:s\Z', is_null( $this->_timestamp ) ? time() : $this->_timestamp );
+		$params['Timestamp'] = gmdate('Y-m-d\TH:i:s\Z', is_null($this->_timestamp) ? time() : $this->_timestamp);
 		$params['Version']   = self::API_VERSION;
 
 		// sort parameters
-		ksort( $params );
+		ksort($params);
 
 		// create a canonical string
 		$canonical_string = '';
-		foreach ( $params as $k => $v ) {
-			$canonical_string .= '&' . $this->_urlencode( $k ) . '=' . $this->_urlencode( $v );
+		foreach ($params as $k => $v)
+		{
+			$canonical_string .= '&' . $this->_urlencode($k) . '=' . $this->_urlencode($v);
 		}
-		$canonical_string = substr( $canonical_string, 1 );
+		$canonical_string = substr($canonical_string, 1);
 
 		// create a signature for request
-		$parsed_url     = parse_url( $this->getUri() );
+		$parsed_url     = parse_url($this->getUri());
 		$string_to_sign = "GET\n{$parsed_url['host']}\n{$parsed_url['path']}\n{$canonical_string}";
-		$signature      = $this->_hash( $string_to_sign, $this->_secret_access_key );
-		$signature      = base64_encode( $signature );
+		$signature      = $this->_hash($string_to_sign, $this->_secret_access_key);
+		$signature      = base64_encode($signature);
 
 		// create a signed url
-		$url = $this->getUri() . '?' . $canonical_string . '&Signature=' . $this->_urlencode( $signature );
+		$url = $this->getUri() . '?' . $canonical_string . '&Signature=' . $this->_urlencode($signature);
 
 		return $url;
 	}
 
-	public function signedGet( $path, array $query = null ) {
-		$url = $this->_buildUrl( $query );
+	public function signedGet($path, array $query = null)
+	{
+		$url = $this->_buildUrl($query);
 
-		return $this->restGet( $url, $query );
+		return $this->restGet($url, $query);
 	}
 
 	/**
@@ -283,23 +303,28 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @return array amazon items.
 	 */
-	private function _parseResult( $data ) {
+	private function _parseResult($data)
+	{
 		// Обработка ошибки
-		if ( isset( $data['Items']['Request']['Errors']['Error'] ) ) {
+		if (isset($data['Items']['Request']['Errors']['Error']))
+		{
 			$err_message = 'Unknown error';
 			$errors      = $data['Items']['Request']['Errors']['Error'];
-			if ( isset( $errors['Message'] ) ) {
+			if (isset($errors['Message']))
+			{
 				$err_message = $errors['Message'];
 			}
 
-			throw new \Exception( $err_message );
+			throw new \Exception($err_message);
 		}
 
-		if ( ! isset( $data['Items']['Item'] ) ) {
+		if (!isset($data['Items']['Item']))
+		{
 			return array();
 		}
-		if ( ! isset( $data['Items']['Item'][0] ) && isset( $data['Items']['Item']['ASIN'] ) ) {
-			$data['Items']['Item'] = array( $data['Items']['Item'] );
+		if (!isset($data['Items']['Item'][0]) && isset($data['Items']['Item']['ASIN']))
+		{
+			$data['Items']['Item'] = array($data['Items']['Item']);
 		}
 
 		return $data;
@@ -310,13 +335,18 @@ class AmazonProduct extends RestClient {
 	 *
 	 * @param string $url iframe reviews url
 	 */
-	public function parseCustomerReviews( $url, $locale = 'us' ) {
-		try {
-			$html = $this->restGet( $url );
-		} catch ( \Exception $e ) {
+	public function parseCustomerReviews($url, $locale = 'us')
+	{
+		try
+		{
+			$html = $this->restGet($url);
+		}
+		catch (\Exception $e)
+		{
 			return array();
 		}
-		if ( ! $html ) {
+		if (!$html)
+		{
 			return array();
 		}
 
@@ -324,103 +354,122 @@ class AmazonProduct extends RestClient {
 		// US, UK - ISO-8859-1
 		// DE, FR, CA - ISO-8859-15
 		// JP - Shift_JIS
-		if ( $locale == "jp" && function_exists( 'iconv' ) ) {
-			$html = iconv( "Shift_JIS", "utf-8", $html );
-		} else {
-			$html = utf8_encode( $html );
+		if ($locale == "jp" && function_exists('iconv'))
+		{
+			$html = iconv("Shift_JIS", "utf-8", $html);
+		}
+		else
+		{
+			$html = utf8_encode($html);
 		}
 
-		if ( strstr( $html, 'There are no customer reviews for this item' ) ) {
+		if (strstr($html, 'There are no customer reviews for this item'))
+		{
 			return array();
 		}
 		$result = array();
 
 		// Сначала парсим общую информацию по обзорам
 		$totalreviews = $avarage_rating = 0;
-		preg_match( "/=\"crIFrameHeaderLeftColumn.+?=\"crIFrameHeaderHistogram/msi", $html, $header_html );
-		if ( $header_html ) {
+		preg_match("/=\"crIFrameHeaderLeftColumn.+?=\"crIFrameHeaderHistogram/msi", $html, $header_html);
+		if ($header_html)
+		{
 			$header_html = $header_html[0];
 
 			//prnx($header_html);
 			// Total Reviews
-			preg_match( '/>([\d,]+)\s.+?\)<\/span>/', $header_html, $matches );
+			preg_match('/>([\d,]+)\s.+?\)<\/span>/', $header_html, $matches);
 			$totalreviews = $matches ? $matches[1] : 0;
 
 			// Avarage Rating
-			preg_match( '/<img.+?alt="(\d\.\d).+?"/', $header_html, $matches );
+			preg_match('/<img.+?alt="(\d\.\d).+?"/', $header_html, $matches);
 			$avarage_rating = $matches ? $matches[1] : 0;
-			unset( $header_html );
+			unset($header_html);
 		}
 		$result['AverageRating'] = $avarage_rating;
 		$result['TotalReviews']  = $totalreviews;
 
 		// Парсим блоки с Review
-		preg_match_all( "/<\!\-\-\sBOUNDARY\s\-\->(.+?)<div\sstyle=\"padding-top:\s10px;\sclear:\sboth;\swidth:\s100%;\">/msi", $html, $matches );
-		unset( $html );
-		if ( ! $matches ) {
+		preg_match_all("/<\!\-\-\sBOUNDARY\s\-\->(.+?)<div\sstyle=\"padding-top:\s10px;\sclear:\sboth;\swidth:\s100%;\">/msi", $html, $matches);
+		unset($html);
+		if (!$matches)
+		{
 			return array();
 		}
 
 		$reviews = array();
 		$i       = 0;
-		foreach ( $matches[1] as $review_blok ) {
-			$reviews[ $i ] = array();
+		foreach ($matches[1] as $review_blok)
+		{
+			$reviews[$i] = array();
 
 			// Reviews Content
-			preg_match( "/class=\"reviewText\">(.+?)<\/div>/msi", $review_blok, $matches );
-			if ( ! $matches ) {
-				preg_match( "/^.+<\/div>?(.+?)\z/msi", $review_blok, $matches );
+			preg_match("/class=\"reviewText\">(.+?)<\/div>/msi", $review_blok, $matches);
+			if (!$matches)
+			{
+				preg_match("/^.+<\/div>?(.+?)\z/msi", $review_blok, $matches);
 			}
-			if ( ! $matches ) {
+			if (!$matches)
+			{
 				continue;
 			}
 			$content = '';
 			$content = $matches[1];
-			$content = preg_replace( "/<a.+?<\/a>/", "", $content );
-			$content = trim( strip_tags( $content ) );
-			$content = preg_replace( "/\r/", " ", $content );
-			$content = preg_replace( "/\n/", " ", $content );
-			if ( ! $content ) {
+			$content = preg_replace("/<a.+?<\/a>/", "", $content);
+			$content = trim(strip_tags($content));
+			$content = preg_replace("/\r/", " ", $content);
+			$content = preg_replace("/\n/", " ", $content);
+			if (!$content)
+			{
 				continue;
 			}
-			$reviews[ $i ]['Content'] = $content;
+			$reviews[$i]['Content'] = $content;
 
 			// Reviews Summary & Date
-			preg_match( "/<b>(.+)<\/b>,\s<nobr>(.+)<\/nobr>/", $review_blok, $matches );
-			if ( $matches ) {
-				$reviews[ $i ]['Summary'] = trim( strip_tags( $matches[1] ) ); //Summary
-				$reviews[ $i ]['Date']    = strtotime( trim( strip_tags( $matches[2] ) ) ); //Date
-				if ( ! $reviews[ $i ]['Date'] ) {
-					$reviews[ $i ]['Date'] = time();
+			preg_match("/<b>(.+)<\/b>,\s<nobr>(.+)<\/nobr>/", $review_blok, $matches);
+			if ($matches)
+			{
+				$reviews[$i]['Summary'] = trim(strip_tags($matches[1])); //Summary
+				$reviews[$i]['Date']    = strtotime(trim(strip_tags($matches[2]))); //Date
+				if (!$reviews[$i]['Date'])
+				{
+					$reviews[$i]['Date'] = time();
 				}
-			} else {
-				$reviews[ $i ]['Summary'] = '';
-				$reviews[ $i ]['Date']    = time();
+			}
+			else
+			{
+				$reviews[$i]['Summary'] = '';
+				$reviews[$i]['Date']    = time();
 			}
 
 			// Customer Name
-			preg_match( "/<span.+?>(.+?)<\/span><\/a>/", $review_blok, $matches );
-			if ( $matches ) {
-				$reviews[ $i ]['Name'] = trim( strip_tags( $matches[1] ) );
-			} else {
-				$reviews[ $i ]['Name'] = '';
+			preg_match("/<span.+?>(.+?)<\/span><\/a>/", $review_blok, $matches);
+			if ($matches)
+			{
+				$reviews[$i]['Name'] = trim(strip_tags($matches[1]));
+			}
+			else
+			{
+				$reviews[$i]['Name'] = '';
 			}
 
 			// Rating
-			preg_match( '/<img.+?alt="(\d\.\d).+?"/', $review_blok, $matches );
-			if ( $matches ) {
-				$reviews[ $i ]['Rating'] = trim( strip_tags( $matches[1] ) );
-			} else {
-				$reviews[ $i ]['Rating'] = 4.0;
+			preg_match('/<img.+?alt="(\d\.\d).+?"/', $review_blok, $matches);
+			if ($matches)
+			{
+				$reviews[$i]['Rating'] = trim(strip_tags($matches[1]));
+			}
+			else
+			{
+				$reviews[$i]['Rating'] = 4.0;
 			}
 
-			$i ++;
+			$i++;
 		}
-		unset( $matches );
+		unset($matches);
 		$result['Reviews'] = $reviews;
 
 		//prnx($result);
 		return $result;
 	}
-
 }

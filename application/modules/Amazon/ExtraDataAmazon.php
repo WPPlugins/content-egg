@@ -2,7 +2,7 @@
 
 namespace ContentEgg\application\modules\Amazon;
 
-defined( '\ABSPATH' ) || exit;
+defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\ExtraData;
 
@@ -10,10 +10,11 @@ use ContentEgg\application\components\ExtraData;
  * ExtraDataAmazon class file
  *
  * @author keywordrush.com <support@keywordrush.com>
- * @link http://www.keywordrush.com/
- * @copyright Copyright &copy; 2015 keywordrush.com
+ * @link https://www.keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
-class ExtraDataAmazon extends ExtraData {
+class ExtraDataAmazon extends ExtraData
+{
 
 	public $locale;
 	public $associate_tag;
@@ -40,17 +41,17 @@ class ExtraDataAmazon extends ExtraData {
 	public $totalUsed;
 	public $totalCollectible;
 	public $totalRefurbished;
-
 }
 
-class ExtraAmazonItemLinks {
+class ExtraAmazonItemLinks
+{
 
 	public $Description;
 	public $URL;
-
 }
 
-class ExtraAmazonImageSet {
+class ExtraAmazonImageSet
+{
 
 	public $attributes = array();
 	public $SwatchImage;
@@ -59,28 +60,28 @@ class ExtraAmazonImageSet {
 	public $TinyImage;
 	public $MediumImage;
 	public $LargeImage;
-
 }
 
 // AmazonProduct->parseCustomerReviews
-class ExtraAmazonCustomerReview {
+class ExtraAmazonCustomerReview
+{
 
 	public $Content;
 	public $Summary;
 	public $Date;
 	public $Name;
 	public $Rating;
-
 }
 
-class ExtraAmazonEditorialReviews {
+class ExtraAmazonEditorialReviews
+{
 
 	public $Source;
 	public $Content;
-
 }
 
-class ExtraAmazonItemAttributes {
+class ExtraAmazonItemAttributes
+{
 
 	public $Actor;
 	public $Artist;
@@ -150,5 +151,4 @@ class ExtraAmazonItemAttributes {
 	public $Warranty;
 	public $WEEETaxValue;
 	public $PackageDimensions;
-
 }

@@ -11,12 +11,14 @@ use ContentEgg\application\components\FeaturedImage;
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\admin\GeneralConfig;
 
+use function ContentEgg\prn;
+
 /**
  * AutoblogModel class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2022 keywordrush.com
+ * @copyright Copyright &copy; 2023 keywordrush.com
  */
 class AutoblogModel extends Model
 {
@@ -37,13 +39,13 @@ class AutoblogModel extends Model
                     last_run datetime NOT NULL default '0000-00-00 00:00:00',
                     status tinyint(1) DEFAULT '0',
                     name varchar(200) DEFAULT NULL,
-                    run_frequency int(11) NOT NULL,                    
+                    run_frequency int(11) NOT NULL,
                     keywords_per_run tinyint(3) NOT NULL,
                     post_status tinyint(1) DEFAULT '0',
                     user_id int(11) DEFAULT NULL,
                     post_count int(11) DEFAULT '0',
                     min_modules_count int(11) DEFAULT '0',
-                    template_slug varchar(255) DEFAULT NULL,                    
+                    template_slug varchar(255) DEFAULT NULL,
                     template_body text,
                     template_title text,
                     keywords mediumtext,
@@ -113,7 +115,8 @@ class AutoblogModel extends Model
             $this->getDb()->insert($this->tableName(), $item);
 
             return $this->getDb()->insert_id;
-        } else
+        }
+        else
         {
             $this->getDb()->update($this->tableName(), $item, array('id' => $item['id']));
 
@@ -175,7 +178,8 @@ class AutoblogModel extends Model
             try
             {
                 $post_id = $this->createPost($keyword, $autoblog);
-            } catch (\Exception $e)
+            }
+            catch (\Exception $e)
             {
                 $error_mess = TemplateHelper::formatDatetime(time(), 'timestamp');
                 if (strlen($keyword) < 100)
@@ -184,6 +188,8 @@ class AutoblogModel extends Model
                 }
                 $error_mess .= ' - ';
                 $autoblog['last_error'] = $error_mess . $e->getMessage();
+
+                \do_action('cegg_autoblog_error_handler', $autoblog, $e);
             }
 
             if ($post_id)
@@ -248,7 +254,8 @@ class AutoblogModel extends Model
             if (count($k_parts) == 1 && !$keyword)
             {
                 $keyword = trim($k);
-            } elseif (count($k_parts) == 2)
+            }
+            elseif (count($k_parts) == 2)
             {
                 $module_id = trim($k_parts[0]);
                 $module_id = str_replace(' ', '', $module_id); // name -> id
@@ -258,7 +265,8 @@ class AutoblogModel extends Model
                     continue;
                 }
                 $tmp_module_keywords[$module_id] = trim($k_parts[1]);
-            } else
+            }
+            else
             {
                 continue;
             } //error
@@ -275,7 +283,8 @@ class AutoblogModel extends Model
             if (isset($tmp_module_keywords[$module_id]))
             {
                 $module_keywords[$module_id] = $tmp_module_keywords[$module_id];
-            } else
+            }
+            else
             {
                 $module_keywords[$module_id] = $keyword;
             }
@@ -290,7 +299,8 @@ class AutoblogModel extends Model
             try
             {
                 $data = $module->doMultipleRequests($module_keywords[$module_id], $autoblog, true);
-            } catch (\Exception $e)
+            }
+            catch (\Exception $e)
             {
                 // error
                 $data = null;
@@ -302,7 +312,8 @@ class AutoblogModel extends Model
                     $data[$i]->keyword = $module_keywords[$module_id];
                 }
                 $modules_data[$module->getId()] = $data;
-            } elseif ($autoblog['required_modules'] && in_array($module_id, $autoblog['required_modules']))
+            }
+            elseif ($autoblog['required_modules'] && in_array($module_id, $autoblog['required_modules']))
             {
                 throw new \Exception(sprintf(__('Data was not found for required module %s.', 'content-egg'), $module_id));
             }
@@ -337,11 +348,24 @@ class AutoblogModel extends Model
         // main product
         $main_product = ContentManager::getMainProduct($modules_data, $autoblog['main_product']);
 
+        // avoid EAN/ISBN duplicates
+        if (GeneralConfig::getInstance()->option('sync_ean') == 'enabled')
+        {
+            if (isset($autoblog['config']['avoid_duplicates']) && $autoblog['config']['avoid_duplicates'] == 'enabled' && $autoblog['post_type'] == 'product')
+            {
+                if ($main_product['ean'] && self::isProductExistsByEan($main_product['ean']))
+                    throw new \Exception(sprintf(__('Product with EAN %s already exists.', 'content-egg'), $main_product['ean']));
+
+                if ($main_product['isbn'] && self::isProductExistsByIsbn($main_product['isbn']))
+                    throw new \Exception(sprintf(__('Product with ISBN %s already exists.', 'content-egg'), $main_product['isbn']));
+            }
+        }
+
         // set main product for woo sync
         $product_sync = GeneralConfig::getInstance()->option('woocommerce_product_sync');
         $woocommerce_modules = GeneralConfig::getInstance()->option('woocommerce_modules');
 
-        if ($autoblog['post_type'] == 'product' && ( $product_sync == 'manually' || !array_intersect_key($modules_data, $woocommerce_modules) ) && $main_product)
+        if ($autoblog['post_type'] == 'product' && ($product_sync == 'manually' || !array_intersect_key($modules_data, $woocommerce_modules)) && $main_product)
         {
             foreach ($modules_data[$main_product['module_id']] as $i => $product)
             {
@@ -372,7 +396,8 @@ class AutoblogModel extends Model
         if ((bool) $autoblog['post_status'])
         {
             $post_status = 'publish';
-        } else
+        }
+        else
         {
             $post_status = 'pending';
         }
@@ -387,7 +412,8 @@ class AutoblogModel extends Model
                 if (\is_serialized($cf_value))
                 {
                     $cf_value = @unserialize($cf_value);
-                } else
+                }
+                else
                 {
                     $cf_value = AutoblogModel::buildTemplate($cf_value, $modules_data, $keyword, $module_keywords, $main_product);
                 }
@@ -400,7 +426,8 @@ class AutoblogModel extends Model
         if ($autoblog['tags'])
         {
             $tags_input = AutoblogModel::buildTemplate($autoblog['tags'], $modules_data, $keyword, $module_keywords, $main_product);
-        } else
+        }
+        else
         {
             $tags_input = '';
         }
@@ -411,20 +438,24 @@ class AutoblogModel extends Model
             if ($autoblog['post_type'] == 'product')
             {
                 $categ_id = self::createWooNestedCategories($main_product['categoryPath']);
-            } else
+            }
+            else
             {
                 $categ_id = self::createNestedCategories($main_product['categoryPath']);
             }
-        } elseif (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] && $main_product['category'])
+        }
+        elseif (!empty($autoblog['config']['dynamic_categories']) && $autoblog['config']['dynamic_categories'] && $main_product['category'])
         {
             if ($autoblog['post_type'] == 'product')
             {
                 $categ_id = self::createWooCategory($main_product['category']);
-            } else
+            }
+            else
             {
                 $categ_id = self::createCategory($main_product['category']);
             }
-        } else
+        }
+        else
         {
             $categ_id = $autoblog['category'];
         }
@@ -458,7 +489,6 @@ class AutoblogModel extends Model
         if (\get_post_type($post_id) == 'product')
         {
             // external by default
-            //\wp_set_object_terms($post_id, 'external', 'product_type');
             $classname = \WC_Product_Factory::get_product_classname($post_id, 'external');
             $product = new $classname($post_id);
             $product->save();
@@ -474,7 +504,6 @@ class AutoblogModel extends Model
             }
         }
 
-
         // save modules data & keyword for autoupdate
         $i = 0;
         foreach ($modules_data as $module_id => $data)
@@ -484,7 +513,8 @@ class AutoblogModel extends Model
             if ($i == count($modules_data))
             {
                 $last_iteration = true;
-            } else
+            }
+            else
             {
                 $last_iteration = false;
             }
@@ -495,7 +525,7 @@ class AutoblogModel extends Model
             }
         }
 
-        \do_action('cegg_autoblog_post_create', $post_id);
+        \do_action('cegg_autoblog_post_create', $post_id, $autoblog);
 
         // set featured image. external or internal
         FeaturedImage::doAction($post_id);
@@ -527,7 +557,8 @@ class AutoblogModel extends Model
                 if ($rmatches)
                 {
                     $replace[$pattern] = rand((int) $rmatches[1], (int) $rmatches[2]);
-                } else
+                }
+                else
                 {
                     $replace[$pattern] = rand(0, 9999999);
                 }
@@ -550,7 +581,8 @@ class AutoblogModel extends Model
                 if (isset($module_keywords[$module_id]))
                 {
                     $replace[$pattern] = $module_keywords[$module_id];
-                } else
+                }
+                else
                 {
                     $replace[$pattern] = '';
                 }
@@ -571,7 +603,8 @@ class AutoblogModel extends Model
                 {
                     $tpattern = str_replace('.extra.', '.', $pattern);
                     $extra = true;
-                } else
+                }
+                else
                     $tpattern = $pattern;
 
                 $pattern_parts = explode('.', $tpattern);
@@ -594,7 +627,8 @@ class AutoblogModel extends Model
                 {
                     $tpattern = str_replace('.extra.', '.', $pattern);
                     $extra = true;
-                } else
+                }
+                else
                     $tpattern = $pattern;
 
                 $pattern_parts = explode('.', $tpattern);
@@ -603,11 +637,13 @@ class AutoblogModel extends Model
                 {
                     $index = (int) $pattern_parts[1]; // Amazon.0.title
                     $var_name = $pattern_parts[2];
-                } elseif (count($pattern_parts) == 2)
+                }
+                elseif (count($pattern_parts) == 2)
                 {
                     $index = 0; // Amazon.title
                     $var_name = $pattern_parts[1];
-                } else
+                }
+                else
                 {
                     $replace[$pattern] = '';
                     continue;
@@ -657,7 +693,8 @@ class AutoblogModel extends Model
         if ($keyword[0] == '[')
         {
             return true;
-        } else
+        }
+        else
         {
             return false;
         }
@@ -679,7 +716,8 @@ class AutoblogModel extends Model
         if ($total_autoblogs)
         {
             return true;
-        } else
+        }
+        else
         {
             return false;
         }
@@ -706,7 +744,7 @@ class AutoblogModel extends Model
 
         if (!function_exists('\wp_create_category'))
         {
-            require_once( \ABSPATH . 'wp-admin/includes/taxonomy.php' );
+            require_once(\ABSPATH . 'wp-admin/includes/taxonomy.php');
         }
 
         $parent = 0;
@@ -755,4 +793,39 @@ class AutoblogModel extends Model
         return $parent;
     }
 
+    public static function findWooProductByEan($ean)
+    {
+        global $wpdb;
+        $field = \apply_filters('cegg_alg_ean_field', '_alg_ean');
+        $sql = "SELECT post_id FROM {$wpdb->postmeta} AS pm JOIN {$wpdb->posts} AS p ON pm.post_id = p.ID WHERE pm.meta_key = %s AND pm.meta_value = %s AND p.post_status != 'trash'";
+        $sql = $wpdb->prepare($sql, $field, $ean);
+        $product_id = $wpdb->get_var($sql);
+        return $product_id;
+    }
+
+    public static function isProductExistsByEan($ean)
+    {
+        if (self::findWooProductByEan($ean))
+            return true;
+        else
+            return false;
+    }
+
+    public static function findWooProductByIsbn($ean)
+    {
+        global $wpdb;
+        $field = \apply_filters('cegg_alg_ean_field', '_alg_isbn');
+        $sql = "SELECT post_id FROM {$wpdb->postmeta} AS pm JOIN {$wpdb->posts} AS p ON pm.post_id = p.ID WHERE pm.meta_key = %s AND pm.meta_value = %s AND p.post_status != 'trash'";
+        $sql = $wpdb->prepare($sql, $field, $ean);
+        $product_id = $wpdb->get_var($sql);
+        return $product_id;
+    }
+
+    public static function isProductExistsByIsbn($ean)
+    {
+        if (self::findWooProductByIsbn($ean))
+            return true;
+        else
+            return false;
+    }
 }
