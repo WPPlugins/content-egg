@@ -11,15 +11,12 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\admin\GeneralConfig;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 /**
  * YoutubeModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class YoutubeModule extends ParserModule
 {
@@ -83,7 +80,7 @@ class YoutubeModule extends ParserModule
 		}
 		catch (\Exception $e)
 		{
-			throw new \Exception(strip_tags($e->getMessage()));
+			throw new \Exception(esc_html(wp_strip_all_tags($e->getMessage())));
 		}
 
 		if (!isset($data['items']) || !isset($data['items'][0]))

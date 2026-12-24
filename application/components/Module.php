@@ -9,15 +9,14 @@ use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\Plugin;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 /**
  * Module abstract class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 abstract class Module
 {
@@ -183,6 +182,11 @@ abstract class Module
 		return ModuleManager::configFactory($this->getId());
 	}
 
+	public function option($opt_name, $default = null)
+	{
+		return $this->config($opt_name, $default);
+	}
+
 	public function config($opt_name, $default = null)
 	{
 		if (!$this->getConfigInstance()->option_exists($opt_name))
@@ -243,6 +247,15 @@ abstract class Module
 		return false;
 	}
 
+	// Affiliate Egg is an affiliate-parser concept; the real check lives on
+	// AffiliateParserModule. Default false here so isAeParser() is always safe to
+	// call on ANY module (video/image/content/coupon), matching isAffiliateParser
+	// above — otherwise non-affiliate modules fatal with "undefined method".
+	public function isAeParser()
+	{
+		return false;
+	}
+
 	public function isParser()
 	{
 		return false;
@@ -290,9 +303,15 @@ abstract class Module
 		return '';
 	}
 
+	public function releaseVersionFree()
+	{
+		return '';
+	}
+
 	public function isNew()
 	{
-		if (!$module_version = $this->releaseVersion())
+		$module_version = Plugin::isFree() ? $this->releaseVersionFree() : $this->releaseVersion();
+		if (!$module_version)
 		{
 			return false;
 		}

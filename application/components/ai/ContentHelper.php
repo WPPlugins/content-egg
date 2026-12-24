@@ -7,15 +7,14 @@ defined('\ABSPATH') || exit;
 use  ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\vendor\parsedown\Parsedown;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 /**
  * ContentHelper class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class ContentHelper
@@ -137,6 +136,22 @@ class ContentHelper
 
         $html = self::prepareHtml($html);
         return $html;
+    }
+
+    /**
+     * Plain-text result of a custom prompt.
+     *
+     * Unlike prepareTitle(), this keeps multi-line answers intact and does not
+     * trim trailing punctuation — a meta description may legitimately end in a
+     * full stop.
+     */
+    public static function preparePlainText($text)
+    {
+        $text = self::removeMarkdownCodeBlock((string) $text);
+        $text = \wp_strip_all_tags($text);
+        $text = \sanitize_textarea_field($text);
+
+        return trim($text);
     }
 
     public static function prepareHtml($html)

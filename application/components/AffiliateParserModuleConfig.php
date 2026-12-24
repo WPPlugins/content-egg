@@ -1,6 +1,6 @@
 <?php
 
-namespace ContentEgg\application\components;
+namespace ContentEgg\application\components;;
 
 defined('\ABSPATH') || exit;
 
@@ -9,7 +9,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 abstract class AffiliateParserModuleConfig extends ParserModuleConfig
 {
@@ -54,8 +54,34 @@ abstract class AffiliateParserModuleConfig extends ParserModuleConfig
 				'cron'       => __('Cron Job', 'content-egg'),
 				'visit_cron' => __('Page View + Cron Job', 'content-egg'),
 			),
-			'default'          => 'visit',
+			'default'          => 'cron',
 		);
+
+		$options['set_local_redirect'] = [
+			'title'       => esc_html__('Link Cloaking', 'content-egg'),
+			'description' => esc_html__('Route affiliate links through local redirect URLs', 'content-egg')
+				. '<p class="description">' . esc_html__('Note:', 'content-egg') . ' '
+				. esc_html__('After enabling, the plugin will index existing product links in the background. On larger sites this can take several minutes.', 'content-egg')
+				. '</p>',
+			'callback' => array($this, 'render_dropdown'),
+			'dropdown_options' => array(
+				'0' => __('Disabled', 'content-egg'),
+				'1' => __('Enabled', 'content-egg'),
+			),
+			'default'     => '0',
+			'validator'   => [
+				['call' => [$this, 'processLinkIndexBackfiller'], 'type' => 'filter'],
+			],
+			'section'     => 'default',
+		];
+
+		if (stripos($this->module_id, 'amazon') !== false)
+		{
+			$options['set_local_redirect']['description'] .=
+				'<p class="description">' . __('Warning:', 'content-egg') . ' ' .
+				__('Using local redirects for Amazon links can violate the Amazon Associates Program policies. Enable this only if you understand the risks.', 'content-egg') .
+				'</p>';
+		}
 
 		return
 			array_merge(

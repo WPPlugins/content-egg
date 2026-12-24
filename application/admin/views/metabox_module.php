@@ -74,6 +74,7 @@ $templates = $tpl_manager->getTemplatesList(true);
 
                     <div class="input-group input-group-sm" ng-show="!models.<?php echo esc_attr($module_id); ?>.processing">
                         <?php $module->isUrlSearchAllowed() ? $placeholder = __('Keyword or Product URL', 'content-egg') : $placeholder = __('Keyword to search', 'content-egg'); ?>
+                        <?php if ($module->getSearchPlaceholder()) $placeholder = $module->getSearchPlaceholder(); ?>
                         <?php $placeholder = \apply_filters('content_egg_keyword_input_placeholder', $placeholder, $module_id); ?>
                         <input type="text" select-on-click ng-model="keywords.<?php echo esc_attr($module_id); ?>" on-enter="find('<?php echo esc_attr($module_id); ?>')" class="form-control form-control-sm" placeholder="<?php echo \esc_attr($placeholder); ?>" />
                         <button title="<?php echo esc_html(__('Search', 'content-egg')); ?>" ng-disabled="!keywords.<?php echo esc_attr($module_id); ?>" ng-click="find('<?php echo esc_attr($module_id); ?>')" type="button" class="btn btn-primary" aria-label="Search">
@@ -94,7 +95,7 @@ $templates = $tpl_manager->getTemplatesList(true);
 
                     </div>
 
-                    <?php if ($module->isFeedModule() && $module->isImportTime()) : ?>
+                    <?php if ($module->isFeedModule() && !$module->getProductCount()) : ?>
                         <img ng-show="models.<?php echo esc_attr($module_id); ?>.processing" src="<?php echo esc_url(\ContentEgg\PLUGIN_RES) . '/img/importing.gif' ?>" />
                         <span class="small" ng-show="models.<?php echo esc_attr($module_id); ?>.processing">
                             <?php esc_html_e('Loading data feed... Please wait...', 'content-egg'); ?>
@@ -118,9 +119,13 @@ $templates = $tpl_manager->getTemplatesList(true);
                 <div class="col small">
                     <?php $module->renderSearchResults(); ?>
 
-                    <div ng-show="!models.<?php echo esc_attr($module_id); ?>.processing && models.<?php echo esc_attr($module_id); ?>.loaded && models.<?php echo esc_attr($module_id); ?>.results.length == 0 && !models.<?php echo esc_attr($module_id); ?>.error" class="alert alert-secondary small"><?php esc_html_e('No results found...', 'content-egg'); ?></div>
+                    <div ng-show="!models.<?php echo esc_attr($module_id); ?>.processing && models.<?php echo esc_attr($module_id); ?>.loaded && models.<?php echo esc_attr($module_id); ?>.results.length == 0 && !models.<?php echo esc_attr($module_id); ?>.error && !models.<?php echo esc_attr($module_id); ?>.notice" class="alert alert-secondary small"><?php esc_html_e('No results found...', 'content-egg'); ?></div>
                     <div ng-show="models.<?php echo esc_attr($module_id); ?>.error && !models.<?php echo esc_attr($module_id); ?>.processing" class="alert alert-warning small"><?php esc_html_e('Error:', 'content-egg'); ?>
                         <span ng-bind-html="models.<?php echo esc_attr($module_id); ?>.error"></span>
+                        <button ng-show="models.<?php echo esc_attr($module_id); ?>.sessionExpired" type="button" class="btn btn-sm btn-outline-secondary ms-2" onclick="window.location.reload()"><?php esc_html_e('Reload page', 'content-egg'); ?></button>
+                    </div>
+                    <div ng-show="models.<?php echo esc_attr($module_id); ?>.notice && !models.<?php echo esc_attr($module_id); ?>.processing" class="alert alert-info small">
+                        <span ng-bind-html="models.<?php echo esc_attr($module_id); ?>.notice"></span>
                     </div>
                 </div>
             </div>

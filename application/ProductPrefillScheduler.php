@@ -4,9 +4,8 @@ namespace ContentEgg\application;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\components\CronLock;
 use ContentEgg\application\models\PrefillQueueModel;
-
-use function ContentEgg\prnx;
 
 /**
  * ProductPrefillScheduler class file
@@ -16,7 +15,7 @@ use function ContentEgg\prnx;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  *
  */
 
@@ -71,13 +70,11 @@ class ProductPrefillScheduler
             return;
         }
 
-        // prevent multiple instances
-        if (get_transient('cegg_prefill_batch_lock'))
+        // Prevent multiple instances. Outlives the 1200 s time limit.
+        if (!CronLock::acquire('prefill_batch', 25 * MINUTE_IN_SECONDS))
         {
             return;
         }
-
-        set_transient('cegg_prefill_batch_lock', 1, 15 * MINUTE_IN_SECONDS);
 
         try
         {
@@ -87,7 +84,7 @@ class ProductPrefillScheduler
         }
         finally
         {
-            delete_transient('cegg_prefill_batch_lock');
+            CronLock::release('prefill_batch');
         }
 
         // If there are still posts to process, queue the next batch
@@ -121,7 +118,7 @@ class ProductPrefillScheduler
             wp_clear_scheduled_hook(self::CRON_TAG_BATCH);
         }
 
-        delete_transient('cegg_prefill_batch_lock');
+        CronLock::clear('prefill_batch');
     }
 
     public static function maybeAddScheduleEvent()

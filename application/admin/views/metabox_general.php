@@ -5,6 +5,8 @@ use ContentEgg\application\helpers\AdminHelper;
 defined('\ABSPATH') || exit; ?>
 <?php
 \wp_nonce_field('contentegg_metabox', 'contentegg_nonce');
+// When this form was loaded: saving it keeps an offer rejection recorded later (EggMetabox::saveMeta()).
+echo '<input type="hidden" name="cegg_form_loaded_at" value="' . (int) time() . '">';
 $tpl_manager = ContentEgg\application\components\BlockTemplateManager::getInstance();
 $templates = $tpl_manager->getTemplatesList(true);
 if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keyword', true))
@@ -13,16 +15,17 @@ if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keywor
 ?>
 
 <script>
+    "use strict";
     jQuery(document).ready(function($) {
 
-        jQuery('#cegg_update_lists, #cegg_update_prices').click(function(e) {
+        $(document).on('click', '#cegg_update_lists, #cegg_update_prices', function(e) {
             e.preventDefault();
             var this_btn = $(this);
-            jQuery('#cegg_update_lists, #cegg_update_prices, .button, .btn').attr('disabled', true);
+            $('#cegg_update_lists, #cegg_update_prices, .button, .btn').attr('disabled', true);
             var nonce = $('#contentegg_nonce').val();
-            jQuery('body').addClass('cegg_wait');
+            $('body').addClass('cegg_wait');
 
-            jQuery.ajax({
+            $.ajax({
                 type: "POST",
                 url: ajaxurl,
                 data: {
@@ -43,6 +46,7 @@ if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keywor
         });
     });
 </script>
+
 <div class="row mt-3 pb-3">
     <div class="col">
 
@@ -103,7 +107,7 @@ if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keywor
                     <li class="small m-0"><a ng-click="smartGroups('size_volume')" class="dropdown-item"><?php echo esc_html(__('By Size or Volume', 'content-egg')); ?></a></li>
                 </ul>
             <?php endif; ?>
-            <input class="form-control form-control-sm ms-3" name="globalUpdateKeyword" value="<?php echo esc_attr($global_keyword); ?>" type="text" placeholder="<?php esc_html_e('Global auto-update keyword', 'content-egg'); ?>" title="<?php esc_html_e('Global auto-update keyword for all active modules', 'content-egg'); ?>">
+            <input class="form-control form-control-sm ms-3" name="globalUpdateKeyword" value="<?php echo esc_attr($global_keyword); ?>" type="text" placeholder="<?php esc_html_e('Global auto-update keyword', 'content-egg'); ?>" title="<?php esc_html_e('Global auto-update keyword for product modules. Coupon, image and video modules use their own per-module keyword.', 'content-egg'); ?>">
 
             <?php if ($keywordsExist || $global_keyword) : ?>
                 <input type="submit" id="cegg_update_lists" class="btn btn-sm btn-outline-primary ms-3" value="<?php esc_html_e('Refresh listings', 'content-egg'); ?>" title="<?php esc_html_e('Refresh all product listings using auto-update keywords', 'content-egg'); ?>">
@@ -111,6 +115,9 @@ if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keywor
             <?php if ($dataExist) : ?>
                 <input type="submit" id="cegg_update_prices" class="btn btn-sm btn-outline-primary ms-3" value="<?php esc_html_e('Update prices', 'content-egg'); ?>" title="<?php esc_html_e('Force update all product prices', 'content-egg'); ?>">
             <?php endif; ?>
+            <button ng-show="global_isAddedResults()" ng-click="copyAllProductsToClipboard($event)" type="button" class="btn btn-sm btn-outline-primary ms-2" title="<?php esc_html_e('Copy all product references...', 'content-egg'); ?>">
+                <i class="bi bi-clipboard"></i>
+            </button>
 
         </div>
     </div>
@@ -121,7 +128,7 @@ if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keywor
 
 <div class="row mt-3">
     <div class="input-group input-group-sm">
-        <input ng-disabled="processCounter" type="text" ng-model="global_keywords" select-on-click on-enter="global_findAll()" class="form-control" placeholder="<?php echo esc_attr('Keyword to search all modules', 'content-egg'); ?>" aria-label="<?php echo esc_attr('Keyword to search all modules', 'content-egg'); ?>">
+        <input ng-disabled="processCounter" type="text" ng-model="global_keywords" select-on-click on-enter="global_findAll()" class="form-control form-control-sm" placeholder="<?php echo esc_attr('Keyword to search all modules', 'content-egg'); ?>" aria-label="<?php echo esc_attr('Keyword to search all modules', 'content-egg'); ?>">
         <button ng-disabled='processCounter || !global_keywords' ng-click="global_findAll()" type="button" class="btn btn-primary" aria-label="Find">
             <i class="bi bi-search"></i>
         </button>
@@ -139,19 +146,41 @@ if (!$global_keyword = \get_post_meta($post->ID, '_cegg_global_autoupdate_keywor
     </div>
 </div>
 
+<!-- Toast container -->
+<div id="cegg-toast-container"
+    class="toast-container position-fixed p-3 mb-3"
+    style="z-index:1000000;"></div>
+
+<style>
+    #cegg-toast-container {
+        right: calc(1rem + 280px);
+        bottom: 1rem;
+        z-index: 1000000;
+    }
+
+    @media (max-width: 782px) {
+        #cegg-toast-container {
+            bottom: .75rem;
+            right: .75rem;
+        }
+    }
+</style>
+
 <script>
+    "use strict";
     jQuery(document).ready(function() {
-        jQuery('.cegg-copy-button').click(function() {
+        jQuery(document).on('click', '.cegg-copy-button', function() {
             var copyButton = jQuery(this);
             var input = copyButton.siblings('.cegg-copy-input');
             var copyText = input.val();
+
             navigator.clipboard.writeText(copyText).then(function() {
                 var icon = copyButton.find('i');
                 icon.removeClass('bi-copy').addClass('bi-check');
+
                 setTimeout(function() {
                     icon.removeClass('bi-check').addClass('bi-copy');
                 }, 1000);
-
             });
         });
     });

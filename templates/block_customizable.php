@@ -5,8 +5,6 @@
  * Module Types: PRODUCT
  */
 
-__('Customizable (use with "show" parameter)', 'content-egg-tpl');
-
 use ContentEgg\application\helpers\TemplateHelper;
 
 defined('\ABSPATH') || exit;
@@ -63,6 +61,13 @@ defined('\ABSPATH') || exit;
                 break;
             case 'merchant':
                 TemplateHelper::merchant($item);
+                break;
+            case 'coupon':
+                // Opt-in by field name, like every other case here - this
+                // template renders exactly what the author lists and nothing
+                // more, so the chip must be asked for.
+                if ($coupon = $this->couponChip())
+                    TemplateHelper::couponChip($item, $coupon, $params);
                 break;
             default:
                 break;

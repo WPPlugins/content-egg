@@ -3,8 +3,16 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 
-if (!TemplateHelper::isPriceAlertAllowed($item['unique_id'], $item['module_id']))
+// Nothing for an offer that has no history to alert on, or that the owner keeps
+// out of the best price (used / refurbished): its alert would never fire.
+if (!TemplateHelper::isPriceAlertOffered($item))
     return;
+
+if (\ContentEgg\application\PriceAlert::isModern())
+{
+    include __DIR__ . '/price_alert_modern.php';
+    return;
+}
 
 $desired_price = '';
 $privacy_url = TemplateHelper::getPrivacyUrl();
@@ -82,76 +90,4 @@ if (!$params['btn_text'])
 
 </div>
 
-<?php
-if (!function_exists('cegg_price_alert_js')):
-
-    function cegg_price_alert_js()
-    {
-?>
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-
-                var forms = document.querySelectorAll('.cegg-price-alert-form');
-
-                var ajaxurl = <?php echo json_encode(admin_url('admin-ajax.php')); ?>;
-                var nonce = <?php echo json_encode(wp_create_nonce('cegg-price-alert')); ?>;
-
-                forms.forEach(function(form) {
-                    form.addEventListener('submit', function(event) {
-                        event.preventDefault();
-                        var wrap = form;
-
-                        var formData = new FormData(form);
-                        formData.append('nonce', nonce);
-                        var data = new URLSearchParams(formData).toString();
-
-                        wrap.querySelector('.cegg-price-loading-image').style.display = 'block';
-                        wrap.querySelector('.cegg-price-alert-result-error').style.display = 'none';
-                        form.querySelectorAll('input, button').forEach(function(el) {
-                            el.disabled = true;
-                        });
-
-                        var url = ajaxurl + '?action=start_tracking';
-
-                        fetch(url, {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/x-www-form-urlencoded',
-                                },
-                                body: data,
-                            })
-                            .then(function(response) {
-                                return response.json();
-                            })
-                            .then(function(result) {
-                                if (result.status == 'success') {
-                                    var successElem = wrap.querySelector('.cegg-price-alert-result-succcess');
-                                    successElem.style.display = 'block';
-                                    successElem.innerHTML = result.message;
-                                    wrap.querySelector('.cegg-price-loading-image').style.display = 'none';
-                                } else {
-                                    form.querySelectorAll('input, button').forEach(function(el) {
-                                        el.disabled = false;
-                                    });
-                                    var errorElem = wrap.querySelector('.cegg-price-alert-result-error');
-                                    errorElem.style.display = 'block';
-                                    errorElem.innerHTML = result.message;
-                                    wrap.querySelector('.cegg-price-loading-image').style.display = 'none';
-                                }
-                            })
-                            .catch(function(error) {
-                                form.querySelectorAll('input, button').forEach(function(el) {
-                                    el.disabled = false;
-                                });
-                                wrap.querySelector('.cegg-price-loading-image').style.display = 'none';
-                            });
-                    });
-                });
-            });
-        </script>
-<?php
-    }
-    cegg_price_alert_js();
-endif;
-
-?>
+<?php include __DIR__ . '/price_alert_script.php'; ?>

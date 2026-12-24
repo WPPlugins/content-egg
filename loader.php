@@ -11,16 +11,14 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class AutoLoader
 {
     const NS_CUSTOM_MODULES = 'ContentEggCustomModule';
 
     private static $base_dir;
-    private static $classMap = array(
-        //'ContentEgg\application\ContentEgg' => 'application/ContentEgg.php',
-    );
+    private static $classMap = array();
 
     public function __construct()
     {

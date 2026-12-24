@@ -2,9 +2,6 @@
 
 namespace ContentEgg\application\components\ai;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 defined('\ABSPATH') || exit;
 
 /**
@@ -12,12 +9,12 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class SystemPrompt
 {
-    const MODEL = 'gpt-4o-mini';
+    const MODEL = 'gpt-6-luna';
 
     protected $client;
     protected $lang;
@@ -52,7 +49,7 @@ class SystemPrompt
         catch (\Exception $e)
         {
             $error = sprintf('AI Error: %s', $e->getMessage());
-            throw new \Exception($error);
+            throw new \Exception(esc_html($error));
         }
 
         return $content;

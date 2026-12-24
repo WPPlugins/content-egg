@@ -1,8 +1,6 @@
 <?php
 
-namespace ContentEgg\application\components\ai;
-
-use function ContentEgg\prnx;
+namespace ContentEgg\application\components\ai;;
 
 defined('\ABSPATH') || exit;
 
@@ -11,13 +9,14 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class ClaudeClient extends AiClient
 {
 	const API_VERSION = '2023-06-01';
-	const MAX_TOKENS = 4096;
+	// Thinking (on by default on current models) counts against max_tokens.
+	const MAX_TOKENS = 16000;
 
 	public function getChatUrl()
 	{
@@ -58,10 +57,16 @@ class ClaudeClient extends AiClient
 		if (!$data = json_decode($response, true))
 			throw new \Exception('Invalid JSON formatting.');
 
-		if (!isset($data['content'][0]['text']))
-			throw new \Exception('No content in the claude response.');
+		// Current models may put a thinking block before the text.
+		$content = '';
+		foreach ($data['content'] ?? array() as $block)
+		{
+			if (($block['type'] ?? '') === 'text')
+				$content .= $block['text'];
+		}
 
-		$content = $data['content'][0]['text'];
+		if ($content === '')
+			throw new \Exception('No content in the claude response.');
 
 		if (isset($data['usage']))
 			$this->last_usage = $data['usage'];

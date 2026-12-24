@@ -9,7 +9,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class AdminNotice
 {
@@ -35,16 +35,34 @@ class AdminNotice
             'plugin_settings_imported' => __('Plugin settings have been imported.', 'content-egg'),
             'settings_import_error' => __('Import failed: no valid settings were found. Please check your file and try again.', 'content-egg'),
             'feed_reseted' => __('The feed data has been reset. Reloading products in the background...', 'content-egg'),
+            'feed_cache_cleared' => __('The cached feed file has been deleted. The next sync will download the feed again.', 'content-egg'),
+            'feed_sync_scheduled' => __('Feed sync has been scheduled and will run in the background shortly. Reload this page to check the status.', 'content-egg'),
+            'feed_sync_in_progress' => __('A feed sync is already running. Please wait until it completes.', 'content-egg'),
             'plugin_purged_cached_logos' => __('Cached logos have been purged.', 'content-egg'),
             'product_import_stopped' => __('All pending product import tasks have been stopped.', 'content-egg'),
             'preset_saved'         => __('Preset saved successfully.', 'content-egg'),
+            'preset_saved_prompts_renamed' => __('Preset saved. Some custom prompt names were already in use or reserved and have been adjusted — check the Custom Prompts section.', 'content-egg'),
             'preset_deleted'       => __('Preset deleted.', 'content-egg'),
             'preset_delete_error'  => __('You must have at least one preset. You cannot delete the last one.', 'content-egg'),
-            'preset_in_use'         => __('Cannot delete this preset because it’s still used by active import jobs.', 'content-egg'),
+            'preset_in_use'        => __('Cannot delete this preset because it’s still used by active import jobs.', 'content-egg'),
+            'presets_reset'        => __('All presets have been reset to default settings.', 'content-egg'),
             'import_truncate_success' => __('Cleared all completed and failed jobs from the import queue.', 'content-egg'),
             'import_restart_success' => __('All failed import jobs have been restarted.', 'content-egg'),
             'bulk_import_jobs_added' => __('Bulk import jobs have been added to the queue.', 'content-egg'),
+            'bulk_import_jobs_added_some_too_long' => __('Bulk import jobs have been added to the queue, except %%ID%% line(s) longer than 2,048 characters.', 'content-egg'),
+            'bulk_import_lines_too_long' => __('Nothing was added to the queue: %%ID%% line(s) are longer than 2,048 characters.', 'content-egg'),
             'feed_import_jobs_added' => __('Feed import jobs have been added to the queue.', 'content-egg'),
+            'feed_import_jobs_added_some_failed' => __('Feed import jobs have been added to the queue, except %%ID%% product(s) that could not be queued.', 'content-egg'),
+            'feed_import_jobs_failed' => __('Nothing was added to the queue: %%ID%% product(s) could not be queued.', 'content-egg'),
+            'feed_import_no_products' => __('Nothing was added to the queue: the feed has no products. Sync the feed first.', 'content-egg'),
+            'feed_autoimport_enabled' => __('Auto-import is on. New products from this feed will be imported automatically.', 'content-egg'),
+            'feed_autoimport_disabled' => __('Auto-import is off for this feed.', 'content-egg'),
+            'feed_tracking_enabled' => __('Tracking is on. Products added to this feed from now on will show up here.', 'content-egg'),
+            'feed_tracking_disabled' => __('Tracking is off for this feed.', 'content-egg'),
+            'feed_tracking_failed' => __('Tracking could not be changed. Sync the feed first, or turn off auto-import for it.', 'content-egg'),
+            'feed_notify_saved' => __('Notification setting saved.', 'content-egg'),
+            'feed_notify_failed' => __('Notification setting could not be saved.', 'content-egg'),
+            'feed_autoimport_failed' => __('Auto-import could not be turned on. Sync the feed first and check the selected preset.', 'content-egg'),
             'autoimport_rule_deleted' => __('Auto-import rule has been deleted.', 'content-egg'),
             'autoimport_rule_saved' => __('Auto-import rule has been saved.', 'content-egg'),
             'autoimport_rule_resumed' => __('Auto-import rule has been resumed.', 'content-egg'),
@@ -87,7 +105,7 @@ class AdminNotice
         if (!empty($_GET[self::GET_ID_PARAM]))
         {
             $id = intval(wp_unslash($_GET[self::GET_ID_PARAM]));
-            $message = str_replace('%%ID%%', $id, $message);
+            $message = str_replace('%%ID%%', (string)$id, $message);
         }
 
         return $message;

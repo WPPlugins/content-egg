@@ -7,9 +7,6 @@
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\helpers\ArrayHelper;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 defined('\ABSPATH') || exit;
 
 TemplateHelper::addShopInfoOffcanvases($items, $params);
@@ -18,21 +15,33 @@ $ratings = TemplateHelper::generateStaticRatings(count($items));
 
 foreach ($items as $i => $item)
 {
-    if (empty($item['ratingDecimal']) && isset($item['extra']['data']['ratingDecimal']))
-        $items[$i]['ratingDecimal'] = $item['ratingDecimal'] = TemplateHelper::convertRatingScale10($item['extra']['data']['ratingDecimal']);
+    if (!isset($item['group']))
+        $item['group'] = '';
 
-    if (empty($item['ratingDecimal']))
-        $items[$i]['ratingDecimal'] = $ratings[$i];
-    elseif ($item['ratingDecimal'] && ($item['group'] !== 'Roundup' || $item['ratingDecimal'] < 5))
-        $items[$i]['ratingDecimal'] = TemplateHelper::convertRatingScale10($item['ratingDecimal']);
+    if (empty($item['rating_locked']))
+    {
+        if (empty($item['ratingDecimal']) && isset($item['extra']['data']['ratingDecimal']))
+            $items[$i]['ratingDecimal'] = $item['ratingDecimal'] = TemplateHelper::convertRatingScale10($item['extra']['data']['ratingDecimal']);
+
+        if (empty($item['ratingDecimal']))
+            $items[$i]['ratingDecimal'] = $ratings[$i];
+        elseif ($item['ratingDecimal'] && ($item['group'] !== 'Roundup' || $item['ratingDecimal'] < 5))
+            $items[$i]['ratingDecimal'] = TemplateHelper::convertRatingScale10($item['ratingDecimal']);
+    }
 
     $items[$i]['rating'] = $items[$i]['ratingDecimal'];
 }
 
-if (TemplateHelper::isNumbered($items))
-    $items = TemplateHelper::sortByNumber($items, $order);
-elseif ($item['group'] !== 'Roundup')
-    $items = ArrayHelper::sortByField($items, 'ratingDecimal', 'desc');
+// Skipped for a sources render (_source_order) and for an explicit sort=, both
+// of which this resort would otherwise silently overrule — by number, or by the
+// rating fallback below.
+if (!isset($items[0]['_source_order']) && empty($params['sort_explicit']))
+{
+    if (TemplateHelper::isNumbered($items))
+        $items = TemplateHelper::sortByNumber($items, $order);
+    elseif ($item['group'] !== 'Roundup')
+        $items = ArrayHelper::sortByField($items, 'ratingDecimal', 'desc');
+}
 
 ?>
 
@@ -78,6 +87,12 @@ elseif ($item['group'] !== 'Roundup')
                             <div class="cegg-card-promo text-success small pt-1">
                                 <?php TemplateHelper::promo($item); ?>
                             </div>
+                        <?php endif; ?>
+
+                        <?php // Main column beside the promo: the button column is
+                              // 128px, this one has the width. ?>
+                        <?php if ($coupon = $this->couponChip()): ?>
+                            <div class="cegg-coupon-wrap"><?php TemplateHelper::couponChip($item, $coupon, $params); ?></div>
                         <?php endif; ?>
 
                         <?php if ($this->isVisible('description', false)): ?>
@@ -138,6 +153,11 @@ elseif ($item['group'] !== 'Roundup')
                         <div class="cegg-merchant small fs-6 text-body-secondary text-truncate">
                             <small><?php TemplateHelper::merchant($item); ?></small>
                         </div>
+                    <?php endif; ?>
+
+                    <?php // Fallback only: with no title column there is nowhere else. ?>
+                    <?php if (!$this->isVisible('title') && ($coupon = $this->couponChip())): ?>
+                        <div class="cegg-coupon-wrap"><?php TemplateHelper::couponChip($item, $coupon, $params, true); ?></div>
                     <?php endif; ?>
                 </div>
             </div>

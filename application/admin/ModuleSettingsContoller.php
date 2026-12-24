@@ -4,25 +4,26 @@ namespace ContentEgg\application\admin;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleCloneManager;
 use ContentEgg\application\Plugin;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
-
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
 
 /**
  * ModuleSettingsContoller class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ModuleSettingsContoller
 {
 
     const slug = 'content-egg-modules';
+
+    // Seconds of post re-syncing per request while a module is deleted.
+    const DELETE_STEP_SECONDS = 20;
 
     public function __construct()
     {
@@ -38,6 +39,7 @@ class ModuleSettingsContoller
     public function actionIndex()
     {
         \wp_enqueue_style('cegg-bootstrap5-full', '', Plugin::version());
+        \wp_enqueue_style('cegg-bootstrap-icons', PluginAdmin::res('/admin/bootstrap/css/bootstrap-icons.min.css'), [], Plugin::version());
         PluginAdmin::getInstance()->render('module_index', array('modules' => ModuleManager::getInstance()->getConfigurableModules()));
     }
 
@@ -102,6 +104,16 @@ class ModuleSettingsContoller
         if (!$module->isClone() && !$module->isFeedParser())
             die('Deleting is allowed only for clones and feed modules');
 
+        // Posts re-sync one by one, so the data goes in steps that each stay
+        // under the server's request timeout; the module itself goes last,
+        // once no post holds its data.
+        $left = ContentManager::deleteAllDataForModule($module->getId(), self::DELETE_STEP_SECONDS);
+        if ($left > 0)
+        {
+            $this->renderDeleteProgress($module, $left);
+            exit;
+        }
+
         ModuleManager::getInstance()->destroyModule($module->getId());
 
         $redirect_url = \admin_url('admin.php?page=content-egg-modules');
@@ -109,5 +121,32 @@ class ModuleSettingsContoller
 
         \wp_redirect($redirect_url);
         exit;
+    }
+
+    /**
+     * A page that reloads the delete URL until no post holds the module's
+     * data. The nonce is checked again on every step.
+     */
+    private function renderDeleteProgress($module, $left)
+    {
+        // Built raw: wp_nonce_url() returns &amp; separators, which break the
+        // script redirect below.
+        $next_url = \add_query_arg(array(
+            'page'     => self::slug,
+            'action'   => 'delete_clone',
+            'module'   => urlencode($module->getId()),
+            '_wpnonce' => \wp_create_nonce('ce_remove_module_action'),
+        ), \admin_url('admin.php'));
+
+        $message = '<p>' . \esc_html(sprintf(
+            /* translators: 1: module name, 2: number of posts */
+            _n('Deleting module "%1$s"... %2$s post left.', 'Deleting module "%1$s"... %2$s posts left.', $left, 'content-egg'),
+            $module->getName(),
+            \number_format_i18n($left)
+        )) . '</p>';
+        $message .= '<p><a href="' . \esc_url($next_url) . '">' . \esc_html__('Continue', 'content-egg') . '</a></p>';
+        $message .= '<script>setTimeout(function(){window.location.replace(' . \wp_json_encode(\esc_url_raw($next_url)) . ');},500);</script>';
+
+        \wp_die($message, \esc_html__('Deleting module', 'content-egg'), array('response' => 200));
     }
 }

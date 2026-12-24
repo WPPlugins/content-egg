@@ -12,7 +12,7 @@ use ContentEgg\application\admin\GeneralConfig;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class AmazonConfig extends AffiliateParserModuleConfig
 {
@@ -374,16 +374,6 @@ class AmazonConfig extends AffiliateParserModuleConfig
 	public static function getDefaultLocale()
 	{
 		return 'us';
-
-		// @todo: Fix error: Maximum function nesting level of '100' reached, aborting!
-		/*
-		  $lang = GeneralConfig::getInstance()->option('lang');
-		  if (array_key_exists($lang, self::getLocalesList()))
-		  return $lang;
-		  else
-		  return 'us';
-		 *
-		 */
 	}
 
 	public static function getActiveLocalesList()

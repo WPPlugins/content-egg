@@ -5,6 +5,7 @@ namespace ContentEgg\application;
 defined('\ABSPATH') || exit;
 
 use ContentEgg\application\components\Scheduler;
+use ContentEgg\application\components\CronLock;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\stopwatch\Stopwatch;
@@ -14,13 +15,20 @@ use ContentEgg\application\components\stopwatch\Stopwatch;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ModuleUpdateScheduler extends Scheduler
 {
     const CRON_TAG = 'cegg_module_updater_cron';
     const BYKEYWORD_UPDATE_LIMIT_FOR_MODULE = 100;
     const ITEMS_UPDATE_LIMIT_FOR_MODULE = 100;
+    const LOCK_NAME = 'module_update';
+
+    /**
+     * Short and refreshed after every post: a run killed by the host (no
+     * shutdown handler runs then) frees the lock before the next 10-minute tick.
+     */
+    const LOCK_TTL = 180;
 
     public static function getCronTag()
     {
@@ -35,16 +43,28 @@ class ModuleUpdateScheduler extends Scheduler
 
     public static function run()
     {
-        @set_time_limit(600);
+        // WP-Cron can start the same event in several processes at once;
+        // they would all pick the same oldest posts and repeat API requests.
+        if (!CronLock::acquire(self::LOCK_NAME, self::LOCK_TTL))
+            return;
 
-        // 1. By keyword update
-        $max_exec_time1 = 270;
-        $exec_time1 = self::byKeywordUpdate($max_exec_time1);
+        try
+        {
+            @set_time_limit(600);
 
-        // 2. Price update
-        $max_exec_time2 = 300 + (300 - $exec_time1) - 30;
+            // 1. By keyword update
+            $max_exec_time1 = 270;
+            $exec_time1 = self::byKeywordUpdate($max_exec_time1);
 
-        self::priceUpdate($max_exec_time2);
+            // 2. Price update
+            $max_exec_time2 = 300 + (300 - $exec_time1) - 30;
+
+            self::priceUpdate($max_exec_time2);
+        }
+        finally
+        {
+            CronLock::release(self::LOCK_NAME);
+        }
     }
 
     public static function byKeywordUpdate($max_execution_time = 300)
@@ -97,6 +117,7 @@ class ModuleUpdateScheduler extends Scheduler
             foreach ($post_ids as $post_id)
             {
                 ContentManager::updateByKeyword($post_id, $module_id);
+                CronLock::refresh(self::LOCK_NAME, self::LOCK_TTL);
 
                 if ($stopwatch->elapsed() >= $max_execution_time)
                     return $stopwatch->elapsed();
@@ -144,6 +165,7 @@ class ModuleUpdateScheduler extends Scheduler
             foreach ($results as $r)
             {
                 ContentManager::updateItems($r->post_id, $module_id);
+                CronLock::refresh(self::LOCK_NAME, self::LOCK_TTL);
 
                 if ($stopwatch->elapsed() >= $max_execution_time)
                     return;

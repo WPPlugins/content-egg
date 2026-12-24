@@ -4,17 +4,16 @@ namespace ContentEgg\application\admin\import;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\components\CronLock;
 use ContentEgg\application\models\AutoImportRuleModel;
-use ContentEgg\application\Plugin;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\Plugin;;
 
 /**
  * Auto-Import Scheduler
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 final class AutoImportScheduler
@@ -75,15 +74,13 @@ final class AutoImportScheduler
 	--------------------------------------------------------- */
     public static function processDueRules(): void
     {
-        // Simple transient lock (15 min) to avoid overlaps
-        if (get_transient('cegg_autoimport_lock'))
+        $limit = (int) apply_filters('cegg_autoimport_rules_limit', self::MAX_RULES_PER_PASS);
+        $limit = max(1, min($limit, 20));
+
+        if (!CronLock::acquire('autoimport', 15 * MINUTE_IN_SECONDS))
         {
             return;
         }
-        set_transient('cegg_autoimport_lock', 1, 15 * MINUTE_IN_SECONDS);
-
-        $limit = (int) apply_filters('cegg_autoimport_rules_limit', self::MAX_RULES_PER_PASS);
-        $limit = max(1, min($limit, 20));
 
         try
         {
@@ -94,7 +91,7 @@ final class AutoImportScheduler
         }
         finally
         {
-            delete_transient('cegg_autoimport_lock');
+            CronLock::release('autoimport');
         }
 
         // If there are still due rules, queue another single event immediately
@@ -116,7 +113,7 @@ final class AutoImportScheduler
     {
         wp_clear_scheduled_hook(self::CRON_TAG_HEARTBEAT);
         wp_clear_scheduled_hook(self::CRON_TAG_RUN);
-        delete_transient('cegg_autoimport_lock');
+        CronLock::clear('autoimport');
     }
 
     public static function clearScheduleEvent()

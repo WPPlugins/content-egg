@@ -13,7 +13,7 @@ use ContentEgg\application\helpers\TemplateHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class AffiliateDisclaimer
 {
@@ -31,6 +31,13 @@ class AffiliateDisclaimer
         global $post;
 
         if (!is_singular('post'))
+            return $content;
+
+        // Only act on the genuine, visible main-content render. Other plugins
+        // (e.g. Spectra per-post CSS/JS generation, Rank Math schema) invoke
+        // the_content out-of-loop; without this guard the one-shot $added flag
+        // below is consumed there and the visible content never gets the disclaimer.
+        if (!\in_the_loop() || !\is_main_query())
             return $content;
 
         if (!ContentManager::isProductDataExists($post->ID))

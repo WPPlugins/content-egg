@@ -2,9 +2,6 @@
 
 namespace ContentEgg\application\helpers;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 defined('\ABSPATH') || exit;
 
 /**
@@ -12,10 +9,13 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class TextHelper
 {
+
+    /** Marker prefixing each list item when HTML is flattened to text. */
+    const BULLET = '• ';
 
     public static function truncate($string, $length = 80, $etc = '...', $charset = 'UTF-8', $break_words = false, $middle = false)
     {
@@ -214,9 +214,45 @@ class TextHelper
         return $truncate;
     }
 
+    /**
+     * Flatten (sanitized) HTML to readable plain text while preserving line structure.
+     * Each list item becomes a "• "-prefixed line and each block boundary / <br> becomes a
+     * newline, so items and paragraphs don't glue together when the remaining tags are stripped.
+     * Returns plain text with \n line breaks and no HTML (callers convert to <br> if they want HTML).
+     */
+    public static function htmlToText($html, $bullet = self::BULLET)
+    {
+        $html = (string) $html;
+
+        // Opening <li> → bulleted new line; trailing \s* keeps the bullet glued to the
+        // item text even when the source pads it (Amazon emits "<li>\nText"). Block
+        // closers and <br> → new line.
+        $html = preg_replace('~<li\b[^>]*>\s*~i', "\n" . $bullet, $html);
+        $html = preg_replace('~</(?:p|div|li|tr|td|th|h[1-6]|blockquote)>|<br\s*/?>~i', "\n", $html);
+
+        $text = \wp_strip_all_tags($html);
+
+        // Normalize whitespace: unify newlines, collapse runs, trim each line's edges.
+        $text = str_replace(array("\r\n", "\r"), "\n", $text);
+        $text = preg_replace('~[ \t]+~', ' ', $text);
+        $text = preg_replace('~ *\n *~', "\n", $text);
+        $text = preg_replace('~\n{2,}~', "\n", $text);
+
+        return trim($text);
+    }
+
     public static function clear($str)
     {
         return preg_replace('/[^a-zA-Z0-9_]/', '', $str);
+    }
+
+    /**
+     * A module id sent by a visitor's browser. Affiliate Egg modules of a domain
+     * with a hyphen are AE__mg-solar-shop_com, so the hyphen has to stay.
+     */
+    public static function clearModuleId($str)
+    {
+        return preg_replace('/[^a-zA-Z0-9_\-]/', '', (string) $str);
     }
 
     public static function clearId($str)
@@ -379,6 +415,11 @@ class TextHelper
 
     public static function commaList($str, $input_delimer = ',', $return_delimer = ',')
     {
+        if (is_array($str))
+        {
+            $str = implode($input_delimer, $str);
+        }
+
         $parts = explode($input_delimer, $str);
         $parts = array_map('trim', $parts);
 
@@ -406,10 +447,23 @@ class TextHelper
         return $result;
     }
 
-    public static function parsePriceAmount(string $money): float
+    public static function parsePriceAmount(string $money, string $price_decimal_separator = 'auto'): float
     {
-        // 1. Keep only digits, dots and commas.
-        $clean = preg_replace('/[^\d.,]+/u', '', $money);
+        // 1. Keep only digits, dots, commas and minus sign.
+        $clean = preg_replace('/[^\d.,-]+/u', '', $money);
+
+        if ($clean === null || $clean === '')
+        {
+            return 0.0;
+        }
+
+        // 2. Detect and strip leading minus.
+        $negative = false;
+        if ($clean[0] === '-')
+        {
+            $negative = true;
+            $clean = substr($clean, 1);
+        }
 
         if ($clean === '')
         {
@@ -419,38 +473,83 @@ class TextHelper
         $lastDot   = strrpos($clean, '.');
         $lastComma = strrpos($clean, ',');
 
-        // 2. Decide which (if any) mark is the decimal separator.
+        // 3. Decide which (if any) mark is the decimal separator.
         $decimalSep = null;
-        if ($lastDot !== false && $lastComma !== false)
+
+        // If a fixed decimal separator is configured, honor it.
+        if ($price_decimal_separator === '.' || $price_decimal_separator === ',')
         {
-            $decimalSep = ($lastDot > $lastComma) ? '.' : ',';
+            $decimalSep = $price_decimal_separator;
         }
-        elseif ($lastDot !== false)
+        else
         {
-            $decimalSep = self::decideSingleSeparator($clean, '.', $lastDot);
-        }
-        elseif ($lastComma !== false)
-        {
-            $decimalSep = self::decideSingleSeparator($clean, ',', $lastComma);
+            // Auto-detect mode
+            if ($lastDot !== false && $lastComma !== false)
+            {
+                // Both present: whichever comes last is almost always the decimal separator.
+                $decimalSep = ($lastDot > $lastComma) ? '.' : ',';
+            }
+            else
+            {
+                // Only one type of separator is present: need heuristics.
+                $sep = null;
+                $pos = null;
+
+                if ($lastDot !== false)
+                {
+                    $sep = '.';
+                    $pos = $lastDot;
+                }
+                elseif ($lastComma !== false)
+                {
+                    $sep = ',';
+                    $pos = $lastComma;
+                }
+
+                if ($sep !== null && $pos !== null)
+                {
+                    $digitsAfter = strlen($clean) - $pos - 1;
+
+                    /**
+                     * Heuristic:
+                     *  - 0 digits after: separator is thousands (e.g. "1." → 1).
+                     *  - 1–2 digits after: treat as decimal (e.g. "10,5", "10.50").
+                     *  - ≥3 digits after: treat as thousands (e.g. "10,000", "1.234").
+                     */
+                    if ($digitsAfter > 0 && $digitsAfter <= 2)
+                    {
+                        $decimalSep = $sep;
+                    }
+                }
+            }
         }
 
-        // 3. Strip thousands marks & normalize decimal to dot.
+        // 4. Strip thousands separators & normalize decimal to dot.
         if ($decimalSep === '.')
         {
+            // Dot is decimal, commas are thousands.
             $number = str_replace(',', '', $clean);
         }
         elseif ($decimalSep === ',')
         {
+            // Comma is decimal, dots are thousands.
             $number = str_replace('.', '', $clean);
             $number = str_replace(',', '.', $number);
         }
         else
         {
+            // No decimal separator: remove all separators, treat as integer.
             $number = str_replace([',', '.'], '', $clean);
         }
 
-        // 4. Cast and round to 2 decimal places.
-        return round((float)$number, 2);
+        // 5. Cast and round to 2 decimal places.
+        $value = (float) $number;
+        if ($negative)
+        {
+            $value = -$value;
+        }
+
+        return round($value, 2);
     }
 
     protected static function decideSingleSeparator(string $str, string $sep, int $pos): ?string
@@ -590,6 +689,10 @@ class TextHelper
 
     public static function getArrayFromCommaList($str)
     {
+        if (is_array($str))
+        {
+            return $str;
+        }
         return explode(",", TextHelper::commaList($str));
     }
 
@@ -598,6 +701,12 @@ class TextHelper
      */
     public static function isEan($barcode)
     {
+        // fixEan() zero-pads empty input into the checksum-valid all-zero code
+        if (!preg_match('/[1-9]/', (string) $barcode))
+        {
+            return false;
+        }
+
         $barcode = self::fixEan($barcode);
 
         if (!preg_match("/^[0-9]{13}$/", $barcode))
@@ -622,9 +731,27 @@ class TextHelper
         return false;
     }
 
+    /**
+     * Normalize a feed-supplied barcode and return it only if it's a
+     * checksum-valid EAN/GTIN; otherwise return ''. Guards against treating
+     * arbitrary merchant feed text (or an empty value, which fixEan() would
+     * otherwise zero-pad into a spuriously "valid" all-zero EAN) as a GTIN.
+     */
+    public static function sanitizeEan($barcode)
+    {
+        if (!$barcode)
+        {
+            return '';
+        }
+
+        $ean = self::fixEan($barcode);
+
+        return self::isEan($ean) ? $ean : '';
+    }
+
     public static function fixEan($barcode, $n = 13)
     {
-        if (strlen($barcode == $n))
+        if (strlen($barcode) == $n)
         {
             return $barcode;
         }
@@ -648,6 +775,36 @@ class TextHelper
         {
             return false;
         }
+    }
+
+    /**
+     * Unique ASINs of a list that consists of ASINs only (separated by commas,
+     * spaces or new lines). Null if anything else is in the string, e.g. a
+     * search phrase, a URL or a "->" group mapping.
+     */
+    public static function asinList($str)
+    {
+        $str = (string) $str;
+        if (strpos($str, '->') !== false)
+        {
+            return null;
+        }
+
+        $tokens = preg_split('/[\s,]+/', trim($str), -1, PREG_SPLIT_NO_EMPTY);
+        if (!$tokens)
+        {
+            return null;
+        }
+
+        foreach ($tokens as $token)
+        {
+            if (!self::isAsin($token))
+            {
+                return null;
+            }
+        }
+
+        return array_values(array_unique($tokens));
     }
 
     public static function splitAsins($str)
@@ -1421,5 +1578,17 @@ class TextHelper
 
         $text = preg_replace("/[\n\r\t ]+/", '', $text);
         return mb_strlen($text, 'UTF-8');
+    }
+
+    /**
+     * Module exception messages are HTML-escaped (esc_html) for the legacy
+     * metabox. REST consumers render text, so return a plain-text message:
+     * entities decoded, tags (e.g. a doc link) stripped.
+     */
+    public static function plainErrorMessage($message)
+    {
+        $message = html_entity_decode((string) $message, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+
+        return trim(\wp_strip_all_tags($message));
     }
 }

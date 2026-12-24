@@ -9,7 +9,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class FileHelper
 {
@@ -27,10 +27,10 @@ class FileHelper
 		}
 		ob_start();
 		$df = fopen("php://output", 'w');
-		fputcsv($df, array_keys(reset($array)));
+		fputcsv($df, array_keys(reset($array)), ',', '"', '\\');
 		foreach ($array as $row)
 		{
-			fputcsv($df, $row);
+			fputcsv($df, $row, ',', '"', '\\');
 		}
 		fclose($df);
 

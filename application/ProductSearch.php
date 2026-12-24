@@ -10,16 +10,14 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\ModuleViewer;
 use ContentEgg\application\components\ContentManager;
-use ContentEgg\application\Translator;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\Translator;;
 
 /**
  * ProductSearch class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ProductSearch extends VirtualPage
 {

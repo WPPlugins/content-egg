@@ -1,716 +1,1670 @@
-# Copyright (C) 2025 Content Egg<stripfree> Pro</stripfree>
-# This file is distributed under the same license as the Content Egg<stripfree> Pro</stripfree> package.
+# Copyright (C) 2026 keywordrush.com
+# This file is distributed under the same license as the Content Egg<stripfree> Pro</stripfree> plugin.
 msgid ""
 msgstr ""
-"Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 16.1.0\n"
-"Report-Msgid-Bugs-To: http://wordpress.org/support/plugin/content-egg-tpl\n"
-"POT-Creation-Date: 2025-06-11 10:16:13+00:00\n"
+"Project-Id-Version: Content Egg<stripfree> Pro</stripfree> 23.4.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/ce\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2025-MO-DA HO:MI+ZONE\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
+"POT-Creation-Date: 2026-11-08T09:30:20+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: content-egg-tpl\n"
 
-#: application/PriceAlert.php:89
-msgid "All fields are required."
+#. Plugin Name of the plugin
+#: content-egg.php
+msgid "Content Egg<stripfree> Pro</stripfree>"
 msgstr ""
 
-#: application/PriceAlert.php:92
-msgid "Please indicate that you have read and agree to the Privacy Policy."
+#. Plugin URI of the plugin
+#: content-egg.php
+msgid "https://www.keywordrush.com/contentegg"
 msgstr ""
 
-#: application/PriceAlert.php:95
-msgid "Your email address is invalid."
+#. Description of the plugin
+#: content-egg.php
+msgid "Multi-network affiliate plugin — imports, price comparison, automation, and structured blocks for affiliate content."
 msgstr ""
 
-#: application/PriceAlert.php:98
-msgid "The price has already been reached."
+#. Author of the plugin
+#: content-egg.php
+msgid "keywordrush.com"
 msgstr ""
 
-#: application/PriceAlert.php:105
-msgid "You already tracking this product."
+#. Author URI of the plugin
+#: content-egg.php
+msgid "https://www.keywordrush.com"
 msgstr ""
 
-#: application/PriceAlert.php:123
-msgid ""
-"We are now tracking this product for you. Please verify your email address "
-"to be notified of price drops."
-msgstr ""
-
-#: application/PriceAlert.php:126
-msgid "Internal Error. Please notify the administrator."
-msgstr ""
-
-#: application/PriceAlert.php:132
-msgid "Welcome to %s"
-msgstr ""
-
-#: application/PriceAlert.php:162
-msgid "Hello,"
-msgstr ""
-
-#: application/PriceAlert.php:163
-msgid "You have successfully set a price drop alert for %s."
-msgstr ""
-
-#: application/PriceAlert.php:164
-msgid ""
-"We will not send you any price alerts until you verified your email address."
-msgstr ""
-
-#: application/PriceAlert.php:165
-msgid ""
-"Please open this link to validate your email address:<br> <a href=\"%s\">%s</"
-"a>"
-msgstr ""
-
-#: application/PriceAlert.php:166 application/PriceAlert.php:412
-msgid ""
-"If you don't want to receive any price alerts from us in the future, <a href="
-"\"%s\">please click here</a>."
-msgstr ""
-
-#: application/PriceAlert.php:179
-msgid "Thank You,"
-msgstr ""
-
-#: application/PriceAlert.php:179
-msgid "The %s Team"
-msgstr ""
-
-#: application/PriceAlert.php:239
-msgid ""
-"Your email has been verified. We will let you know by email when the Price "
-"Drops."
-msgstr ""
-
-#: application/PriceAlert.php:239 application/PriceAlert.php:280
-msgid "Success!"
-msgstr ""
-
-#: application/PriceAlert.php:259
-msgid "You are now unsubscribed from our Price Alerts via email."
-msgstr ""
-
-#: application/PriceAlert.php:259
-msgid "Unsubscribed!"
-msgstr ""
-
-#: application/PriceAlert.php:280
-msgid "Your subscription has been deleted from our database."
-msgstr ""
-
-#: application/PriceAlert.php:364
-msgid "Price alert: \"%s\""
-msgstr ""
-
-#: application/PriceAlert.php:399
-msgid "Good news!"
-msgstr ""
-
-#: application/PriceAlert.php:400
-msgid "The price target you set for the item has been reached."
-msgstr ""
-
-#: application/PriceAlert.php:401
-msgid "<a href=\"%s\">Save %s (%s%%) on %s</a>"
-msgstr ""
-
-#: application/PriceAlert.php:403
-msgid "Desired Price: %s"
-msgstr ""
-
-#: application/PriceAlert.php:404
-msgid "Current Price: <strong>%s</strong>"
-msgstr ""
-
-#: application/PriceAlert.php:405
-msgid "as of"
-msgstr ""
-
-#: application/PriceAlert.php:406
-msgid "Price dropped from %s to %s"
-msgstr ""
-
-#: application/PriceAlert.php:408
-msgid "<a href=\"%s\">More info...</a>"
-msgstr ""
-
-#: application/PriceAlert.php:411
-msgid ""
-"This present alert has now expired. You may <a href=\"%s\">create a new "
-"alert</a> for this item."
-msgstr ""
-
-#: application/PriceMoversWidget.php:62
-msgid "Price Drops"
-msgstr ""
-
-#: application/ProductSearchWidget.php:83
-msgid "Product Search..."
-msgstr ""
-
-#: application/WooIntegrator.php:621 application/admin/GeneralConfig.php:55
-msgid "Last updated on %s"
-msgstr ""
-
-#: application/WooIntegrator.php:642 application/admin/GeneralConfig.php:85
-msgid "Price per unit: %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:49 templates/block_review_box.php:89
+#: application/admin/GeneralConfig.php:95
 msgid "EXPERT SCORE"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:50
+#: application/admin/GeneralConfig.php:96
 msgid "Amazon price updated:"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:51
-#: application/helpers/TemplateHelper.php:1332
-msgid "in stock"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:52
-#: application/helpers/TemplateHelper.php:1334
-msgid "out of stock"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:53
-#: application/templates/data_coupon.php:93
-msgid "Show Code"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:54
-#: application/helpers/TemplateHelper.php:2994
-#: application/modules/AdmitadCoupons/templates/data_coupons.php:7
-#: application/modules/AffilinetCoupons/templates/data_coupons.php:7
-#: application/modules/Coupon/templates/data_coupons.php:8
-#: application/modules/LomadeeCoupons/templates/data_coupons.php:8
-#: application/modules/SkimlinksCoupons/templates/data_coupons.php:8
-#: application/modules/TradedoublerCoupons/templates/data_coupons.php:8
-#: application/modules/TradetrackerCoupons/templates/data_coupons.php:8
-msgid "Coupons"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:56
-#: application/modules/Amazon/templates/data_compare.php:98
-#: templates/wdgt_price_movers_grid.php:91
-#: templates/wdgt_price_movers_list.php:75
-msgid "as of %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:57
-#: application/helpers/TemplateHelper.php:2387
-#: application/templates/blocks/item_after_price_row.php:12
-msgid "%d new from %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:58
-#: application/helpers/TemplateHelper.php:2393
-#: application/templates/blocks/item_after_price_row.php:16
-msgid "%d used from %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:59
-#: application/modules/Amazon/templates/data_compare.php:80
-#: application/templates/blocks/item_after_price_row.php:20
-#: application/templates/blocks/item_after_price_row.php:61
-msgid "Free shipping"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:60
-#: application/templates/data_coupon.php:53
-#: application/templates/data_coupon.php:62
-#: templates/wdgt_price_movers_grid.php:80
-#: templates/wdgt_price_movers_list.php:93
-msgid "OFF"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:61
-msgid "Plus %s Cash Back"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:62
-#: application/helpers/TemplateHelper.php:512
-#: application/modules/Amazon/templates/data_compare.php:65
-msgid "Price"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:63
-#: application/modules/Amazon/templates/data_compare.php:119
-#: application/templates/blocks/item_features.php:36
-#: application/templates/blocks/item_features.php:51
-#: application/templates/blocks/item_features.php:64
-#: application/templates/blocks/item_features.php:77
-#: application/templates/blocks/item_features.php:90
-#: application/templates/blocks/item_features.php:104
-#: application/templates/blocks/item_features.php:113
-msgid "Features"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:64
-#: application/modules/Amazon/templates/data_specifications.php:8
-#: application/modules/AmazonNoApi/templates/data_specifications.php:8
-#: application/modules/Bolcom/templates/data_specifications.php:8
-#: application/templates/blocks/item_features.php:14
-msgid "Specifications"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:65
-msgid "Statistics"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:66
-#: application/templates/blocks/price_history.php:80
-msgid "Current Price"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:67
-#: application/templates/blocks/price_history.php:40
-msgid "Highest Price"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:68
-#: application/templates/blocks/price_history.php:60
-msgid "Lowest Price"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:69
-#: application/templates/blocks/price_history.php:106
-msgid "Since %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:70
-msgid "Last price changes"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:71
-#: application/templates/data_coupon.php:120
-msgid "Start date: %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:72
-#: application/templates/data_coupon.php:123
-msgid "End date: %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:73 templates/block_price_alert.php:20
-msgid "Set Alert for"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:74
-msgid "Price History"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:75
-#: application/templates/blocks/price_alert_inline.php:23
-msgid "Create Your Free Price Drop Alert!"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:76
-msgid "Wait For A Price Drop"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:77
-#: application/templates/blocks/price_alert_inline.php:41
-msgid "Your Email"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:78
-#: application/templates/blocks/price_alert_inline.php:50
-msgid "Desired Price"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:79
-#: application/templates/blocks/price_alert_inline.php:15
-#: application/templates/blocks/price_alert_inline.php:55
-msgid "SET ALERT"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:80
-#: application/templates/blocks/price_alert_inline.php:80
-msgid "You will receive a notification when the price drops."
-msgstr ""
-
-#: application/admin/GeneralConfig.php:81
-#: application/templates/blocks/price_alert_inline.php:67
-msgid "I agree to the %s."
-msgstr ""
-
-#: application/admin/GeneralConfig.php:82
-#: application/templates/blocks/price_alert_inline.php:66
-msgid "Privacy Policy"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:83
-msgid "Sorry. No products found."
-msgstr ""
-
-#: application/admin/GeneralConfig.php:84
-msgid "Search Results for \"%s\""
-msgstr ""
-
-#: application/admin/GeneralConfig.php:86
-#: application/helpers/TemplateHelper.php:1155
-msgid "today"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:87
-#: application/helpers/TemplateHelper.php:1165
-msgid "%d day ago"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:88
-#: application/helpers/TemplateHelper.php:1161
-msgid "%d days ago"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:89
-msgid "Shop %d Offers"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:90
-#: application/modules/Amazon/templates/data_compare.php:88
-#: application/modules/Amazon/templates/data_compare.php:93
-#: templates/block_popup_compare.php:77
-msgid "from"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:91
-#: application/helpers/TemplateHelper.php:2363
-msgid "Free delivery"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:92
-msgid "Incl. %s delivery"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:93
-#: application/helpers/TemplateHelper.php:2365
-msgid "%s incl. delivery"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:94 templates/block_buttons_row.php:25
-#: templates/block_price_comparison_card.php:85
-#: templates/block_review_box.php:110
-msgid "%s at %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:95 templates/block_buttons_row.php:29
-#: templates/block_price_comparison_card.php:89
-#: templates/block_review_box.php:114
-msgid "View Price at %s"
-msgstr ""
-
-#: application/admin/GeneralConfig.php:96 templates/block_buttons_row.php:27
-#: templates/block_price_comparison_card.php:87
-#: templates/block_review_box.php:112
-msgid "View on %s"
-msgstr ""
-
 #: application/admin/GeneralConfig.php:97
-#: templates/block_top_listing_show_more.php:42
-msgid "Show %d More"
+msgid "Updated:"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:98
-#: application/helpers/TemplateHelper.php:2358
-msgid "+ Delivery *"
+msgid "Offers:"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:99
-#: application/helpers/TemplateHelper.php:2371
-msgid "* Delivery cost shown at checkout."
+msgid "in stock"
 msgstr ""
 
 #: application/admin/GeneralConfig.php:100
+msgid "out of stock"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:101
+msgid "Refurbished"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:102
+msgid "Used"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:103
+msgid "Show Code"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:104
+msgid "See details"
+msgstr ""
+
+#. translators: %s: store name
+#: application/admin/GeneralConfig.php:105
+#: application/deals/DealView.php:96
+msgid "Get deal"
+msgstr ""
+
+#. translators: %s: store name
+#: application/admin/GeneralConfig.php:106
+#: application/deals/views/_sections.php:45
+msgid "Coupons"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:107
+#, php-format
+msgid "Last updated on %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:108
+#, php-format
+msgid "as of %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:109
+#, php-format
+msgid "%d new from %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:110
+#, php-format
+msgid "%d used from %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:111
+#: application/modules/Amazon/templates/data_compare.php:78
+msgid "Free shipping"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:112
+msgid "OFF"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:113
+#, php-format
+msgid "Plus %s Cash Back"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:114
+#, php-format
+msgid "Sign in to earn %s Cash Back"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:115
+#: application/modules/Amazon/templates/data_compare.php:63
+msgid "Price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:116
+#: application/modules/Amazon/templates/data_compare.php:117
+msgid "Features"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:117
+msgid "Specifications"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:118
+msgid "Statistics"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:119
+msgid "Current Price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:120
+msgid "Highest Price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:121
+msgid "Lowest Price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:122
+#, php-format
+msgid "Since %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:123
+msgid "The price is low right now"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:124
+msgid "The price is typical right now"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:125
+msgid "The price is high right now"
+msgstr ""
+
+#. translators: %s: a percentage, such as 9%
+#: application/admin/GeneralConfig.php:127
+#, php-format
+msgid "%s below the typical price"
+msgstr ""
+
+#. translators: %s: a percentage, such as 9%
+#: application/admin/GeneralConfig.php:129
+#, php-format
+msgid "%s above the typical price"
+msgstr ""
+
+#. translators: %s: the usual price
+#: application/admin/GeneralConfig.php:131
+#, php-format
+msgid "Typical price: %s"
+msgstr ""
+
+#. translators: 1: the lower price, 2: the higher price of the usual range
+#: application/admin/GeneralConfig.php:133
+#, php-format
+msgid "Typical price: %1$s – %2$s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:134
+#: application/EggBlocks/blocks/criteria/CriteriaRenderer.php:111
+msgid "Low"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:135
+msgid "Typical"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:136
+#: application/EggBlocks/blocks/criteria/CriteriaRenderer.php:110
+msgid "High"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:137
+msgid "30 days"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:138
+msgid "90 days"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:139
+msgid "6 months"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:140
+msgid "1 year"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:141
+msgid "Best price"
+msgstr ""
+
+#. translators: %d: how many more shops are folded away
+#: application/admin/GeneralConfig.php:143
+#, php-format
+msgid "+%d more"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:144
+msgid "Show less"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:145
+msgid "Price drops"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:146
+msgid "Price drop"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:147
+msgid "Lowest in 90 days"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:148
+msgid "Lowest price in 90 days"
+msgstr ""
+
+#. translators: %s: the usual price, such as $229.95
+#: application/admin/GeneralConfig.php:150
+#, php-format
+msgid "Usually %s"
+msgstr ""
+
+#. translators: %s: the usual price, such as $229.95
+#: application/admin/GeneralConfig.php:152
+#, php-format
+msgid "usually %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:153
+msgid "Dropped today"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:154
+msgid "Dropped yesterday"
+msgstr ""
+
+#. translators: %d: how many days ago the price fell
+#: application/admin/GeneralConfig.php:156
+#, php-format
+msgid "Dropped %d days ago"
+msgstr ""
+
+#. translators: 1: a percentage number such as 26, 2: the usual price
+#: application/admin/GeneralConfig.php:158
+#, php-format
+msgid "%1$d%% below the usual %2$s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:159
+#: application/EggBlocks/blocks/variant-switcher/VariantSwitcherRenderer.php:197
+msgid "Out of stock"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:160
+msgid "Last price changes"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:161
+#, php-format
+msgid "Start date: %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:162
+#, php-format
+msgid "End date: %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:163
+#, php-format
+msgid "Valid until %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:164
+msgid "Copy code"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:165
+msgid "Copied!"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:166
+#, php-format
+msgid "Copy %s and open the shop"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:167
+#, php-format
+msgid "%1$s — copy %2$s and open the shop"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:168
+msgid "ends today"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:169
+#, php-format
+msgid "ends in %s days"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:170
+msgid "Set Alert for"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:171
+msgid "Price History"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:172
+msgid "Create Your Free Price Drop Alert!"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:173
+msgid "Wait For A Price Drop"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:174
+msgid "Your Email"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:175
+msgid "Desired Price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:176
+msgid "SET ALERT"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:177
+msgid "You will receive a notification when the price drops."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:178
+msgid "Any drop"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:179
+msgid "Custom"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:180
+msgid "Any price drop"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:181
+msgid "Alert me when the price drops"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:182
+#, php-format
+msgid "Lowest price so far: %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:183
+msgid "Almost done. Check your inbox to finish setting up your alert."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:184
+#: application/components/PriceAlertMailer.php:723
+msgid "Alert me if it drops further"
+msgstr ""
+
+#. translators: %s: the price the alert waits for
+#: application/admin/GeneralConfig.php:186
+#, php-format
+msgid "We will email you once if the price drops below %s."
+msgstr ""
+
+#. translators: %s: the price the alert waits for
+#: application/admin/GeneralConfig.php:188
+#, php-format
+msgid "Done. We will email you once if the price drops below %s."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:189
+msgid "You already have an alert for this product."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:190
+#: application/components/email/EmailLayout.php:222
+msgid "Manage your alerts"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:191
+msgid "Alerts you on any price drop."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:192
+msgid "Or wait for a lower price"
+msgstr ""
+
+#. translators: %s: an example price
+#: application/admin/GeneralConfig.php:194
+#, php-format
+msgid "e.g. %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:195
+msgid "Set price"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:196
+msgid "Product no longer available"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:197
+msgid "Your alert is confirmed."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:198
+msgid "Confirm"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:199
+msgid "Your alert is already confirmed."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:200
+msgid "Get an alert when the price drops"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:201
+msgid "Get an email when it is back in stock"
+msgstr ""
+
+#. translators: 1: product title, 2: its current price
+#: application/admin/GeneralConfig.php:203
+#, php-format
+msgid "%1$s costs %2$s now."
+msgstr ""
+
+#. translators: %s: product title
+#: application/admin/GeneralConfig.php:205
+#, php-format
+msgid "%s is out of stock right now."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:206
+msgid "Set alert"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:207
+msgid "Notify me"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:208
+msgid "Close"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:209
+#, php-format
+msgid "I agree to the %s."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:210
+msgid "Privacy Policy"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:211
+msgid "Sorry. No products found."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:212
+#, php-format
+msgid "Search Results for \"%s\""
+msgstr ""
+
+#: application/admin/GeneralConfig.php:213
+#, php-format
+msgid "Price per unit: %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:214
+msgid "today"
+msgstr ""
+
+#. translators: %s: human time difference, e.g. "5 hours"
+#: application/admin/GeneralConfig.php:215
+#: application/deals/DealView.php:141
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:216
+#, php-format
+msgid "%d day ago"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:217
+#, php-format
+msgid "%d days ago"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:218
+#, php-format
+msgid "Shop %d Offers"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:219
+#: application/modules/Amazon/templates/data_compare.php:86
+#: application/modules/Amazon/templates/data_compare.php:91
+msgid "from"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:220
+msgid "Free delivery"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:221
+#, php-format
+msgid "Incl. %s delivery"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:222
+#, php-format
+msgid "%s incl. delivery"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:223
+#, php-format
+msgid "%s at %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:224
+#, php-format
+msgid "View Price at %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:225
+#, php-format
+msgid "View on %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:226
+#, php-format
+msgid "Show %d More"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:227
+msgid "+ Delivery *"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:228
+msgid "* Delivery cost shown at checkout."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:229
+#, php-format
 msgid "Last Amazon price update was: %s"
 msgstr ""
 
-#: application/admin/GeneralConfig.php:477
-#: application/helpers/TemplateHelper.php:1131
+#: application/admin/GeneralConfig.php:230
+msgid "Checkout on Amazon"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:231
+msgid "All fields are required."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:232
+msgid "Please indicate that you have read and agree to the Privacy Policy."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:233
+msgid "Your email address is invalid."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:234
+msgid "The price has already been reached."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:235
+msgid "You already tracking this product."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:236
+msgid "We are now tracking this product for you. Please verify your email address to be notified of price drops."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:237
+msgid "We are now tracking this product for you. Please verify your email address to be notified when it is back in stock."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:238
+msgid "Your email has been verified. We will let you know by email when it is back in stock."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:239
+msgid "Internal Error. Please notify the administrator."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:240
+msgid "Your session has expired. Please reload the page and try again."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:241
+msgid "Invalid request."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:242
+msgid "Product not found."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:243
+msgid "Too many attempts. Please try again later."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:244
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:245
+msgid "Your email has been verified. We will let you know by email when the Price Drops."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:246
+msgid "Success!"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:247
+msgid "Unsubscribed!"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:248
+msgid "You are now unsubscribed from our Price Alerts via email."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:249
+msgid "Your subscription has been deleted from our database."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:250
+#, php-format
+msgid "Stop all price alert emails sent to %s?"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:251
+#, php-format
+msgid "Delete this price alert for %s?"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:252
+#: application/components/email/EmailLayout.php:223
+msgid "Unsubscribe"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:253
+msgid "Delete"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:254
+msgid "Price Alerts"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:255
+msgid "Back to the site"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:256
+msgid "This link is no longer valid, or the alerts were already removed."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:257
+msgid "You have no open price alerts."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:258
+#, php-format
+msgid "Current price: %s"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:259
+msgid "Awaiting confirmation"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:260
+msgid "Save"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:261
+msgid "Remove"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:262
+msgid "Remove all alerts"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:263
+msgid "Back in stock"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:264
+msgid "Your price alert has been updated."
+msgstr ""
+
+#: application/admin/GeneralConfig.php:942
+#: application/helpers/TemplateHelper.php:1107
 msgid "Shop Sale"
 msgstr ""
 
-#: application/components/ContentManager.php:795
+#: application/admin/GeneralConfig.php:2338
+#: application/components/PriceAlertMailer.php:709
+#: application/components/PriceAlertMailer.php:775
+msgid "Confirm my alert"
+msgstr ""
+
+#: application/admin/GeneralConfig.php:2339
+#: application/admin/GeneralConfig.php:2340
+#: application/components/PriceAlertMailer.php:946
+msgid "View offer"
+msgstr ""
+
+#: application/components/ContentManager.php:1222
 msgid "Pros:"
 msgstr ""
 
-#: application/components/ContentManager.php:799
+#: application/components/ContentManager.php:1226
 msgid "Cons:"
 msgstr ""
 
-#: application/components/ContentManager.php:922
+#: application/components/ContentManager.php:1349
 msgid "Rating"
 msgstr ""
 
-#: application/helpers/CurrencyHelper.php:579
+#. translators: %s = the site name
+#: application/components/email/EmailLayout.php:213
+#, php-format
+msgid "You are receiving this because you set a price alert at %s."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:318
+#: application/components/PriceAlertMailer.php:851
+#, php-format
+msgid "Welcome to %s"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:359
+#: application/components/PriceAlertMailer.php:788
+#, php-format
+msgid "Price alert: \"%s\""
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:406
+#, php-format
+msgid "Confirm your back-in-stock alert for \"%s\""
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:441
+#: application/components/PriceAlertMailer.php:707
+#: application/components/PriceAlertMailer.php:773
+#: application/components/PriceAlertMailer.php:801
+msgid "Hello,"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:442
+msgid "You asked for an alert for %PRODUCT_TITLE%. This address already has one, so nothing new was set up."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:443
+msgid "To change the price you are waiting for, or to remove the alert, open your alerts page."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:444
+msgid "Manage my alerts"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:445
+msgid "If you did not ask for this, ignore this email."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:453
+#, php-format
+msgid "You already have an alert for \"%s\""
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:708
+msgid "You set a price alert for %PRODUCT_TITLE%. Please confirm your email address and we will start watching the price."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:710
+#: application/components/PriceAlertMailer.php:776
+msgid "If you did not ask for this, ignore this email and no alert will be sent."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:713
+#: application/components/PriceAlertMailer.php:719
+#: application/components/PriceAlertMailer.php:810
+msgid "Good news!"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:714
+msgid "%PRODUCT_TITLE% is back in stock."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:716
+msgid "This was a one-time alert, so we won't email you about this product again."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:720
+msgid "The price of %PRODUCT_TITLE% has dropped."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:722
+msgid "This was a one-time alert, so we won't email you about this price again."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:743
+msgid "Confirm your email address and we will tell you when it is back in stock."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:744
+msgid "Confirm your email address to start the price alert."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:747
+msgid "It is available to order again."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:750
+msgid "Change or remove it on your alerts page."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:753
+msgid "The price has dropped to %CURRENT_PRICE%."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:756
+msgid "The price has dropped."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:774
+msgid "You asked to hear when %PRODUCT_TITLE% is back in stock. Please confirm your email address and we will let you know as soon as it is."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:784
+#, php-format
+msgid "Confirm your price alert for \"%s\""
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:786
+#, php-format
+msgid "Back in stock: \"%s\""
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:802
+#, php-format
+msgid "You have successfully set a price drop alert for %s."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:803
+msgid "We will not send you any price alerts until you verified your email address."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:804
+#, php-format
+msgid "Please open this link to validate your email address:<br> <a href=\"%s\">%s</a>"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:805
+#: application/components/PriceAlertMailer.php:823
+#, php-format
+msgid "If you don't want to receive any price alerts from us in the future, <a href=\"%s\">please click here</a>."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:811
+msgid "The price target you set for the item has been reached."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:812
+#, php-format
+msgid "<a href=\"%s\">Save %s (%s%%) on %s</a>"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:814
+#, php-format
+msgid "Desired Price: %s"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:815
+#, php-format
+msgid "Current Price: <strong>%s</strong>"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:816
+msgid "as of"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:817
+#, php-format
+msgid "Price dropped from %s to %s"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:819
+#, php-format
+msgid "<a href=\"%s\">More info...</a>"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:822
+#, php-format
+msgid "This present alert has now expired. You may <a href=\"%s\">create a new alert</a> for this item."
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:1024
+msgid "Thank You,"
+msgstr ""
+
+#: application/components/PriceAlertMailer.php:1024
+#, php-format
+msgid "The %s Team"
+msgstr ""
+
+#: application/deals/DealNav.php:121
+msgid "Home"
+msgstr ""
+
+#: application/deals/DealNav.php:123
+#: application/deals/views/archive-cegg_deal.php:12
+msgid "Deals"
+msgstr ""
+
+#: application/deals/DealTemplates.php:118
+msgid "Ends in"
+msgstr ""
+
+#: application/deals/DealTemplates.php:119
+msgid "Ended"
+msgstr ""
+
+#: application/deals/DealTemplates.php:120
+msgid "Your vote could not be saved."
+msgstr ""
+
+#: application/deals/DealTemplates.php:121
+msgid "Copied"
+msgstr ""
+
+#. translators: %s: store name
+#: application/deals/DealView.php:96
+#, php-format
+msgid "Get deal at %s"
+msgstr ""
+
+#: application/deals/DealView.php:106
+msgid "Expired: out of stock"
+msgstr ""
+
+#: application/deals/DealView.php:108
+msgid "Expired: the price went up"
+msgstr ""
+
+#: application/deals/DealView.php:110
+msgid "Expired: the deal has ended"
+msgstr ""
+
+#: application/deals/DealView.php:112
+msgid "Expired: no longer available"
+msgstr ""
+
+#: application/deals/DealView.php:114
+msgid "Expired"
+msgstr ""
+
+#: application/deals/DealVotesRestController.php:58
+msgid "Voting is disabled."
+msgstr ""
+
+#: application/deals/DealVotesRestController.php:62
+msgid "Deal not found."
+msgstr ""
+
+#: application/deals/DealVotesRestController.php:65
+msgid "Voting is closed on expired deals."
+msgstr ""
+
+#: application/deals/DealVotesRestController.php:70
+msgid "Log in to vote."
+msgstr ""
+
+#: application/deals/DealVotesRestController.php:73
+#: application/deals/DealVotesRestController.php:83
+msgid "You have already voted on this deal."
+msgstr ""
+
+#: application/deals/DealVotesRestController.php:77
+msgid "Too many votes. Try again later."
+msgstr ""
+
+#: application/deals/views/single-cegg_deal.php:39
+msgid "Deal details"
+msgstr ""
+
+#: application/deals/views/_breadcrumbs.php:13
+msgid "Breadcrumb"
+msgstr ""
+
+#: application/deals/views/_card.php:17
+#: application/deals/views/_hero.php:43
+msgid "Hot"
+msgstr ""
+
+#: application/deals/views/_card.php:33
+msgid "Coupon"
+msgstr ""
+
+#: application/deals/views/_card.php:47
+#: application/deals/views/_votes.php:16
+msgid "Deal score"
+msgstr ""
+
+#: application/deals/views/_card.php:48
+msgid "Comments"
+msgstr ""
+
+#: application/deals/views/_chips.php:14
+msgid "Categories"
+msgstr ""
+
+#: application/deals/views/_coupon.php:12
+msgid "Coupon code"
+msgstr ""
+
+#: application/deals/views/_coupon.php:16
+msgid "Copy"
+msgstr ""
+
+#. translators: %s: e.g. "5 hours ago"
+#: application/deals/views/_hero.php:35
+#, php-format
+msgid "Posted %s"
+msgstr ""
+
+#: application/deals/views/_hero.php:47
+#, php-format
+msgid "Checked %s ago"
+msgstr ""
+
+#: application/deals/views/_hero.php:50
+msgid "Lowest price in 30 days"
+msgstr ""
+
+#: application/deals/views/_hero.php:59
+msgid "Check current price"
+msgstr ""
+
+#. translators: %d: number of comments
+#: application/deals/views/_hero.php:70
+#, php-format
+msgid "%d comment"
+msgid_plural "%d comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: application/deals/views/_listing.php:40
+msgid "No deals right now. Check back soon."
+msgstr ""
+
+#. translators: %s: store name
+#: application/deals/views/_listing.php:49
+#, php-format
+msgid "About %s"
+msgstr ""
+
+#: application/deals/views/_sections.php:30
+msgid "Price history"
+msgstr ""
+
+#: application/deals/views/_sections.php:39
+msgid "All offers"
+msgstr ""
+
+#. translators: %s: store name
+#: application/deals/views/_sections.php:45
+#: application/deals/views/_term_header.php:51
+#, php-format
+msgid "%s coupons"
+msgstr ""
+
+#: application/deals/views/_sections.php:49
+msgid "Related deals"
+msgstr ""
+
+#. translators: %s: store name
+#: application/deals/views/_term_header.php:34
+#, php-format
+msgid "%s deals"
+msgstr ""
+
+#. translators: %d: number of deals
+#: application/deals/views/_term_header.php:37
+#, php-format
+msgid "%d deal"
+msgid_plural "%d deals"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: store domain
+#: application/deals/views/_term_header.php:41
+#, php-format
+msgid "Visit %s"
+msgstr ""
+
+#. translators: %s: store name
+#: application/deals/views/_term_header.php:42
+#, php-format
+msgid "Cashback & coupons at %s"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:10
+msgid "Newest"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:11
+msgid "Biggest discount"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:12
+msgid "Popular"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:13
+msgid "Ending soon"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:22
+msgid "Sort deals"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:26
+msgid "With coupon"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:37
+msgid "Store"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:38
+msgid "All stores"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:43
+#: application/EggBlocks/blocks/rating-breakdown/RatingBreakdownRenderer.php:110
+msgid "Category"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:44
+msgid "All categories"
+msgstr ""
+
+#: application/deals/views/_toolbar.php:48
+msgid "Filter"
+msgstr ""
+
+#: application/deals/views/_votes.php:18
+msgid "Good deal"
+msgstr ""
+
+#: application/deals/views/_votes.php:19
+msgid "Not a good deal"
+msgstr ""
+
+#: application/EggBlocks/blocks/criteria/CriteriaRenderer.php:40
+msgid "What to look for"
+msgstr ""
+
+#: application/EggBlocks/blocks/criteria/CriteriaRenderer.php:46
+msgid "Look for"
+msgstr ""
+
+#: application/EggBlocks/blocks/criteria/CriteriaRenderer.php:47
+msgid "Avoid"
+msgstr ""
+
+#: application/EggBlocks/blocks/criteria/CriteriaRenderer.php:112
+msgid "Medium"
+msgstr ""
+
+#: application/EggBlocks/blocks/faq/FaqRenderer.php:72
+msgid "Frequently Asked Questions"
+msgstr ""
+
+#: application/EggBlocks/blocks/key-takeaways/KeyTakeawaysRenderer.php:38
+msgid "Key Takeaways"
+msgstr ""
+
+#: application/EggBlocks/blocks/methodology/MethodologyRenderer.php:41
+msgid "Methodology"
+msgstr ""
+
+#: application/EggBlocks/blocks/myth-fact/MythFactRenderer.php:37
+msgid "Myth vs Fact"
+msgstr ""
+
+#: application/EggBlocks/blocks/myth-fact/MythFactRenderer.php:40
+msgid "Myth"
+msgstr ""
+
+#: application/EggBlocks/blocks/myth-fact/MythFactRenderer.php:41
+msgid "Fact"
+msgstr ""
+
+#: application/EggBlocks/blocks/myth-fact/MythFactRenderer.php:42
+msgid "Why it matters"
+msgstr ""
+
+#: application/EggBlocks/blocks/pricing/PricingRenderer.php:51
+msgid "Most popular"
+msgstr ""
+
+#. translators: %s: price lower bound
+#: application/EggBlocks/blocks/pricing/PricingRenderer.php:105
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#: application/EggBlocks/blocks/pricing/variants/PricingListVariant.php:58
+msgid "From"
+msgstr ""
+
+#: application/EggBlocks/blocks/pros-cons/ProsConsRenderer.php:37
+msgid "Pros"
+msgstr ""
+
+#: application/EggBlocks/blocks/pros-cons/ProsConsRenderer.php:38
+msgid "Cons"
+msgstr ""
+
+#: application/EggBlocks/blocks/pros-cons/ProsConsRenderer.php:39
+msgid "Best for"
+msgstr ""
+
+#: application/EggBlocks/blocks/pros-cons/ProsConsRenderer.php:40
+msgid "Not for"
+msgstr ""
+
+#: application/EggBlocks/blocks/pros-cons/ProsConsRenderer.php:41
+msgid "Quick take:"
+msgstr ""
+
+#: application/EggBlocks/blocks/rating-breakdown/RatingBreakdownRenderer.php:142
+msgid "out of 10"
+msgstr ""
+
+#. translators: %s is the numeric star rating out of 5
+#: application/EggBlocks/blocks/rating-breakdown/RatingBreakdownRenderer.php:219
+#, php-format
+msgid "%s out of 5 stars"
+msgstr ""
+
+#: application/EggBlocks/blocks/related-posts/RelatedPostsRenderer.php:35
+msgid "Related Articles"
+msgstr ""
+
+#: application/EggBlocks/blocks/section-header/SectionHeaderRenderer.php:67
+msgid "Step"
+msgstr ""
+
+#: application/EggBlocks/blocks/specifications/SpecificationsRenderer.php:33
+msgid "Key specs"
+msgstr ""
+
+#: application/EggBlocks/blocks/step-list/StepListRenderer.php:39
+msgid "Step List"
+msgstr ""
+
+#. translators: 1: review count, 2: platform name
+#: application/EggBlocks/blocks/testimonial/variants/CardsVariant.php:36
+#, php-format
+msgid "from %1$s reviews on %2$s"
+msgstr ""
+
+#. translators: 1: review count, 2: platform name
+#: application/EggBlocks/blocks/testimonial/variants/DefaultVariant.php:35
+#, php-format
+msgid "based on %1$s reviews · %2$s"
+msgstr ""
+
+#: application/EggBlocks/blocks/toc/TocRenderer.php:34
+msgid "In this article"
+msgstr ""
+
+#: application/EggBlocks/blocks/toc/variants/CompactVariant.php:15
+#: application/EggBlocks/blocks/toc/variants/DefaultVariant.php:15
+#: application/EggBlocks/blocks/toc/variants/NumberedVariant.php:15
+msgid "Table of contents"
+msgstr ""
+
+#: application/EggBlocks/blocks/variant-switcher/variants/ChipsVariant.php:37
+#: application/EggBlocks/blocks/variant-switcher/variants/ListVariant.php:27
+msgid "Variants"
+msgstr ""
+
+#: application/EggBlocks/blocks/variant-switcher/variants/ChipsVariant.php:40
+#: application/EggBlocks/blocks/variant-switcher/variants/ChipsVariant.php:57
+msgid "All"
+msgstr ""
+
+#: application/EggBlocks/blocks/variant-switcher/variants/ChipsVariant.php:69
+msgid "Not available"
+msgstr ""
+
+#. translators: %d: the number of shops that offer this product variant.
+#: application/EggBlocks/blocks/variant-switcher/variants/ListVariant.php:46
+#, php-format
+msgid "%d shop"
+msgid_plural "%d shops"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: the lowest price of a product variant, with its currency, such as "$729.00".
+#: application/EggBlocks/blocks/variant-switcher/VariantSwitcherRenderer.php:210
+#, php-format
+msgid "from %s"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:99
+msgid "United States dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:116
+msgid "Euro"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:124
+msgid "Canadian dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:132
+msgid "British pound"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:140
+msgid "Japanese yen"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:148
+msgid "Chinese yuan"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:156
+msgid "Ukrainian hryvnia"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:164
+msgid "Indian Rupee"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:172
+msgid "Australian dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:180
+msgid "Vietnamese dong"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:188
+msgid "Brazilian real"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:197
+msgid "Tunisian dinar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:205
+msgid "Algerian Dinar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:213
+msgid "Nigerian naira"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:221
+msgid "Mexican peso"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:229
+msgid "Moldovan leu"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:237
+msgid "South Korean won"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:245
+msgid "Thai baht"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:253
+msgid "Romanian Leu"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:261
+msgid "Egypt Pound"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:269
+msgid "Kuwaiti dinar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:277
+msgid "Turkish Lira"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:285
+msgid "Indonesian Rupiah"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:293
+msgid "Pakistani Rupee"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:301
+msgid "Hong Kong dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:309
+msgid "Israeli Shekel"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:317
+msgid "UAE Dirham"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:325
+msgid "Saudi Riyal"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:333
+msgid "Singapore dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:341
+msgid "Hungarian forint"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:349
+msgid "Polish Zloty"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:357
+msgid "Czech koruna"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:365
+msgid "Malaysia Ringgit"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:373
+msgid "Percentage"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:381
+msgid "Peso Chileno"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:389
+msgid "Danske Kroner"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:397
+msgid "Kenyan Shilling"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:405
+msgid "Croatian Kuna"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:413
+msgid "Peruvian sol"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:421
+msgid "Dominican Peso"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:429
+msgid "Uruguayan Peso"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:437
+msgid "Nicaraguan Córdoba"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:445
+msgid "Panamanian Balboa"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:453
+msgid "Salvadoran Colón"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:461
+msgid "Guatemalan Quetzal"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:469
+msgid "Honduran Lempira"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:477
+msgid "Jamaican Dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:485
+msgid "Costa Rican Colón"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:493
+msgid "Argentine Peso"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:501
+msgid "Bolivian Boliviano"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:509
+msgid "Colombian Peso"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:517
+msgid "CFA Franc"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:525
+msgid "Swedish Krona"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:533
+msgid "Philippine Peso"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:541
+msgid "Jordanian Dinar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:549
+msgid "Norske kroner"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:557
+msgid "New Zealand dollar"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:565
+msgid "Sri Lankan Rupee"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:573
+msgid "South African Rand"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:576
 msgid "mo"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:56
-#: application/helpers/TemplateHelper.php:81
+#: application/helpers/CurrencyHelper.php:581
+msgid "USD/month"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:589
+msgid "Bulgarian Lev"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:597
+msgid "Bangladeshi Taka"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:605
+msgid "Nepalese Rupee"
+msgstr ""
+
+#: application/helpers/CurrencyHelper.php:613
+msgid "Swiss Franc"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:67
+#: application/helpers/TemplateHelper.php:92
 msgid "number_format_decimal_point"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:57
-#: application/helpers/TemplateHelper.php:82
+#: application/helpers/TemplateHelper.php:68
+#: application/helpers/TemplateHelper.php:93
 msgid "number_format_thousands_sep"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:156
+#: application/helpers/TemplateHelper.php:167
 msgid "d"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:160
+#: application/helpers/TemplateHelper.php:171
 msgid "h"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:164
-#: application/helpers/TemplateHelper.php:168
+#: application/helpers/TemplateHelper.php:175
+#: application/helpers/TemplateHelper.php:179
 #: application/templates/blocks/item_after_price_row.php:47
 msgid "m"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:1126
-#: application/helpers/TemplateHelper.php:2568
+#: application/helpers/TemplateHelper.php:1097
+msgid "See Details"
+msgstr ""
+
+#: application/helpers/TemplateHelper.php:1101
+#: application/helpers/TemplateHelper.php:2939
 msgid "BUY NOW"
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:1174
-msgid ""
-"This post contains affiliate links. Purchases may earn me a commission at no "
-"extra cost to you."
+#: application/helpers/TemplateHelper.php:1150
+msgid "This post contains affiliate links. Purchases may earn me a commission at no extra cost to you."
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:1182
+#: application/helpers/TemplateHelper.php:1158
 msgid "I may earn a commission at no cost to you."
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:1191
-msgid ""
-"Product prices and availability are accurate as of the date/time indicated "
-"and are subject to change. Any price and availability information displayed "
-"on Amazon at the time of purchase will apply to the purchase of this product."
+#: application/helpers/TemplateHelper.php:1167
+msgid "Product prices and availability are accurate as of the date/time indicated and are subject to change. Any price and availability information displayed on Amazon at the time of purchase will apply to the purchase of this product."
 msgstr ""
 
-#: application/helpers/TemplateHelper.php:1193
+#: application/helpers/TemplateHelper.php:1169
 msgid "As an Amazon associate I earn from qualifying purchases."
-msgstr ""
-
-#: application/helpers/TemplateHelper.php:1934
-msgid "coupons"
-msgstr ""
-
-#: application/modules/AE/templates/data_description.php:9
-#: application/modules/Aliexpress2/templates/data_description.php:9
-#: application/modules/Amazon/templates/data_description.php:9
-#: application/modules/AmazonNoApi/templates/data_description.php:9
-#: application/modules/AvantlinkProducts/templates/data_description.php:9
-#: application/modules/Awin/templates/data_description.php:9
-#: application/modules/Bestbuy/templates/data_description.php:9
-#: application/modules/Bolcom/templates/data_description.php:9
-#: application/modules/CjProducts/templates/data_description.php:9
-#: application/modules/Ebay2/templates/data_description.php:9
-#: application/modules/Envato/templates/data_description.php:9
-#: application/modules/Feed/templates/data_description.php:9
-#: application/modules/Flipkart/templates/data_description.php:9
-#: application/modules/Impactradius/templates/data_description.php:9
-#: application/modules/Linkwise/templates/data_description.php:9
-#: application/modules/LomadeeProducts/templates/data_description.php:9
-#: application/modules/Optimisemedia/templates/data_description.php:9
-#: application/modules/PayTM/templates/data_description.php:9
-#: application/modules/Pepperjam/templates/data_description.php:9
-#: application/modules/Shareasale/templates/data_description.php:9
-#: application/modules/Shopee/templates/data_description.php:9
-#: application/modules/TradedoublerProducts/templates/data_description.php:9
-#: application/modules/TradetrackerProducts/templates/data_description.php:9
-#: application/modules/Udemy/templates/data_description.php:9
-#: application/modules/Viglink/templates/data_description.php:9
-#: application/modules/Walmart/templates/data_description.php:9
-msgid "Description only"
-msgstr ""
-
-#: application/modules/AE/templates/data_grid.php:8
-#: application/modules/AdmitadProducts/templates/data_grid.php:8
-#: application/modules/Affiliatewindow/templates/data_grid.php:8
-#: application/modules/AffilinetProducts/templates/data_grid.php:8
-#: application/modules/Aliexpress/templates/data_grid.php:9
-#: application/modules/Aliexpress2/templates/data_grid.php:9
-#: application/modules/Amazon/templates/data_grid.php:9
-#: application/modules/AmazonNoApi/templates/data_grid.php:9
-#: application/modules/AvantlinkProducts/templates/data_grid.php:9
-#: application/modules/Awin/templates/data_grid.php:9
-#: application/modules/Bestbuy/templates/data_grid.php:9
-#: application/modules/Bolcom/templates/data_grid.php:9
-#: application/modules/CityadsProducts/templates/data_grid.php:9
-#: application/modules/CjProducts/templates/data_grid.php:9
-#: application/modules/Daisycon/templates/data_grid.php:9
-#: application/modules/Ebay/templates/data_grid.php:9
-#: application/modules/Ebay2/templates/data_grid.php:9
-#: application/modules/Envato/templates/data_grid.php:9
-#: application/modules/Feed/templates/data_grid.php:8
-#: application/modules/Flipkart/templates/data_grid.php:9
-#: application/modules/GdeSlon/templates/data_grid.php:9
-#: application/modules/Impactradius/templates/data_grid.php:9
-#: application/modules/Kelkoo/templates/data_grid.php:9
-#: application/modules/Kieskeurignl/templates/data_grid.php:9
-#: application/modules/Linkshare/templates/data_grid.php:9
-#: application/modules/Linkwise/templates/data_grid.php:9
-#: application/modules/LomadeeProducts/templates/data_grid.php:9
-#: application/modules/Offer/templates/data_grid.php:9
-#: application/modules/Optimisemedia/templates/data_grid.php:9
-#: application/modules/PayTM/templates/data_grid.php:9
-#: application/modules/Pepperjam/templates/data_grid.php:9
-#: application/modules/Shareasale/templates/data_grid.php:9
-#: application/modules/Shopee/templates/data_grid.php:9
-#: application/modules/TradedoublerProducts/templates/data_grid.php:9
-#: application/modules/TradetrackerProducts/templates/data_grid.php:9
-#: application/modules/Trovaprezzi/templates/data_grid.php:9
-#: application/modules/Udemy/templates/data_grid.php:9
-#: application/modules/Viglink/templates/data_grid.php:9
-#: application/modules/Walmart/templates/data_grid.php:9
-#: application/modules/Webgains/templates/data_grid.php:9
-#: application/modules/Zanox/templates/data_grid.php:9
-#: templates/wdgt_price_movers_grid.php:6
-msgid "Grid"
-msgstr ""
-
-#: application/modules/AE/templates/data_item.php:8
-#: application/modules/AdmitadProducts/templates/data_item.php:8
-#: application/modules/Affiliatewindow/templates/data_item.php:8
-#: application/modules/AffilinetProducts/templates/data_item.php:9
-#: application/modules/Aliexpress/templates/data_item.php:9
-#: application/modules/Aliexpress2/templates/data_item.php:9
-#: application/modules/Amazon/templates/data_item.php:9
-#: application/modules/AmazonNoApi/templates/data_item.php:9
-#: application/modules/AvantlinkProducts/templates/data_item.php:9
-#: application/modules/Awin/templates/data_item.php:9
-#: application/modules/Bestbuy/templates/data_item.php:9
-#: application/modules/Bolcom/templates/data_item.php:9
-#: application/modules/CityadsProducts/templates/data_item.php:9
-#: application/modules/CjProducts/templates/data_item.php:9
-#: application/modules/Daisycon/templates/data_item.php:9
-#: application/modules/Ebay/templates/data_item.php:9
-#: application/modules/Ebay2/templates/data_item.php:9
-#: application/modules/Envato/templates/data_item.php:9
-#: application/modules/Feed/templates/data_item.php:8
-#: application/modules/Flipkart/templates/data_item.php:9
-#: application/modules/GdeSlon/templates/data_item.php:9
-#: application/modules/Impactradius/templates/data_item.php:9
-#: application/modules/Kelkoo/templates/data_item.php:9
-#: application/modules/Kieskeurignl/templates/data_item.php:9
-#: application/modules/Linkshare/templates/data_item.php:9
-#: application/modules/Linkwise/templates/data_item.php:9
-#: application/modules/LomadeeProducts/templates/data_item.php:9
-#: application/modules/Market/templates/data_item.php:6
-#: application/modules/Offer/templates/data_item.php:9
-#: application/modules/Optimisemedia/templates/data_item.php:9
-#: application/modules/Ozon/templates/data_item.php:9
-#: application/modules/PayTM/templates/data_item.php:9
-#: application/modules/Pepperjam/templates/data_item.php:9
-#: application/modules/Shareasale/templates/data_item.php:9
-#: application/modules/Shopee/templates/data_item.php:9
-#: application/modules/TradedoublerProducts/templates/data_item.php:9
-#: application/modules/TradetrackerProducts/templates/data_item.php:9
-#: application/modules/Trovaprezzi/templates/data_item.php:9
-#: application/modules/Udemy/templates/data_item.php:9
-#: application/modules/Viglink/templates/data_item.php:9
-#: application/modules/Walmart/templates/data_item.php:9
-#: application/modules/Webgains/templates/data_item.php:9
-#: application/modules/Zanox/templates/data_item.php:9
-msgid "Product card"
-msgstr ""
-
-#: application/modules/AE/templates/data_list.php:7
-#: application/modules/AdmitadProducts/templates/data_list.php:7
-#: application/modules/Affiliatewindow/templates/data_list.php:7
-#: application/modules/AffilinetProducts/templates/data_list.php:6
-#: application/modules/Aliexpress/templates/data_list.php:8
-#: application/modules/Aliexpress2/templates/data_list.php:8
-#: application/modules/Amazon/templates/data_list.php:8
-#: application/modules/AmazonNoApi/templates/data_list.php:8
-#: application/modules/AvantlinkProducts/templates/data_list.php:8
-#: application/modules/Awin/templates/data_list.php:8
-#: application/modules/Bestbuy/templates/data_list.php:8
-#: application/modules/Bolcom/templates/data_list.php:8
-#: application/modules/CityadsProducts/templates/data_list.php:8
-#: application/modules/CjProducts/templates/data_list.php:8
-#: application/modules/Daisycon/templates/data_list.php:8
-#: application/modules/Ebay/templates/data_list.php:8
-#: application/modules/Ebay2/templates/data_list.php:8
-#: application/modules/Envato/templates/data_list.php:8
-#: application/modules/Feed/templates/data_list.php:7
-#: application/modules/Flipkart/templates/data_list.php:8
-#: application/modules/GdeSlon/templates/data_list.php:8
-#: application/modules/Impactradius/templates/data_list.php:8
-#: application/modules/Kelkoo/templates/data_list.php:8
-#: application/modules/Kieskeurignl/templates/data_list.php:8
-#: application/modules/Linkshare/templates/data_list.php:8
-#: application/modules/Linkwise/templates/data_list.php:8
-#: application/modules/LomadeeProducts/templates/data_list.php:8
-#: application/modules/Offer/templates/data_list.php:8
-#: application/modules/Optimisemedia/templates/data_list.php:8
-#: application/modules/Ozon/templates/data_grid.php:9
-#: application/modules/Ozon/templates/data_list.php:8
-#: application/modules/PayTM/templates/data_list.php:8
-#: application/modules/Pepperjam/templates/data_list.php:8
-#: application/modules/Shareasale/templates/data_list.php:8
-#: application/modules/Shopee/templates/data_list.php:8
-#: application/modules/TradedoublerProducts/templates/data_list.php:8
-#: application/modules/TradetrackerProducts/templates/data_list.php:8
-#: application/modules/Trovaprezzi/templates/data_list.php:8
-#: application/modules/Udemy/templates/data_list.php:8
-#: application/modules/Viglink/templates/data_list.php:8
-#: application/modules/Walmart/templates/data_list.php:8
-#: application/modules/Webgains/templates/data_list.php:8
-#: application/modules/Zanox/templates/data_list.php:8
-msgid "List"
-msgstr ""
-
-#: application/modules/AE/templates/data_price_tracker_alert.php:8
-#: application/modules/AdmitadProducts/templates/data_price_tracker_alert.php:8
-#: application/modules/Affiliatewindow/templates/data_price_tracker_alert.php:8
-#: application/modules/AffilinetProducts/templates/data_price_tracker_alert.php:9
-#: application/modules/Aliexpress/templates/data_price_tracker_alert.php:9
-#: application/modules/Aliexpress2/templates/data_price_tracker_alert.php:9
-#: application/modules/Amazon/templates/data_price_tracker_alert.php:9
-#: application/modules/AmazonNoApi/templates/data_price_tracker_alert.php:9
-#: application/modules/AvantlinkProducts/templates/data_price_tracker_alert.php:9
-#: application/modules/Awin/templates/data_price_tracker_alert.php:9
-#: application/modules/Bestbuy/templates/data_price_tracker_alert.php:9
-#: application/modules/Bolcom/templates/data_price_tracker_alert.php:9
-#: application/modules/CjProducts/templates/data_price_tracker_alert.php:9
-#: application/modules/Daisycon/templates/data_price_tracker_alert.php:9
-#: application/modules/Ebay/templates/data_price_tracker_alert.php:9
-#: application/modules/Ebay2/templates/data_price_tracker_alert.php:9
-#: application/modules/Feed/templates/data_price_tracker_alert.php:8
-#: application/modules/Flipkart/templates/data_price_tracker_alert.php:9
-#: application/modules/GdeSlon/templates/data_price_tracker_alert.php:9
-#: application/modules/Impactradius/templates/data_price_tracker_alert.php:9
-#: application/modules/Kelkoo/templates/data_price_tracker_alert.php:9
-#: application/modules/Kieskeurignl/templates/data_price_tracker_alert.php:9
-#: application/modules/Linkshare/templates/data_price_tracker_alert.php:9
-#: application/modules/Linkwise/templates/data_price_tracker_alert.php:9
-#: application/modules/LomadeeProducts/templates/data_price_tracker_alert.php:9
-#: application/modules/Offer/templates/data_price_tracker_alert.php:9
-#: application/modules/Optimisemedia/templates/data_price_tracker_alert.php:9
-#: application/modules/Ozon/templates/data_price_tracker_alert.php:9
-#: application/modules/PayTM/templates/data_price_tracker_alert.php:9
-#: application/modules/Pepperjam/templates/data_price_tracker_alert.php:9
-#: application/modules/Shareasale/templates/data_price_tracker_alert.php:9
-#: application/modules/Shopee/templates/data_price_tracker_alert.php:9
-#: application/modules/TradedoublerProducts/templates/data_price_tracker_alert.php:9
-#: application/modules/TradetrackerProducts/templates/data_price_tracker_alert.php:9
-#: application/modules/Trovaprezzi/templates/data_price_tracker_alert.php:9
-#: application/modules/Viglink/templates/data_price_tracker_alert.php:9
-#: application/modules/Walmart/templates/data_price_tracker_alert.php:9
-#: application/modules/Webgains/templates/data_price_tracker_alert.php:9
-#: application/modules/Zanox/templates/data_price_tracker_alert.php:9
-#: application/templates/data_price_tracker_alert.php:8
-msgid "Price tracker & alert"
 msgstr ""
 
 #: application/modules/Amazon/templates/data_add_to_cart.php:11
@@ -718,78 +1672,51 @@ msgstr ""
 msgid "ADD ALL TO CART"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:7
-#: application/modules/Amazon/templates/data_compare.php:41
-#: application/modules/Ozon/templates/data_compare.php:7
+#: application/modules/Amazon/templates/data_compare.php:39
 msgid "Compare"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:77
+#: application/modules/Amazon/templates/data_compare.php:75
 msgid "Too low to display"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:86
+#: application/modules/Amazon/templates/data_compare.php:84
 msgid "new"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:93
+#: application/modules/Amazon/templates/data_compare.php:91
 msgid "used"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:106
-#: application/modules/Amazon/templates/data_compare.php:218
+#: application/modules/Amazon/templates/data_compare.php:104
+#: application/modules/Amazon/templates/data_compare.php:215
 msgid "Shop Now"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:178
+#: application/modules/Amazon/templates/data_compare.php:176
 msgid "User Reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:202
+#: application/modules/Amazon/templates/data_compare.php:200
 msgid "Expert Reviews"
 msgstr ""
 
-#: application/modules/Amazon/templates/data_compare.php:229
+#: application/modules/Amazon/templates/data_compare.php:226
 msgid "Images"
 msgstr ""
 
-#: application/modules/BingImages/templates/data_image.php:9
-#: application/modules/GoogleImages/templates/data_image.php:6
-#: application/modules/Pixabay/templates/data_image.php:9
-#: application/modules/QwantImages/templates/data_image.php:9
-msgid "Image"
-msgstr ""
-
-#: application/modules/BingImages/templates/data_justified_gallery.php:11
-#: application/modules/Flickr/templates/data_justified_gallery.php:8
-#: application/modules/GoogleImages/templates/data_justified_gallery.php:11
-#: application/modules/Pixabay/templates/data_justified_gallery.php:11
-#: application/modules/QwantImages/templates/data_justified_gallery.php:11
-msgid "Gallery"
-msgstr ""
-
-#: application/modules/CjLinks/templates/data_universal.php:7
-msgid "Universal"
-msgstr ""
-
-#: application/modules/CjLinks/templates/data_universal.php:103
+#: application/modules/CjLinks/templates/data_universal.php:101
 msgid "Ends:"
 msgstr ""
 
 #: application/modules/Flickr/templates/data_justified_gallery.php:56
+#, php-format
 msgid "Photo: %s on Flickr"
 msgstr ""
 
-#: application/modules/Flickr/templates/data_simple.php:9
-#: application/modules/Freebase/templates/data_simple.php:6
-#: application/modules/GoogleBooks/templates/data_simple.php:9
-#: application/modules/Twitter/templates/data_simple.php:6
-#: application/modules/VkNews/templates/data_simple.php:6
-#: application/modules/Youtube/templates/data_simple.php:9
-msgid "Simple"
-msgstr ""
-
-#: application/modules/Flickr/templates/data_simple.php:32
+#. translators: %s: link to the photo on Flickr
+#: application/modules/Flickr/templates/data_simple.php:37
+#, php-format
 msgid "Photo %s on Flickr"
 msgstr ""
 
@@ -799,12 +1726,6 @@ msgstr ""
 
 #: application/modules/Freebase/templates/data_simple.php:29
 msgid "Source:"
-msgstr ""
-
-#: application/modules/Linkshare/LinkshareModule.php:327
-msgid ""
-"Linkshare module is not configured. Please set Client ID, Client Secret and "
-"SID in module settings."
 msgstr ""
 
 #: application/modules/Udemy/templates/_item_details_bottom.php:10
@@ -823,20 +1744,24 @@ msgstr ""
 msgid "students enrolled"
 msgstr ""
 
-#: application/modules/Udemy/templates/_item_details_bottom.php:36
+#: application/modules/Udemy/templates/_item_details_bottom.php:37
 msgid "What Will I Learn?"
 msgstr ""
 
-#: application/modules/Udemy/templates/_item_details_bottom.php:44
+#: application/modules/Udemy/templates/_item_details_bottom.php:45
 msgid "Requirements"
 msgstr ""
 
-#: application/modules/Udemy/templates/_item_details_bottom.php:52
+#: application/modules/Udemy/templates/_item_details_bottom.php:53
 msgid "Target audience"
 msgstr ""
 
-#: application/modules/Youtube/templates/data_tile.php:9
-msgid "Tile"
+#: application/PriceMoversWidget.php:46
+msgid "Price Drops"
+msgstr ""
+
+#: application/ProductSearchWidget.php:83
+msgid "Product Search..."
 msgstr ""
 
 #: application/templates/blocks/item_after_price_row.php:33
@@ -868,91 +1793,31 @@ msgstr ""
 msgid "User reviews"
 msgstr ""
 
-#: templates/block_customizable.php:8
-msgid "Customizable (use with \"show\" parameter)"
-msgstr ""
-
-#: templates/block_offers_grid.php:12
-msgid "Grid with prices"
-msgstr ""
-
-#: templates/block_offers_list.php:11
-msgid "Sorted offers list with product images"
-msgstr ""
-
-#: templates/block_offers_list_groups.php:8
-#: templates/block_offers_logo_groups.php:7
-msgid "Sorted offers list with product images with grouped tabs"
-msgstr ""
-
-#: templates/block_offers_logo.php:13 templates/block_offers_logo_btn.php:13
-msgid "Sorted offers list with store logos"
-msgstr ""
-
-#: templates/block_offers_logo_shipping.php:12
-msgid "Sorted list with store logos and shipping price"
-msgstr ""
-
-#: templates/block_offers_logo_shipping_groups.php:9
-msgid "Sorted list with store logos and shipping price + group pills"
-msgstr ""
-
-#: templates/block_offers_tile.php:9
-msgid "Grid without price"
-msgstr ""
-
-#: templates/block_price_alert.php:7
-msgid "Price drop alert"
-msgstr ""
-
-#: templates/block_price_comparison.php:9
-msgid "Price comparison widget"
-msgstr ""
-
-#: templates/block_price_history.php:7
-msgid "Price history"
-msgstr ""
-
-#: templates/block_price_statistics.php:8
-msgid "Price statistics"
+#: application/templates/data_price_tracker_alert.php:8
+msgid "Price tracker & alert"
 msgstr ""
 
 #: templates/block_price_statistics.php:41
+#, php-format
 msgid "All prices mentioned above are in %s."
 msgstr ""
 
 #: templates/block_price_statistics.php:44
+#, php-format
 msgid "This product is available at %s."
 msgstr ""
 
 #: templates/block_price_statistics.php:46
+#, php-format
 msgid "At %s you can purchase %s for only %s"
 msgstr ""
 
 #: templates/block_price_statistics.php:47
+#, php-format
 msgid "which is %s%% less than the cost in %s (%s)."
 msgstr ""
 
 #: templates/block_price_statistics.php:48
+#, php-format
 msgid "The lowest price of %s was obtained on %s."
-msgstr ""
-
-#. Plugin Name of the plugin/theme
-msgid "Content Egg<stripfree> Pro</stripfree>"
-msgstr ""
-
-#. Plugin URI of the plugin/theme
-msgid "https://www.keywordrush.com/contentegg"
-msgstr ""
-
-#. Description of the plugin/theme
-msgid "All in one solution for creating affiliate websites."
-msgstr ""
-
-#. Author of the plugin/theme
-msgid "keywordrush.com"
-msgstr ""
-
-#. Author URI of the plugin/theme
-msgid "https://www.keywordrush.com"
 msgstr ""

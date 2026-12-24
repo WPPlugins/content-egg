@@ -4,21 +4,19 @@ namespace ContentEgg\application\admin;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\components\DurableTransient;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\models\PrefillQueueModel;
 use ContentEgg\application\Plugin;
 use ContentEgg\application\ProductPrefillScheduler;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 /**
  * ProductPrefillController class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ProductPrefillController
 {
@@ -52,6 +50,24 @@ class ProductPrefillController
 
     public function handleAction()
     {
+
+        if (Plugin::isInactiveEnvato())
+        {
+            echo '<div class="wrap">';
+            echo '<h1>' . esc_html__('Product Prefill Tool', 'content-egg') . '</h1>';
+            echo '<div class="notice notice-error"><p>'
+                . esc_html__('You need to activate the plugin first to use the Product Prefill Tool.', 'content-egg')
+                . '</p></div>';
+            echo '</div>';
+
+            $activate_url = admin_url('admin.php?page=content-egg-lic');
+            echo '<p><a href="' . esc_url($activate_url) . '" class="button button-primary">'
+                . esc_html__('Activate now', 'content-egg') . '</a></p>';
+
+            echo '</div></div>';
+            return;
+        }
+
         if (!current_user_can('publish_posts'))
         {
             wp_die(
@@ -86,12 +102,14 @@ class ProductPrefillController
                 'nonce_action' => 'cegg_prefill_stop',
                 'nonce_key' => 'cegg_prefill_stop_nonce',
                 'method_type' => 'post',
+                'shared_queue' => true,
             ],
             'prefill_restart' => [
                 'method' => 'actionPrefillRestart',
                 'nonce_action' => 'cegg_prefill_restart',
                 'nonce_key' => 'cegg_prefill_restart_nonce',
                 'method_type' => 'post',
+                'shared_queue' => true,
             ],
             'prefill_run_once' => [
                 'method' => 'actionPrefillRunOnce',
@@ -104,6 +122,7 @@ class ProductPrefillController
                 'nonce_action' => 'cegg_prefill_restart_failed',
                 'nonce_key' => 'cegg_prefill_restart_failed_nonce',
                 'method_type' => 'post',
+                'shared_queue' => true,
             ],
         ];
 
@@ -118,6 +137,12 @@ class ProductPrefillController
                 {
                     wp_die(esc_html__('Security check failed.', 'content-egg'));
                 }
+            }
+
+            // One queue holds every user's runs: stopping or restarting it acts on others' posts too.
+            if (!empty($config['shared_queue']) && !current_user_can('edit_others_posts'))
+            {
+                wp_die(esc_html__('Sorry, you are not allowed to manage the prefill queue.', 'content-egg'));
             }
 
             $this->{$config['method']}();
@@ -280,8 +305,8 @@ class ProductPrefillController
         }
 
         $transient_key = 'cegg_prefill_ids_' . get_current_user_id() . '_' . wp_generate_password(8, false);
-        $transient_expiration = 60 * 60;
-        \set_transient($transient_key, $post_ids, $transient_expiration);
+        $transient_expiration = 432000;
+        DurableTransient::set($transient_key, $post_ids, $transient_expiration);
 
         $has_ai_api_key = (bool) GeneralConfig::getInstance()->option('system_ai_key');
 
@@ -303,20 +328,22 @@ class ProductPrefillController
         $queue_model = \ContentEgg\application\models\PrefillQueueModel::model();
 
         $transient_key = sanitize_text_field($_POST['prefill_transient'] ?? '');
-        $post_ids = get_transient($transient_key);
-        delete_transient($transient_key);
+        $post_ids = DurableTransient::get($transient_key);
+        DurableTransient::delete($transient_key);
 
-        if (!is_array($post_ids))
+        if (! is_array($post_ids))
         {
-            wp_die(__('Post queue expired or invalid.', 'content-egg'));
+            wp_die(esc_html__('Post queue expired or invalid.', 'content-egg'));
         }
 
         $config = $this->parsePrefillConfig();
         $this->saveUserSettings('prefill_config', $config);
 
-        // Save config to transient
+        // Save config for the queue workers. Must be durable: every queued post
+        // reads it back by key, so an object-cache eviction would fail the rest
+        // of the run.
         $config_key = 'cegg_prefill_config_' . get_current_user_id() . '_' . wp_generate_password(8, false);
-        set_transient($config_key, $config, 7 * DAY_IN_SECONDS);
+        DurableTransient::set($config_key, $config, 7 * DAY_IN_SECONDS);
 
         foreach ($post_ids as $post_id)
         {
@@ -341,6 +368,7 @@ class ProductPrefillController
 
         $config['keyword_source'] = sanitize_text_field($_POST['keyword_source'] ?? 'post_title');
         $config['meta_field_name'] = sanitize_text_field(wp_unslash($_POST['meta_field_name']) ?? '');
+        $config['meta_field_feed_ids'] = !empty($_POST['meta_field_feed_ids']) ? 1 : 0;
         $config['source_module_gtin'] = sanitize_text_field($_POST['source_module_gtin'] ?? '');
         $config['source_module_title'] = sanitize_text_field($_POST['source_module_title'] ?? '');
 

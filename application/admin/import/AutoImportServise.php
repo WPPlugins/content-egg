@@ -4,13 +4,10 @@ namespace ContentEgg\application\admin\import;
 
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
-use ContentEgg\application\helpers\PostHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\models\AutoImportRuleModel;
 use ContentEgg\application\models\ImportQueueModel;
-use ContentEgg\application\Plugin;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\Plugin;;
 
 defined('ABSPATH') || exit;
 
@@ -19,7 +16,7 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link    https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 final class AutoImportServise
 {
@@ -161,15 +158,26 @@ final class AutoImportServise
             return 0;
         }
 
+        $preset = PresetRepository::get((int) $rule['preset_id']);
+        $postType = (string) ($preset['post_type'] ?? 'post');
+
+        $minDiscount = !empty($rule['min_discount']) ? (int) $rule['min_discount'] : null;
+        $inStockOnly = !empty($rule['in_stock_only']);
+
         $queue   = ImportQueueModel::model();
-        $queued  = $dupPost = $dupJob = 0;
+        $queued  = $dupPost = $dupJob = $filtered = 0;
         foreach ($products as $p)
         {
             if (empty($p['unique_id']))
             {
                 continue;
             }
-            if (PostHelper::getPostIdByUniqueId($p['unique_id']))
+            if (!AutoImportProductFilter::passes($p, $minDiscount, $inStockOnly))
+            {
+                $filtered++;
+                continue;
+            }
+            if (ImportDuplicateCheck::existingPostId($postType, (string) $rule['module_id'], (string) $p['unique_id']))
             {
                 $dupPost++;
                 continue;
@@ -190,6 +198,10 @@ final class AutoImportServise
         {
             $this->addLog(sprintf(__('Skipped queued items: %d', 'content-egg'), $dupJob));
         }
+        if ($filtered)
+        {
+            $this->addLog(sprintf(__('Skipped by discount or stock rule: %d', 'content-egg'), $filtered));
+        }
         if ($queued)
         {
             $this->addLog(sprintf(__('New items queued: %d', 'content-egg'), $queued));
@@ -205,8 +217,15 @@ final class AutoImportServise
      * ------------------------------------------------------------------*/
     protected function fetchProductDynamically(string $moduleId, string $keyword): array
     {
-        if (!$moduleId) throw new \RuntimeException(__('No module ID provided.', 'content-egg'));
-        if (!$keyword)  throw new \RuntimeException(__('No keyword provided.', 'content-egg'));
+        if (! $moduleId)
+        {
+            throw new \RuntimeException(esc_html__('No module ID provided.', 'content-egg'));
+        }
+
+        if (! $keyword)
+        {
+            throw new \RuntimeException(esc_html__('No keyword provided.', 'content-egg'));
+        }
 
         $parser = ModuleManager::getInstance()->parserFactory($moduleId);
         $cfg    = $parser->getConfigInstance();

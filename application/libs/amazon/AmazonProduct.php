@@ -12,7 +12,7 @@ use ContentEgg\application\libs\RestClient;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  *
  * @link http://docs.amazonwebservices.com/AWSECommerceService/latest/DG/ Amazon Product Advertising API
  */
@@ -289,7 +289,7 @@ class AmazonProduct extends RestClient
 		return $url;
 	}
 
-	public function signedGet($path, array $query = null)
+	public function signedGet($path, ?array $query = null)
 	{
 		$url = $this->_buildUrl($query);
 
@@ -315,7 +315,7 @@ class AmazonProduct extends RestClient
 				$err_message = $errors['Message'];
 			}
 
-			throw new \Exception($err_message);
+			throw new \Exception(esc_html($err_message));
 		}
 
 		if (!isset($data['Items']['Item']))

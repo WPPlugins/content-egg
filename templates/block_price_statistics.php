@@ -5,10 +5,9 @@
  * Shortcoded: FALSE
  */
 
-__('Price statistics', 'content-egg-tpl');
-
 use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\components\ContentProduct;
+use ContentEgg\application\components\OfferCondition;
 
 defined('\ABSPATH') || exit;
 
@@ -16,10 +15,11 @@ defined('\ABSPATH') || exit;
 <?php
 foreach ($items as $i => $d)
 {
-    if ($d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
+    if (isset($d['stock_status']) && $d['stock_status'] == ContentProduct::STOCK_STATUS_OUT_OF_STOCK)
         unset($items[$i]);
 }
-$data = array_values($items);
+// Used / refurbished offers kept out of the best price are not part of the statistics.
+$data = array_values(OfferCondition::withoutExcluded($items));
 
 if (!$min_price_item = TemplateHelper::getMinPriceItem($data))
     return;
@@ -45,7 +45,7 @@ else
         <?php endif; ?>
         <li><?php echo esc_html(sprintf(__('At %s you can purchase %s for only %s', 'content-egg-tpl'), $min_price_item['domain'], $min_price_item['title'], TemplateHelper::formatPriceCurrency($min_price_item['price'], $min_price_item['currencyCode']))); ?>
             <?php if ($perc_difference && $min_price_item['domain'] != $max_price_item['domain']): ?>, <?php echo esc_html(sprintf(__('which is %s%% less than the cost in %s (%s).', 'content-egg-tpl'), $perc_difference, $shops_list[$max_price_item['domain']], TemplateHelper::formatPriceCurrency($max_price_item['price'], $max_price_item['currencyCode']))); ?><?php endif; ?></li>
-        <li><?php echo esc_html(sprintf(__('The lowest price of %s was obtained on %s.', 'content-egg-tpl'), $max_price_item['title'], TemplateHelper::getLastUpdateFormatted($min_price_item['module_id'], $post_id))); ?></li>
+        <li><?php echo esc_html(sprintf(__('The lowest price of %s was obtained on %s.', 'content-egg-tpl'), $min_price_item['title'], TemplateHelper::getLastUpdateFormatted($min_price_item['module_id'], $post_id))); ?></li>
     </ul>
 
 </div>

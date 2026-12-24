@@ -5,7 +5,7 @@ namespace ContentEgg\application\admin\import;
 use ContentEgg\application\admin\AdminNotice;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\helpers\AdminHelper;
-use ContentEgg\application\Plugin;
+use ContentEgg\application\Plugin;;
 
 defined('ABSPATH') || exit;
 
@@ -14,10 +14,13 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link   https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class PresetForm
 {
+    /** @var string[] Notices produced by the most recent build_clean_array() call. */
+    private static $lastPromptNotices = [];
+
     /* ------------------------------------------------------------------
        Actions
     ------------------------------------------------------------------ */
@@ -49,23 +52,31 @@ class PresetForm
             'woo_short_desc_tpl'  => '',
 
             // AI settings
+            'ai_model'            => '',
             'ai_product_content'  => [],
             'ai_title'            => '',
             'ai_content'          => '',
             'ai_short_desc'       => '',
-            'prompt1'             => '',
-            'prompt2'             => '',
-            'prompt3'             => '',
+            'ai_prompts'          => [],
 
-            // Custom fields – provide five empty slots by default
+            // Custom fields – provide three empty slots by default
             'custom_fields'       => array_fill(0, 3, [
                 'key'   => '',
                 'value' => '',
             ]),
 
+            // Category mapping – provide three empty slots by default
+            'category_map'        => array_fill(0, 3, [
+                'from'       => '',
+                'to_cat'     => 0,
+                'to_woo_cat' => 0,
+            ]),
+
             // Flags
-            'avoid_duplicates'    => true,
-            'use_default'         => false,
+            'avoid_duplicates'      => true,
+            'avoid_duplicates_gtin' => false,
+            'use_default'           => false,
+            'make_canonical'        => false,
         ];
     }
 
@@ -77,8 +88,23 @@ class PresetForm
         // Merge incoming data with defaults first so we can rely on keys existing
         $data = wp_parse_args($data, self::get_defaults());
 
-        return [
-            'post_type'          => in_array($data['post_type'], ['post', 'product'], true)
+        $provider = Plugin::isPro() ? ImportPostPromptPro::class : ImportPostPromptFree::class;
+
+        $builtInKeys = [
+            'ai_title'      => array_column($provider::titleMethods(), 'key'),
+            'ai_content'    => array_column($provider::descriptionMethods(), 'key'),
+            'ai_short_desc' => array_column($provider::shortDescriptionMethods(), 'key'),
+        ];
+
+        // A prompt named e.g. "write_review" would shadow the built-in method of
+        // that key, because generateDescription() checks custom prompts first.
+        $promptResult = PresetNormalizer::sanitizePrompts(
+            (array) $data['ai_prompts'],
+            array_unique(array_merge(...array_values($builtInKeys)))
+        );
+
+        $clean = [
+            'post_type'          => in_array($data['post_type'], ['post', 'product', \ContentEgg\application\deals\DealPostType::POST_TYPE], true)
                 ? $data['post_type']
                 : 'post',
             'product_type'       => in_array($data['product_type'], ['external', 'simple'], true)
@@ -100,6 +126,7 @@ class PresetForm
             'title_tpl'          => sanitize_text_field($data['title_tpl']),
             'body_tpl'           => wp_kses_post($data['body_tpl']),
             'woo_short_desc_tpl' => wp_kses_post($data['woo_short_desc_tpl']),
+            'ai_model'           => sanitize_text_field($data['ai_model']),
             'ai_product_content' => array_intersect(
                 (array) $data['ai_product_content'],
                 [
@@ -116,9 +143,7 @@ class PresetForm
             'ai_title'           => sanitize_key($data['ai_title']),
             'ai_content'         => sanitize_key($data['ai_content']),
             'ai_short_desc'      => sanitize_key($data['ai_short_desc']),
-            'prompt1'            => sanitize_textarea_field($data['prompt1']),
-            'prompt2'            => sanitize_textarea_field($data['prompt2']),
-            'prompt3'            => sanitize_textarea_field($data['prompt3']),
+            'ai_prompts'         => $promptResult['prompts'],
             'custom_fields'      => array_map(static function ($field)
             {
                 return [
@@ -126,13 +151,88 @@ class PresetForm
                     'value' => sanitize_text_field($field['value'] ?? ''),
                 ];
             }, array_values((array) $data['custom_fields'])),
-            'avoid_duplicates'   => ! empty($data['avoid_duplicates']),
-            'use_default'        => ! empty($data['use_default']),
+            'category_map'       => self::clean_category_map((array) $data['category_map']),
+            'avoid_duplicates'          => ! empty($data['avoid_duplicates']),
+            'avoid_duplicates_gtin'     => ! empty($data['avoid_duplicates_gtin']),
+            'use_default'               => ! empty($data['use_default']),
+            'make_canonical'            => ! empty($data['make_canonical']),
         ];
+
+        // Renames are applied after sanitization so the rewritten templates and
+        // sink selections are the ones that get stored.
+        $clean = PresetNormalizer::applyRenames($clean, $promptResult['renames']);
+
+        // A select still posts its old value after its prompt row was removed in
+        // the browser, which would leave the sink pointing at a name that no
+        // longer exists — generating nothing and yielding an empty title/body.
+        $clean = PresetNormalizer::pruneDanglingSinks($clean, $builtInKeys);
+
+        // Detected on $clean, after renames and pruning, so the graph reflects
+        // the names that are actually stored. A cycle cannot be resolved at
+        // import time — one reference in the loop is left empty. This never
+        // blocks the save: presets suffix name collisions rather than refuse
+        // them, and the same rule applies here.
+        $cycles = PresetNormalizer::detectCycles(
+            PresetNormalizer::collectPromptDependencies($clean)
+        );
+
+        foreach ($cycles as $cycle)
+        {
+            $promptResult['notices'][] = sprintf(
+                /* translators: %s: quoted, comma-separated list of custom prompt names */
+                __('Custom prompts %s reference each other in a loop. During import, one reference in the loop will be left empty.', 'content-egg'),
+                '"' . join('", "', $cycle) . '"'
+            );
+        }
+
+        self::$lastPromptNotices = $promptResult['notices'];
+
+        return $clean;
+    }
+
+    /**
+     * Rows with no source string, or with no target for either taxonomy, are
+     * dropped: an empty rule matches nothing and only makes the stored map
+     * longer than the rules the user actually wrote.
+     */
+    private static function clean_category_map(array $rows): array
+    {
+        $clean = [];
+
+        foreach ($rows as $row)
+        {
+            if (!is_array($row))
+            {
+                continue;
+            }
+
+            $from = sanitize_text_field($row['from'] ?? '');
+
+            if ('' === trim($from))
+            {
+                continue;
+            }
+
+            $to_cat     = absint($row['to_cat'] ?? 0);
+            $to_woo_cat = absint($row['to_woo_cat'] ?? 0);
+
+            if (!$to_cat && !$to_woo_cat)
+            {
+                continue;
+            }
+
+            $clean[] = [
+                'from'       => $from,
+                'to_cat'     => $to_cat,
+                'to_woo_cat' => $to_woo_cat,
+            ];
+        }
+
+        return $clean;
     }
 
     /* ------------------------------------------------------------------
-       Render form. $id = 0  => add‑new mode
+       Render form. $id = 0  => add-new mode
     ------------------------------------------------------------------ */
     public static function render(int $id = 0, array $prefill = []): void
     {
@@ -140,7 +240,9 @@ class PresetForm
         $post    = $is_edit ? get_post($id) : null;
 
         // Existing data from DB (if in edit mode)
-        $saved_data = $is_edit ? (array) get_post_meta($id, PresetRepository::META_KEY, true) : [];
+        $saved_data = $is_edit
+            ? PresetNormalizer::normalize((array) get_post_meta($id, PresetRepository::META_KEY, true))
+            : [];
 
         // Combine: DB ➜ prefill (e.g. duplicate) ➜ defaults
         $data = wp_parse_args($prefill, $saved_data);
@@ -169,11 +271,12 @@ class PresetForm
             ! wp_verify_nonce($_POST['cegg_preset_nonce'], 'cegg_save_preset')
         )
         {
-            wp_die(__('Invalid nonce.', 'content-egg'));
+            wp_die(esc_html__('Invalid nonce.', 'content-egg'));
         }
+
         if (! current_user_can('manage_options'))
         {
-            wp_die(__('You do not have permission to save presets.', 'content-egg'));
+            wp_die(esc_html__('You do not have permission to save presets.', 'content-egg'));
         }
 
         // 2) Gather raw input
@@ -184,7 +287,7 @@ class PresetForm
         // 3) Sanitize & validate via helper
         $clean = self::build_clean_array($raw);
 
-        // Force non‑admins to use themselves as author
+        // Force non-admins to use themselves as author
         if (! current_user_can('manage_options'))
         {
             $clean['author_id'] = get_current_user_id();
@@ -227,7 +330,12 @@ class PresetForm
             admin_url('admin.php')
         );
 
-        $redirect_url = AdminNotice::add2Url($redirect_url, 'preset_saved', 'success');
+        // The notice channel carries a message ID, not free text, so a generic
+        // warning stands in for the per-name detail — the corrected names are
+        // visible in the Custom Prompts section the redirect lands on.
+        $redirect_url = self::$lastPromptNotices
+            ? AdminNotice::add2Url($redirect_url, 'preset_saved_prompts_renamed', 'warning')
+            : AdminNotice::add2Url($redirect_url, 'preset_saved', 'success');
 
         AdminHelper::redirect($redirect_url);
     }

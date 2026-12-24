@@ -9,9 +9,7 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\AdminHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\helpers\WooHelper;
-use ContentEgg\application\models\ImportQueueModel;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\models\ImportQueueModel;;
 
 defined('ABSPATH') || exit;
 
@@ -20,7 +18,7 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class BulkImportTab extends AbstractTab
@@ -75,7 +73,11 @@ class BulkImportTab extends AbstractTab
 
         /* ---------- 2.  Prepare data for the view ------------------------- */
         $preset_options     = PresetRepository::getList();
-        $default_preset_id  = (int) PresetRepository::getDefaultId();
+        // Deals → Add deals links here with its own preset preselected.
+        $requested_preset   = absint($_GET['preset'] ?? 0); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+        $default_preset_id  = ($requested_preset && get_post_type($requested_preset) === PresetPostType::POST_TYPE)
+            ? $requested_preset
+            : (int) PresetRepository::getDefaultId();
         $post_cat_options   = WooHelper::getPostCategoryList();
         $woo_cat_options    = WooHelper::getWooCategoryList();
         $module_meta        = ModuleManager::getInstance()->getAffiliateParsersMeta(true, true, true);
@@ -99,7 +101,7 @@ class BulkImportTab extends AbstractTab
     {
         if (! current_user_can('manage_options'))
         {
-            wp_die(__('You do not have permission to perform this action.', 'content-egg'));
+            wp_die(esc_html__('You do not have permission to perform this action.', 'content-egg'));
         }
 
         /* 1) Validate + sanitise ------------------------------------------------ */
@@ -113,7 +115,7 @@ class BulkImportTab extends AbstractTab
         $preset      = PresetRepository::get($preset_id);
         if (! $preset)
         {
-            wp_die(__('Invalid preset selected.', 'content-egg'));
+            wp_die(esc_html__('Invalid preset selected.', 'content-egg'));
         }
 
         // Category: choose post or Woo depending on preset type
@@ -128,12 +130,16 @@ class BulkImportTab extends AbstractTab
 
         $months = in_array($months_raw, self::ALLOWED_MONTHS, true) ? $months_raw : 0;
 
-        // Keywords / URLs – split per line, trim, drop empties
-        $lines = array_filter(array_map('trim', preg_split('/\R/u', $keywordsRaw)));
+        // Keywords / URLs – one per line; lines too long for the queue are counted, not queued
+        list($lines, $too_long) = BulkImportLines::parse($keywordsRaw);
 
         if (empty($lines))
         {
-            AdminHelper::redirect(admin_url('admin.php?page=content-egg-product-import&tab=bulk'));
+            $redirect_url = admin_url('admin.php?page=content-egg-product-import&tab=bulk');
+            if ($too_long)
+                $redirect_url = AdminNotice::add2Url($redirect_url, 'bulk_import_lines_too_long', 'error', $too_long);
+
+            AdminHelper::redirect($redirect_url);
         }
 
         /* 2)  Enqueue --------------------------------------------------------- */
@@ -163,7 +169,10 @@ class BulkImportTab extends AbstractTab
 
         /* 3)  Redirect to queue ---------------------------------------------- */
         $redirect_url = admin_url('admin.php?page=content-egg-product-import&tab=queue');
-        $redirect_url = AdminNotice::add2Url($redirect_url, 'bulk_import_jobs_added', 'success');
+        if ($too_long)
+            $redirect_url = AdminNotice::add2Url($redirect_url, 'bulk_import_jobs_added_some_too_long', 'warning', $too_long);
+        else
+            $redirect_url = AdminNotice::add2Url($redirect_url, 'bulk_import_jobs_added', 'success');
 
         AdminHelper::redirect($redirect_url);
     }

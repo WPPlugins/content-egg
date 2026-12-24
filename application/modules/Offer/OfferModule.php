@@ -10,15 +10,14 @@ use ContentEgg\application\components\LinkHandler;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\ContentProduct;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 /**
  * OfferModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class OfferModule extends AffiliateParserModule
 {
@@ -57,6 +56,13 @@ class OfferModule extends AffiliateParserModule
     public function isItemsUpdateAvailable()
     {
         return true;
+    }
+
+    public function isSearchable()
+    {
+        // Manual-entry only: doRequest() returns nothing, so the Search tab
+        // hides this module and products are added through "Add product".
+        return false;
     }
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
@@ -130,8 +136,26 @@ class OfferModule extends AffiliateParserModule
         return $items;
     }
 
+    /**
+     * Give an item that carries no currency the module's "Default currency".
+     * The Product Manager and the agent's add-products ability save Offers
+     * without one; the classic metabox preselects it client-side.
+     */
+    public static function applyDefaultCurrency(array $item, string $default): array
+    {
+        if ($default !== '' && trim((string) ($item['currencyCode'] ?? '')) === '')
+            $item['currencyCode'] = $default;
+
+        return $item;
+    }
+
     public function presavePrepare($data, $post_id)
     {
+        // Must run before the parent: it derives the `currency` symbol from currencyCode.
+        $default_currency = (string) $this->config('default_currency');
+        foreach ($data as $key => $item)
+            $data[$key] = self::applyDefaultCurrency($item, $default_currency);
+
         $data = parent::presavePrepare($data, $post_id);
         $return = array();
         foreach ($data as $key => $item)
@@ -140,27 +164,27 @@ class OfferModule extends AffiliateParserModule
             if (!$item['title'])
                 continue;
 
-            $item['subtitle'] = trim(\sanitize_text_field($item['subtitle']));
-            $item['badge'] = trim(\sanitize_text_field($item['badge']));
-            $item['badge_color'] = trim(\sanitize_text_field($item['badge_color']));
-            $item['merchant'] = trim(\sanitize_text_field($item['merchant']));
-            $item['domain'] = trim(\sanitize_text_field($item['domain']));
-            $item['description'] = trim(\wp_kses_post($item['description']));
+            $item['subtitle'] = trim(\sanitize_text_field($item['subtitle'] ?? ''));
+            $item['badge'] = trim(\sanitize_text_field($item['badge'] ?? ''));
+            $item['badge_color'] = trim(\sanitize_text_field($item['badge_color'] ?? ''));
+            $item['merchant'] = trim(\sanitize_text_field($item['merchant'] ?? ''));
+            $item['domain'] = trim(\sanitize_text_field($item['domain'] ?? ''));
+            $item['description'] = trim(\wp_kses_post($item['description'] ?? ''));
 
             $item['orig_url'] = trim(strip_tags($item['orig_url']));
-            if (!filter_var($item['orig_url'], FILTER_VALIDATE_URL))
+            if ($item['orig_url'] !== '#' && !filter_var($item['orig_url'], FILTER_VALIDATE_URL))
                 continue;
 
-            $item['img'] = trim(strip_tags($item['img']));
+            $item['img'] = trim(strip_tags($item['img'] ?? ''));
             if ($item['img'] && !filter_var($item['img'], FILTER_VALIDATE_URL))
                 $item['img'] = '';
 
-            $item['logo'] = trim(strip_tags($item['logo']));
+            $item['logo'] = trim(strip_tags($item['logo'] ?? ''));
             $item['extra']['deeplink'] = isset($item['extra']['deeplink']) ? trim(strip_tags($item['extra']['deeplink'])) : '';
-            $item['price'] = $item['price'] ?  (float) TextHelper::parsePriceAmount($item['price']) : '';
-            $item['priceOld'] = $item['priceOld'] ? (float) TextHelper::parsePriceAmount($item['priceOld']) : '';
-            $item['ratingDecimal'] = $item['ratingDecimal'] ? round((float)$item['ratingDecimal'], 1) : '';
-            $item['order'] = $item['order'] ? (int) $item['order'] : '';
+            $item['price'] = !empty($item['price']) ? (float) TextHelper::parsePriceAmount($item['price']) : '';
+            $item['priceOld'] = !empty($item['priceOld']) ? (float) TextHelper::parsePriceAmount($item['priceOld']) : '';
+            $item['ratingDecimal'] = !empty($item['ratingDecimal']) ? round((float)$item['ratingDecimal'], 1) : '';
+            $item['order'] = !empty($item['order']) ? (int) $item['order'] : '';
 
             if (!$item['domain'])
             {
@@ -193,7 +217,7 @@ class OfferModule extends AffiliateParserModule
     {
         foreach ($data as $key => $d)
         {
-            $deeplink = $this->getDeeplink($d['domain'], $d['extra']['deeplink']);
+            $deeplink = $this->getDeeplink($d['domain'] ?? '', $d['extra']['deeplink'] ?? '');
             $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d);
         }
 

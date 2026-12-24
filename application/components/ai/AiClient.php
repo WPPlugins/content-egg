@@ -2,9 +2,7 @@
 
 namespace ContentEgg\application\components\ai;
 
-use ContentEgg\application\vendor\openai\OpenAi;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\vendor\openai\OpenAi;;
 
 defined('\ABSPATH') || exit;
 
@@ -13,7 +11,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 abstract class AiClient
@@ -30,80 +28,163 @@ abstract class AiClient
 	protected $last_usage = array();
 	protected $last_used_model;
 
+	/**
+	 * Models that are shut down or scheduled for shutdown, with the replacement
+	 * the provider names for each (https://developers.openai.com/api/docs/deprecations,
+	 * https://platform.claude.com/docs/en/about-claude/model-deprecations).
+	 * A saved setting that still names one of them calls the replacement.
+	 */
+	const RETIRED_MODELS = array(
+		// Shut down on Dec 11, 2026.
+		'gpt-5-mini'                 => 'gpt-6.1-terra',
+		'gpt-5'                      => 'gpt-6.2-sol',
+		'gpt-5-pro'                  => 'gpt-6.2-sol',
+		'gpt-5-nano'                 => 'gpt-6-luna',
+		// Shut down on Jan 14, 2027.
+		'gpt-4o'                     => 'gpt-6-luna',
+		'gpt-4o-mini'                => 'gpt-6-luna',
+		'gpt-4.1'                    => 'gpt-6-luna',
+		'gpt-4.1-mini'               => 'gpt-6-luna',
+		'gpt-4.1-nano'               => 'gpt-6-luna',
+		// Shut down on Apr 1, 2027.
+		'gpt-5.1'                    => 'gpt-6.2-sol',
+		'gpt-5.4-nano'               => 'gpt-6-luna',
+		// Already shut down.
+		'gpt-4'                      => 'gpt-6.2-sol',
+		'gpt-4-turbo'                => 'gpt-6.2-sol',
+		'gpt-4-turbo-preview'        => 'gpt-6.2-sol',
+		'gpt-4.5-preview-2025-02-27' => 'gpt-6.2-sol',
+		'gpt-3.5-turbo'              => 'gpt-6.1-terra',
+		// Anthropic: Claude 3 models, all shut down.
+		'claude-3-7-sonnet-latest'   => 'claude-sonnet-5-5',
+		'claude-3-5-sonnet-latest'   => 'claude-sonnet-5-5',
+		'claude-3-5-sonnet-20240620' => 'claude-sonnet-5-5',
+		'claude-3-sonnet-20240229'   => 'claude-sonnet-5-5',
+		'claude-3-opus-20240229'     => 'claude-opus-5-5',
+		'claude-3-5-haiku-latest'    => 'claude-haiku-5-5',
+		'claude-3-haiku-20240307'    => 'claude-haiku-5-5',
+	);
+
 	public static function models()
 	{
 		$models = array(
+
+			// Unified / Router
 			'openrouter/auto' => array(
-				'name' => 'OpenRouter' . ' ' . __('(unified interface)', 'content-egg'),
+				'name'  => 'OpenRouter ' . __('(unified interface)', 'content-egg'),
 				'class' => OpenRouterClient::class,
 			),
-			'gpt-5-mini' => array(
-				'name' => 'OpenAI: gpt-5-mini' . ' ' . __('(recommended)', 'content-egg'),
+
+			// OpenAI — Recommended
+			'gpt-6.1-terra' => array(
+				'name'  => 'OpenAI: gpt-6.1-terra ' . __('(recommended)', 'content-egg'),
 				'class' => OpenAiClient::class,
 			),
-			'gpt-5-nano' => array(
-				'name' => 'OpenAI: gpt-5-nano',
+
+			// OpenAI — GPT-6 series
+			'gpt-6.3-astra' => array(
+				'name'  => 'OpenAI: gpt-6.3-astra',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-5' => array(
-				'name' => 'OpenAI: gpt-5',
+			'gpt-6.2-sol' => array(
+				'name'  => 'OpenAI: gpt-6.2-sol',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-4o-mini' => array(
-				'name' => 'OpenAI: gpt-4o-mini' . ' ' . __('(recommended)', 'content-egg'),
+			'gpt-6-luna' => array(
+				'name'  => 'OpenAI: gpt-6-luna',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-4o' => array(
-				'name' => 'OpenAI: gpt-4o',
+
+			// OpenAI — GPT-5.5 series
+			'gpt-5.5' => array(
+				'name'  => 'OpenAI: gpt-5.5',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-3.5-turbo' => array(
-				'name' => 'OpenAI: gpt-3.5-turbo',
+			'gpt-5.5-pro' => array(
+				'name'  => 'OpenAI: gpt-5.5-pro',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-4-turbo-preview' => array(
-				'name' => 'OpenAI: gpt-4-turbo-preview',
+
+			// OpenAI — GPT-5.4 series
+			'gpt-5.4' => array(
+				'name'  => 'OpenAI: gpt-5.4',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-4' => array(
-				'name' => 'OpenAI: gpt-4',
+			'gpt-5.4-pro' => array(
+				'name'  => 'OpenAI: gpt-5.4-pro',
 				'class' => OpenAiClient::class,
 			),
-			'gpt-4.5-preview-2025-02-27' => array(
-				'name' => 'OpenAI: gpt-4.5-preview',
+			'gpt-5.4-mini' => array(
+				'name'  => 'OpenAI: gpt-5.4-mini',
 				'class' => OpenAiClient::class,
 			),
-			'claude-3-haiku-20240307' => array(
-				'name' => 'Anthropic: claude-3-haiku-20240307',
+
+			// OpenAI — GPT-5.2 series
+			'gpt-5.2-pro' => array(
+				'name'  => 'OpenAI: gpt-5.2-pro',
+				'class' => OpenAiClient::class,
+			),
+			'gpt-5.2' => array(
+				'name'  => 'OpenAI: gpt-5.2',
+				'class' => OpenAiClient::class,
+			),
+
+			// Anthropic — Recommended
+			'claude-sonnet-5-5' => array(
+				'name'  => 'Anthropic: claude-sonnet-5-5 ' . __('(recommended)', 'content-egg'),
 				'class' => ClaudeClient::class,
 			),
-			'claude-3-5-haiku-latest' => array(
-				'name' => 'Anthropic: claude-3-5-haiku-latest',
+
+			// Anthropic — Current generation
+			'claude-opus-5-5' => array(
+				'name'  => 'Anthropic: claude-opus-5-5',
 				'class' => ClaudeClient::class,
 			),
-			'claude-3-sonnet-20240229' => array(
-				'name' => 'Anthropic: claude-3-sonnet-20240229',
+			'claude-haiku-5-5' => array(
+				'name'  => 'Anthropic: claude-haiku-5-5',
 				'class' => ClaudeClient::class,
 			),
-			'claude-3-5-sonnet-20240620' => array(
-				'name' => 'Anthropic: claude-3-5-sonnet-20240620',
+			'claude-fable-5-2' => array(
+				'name'  => 'Anthropic: claude-fable-5-2',
 				'class' => ClaudeClient::class,
 			),
-			'claude-3-5-sonnet-latest' => array(
-				'name' => 'Anthropic: claude-3-5-sonnet-latest',
+
+			// Anthropic — Previous generations
+			'claude-sonnet-5' => array(
+				'name'  => 'Anthropic: claude-sonnet-5',
 				'class' => ClaudeClient::class,
 			),
-			'claude-3-opus-20240229' => array(
-				'name' => 'Anthropic: claude-3-opus-20240229',
+			'claude-fable-5' => array(
+				'name'  => 'Anthropic: claude-fable-5',
 				'class' => ClaudeClient::class,
 			),
-			'claude-3-7-sonnet-latest' => array(
-				'name' => 'Anthropic: claude-3-7-sonnet-latest',
+			'claude-opus-4-8' => array(
+				'name'  => 'Anthropic: claude-opus-4-8',
+				'class' => ClaudeClient::class,
+			),
+			'claude-opus-4-7' => array(
+				'name'  => 'Anthropic: claude-opus-4-7',
+				'class' => ClaudeClient::class,
+			),
+			'claude-opus-4-6' => array(
+				'name'  => 'Anthropic: claude-opus-4-6',
+				'class' => ClaudeClient::class,
+			),
+			'claude-sonnet-4-6' => array(
+				'name'  => 'Anthropic: claude-sonnet-4-6',
+				'class' => ClaudeClient::class,
+			),
+			'claude-haiku-4-5' => array(
+				'name'  => 'Anthropic: claude-haiku-4-5',
+				'class' => ClaudeClient::class,
+			),
+			'claude-haiku-4-5-20251001' => array(
+				'name'  => 'Anthropic: claude-haiku-4-5-20251001',
 				'class' => ClaudeClient::class,
 			),
 		);
 
-		$models = \apply_filters('cegg_ai_models', $models);
+		$models = apply_filters('cegg_ai_models', $models);
 		return $models;
 	}
 
@@ -141,11 +222,39 @@ abstract class AiClient
 		return 0;
 	}
 
+	/**
+	 * The model to call for a saved setting: a retired OpenAI model becomes its replacement.
+	 */
+	public static function resolveModel($model)
+	{
+		return self::RETIRED_MODELS[$model] ?? $model;
+	}
+
+	/**
+	 * The API rejects a custom temperature on GPT-5 / GPT-6 and on Claude models
+	 * from Opus 4.7 and Sonnet 5 on; only Claude 4.6 and Haiku 4.5 still take it.
+	 */
+	public static function supportsTemperature($model)
+	{
+		$model = (string) $model;
+
+		if (preg_match('/^gpt-[56]/', $model))
+			return false;
+
+		if (strpos($model, 'claude-') === 0)
+			return (bool) preg_match('/^claude-(opus-4-6|sonnet-4-6|haiku-4-5)/', $model);
+
+		return true;
+	}
+
 	public static function createClient($api_key, $model, $openrouter_models = array())
 	{
+		$model = self::resolveModel($model);
 		$models = self::models();
 		if (!isset($models[$model]))
+		{
 			throw new \Exception('The AI model is not valid.');
+		}
 
 		$class = $models[$model]['class'];
 
@@ -204,7 +313,7 @@ abstract class AiClient
 					$errorMessage .= ' Error message: ' . $data['error']['message'];
 				}
 
-				throw new \Exception($errorMessage, $info['http_code']);
+				throw new \Exception(esc_html(wp_strip_all_tags($errorMessage)), (int) $info['http_code']);
 			}
 
 			$this->saveToCache($payload, $response);

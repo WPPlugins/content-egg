@@ -7,7 +7,6 @@ use ContentEgg\application\helpers\TemplateHelper;
 use ContentEgg\application\helpers\TextHelper;
 
 use function ContentEgg\prn;
-use function ContentEgg\prnx;
 
 defined('\ABSPATH') || exit;
 
@@ -16,7 +15,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ShortcodeAtts
 {
@@ -27,10 +26,15 @@ class ShortcodeAtts
             'exclude_modules' => '',
             'template' => '',
             'post_id' => 0,
+            'sources' => '',
             'limit' => 0,
             'offset' => 0,
             'next' => 0,
             'start_number' => 0,
+            // Price history template: the tab it opens with (30, 90, 180 or 365 days).
+            'period' => 0,
+            // Price history template: shops listed under the chart before "+N more" (0 = 5).
+            'stores_limit' => 0,
             'title' => '',
             'sort' => '',
             'order' => '',
@@ -64,16 +68,39 @@ class ShortcodeAtts
             'border_color' => '',
             'tabs_type' => '',
             'cols_order' => '',
+            'group_pick' => '',
+            'link_target' => '',
+            'async' => 0,
+            'lazy' => 0,
+            // Empty means "use the Shops settings"; an explicit value overrides
+            // them for this block only.
+            'coupons_display' => '',
+            'coupons_limit' => 0,
         );
 
         $allowed_atts = \apply_filters('cegg_block_shortcode_atts', $allowed_atts);
         return $allowed_atts;
     }
 
+    /**
+     * Normalizes "truthy" shortcode values to 0/1.
+     * Accepts: 1, "1", true, "true", "yes", "on"
+     */
+    private static function toBoolInt($value)
+    {
+        if (is_bool($value))
+        {
+            return $value ? 1 : 0;
+        }
+        $value = strtolower(trim((string) $value));
+        return in_array($value, array('1', 'true', 'yes', 'on'), true) ? 1 : 0;
+    }
+
     public static function prepare($atts)
     {
         $allowed_atts = self::getAllowedAtts();
         $a = \shortcode_atts($allowed_atts, $atts);
+
         $a['next'] = (int) $a['next'];
         $a['limit'] = (int) $a['limit'];
         $a['offset'] = (int) $a['offset'];
@@ -85,6 +112,8 @@ class ShortcodeAtts
         $a['cols_xl'] = abs((int)$a['cols_xl']);
         $a['cols_xxl'] = abs((int)$a['cols_xxl']);
         $a['start_number'] = abs((int)$a['start_number']);
+        $a['stores_limit'] = max(0, min(50, (int) $a['stores_limit']));
+        $a['period'] = in_array((int) $a['period'], array(30, 90, 180, 365), true) ? (int) $a['period'] : 0;
         $a['title'] = \sanitize_text_field($a['title']);
         $a['currency'] = strtoupper(TextHelper::clear($a['currency']));
         $a['groups'] = \sanitize_text_field($a['groups']);
@@ -105,6 +134,19 @@ class ShortcodeAtts
         $a['border_color'] = strtolower(\sanitize_text_field($a['border_color']));
         $a['tabs_type'] = strtolower(\sanitize_text_field($a['tabs_type']));
         $a['cols_order'] = \sanitize_text_field($a['cols_order']);
+        $a['group_pick'] = strtolower(\sanitize_text_field($a['group_pick']));
+        $a['link_target'] = strtolower(\sanitize_text_field($a['link_target']));
+        $a['async'] = self::toBoolInt($a['async']);
+        $a['lazy'] = self::toBoolInt($a['lazy']);
+
+        // An unknown value falls back to the setting rather than silently
+        // hiding every coupon, which is what an empty string would do if it
+        // reached the comparison unchecked.
+        $a['coupons_display'] = strtolower(\sanitize_text_field($a['coupons_display']));
+        if (!in_array($a['coupons_display'], array('inline', 'attached', 'attached_before', 'cards', 'off'), true))
+            $a['coupons_display'] = '';
+
+        $a['coupons_limit'] = abs((int) $a['coupons_limit']);
 
         if (is_numeric($a['border']))
             $a['border'] = abs($a['border']);
@@ -120,11 +162,15 @@ class ShortcodeAtts
         if ($a['products'])
             $a['products'] = TextHelper::getArrayFromCommaList($a['products']);
         if ($a['add_query_arg'])
+        {
             parse_str($a['add_query_arg'], $a['add_query_arg']);
+        }
 
         if ($a['cols'] && !$a['cols_md'])
             $a['cols_md'] = $a['cols'];
 
+        $allowed_link_target = array('affiliate', 'bridge', 'both', 'auto');
+        $allowed_group_pick = array('cheapest', 'priciest', 'random');
         $allowed_sort = array('price', 'discount', 'reverse', 'total_price');
         $allowed_order = array('asc', 'desc');
         $allowed_img_ratio = array('1x1', '4x3', '16x9', '21x9');
@@ -138,6 +184,12 @@ class ShortcodeAtts
         $a['order'] = strtolower($a['order']);
         if (!in_array($a['sort'], $allowed_sort))
             $a['sort'] = '';
+        if (!in_array($a['group_pick'], $allowed_group_pick))
+            $a['group_pick'] = '';
+        if (!in_array($a['link_target'], $allowed_link_target))
+            $a['link_target'] = '';
+        if ($a['link_target'] == 'auto')
+            $a['link_target'] = '';
         if (!in_array($a['order'], $allowed_order))
             $a['order'] = '';
         if ($a['sort'] == 'discount' && !$a['order'])
@@ -189,6 +241,7 @@ class ShortcodeAtts
             $a['template'] = BlockTemplateManager::getInstance()->prepareShortcodeTempate($a['template']);
 
         $a['post_id'] = (int) $a['post_id'];
+        $a['sources'] = BlockSourcesParser::parse($a['sources']);
 
         return $a;
     }

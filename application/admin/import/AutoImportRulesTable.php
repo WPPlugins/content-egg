@@ -7,8 +7,7 @@ use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\models\AutoImportRuleModel;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 defined('\ABSPATH') || exit;
 
@@ -17,7 +16,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class AutoImportRulesTable extends MyListTable
@@ -89,7 +88,6 @@ class AutoImportRulesTable extends MyListTable
         $base_args = [
             'page' => 'content-egg-product-import',
             'tab'  => 'autoimport',
-            'noheader' => 'true',
         ];
 
         // Edit link
@@ -107,6 +105,7 @@ class AutoImportRulesTable extends MyListTable
                 $base_args + [
                     'ai_action' => 'delete',
                     'rule_id'   => $item['id'],
+                    'noheader' => 'true',
                 ],
                 admin_url('admin.php')
             ),
@@ -136,6 +135,7 @@ class AutoImportRulesTable extends MyListTable
                     $base_args + [
                         'ai_action' => 'run',
                         'rule_id'   => $item['id'],
+                        'noheader' => 'true',
                     ],
                     admin_url('admin.php')
                 ),
@@ -163,6 +163,7 @@ class AutoImportRulesTable extends MyListTable
                     $base_args + [
                         'ai_action' => 'toggle',
                         'rule_id'   => $item['id'],
+                        'noheader' => 'true',
                     ],
                     admin_url('admin.php')
                 ),

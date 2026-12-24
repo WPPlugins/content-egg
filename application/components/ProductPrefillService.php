@@ -7,21 +7,19 @@ defined('\ABSPATH') || exit;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ai\NullPrompt;
 use ContentEgg\application\components\ai\PrefillPrompt;
+use ContentEgg\application\components\matching\ProductPassport;
+use ContentEgg\application\helpers\Gtin;
 use ContentEgg\application\helpers\ProductHelper;
 use ContentEgg\application\helpers\TextHelper;
-use ContentEgg\application\models\AutoblogModel;
 use ContentEgg\application\models\PrefillQueueModel;
 use ContentEgg\application\Plugin;
-
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
 
 /**
  * ProductPrefillService class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class ProductPrefillService
@@ -111,14 +109,23 @@ class ProductPrefillService
         $row = $this->queue->findByPostId($post_id);
         if (!$row || empty($row['config_key']))
         {
-            throw new \RuntimeException("Missing queue config for post ID {$post_id}");
+            throw new \RuntimeException(
+                esc_html(sprintf('Missing queue config for post ID %d', (int) $post_id))
+            );
         }
 
-        $config = get_transient($row['config_key']);
+        $config = DurableTransient::get($row['config_key']);
 
         if (!is_array($config))
         {
-            throw new \RuntimeException("Prefill config not found or expired for key: {$row['config_key']}");
+            throw new \RuntimeException(
+                esc_html(
+                    sprintf(
+                        'Prefill config not found or expired for key: %s',
+                        wp_strip_all_tags($row['config_key'])
+                    )
+                )
+            );
         }
 
         $keyword_source = $config['keyword_source'] ?? 'post_title';
@@ -131,7 +138,23 @@ class ProductPrefillService
         $post = get_post($post_id);
         if (!$post || $post->post_status === 'trash')
         {
-            throw new \RuntimeException("Post not found or is in trash: ID {$post_id}");
+            throw new \RuntimeException(
+                esc_html(sprintf('Post not found or is in trash: ID %d', (int) $post_id))
+            );
+        }
+
+        // A page with a product passport is curated by an AI agent: offers reach
+        // it only by an explicit add, and Prefill would attach unmatched results.
+        if (ProductPassport::has($post_id))
+        {
+            $this->queue->markAsDone(
+                $post_id,
+                $this->logger->format([
+                    'note' => __('Post skipped: it has a product passport, so its offers are curated by an AI agent.', 'content-egg'),
+                ]),
+                microtime(true) - $this->start_time,
+            );
+            return;
         }
 
         // 3. Validate modules
@@ -230,6 +253,20 @@ class ProductPrefillService
                 continue;
             }
 
+            // An unknown module id is left to parserFactory() below, as before.
+            // The skip is a default, not a rule: a site that has a module which
+            // does handle a GTIN keyword can switch it off per module and keyword.
+            if (
+                Gtin::isValid($keyword)
+                && ModuleManager::getInstance()->moduleExists($module_id)
+                && !ModuleManager::getInstance()->isGtinSearchModule($module_id)
+                && \apply_filters('cegg_prefill_skip_non_gtin_module', true, $module_id, $keyword)
+            )
+            {
+                $this->logger->notice(sprintf(__('Module "%s" skipped: it cannot search by GTIN.', 'content-egg'), $module_id));
+                continue;
+            }
+
             $parser = ModuleManager::getInstance()->parserFactory($module_id);
             $max_per_module = (int)($config['max_products_per_module'] ?? 0);
 
@@ -239,11 +276,6 @@ class ProductPrefillService
             }
 
             $settings = ['entries_per_page' => $max_per_module];
-
-            if (!empty($config['product_group']))
-            {
-                $keyword = $keyword . '->' . $config['product_group'];
-            }
 
             try
             {
@@ -261,6 +293,15 @@ class ProductPrefillService
                 $module_name = ModuleManager::getInstance()->getModuleNameById($module_id);
                 $this->logger->notice(sprintf(__('No products found for module "%s".', 'content-egg'), $module_name));
                 continue;
+            }
+
+            // Assign group
+            if (!empty($config['product_group']))
+            {
+                foreach ($data as &$product)
+                {
+                    $product->group = $config['product_group'];
+                }
             }
 
             if ($total_products_founded + count($data) > $max_products_total)
@@ -372,13 +413,21 @@ class ProductPrefillService
         $added_fields = [];
 
         $main_product = ContentManager::getMainProduct($modules_data, 'min_price');
+        if (!$main_product)
+        {
+            return;
+        }
 
         foreach ($customFields as $custom_field)
         {
+            if (!$custom_field['key'])
+            {
+                continue;
+            }
+
             $cf_name = $custom_field['key'];
             $cf_value = $custom_field['value'];
 
-            //$cf_value = ProductHelper::replacePatterns($cf_value, $modules_data, $keyword, [], $main_product);
             $cf_value = ProductHelper::replaceImportPatterns($cf_value, $main_product, $main_product, [], $keyword);
 
             if (!empty($cf_value) && is_string($cf_value))

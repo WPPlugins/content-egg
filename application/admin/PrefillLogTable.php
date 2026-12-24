@@ -4,16 +4,14 @@ namespace ContentEgg\application\admin;
 
 defined('\ABSPATH') || exit;
 
-use ContentEgg\application\models\AutoblogModel;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\models\AutoblogModel;;
 
 /**
  * PrefillLogTable class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class PrefillLogTable extends MyListTable
 {

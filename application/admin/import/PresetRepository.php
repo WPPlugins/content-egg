@@ -4,7 +4,7 @@ namespace ContentEgg\application\admin\import;
 
 use ContentEgg\application\Plugin;
 
-use function ContentEgg\prnx;
+use function ContentEgg\prnx;;
 
 defined('ABSPATH') || exit;
 
@@ -16,7 +16,7 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class PresetRepository
 {
@@ -91,6 +91,7 @@ class PresetRepository
         foreach ($ids as $pid)
         {
             $meta = get_post_meta($pid, self::META_KEY, true) ?: [];
+            $meta = PresetNormalizer::normalize($meta);
             $name = get_the_title($pid) ?: __('Untitled Preset', 'content-egg');
             $presets[$pid] = array_merge(['name' => $name], $meta);
         }
@@ -110,6 +111,12 @@ class PresetRepository
         }
 
         $meta = get_post_meta($id, self::META_KEY, true) ?: null;
+
+        if ($meta !== null)
+        {
+            $meta = PresetNormalizer::normalize($meta);
+        }
+
         $meta['title'] = get_the_title($id);
 
         // Warm the cache for subsequent calls inside the same request.
@@ -231,6 +238,11 @@ class PresetRepository
         return self::getDefaultPresetId();
     }
 
+    public static function jsEnqueued()
+    {
+        return false;
+    }
+
     public static function maybeInstallBuiltInPresets(): void
     {
         // Bail out if the built‑in presets are already installed
@@ -250,6 +262,30 @@ class PresetRepository
     }
 
     /**
+     * Delete all existing presets and reinstall the built-in defaults.
+     */
+    public static function resetToDefaults(): void
+    {
+        // Delete all presets
+        $ids = get_posts([
+            'post_type'      => PresetPostType::POST_TYPE,
+            'post_status'    => 'any',
+            'posts_per_page' => -1,
+            'fields'         => 'ids',
+        ]);
+
+        foreach ($ids as $id)
+        {
+            wp_delete_post((int) $id, true);
+        }
+
+        // Reinstall the plugin’s built-in presets.
+        self::installBuiltInPresets();
+
+        self::clearCache();
+    }
+
+    /**
      * Install the plugin’s built-in presets.
      */
     public static function installBuiltInPresets(): void
@@ -258,38 +294,62 @@ class PresetRepository
 
         foreach (self::getBuiltInPresets() as $preset)
         {
-            // 1) Clean up the title
-            $title = sanitize_text_field($preset['title']);
-
-            // 2) Author fallback
-            $author_id = get_current_user_id() ?: (
-                ($admin = get_user_by('login', 'admin'))
-                ? (int) $admin->ID
-                : 0
-            );
-
-            // 3) Build & clean meta
-            $meta       = (array) $preset['data'];
-            $meta['author_id']       = $author_id;
-            $meta['default_cat']     = absint(get_option('default_category', 1));
-            $meta['default_woo_cat'] = absint(get_option('default_product_cat', 1));
-            $clean_meta = PresetForm::build_clean_array($meta);
-
-            // 4) Prepare post args
-            $post_arr = [
-                'post_type'   => PresetPostType::POST_TYPE,
-                'post_title'  => $title,
-                'post_name'   => sanitize_title($title),
-                'post_status' => 'publish',
-                'post_author' => $author_id,
-                'meta_input'  => [
-                    PresetRepository::META_KEY => $clean_meta,
-                ],
-            ];
-
-            // 5) Insert
-            wp_insert_post($post_arr, true);
+            self::installPreset($preset);
         }
+    }
+
+    /**
+     * Install one preset shaped like a getBuiltInPresetsData() entry.
+     * Returns the preset post id, or 0 on failure.
+     */
+    /**
+     * Imports run as a preset's author, so an installed preset belongs to an
+     * administrator: the current user when they are one, else the first admin.
+     */
+    public static function defaultAuthorId(): int
+    {
+        if (current_user_can('manage_options'))
+            return (int) get_current_user_id();
+
+        $admins = get_users(array('role' => 'administrator', 'number' => 1, 'orderby' => 'ID', 'order' => 'ASC', 'fields' => 'ID'));
+
+        return $admins ? (int) $admins[0] : 0;
+    }
+
+    public static function installPreset(array $preset): int
+    {
+        PresetPostType::register();
+
+        // 1) Clean up the title
+        $title = sanitize_text_field($preset['title']);
+
+        // 2) Author: imports run as this user
+        $author_id = self::defaultAuthorId();
+
+        // 3) Build & clean meta
+        $meta       = (array) $preset['data'];
+        $meta['author_id']       = $author_id;
+        $meta['default_cat']     = absint(get_option('default_category', 1));
+        $meta['default_woo_cat'] = absint(get_option('default_product_cat', 1));
+        $clean_meta = PresetForm::build_clean_array(PresetNormalizer::normalize($meta));
+
+        // 4) Prepare post args
+        $post_arr = [
+            'post_type'   => PresetPostType::POST_TYPE,
+            'post_title'  => $title,
+            'post_name'   => sanitize_title($title),
+            'post_status' => 'publish',
+            'post_author' => $author_id,
+            'meta_input'  => [
+                PresetRepository::META_KEY => $clean_meta,
+            ],
+        ];
+
+        // 5) Insert
+        $id = wp_insert_post($post_arr, true);
+        self::clearCache();
+
+        return is_wp_error($id) ? 0 : (int) $id;
     }
 
     public static function getBuiltInPresets(): array

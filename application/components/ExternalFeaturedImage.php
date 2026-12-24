@@ -4,27 +4,38 @@ namespace ContentEgg\application\components;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\admin\ExternalFeaturedImageAdmin;
+use ContentEgg\application\admin\ExternalGalleryAdmin;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\FeaturedImage;
 use ContentEgg\application\helpers\WooHelper;
 use ContentEgg\application\ImageProxy;
 use ContentEgg\application\WooIntegrator;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 /**
  * ExternalFeaturedImage class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ExternalFeaturedImage
 {
 
     const EXTERNAL_URL_META = '_cegg_thumbnail_external';
+    const GALLERY_MANAGED_META = '_cegg_gallery_managed';
+    const FEATURED_MANAGED_META = '_cegg_featured_managed';
     const FAKE_INT_START = '99998';
+
+    // Short enough for a JS number: WooCommerce's gallery script runs the ids
+    // through parseInt() on every edit. Ids made before used 18 digits.
+    const FAKE_ID_LENGTH = 15;
+    const LEGACY_FAKE_ID_LENGTH = 18;
+
+    // Galleries to put back after WooCommerce saves a stale editor field, by post id.
+    private static $stale_galleries = array();
 
     public static function initAction()
     {
@@ -43,7 +54,8 @@ class ExternalFeaturedImage
 
         if (\is_admin())
         {
-            \add_filter('admin_post_thumbnail_html', [__CLASS__, 'adminThumbnail']);
+            \add_filter('admin_post_thumbnail_html', [__CLASS__, 'adminThumbnail'], 10, 2);
+            ExternalFeaturedImageAdmin::initAction();
         }
 
         \add_filter('wp_get_attachment_image_src', array(__CLASS__, 'replaceImageSrc'), 10, 4);
@@ -57,6 +69,7 @@ class ExternalFeaturedImage
         \add_action('rest_api_init', function ()
         {
             \add_filter('rest_pre_dispatch', [__CLASS__, 'interceptMediaRequest'], 10, 3);
+            ExternalFeaturedImageAdmin::initRest();
         });
     }
 
@@ -75,36 +88,62 @@ class ExternalFeaturedImage
         \add_filter('wp_get_attachment_image_src', array(__CLASS__, 'replaceImageSrc'), 10, 4);
         \add_filter('woocommerce_product_get_gallery_image_ids', array(__CLASS__, 'getFakeGalleryIds'), 99, 2);
         \add_action('content_egg_save_data', array(__CLASS__, 'setExternalGallery'), 13, 4);
+
+        if (\is_admin())
+        {
+            \add_action('add_meta_boxes_product', array(__CLASS__, 'upgradeGalleryIds'));
+            \add_action('edit_form_after_title', array(__CLASS__, 'printShownGallery'));
+            \add_action('woocommerce_process_product_meta', array(__CLASS__, 'maybeMarkGalleryEdited'), 10);
+            // After WC_Meta_Box_Product_Images::save (20).
+            \add_action('woocommerce_process_product_meta', array(__CLASS__, 'restoreStaleGallery'), 30);
+            ExternalGalleryAdmin::initAction();
+        }
     }
 
-    private static function generateFakeId($post_id, $image_key = 0)
+    public static function generateFakeId($post_id, $image_key = 0)
     {
         if ($image_key > 9)
             $image_key = 9;
 
-        $max_len = strlen(strval(PHP_INT_MAX)) - 1;
-        $post_id_len = strlen(strval($post_id));
+        $post_id = (string) $post_id;
+        $length = strlen($post_id) > self::FAKE_ID_LENGTH - strlen(self::FAKE_INT_START) - 1 ? self::LEGACY_FAKE_ID_LENGTH : self::FAKE_ID_LENGTH;
 
-        $fake_id = self::FAKE_INT_START;
-        $pad = max(0, $max_len - $post_id_len - strlen($fake_id) - 1);
-        $fake_id .= str_repeat('0', $pad);
-        $fake_id .= $post_id;
-        $fake_id .= $image_key;
-
-        return $fake_id;
+        return self::FAKE_INT_START . str_pad($post_id, $length - strlen(self::FAKE_INT_START) - 1, '0', STR_PAD_LEFT) . $image_key;
     }
 
     private static function getRealId($post_id)
     {
-        if (strlen(strval($post_id)) != strlen(strval(PHP_INT_MAX)) - 1)
+        $post_id = (string) $post_id;
+
+        if (!in_array(strlen($post_id), array(self::FAKE_ID_LENGTH, self::LEGACY_FAKE_ID_LENGTH), true))
             return false;
 
-        if (substr((string) $post_id, 0, strlen(self::FAKE_INT_START)) != self::FAKE_INT_START)
+        if (strpos($post_id, self::FAKE_INT_START) !== 0)
             return false;
 
-        $real = substr_replace((string) $post_id, '', 0, strlen(self::FAKE_INT_START));
-        $real = substr($real, 0, -1);
-        return (int) $real;
+        return (int) substr($post_id, strlen(self::FAKE_INT_START), -1);
+    }
+
+    /**
+     * Rewrite gallery slot ids stored in the old 18-digit format before the
+     * product editor prints them: its script would round them.
+     */
+    public static function upgradeGalleryIds($post)
+    {
+        $stored = (string) \get_post_meta($post->ID, '_product_image_gallery', true);
+        if (!$stored)
+            return;
+
+        $ids = explode(',', $stored);
+        foreach ($ids as $i => $id)
+        {
+            if (strlen($id) === self::LEGACY_FAKE_ID_LENGTH && self::getRealId($id) === (int) $post->ID)
+                $ids[$i] = self::generateFakeId($post->ID, self::getRealImageKey($id));
+        }
+
+        $upgraded = implode(',', $ids);
+        if ($upgraded !== $stored)
+            \update_post_meta($post->ID, '_product_image_gallery', $upgraded);
     }
 
     public static function setImage($data, $module_id, $post_id, $is_last_iteration)
@@ -124,6 +163,12 @@ class ExternalFeaturedImage
 
     public static function setExternalFeaturedImage($post_id, $item = null)
     {
+        // Removed or replaced by hand in the product editor: keep it.
+        if (self::isFeaturedManaged($post_id))
+        {
+            return false;
+        }
+
         if (GeneralConfig::getInstance()->option('external_featured_images') == 'enabled_internal_priority' && self::hasInternalImage($post_id))
         {
             return false;
@@ -138,12 +183,11 @@ class ExternalFeaturedImage
             }
             $item = $data[0];
         }
-        if (empty($item['img']))
+        $img_url = !empty($item['img_large']) ? $item['img_large'] : ($item['img'] ?? '');
+        if (!$img_url)
         {
             return;
         }
-
-        $img_url = $item['img'];
 
         return self::updateExternalMeta($img_url, $post_id);
     }
@@ -173,10 +217,56 @@ class ExternalFeaturedImage
         return \update_post_meta($post_id, self::EXTERNAL_URL_META, $meta);
     }
 
-    public static function adminThumbnail($html)
+    /**
+     * Remove the post's EXTERNAL featured-image override (image_key 0) so an
+     * explicitly set real thumbnail is no longer masked by getFakeThumbnailId()
+     * under "enabled"/"external priority". Leaves other image keys and the
+     * separate gallery meta (_product_image_gallery) untouched. Returns true when
+     * an override existed and was removed.
+     */
+    public static function removeExternalFeaturedImage($post_id, $image_key = 0)
     {
-        global $post;
-        if (empty($post) || !$external_img = self::getExternalImageMeta($post->ID))
+        $meta = \get_post_meta($post_id, self::EXTERNAL_URL_META, true);
+
+        // Deprecated flat format: {url,width,height} (the featured slot only).
+        if (is_array($meta) && isset($meta['url']))
+        {
+            if ($image_key !== 0)
+            {
+                return false;
+            }
+            \delete_post_meta($post_id, self::EXTERNAL_URL_META);
+            return true;
+        }
+
+        if (!is_array($meta) || !isset($meta[$image_key]))
+        {
+            return false;
+        }
+
+        unset($meta[$image_key]);
+        if ($meta)
+        {
+            \update_post_meta($post_id, self::EXTERNAL_URL_META, $meta);
+        }
+        else
+        {
+            \delete_post_meta($post_id, self::EXTERNAL_URL_META);
+        }
+
+        return true;
+    }
+
+    public static function adminThumbnail($html, $post_id = 0)
+    {
+        // The box is also rebuilt by ajax, where there is no global $post.
+        if (!$post_id)
+        {
+            global $post;
+            $post_id = empty($post) ? 0 : $post->ID;
+        }
+
+        if (!$post_id || !$external_img = self::getExternalImageMeta($post_id))
         {
             return $html;
         }
@@ -439,6 +529,12 @@ class ExternalFeaturedImage
             return $value;
         }
 
+        // Saved as the user left it in the product editor.
+        if (self::isGalleryManaged($objectId))
+        {
+            return $value;
+        }
+
         if (!\apply_filters('cegg_skip_internal_gallery_priority_check', false))
         {
             // if the product already has internal gallery images, do not use external images
@@ -468,10 +564,146 @@ class ExternalFeaturedImage
         return $fakeIds;
     }
 
+    /**
+     * Slot key of an external gallery image of this post, false for any other id.
+     */
+    public static function getSlotKey($attachment_id, $post_id)
+    {
+        if (self::getRealId($attachment_id) !== (int) $post_id)
+            return false;
+
+        return self::getRealImageKey($attachment_id);
+    }
+
+    /**
+     * The gallery was changed by hand in the product editor: sync leaves it alone.
+     */
+    public static function isGalleryManaged($post_id)
+    {
+        return (bool) \get_post_meta($post_id, self::GALLERY_MANAGED_META, true);
+    }
+
+    public static function markGalleryManaged($post_id)
+    {
+        \update_post_meta($post_id, self::GALLERY_MANAGED_META, 1);
+    }
+
+    /**
+     * The featured image was removed or replaced by hand in the product editor:
+     * sync leaves it alone.
+     */
+    public static function isFeaturedManaged($post_id)
+    {
+        return (bool) \get_post_meta($post_id, self::FEATURED_MANAGED_META, true);
+    }
+
+    public static function markFeaturedManaged($post_id)
+    {
+        \update_post_meta($post_id, self::FEATURED_MANAGED_META, 1);
+    }
+
+    /**
+     * The product's images come from Content Egg, so its editor tools apply.
+     * Decided by the source (or the featured flag, which only an owned product
+     * gets). The gallery flag does not count: Content Egg and External Importer use
+     * the same slot ids, and an older release set it on the other plugin's products.
+     */
+    public static function ownsExternalImages($post_id)
+    {
+        return (bool) \get_post_meta($post_id, self::EXTERNAL_URL_META, true)
+            || self::isFeaturedManaged($post_id)
+            || (bool) WooIntegrator::getMetaSyncUniqueId($post_id);
+    }
+
+    public static function isExternalPriority()
+    {
+        return GeneralConfig::getInstance()->option('external_featured_images') == 'enabled_external_priority';
+    }
+
+    /**
+     * The gallery posted by the product editor differs from the stored one.
+     */
+    public static function isGalleryEdit($post_id, $posted)
+    {
+        return self::normalizeGallery($posted) !== self::normalizeGallery(\get_post_meta($post_id, '_product_image_gallery', true));
+    }
+
+    /**
+     * The gallery the product editor printed, posted back with the form. A
+     * gallery the plugin writes while the editor is open (a sync switch in
+     * the product manager) must not look like the user's edit.
+     */
+    public static function printShownGallery($post)
+    {
+        if (!$post || $post->post_type !== 'product')
+            return;
+
+        echo '<input type="hidden" name="cegg_gallery_shown" value="' . \esc_attr((string) \get_post_meta($post->ID, '_product_image_gallery', true)) . '" />';
+    }
+
+    /**
+     * Runs before WooCommerce saves the gallery, so the stored value is still the old one.
+     */
+    public static function maybeMarkGalleryEdited($post_id)
+    {
+        if (!isset($_POST['product_image_gallery']))
+            return;
+
+        if (self::isGalleryManaged($post_id) || !self::ownsExternalImages($post_id))
+            return;
+
+        $posted = \wp_unslash($_POST['product_image_gallery']);
+        $stored = (string) \get_post_meta($post_id, '_product_image_gallery', true);
+
+        // Without the field (an older form), the stored gallery is what was shown.
+        $shown = isset($_POST['cegg_gallery_shown']) ? (string) \wp_unslash($_POST['cegg_gallery_shown']) : $stored;
+
+        if (self::normalizeGallery($posted) !== self::normalizeGallery($shown))
+        {
+            self::markGalleryManaged($post_id);
+            return;
+        }
+
+        // Untouched, but stale: WooCommerce is about to save the old field.
+        if (self::normalizeGallery($posted) !== self::normalizeGallery($stored))
+            self::$stale_galleries[$post_id] = $stored;
+    }
+
+    /**
+     * After WooCommerce saved an untouched but stale gallery field: put back
+     * the gallery the plugin wrote while the editor was open.
+     */
+    public static function restoreStaleGallery($post_id)
+    {
+        if (!isset(self::$stale_galleries[$post_id]))
+            return;
+
+        \update_post_meta($post_id, '_product_image_gallery', self::$stale_galleries[$post_id]);
+        unset(self::$stale_galleries[$post_id]);
+    }
+
+    private static function normalizeGallery($list)
+    {
+        return implode(',', array_filter(array_map('trim', explode(',', (string) $list)), 'strlen'));
+    }
+
     private static function getRealImageKey($post_id)
     {
         $post_id = (string) $post_id;
         return (int) ($post_id[strlen($post_id) - 1]);
+    }
+
+    /**
+     * Write the external gallery of a product that was just linked to its
+     * sync item. setExternalGallery() needs that link, and an import makes it
+     * after the data save that runs the gallery hook.
+     */
+    public static function syncExternalGallery($post_id)
+    {
+        if (!WooHelper::isWooActive() || GeneralConfig::getInstance()->option('woocommerce_sync_gallery') !== 'external')
+            return;
+
+        self::setExternalGallery(array(), '', $post_id, true);
     }
 
     public static function setExternalGallery($data, $module_id, $post_id, $is_last_iteration)
@@ -482,6 +714,12 @@ class ExternalFeaturedImage
         }
 
         if (!$is_last_iteration)
+        {
+            return;
+        }
+
+        // Edited by hand in the product editor: keep it.
+        if (self::isGalleryManaged($post_id))
         {
             return;
         }

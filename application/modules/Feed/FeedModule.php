@@ -10,9 +10,10 @@ use ContentEgg\application\components\AffiliateFeedParserModule;
 use ContentEgg\application\components\ai\ModulePrompt;
 use ContentEgg\application\components\ModuleName;
 use ContentEgg\application\helpers\TextHelper;
+use ContentEgg\application\helpers\ProductHelper;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\components\LinkHandler;
-use ContentEgg\application\Plugin;
+use ContentEgg\application\components\OfferCondition;
 
 use function ContentEgg\prn;
 use function ContentEgg\prnx;
@@ -22,10 +23,15 @@ use function ContentEgg\prnx;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class FeedModule extends AffiliateFeedParserModule
 {
+    public function isGtinSearchAllowed()
+    {
+        return true;
+    }
+
     private bool $aiMappingDone = false;
 
     public function info()
@@ -85,20 +91,54 @@ class FeedModule extends AffiliateFeedParserModule
         return $classname::model();
     }
 
-    public function isZippedFeed()
+    public function isCompressedFeed(): bool
     {
-        if ($this->config('archive_format') == 'zip')
+        if ($this->isZippedFeed() || $this->isGzipFeed())
         {
             return true;
         }
-        else
-        {
-            return false;
-        }
+
+        return false;
+    }
+
+    public function getArchiveFormat(): string
+    {
+        return strtolower((string) $this->config('archive_format'));
+    }
+
+    public function isGzipFeed(): bool
+    {
+        return $this->getArchiveFormat() === 'gz';
+    }
+
+    public function isZippedFeed(): bool
+    {
+        return $this->getArchiveFormat() === 'zip';
+    }
+
+    public function isWooSource(): bool
+    {
+        return $this->config('feed_source') === WooCatalogSource::SOURCE;
+    }
+
+    protected function isLocalSource(): bool
+    {
+        return $this->isWooSource();
+    }
+
+    protected function localSourceRows(): iterable
+    {
+        if (!WooCatalogSource::isAvailable())
+            throw new \Exception(esc_html__('WooCommerce is not active.', 'content-egg'));
+
+        return WooCatalogSource::rows($this->getId());
     }
 
     public function getFeedUrl()
     {
+        if ($this->isWooSource())
+            return \home_url('/');
+
         $url = $this->config('feed_url');
 
         if (!filter_var($url, FILTER_VALIDATE_URL))
@@ -128,7 +168,7 @@ class FeedModule extends AffiliateFeedParserModule
     {
         $format = $this->config('feed_format');
 
-        if (in_array($format, ['csv', 'json'], true))
+        if (!$this->isWooSource() && in_array($format, ['csv', 'json'], true))
         {
             $this->maybeAiAutomap($data);
         }
@@ -150,10 +190,15 @@ class FeedModule extends AffiliateFeedParserModule
 
         if ($missed)
         {
-            throw new \Exception(sprintf(
-                'The following required mapping fields are missing from the feed: %s.',
-                implode(', ', $missed)
-            ));
+            throw new \Exception(
+                sprintf(
+                    esc_html__(
+                        'The following required mapping fields are missing from the feed: %s.',
+                        'content-egg'
+                    ),
+                    esc_html(implode(', ', $missed))
+                )
+            );
         }
 
         $product = array();
@@ -165,13 +210,15 @@ class FeedModule extends AffiliateFeedParserModule
             return false;
         }
 
+        $price_decimal_separator = $this->config('price_decimal_separator');
+
         if (isset($mapped_data['sale price']) && (float) $mapped_data['sale price'])
         {
-            $product['price'] = (float) TextHelper::parsePriceAmount($mapped_data['sale price']);
+            $product['price'] = (float) TextHelper::parsePriceAmount($mapped_data['sale price'], $price_decimal_separator);
         }
         else
         {
-            $product['price'] = (float) TextHelper::parsePriceAmount($mapped_data['price']);
+            $product['price'] = (float) TextHelper::parsePriceAmount($mapped_data['price'], $price_decimal_separator);
         }
 
         $product['stock_status'] = ContentProduct::STOCK_STATUS_UNKNOWN;
@@ -179,7 +226,9 @@ class FeedModule extends AffiliateFeedParserModule
         if (!empty($mapped_data['availability']))
         {
             $availability = strtolower($mapped_data['availability']);
-            if (strstr($availability, 'out of stock') || strstr($availability, 'outofstock'))
+            $normalized = strtolower(preg_replace('/[\s_-]+/', '', $availability));
+            // Matches: "out of stock", "out-of-stock", "out_of_stock", "outofstock"
+            if (strpos($normalized, 'outofstock') !== false)
             {
                 $product['stock_status'] = ContentProduct::STOCK_STATUS_OUT_OF_STOCK;
             }
@@ -209,6 +258,18 @@ class FeedModule extends AffiliateFeedParserModule
             $product['ean'] = '';
         }
 
+        $product['category'] = '';
+        if (!empty($mapped_data['category']))
+        {
+            $product['category'] = mb_substr(sanitize_text_field((string) $mapped_data['category']), 0, 191);
+        }
+
+        $product['brand'] = '';
+        if (!empty($mapped_data['brand']))
+        {
+            $product['brand'] = mb_substr(sanitize_text_field((string) $mapped_data['brand']), 0, 191);
+        }
+
         if (!empty($mapped_data['direct link']))
         {
             $product['orig_url'] = $mapped_data['direct link'];
@@ -229,7 +290,7 @@ class FeedModule extends AffiliateFeedParserModule
 
     public function doRequest($keyword, $query_params = array(), $is_autoupdate = false)
     {
-        $this->maybeImportProducts();
+        $this->maybeScheduleImport();
 
         if ($is_autoupdate)
             $limit = $this->config('entries_per_page_update');
@@ -239,13 +300,25 @@ class FeedModule extends AffiliateFeedParserModule
         $options = array();
         if (!empty($query_params['price_min']))
             $options['price_min'] = (float) $query_params['price_min'];
-        if (!empty($query_params['price_min']))
+        if (!empty($query_params['price_max']))
             $options['price_max'] = (float) $query_params['price_max'];
 
-        if (TextHelper::isEan($keyword))
+        if (self::isIdKeyword($keyword))
+        {
+            $results = $this->searchByIdKeyword($keyword);
+        }
+        elseif ($this->isFieldKeyword($keyword))
+        {
+            $results = $this->searchByFieldKeyword($keyword, $limit);
+        }
+        elseif (TextHelper::isEan($keyword))
+        {
             $results = $this->product_model->searchByEan($keyword, $limit, $options);
+        }
         elseif (filter_var($keyword, FILTER_VALIDATE_URL))
-            $results = $this->product_model->searchByUrl($keyword, $this->config('partial_url_match'), $limit);
+        {
+            $results = $this->product_model->searchByUrl($keyword, $this->config('partial_url_match'), $limit, $this->config('ignore_query_string'));
+        }
         else
         {
             $options['search_type'] = $this->config('search_type');
@@ -260,7 +333,7 @@ class FeedModule extends AffiliateFeedParserModule
 
     public function doRequestItems(array $items)
     {
-        $this->maybeImportProducts();
+        $this->maybeScheduleImport();
         $deeplink = $this->config('deeplink');
         foreach ($items as $key => $item)
         {
@@ -271,7 +344,14 @@ class FeedModule extends AffiliateFeedParserModule
                 continue;
             }
 
+            $relinked = false;
             $product = $this->product_model->searchById($item['unique_id']);
+
+            if (!$product)
+            {
+                $product = $this->findFeedProductByEan($item);
+                $relinked = (bool) $product;
+            }
 
             if (!$product)
             {
@@ -288,11 +368,19 @@ class FeedModule extends AffiliateFeedParserModule
 
             $r = $this->mapProduct($r);
 
+            // unique_id stays as it is (see findFeedProductByEan()); the deeplink below is
+            // built from orig_url, so it has to follow the new row before that happens.
+            if ($relinked)
+                $items[$key]['orig_url'] = $product['orig_url'];
+
             if (isset($r['availability']))
                 $items[$key]['availability'] = $r['availability'];
 
             if (isset($r['image ​​link']))
-                $items[$key]['img'] = $r['image ​​link'];
+            {
+                $imgUrls = self::splitImageUrlList($r['image ​​link']);
+                $items[$key]['img'] = self::normalizeImageUrl($imgUrls[0] ?? $r['image ​​link']);
+            }
 
             if (isset($r['shipping cost']))
                 $items[$key]['shipping_cost'] = self::extractShippingCost($r['shipping cost']);
@@ -300,17 +388,19 @@ class FeedModule extends AffiliateFeedParserModule
                 $items[$key]['shipping_cost'] = null;
 
             $items[$key]['stock_status'] = $product['stock_status'];
+
+            $price_decimal_separator = $this->config('price_decimal_separator');
             if (!empty($r['sale price']))
             {
-                $items[$key]['price'] = (float) TextHelper::parsePriceAmount($r['sale price']);
-                if (isset($r['price']) && (float) TextHelper::parsePriceAmount($r['price']) > $items[$key]['price'])
+                $items[$key]['price'] = (float) TextHelper::parsePriceAmount($r['sale price'], $price_decimal_separator);
+                if (isset($r['price']) && (float) TextHelper::parsePriceAmount($r['price'], $price_decimal_separator) > $items[$key]['price'])
                 {
-                    $items[$key]['priceOld'] = (float) TextHelper::parsePriceAmount($r['price']);
+                    $items[$key]['priceOld'] = (float) TextHelper::parsePriceAmount($r['price'], $price_decimal_separator);
                 }
             }
             else
             {
-                $items[$key]['price'] = (float) TextHelper::parsePriceAmount($r['price']);
+                $items[$key]['price'] = (float) TextHelper::parsePriceAmount($r['price'], $price_decimal_separator);
                 $items[$key]['priceOld'] = 0;
             }
 
@@ -344,17 +434,19 @@ class FeedModule extends AffiliateFeedParserModule
             $content->title = $r['title'];
             $content->url = $r['affiliate link'];
 
+            $price_decimal_separator = $this->config('price_decimal_separator');
+
             if (!empty($r['sale price']))
             {
-                $content->price = (float) TextHelper::parsePriceAmount($r['sale price']);
-                if (isset($r['price']) && (float) TextHelper::parsePriceAmount($r['price']) > $content->price)
+                $content->price = (float) TextHelper::parsePriceAmount($r['sale price'], $price_decimal_separator);
+                if (isset($r['price']) && (float) TextHelper::parsePriceAmount($r['price'], $price_decimal_separator) > $content->price)
                 {
-                    $content->priceOld = (float) TextHelper::parsePriceAmount($r['price']);
+                    $content->priceOld = (float) TextHelper::parsePriceAmount($r['price'], $price_decimal_separator);
                 }
             }
             else
             {
-                $content->price = (float) TextHelper::parsePriceAmount($r['price']);
+                $content->price = (float) TextHelper::parsePriceAmount($r['price'], $price_decimal_separator);
             }
 
             if ($content->price)
@@ -418,15 +510,26 @@ class FeedModule extends AffiliateFeedParserModule
                 $content->isbn = $r['isbn'];
             }
 
+            if (isset($r['condition']))
+            {
+                $content->condition = OfferCondition::normalizeValue($r['condition']);
+            }
+
             if (isset($r['category']))
             {
                 $content->category = $r['category'];
 
-                if (strstr($r['category'], '>'))
+                $separators = apply_filters('cegg_feed_category_separators', array('>', '|'), $r);
+                $separators = is_array($separators) ? $separators : array();
+
+                $path = ProductHelper::parseCategoryPath((string) $content->category, $separators);
+
+                // A single label parses to one segment equal to itself; only a
+                // genuinely delimited value becomes a path.
+                if ($path && $path !== array(trim((string) $content->category)))
                 {
-                    $content->categoryPath = explode('>', $content->category);
-                    $content->categoryPath = array_map('trim', $content->categoryPath);
-                    $content->category = end($content->categoryPath);
+                    $content->categoryPath = $path;
+                    $content->category     = end($path);
                 }
             }
 
@@ -434,9 +537,18 @@ class FeedModule extends AffiliateFeedParserModule
             {
                 $content->availability = $r['availability'];
             }
-            if (isset($r['image ​​link']) && filter_var($r['image ​​link'], FILTER_VALIDATE_URL))
+            if (isset($r['image ​​link']))
             {
-                $content->img = $r['image ​​link'];
+                $imgUrls = self::splitImageUrlList($r['image ​​link']);
+                $img = self::normalizeImageUrl($imgUrls[0] ?? $r['image ​​link']);
+                if (filter_var($img, FILTER_VALIDATE_URL))
+                {
+                    $content->img = $img;
+                    if (count($imgUrls) > 1)
+                    {
+                        $content->images = array_merge($content->images, array_slice($imgUrls, 1));
+                    }
+                }
             }
 
             $content->orig_url = $product['orig_url'];
@@ -444,14 +556,7 @@ class FeedModule extends AffiliateFeedParserModule
 
             $content->ean = $product['ean'];
 
-            if ($content->orig_url != $content->url)
-            {
-                $content->domain = TextHelper::getHostName($content->orig_url);
-            }
-            else
-            {
-                $content->domain = $this->config('domain');
-            }
+            $content->domain = $this->getRowDomain($content->orig_url, $content->url);
 
             $content->merchant = \apply_filters('cegg_feed_merchant_name', '', $content->domain);
 
@@ -490,21 +595,112 @@ class FeedModule extends AffiliateFeedParserModule
 
     public function viewDataPrepare($data)
     {
-        if (!$deeplink = $this->config('deeplink'))
-        {
-            return parent::viewDataPrepare($data);
-        }
+        $deeplink        = (string) $this->config('deeplink');
+        $rawParamsString = (string) $this->config('tracking_params');
+        $rawParamsString = trim(sanitize_text_field($rawParamsString));
 
-        foreach ($data as $key => $d)
+        foreach ($data as $key => $item)
         {
-            $data[$key]['url'] = LinkHandler::createAffUrl($d['orig_url'], $deeplink, $d);
+            $baseUrl = '';
+            if (!empty($deeplink) && !empty($item['orig_url']))
+            {
+                $baseUrl = LinkHandler::createAffUrl($item['orig_url'], $deeplink, $item);
+            }
+            else
+            {
+                $baseUrl = !empty($item['url']) ? $item['url'] : (!empty($item['orig_url']) ? $item['orig_url'] : '');
+            }
+
+            if ($rawParamsString === '')
+            {
+                $data[$key]['url'] = $baseUrl;
+                continue;
+            }
+
+            // Parse tracking params: accept "name=value&name2=value2" (also tolerates commas/newlines)
+            // Example: clickref={{post_id}}  OR  subId1=mysite1&subId2={{post_id}}
+            $pairs = preg_split('/[&\n,]+/', $rawParamsString);
+            $resolvedParams = array();
+            $paramNames     = array();
+
+            foreach ($pairs as $pair)
+            {
+                $pair = trim($pair);
+                if ($pair === '')
+                {
+                    continue;
+                }
+
+                // Split into name and value at the first "="
+                $eqPos = strpos($pair, '=');
+                $name  = $eqPos === false ? $pair : substr($pair, 0, $eqPos);
+                $valueTemplate = $eqPos === false ? '' : substr($pair, $eqPos + 1);
+
+                // Sanitize name
+                $name = trim($name);
+                $name = preg_replace('/[^a-zA-Z0-9_.\-]/', '', $name);
+
+                if ($name === '')
+                {
+                    continue;
+                }
+
+                $valueTemplate = trim($valueTemplate);
+
+                // Resolve dynamic placeholders
+                $value = (string) LinkHandler::getUrlTemplate($baseUrl, $valueTemplate, $item);
+
+                $resolvedParams[$name] = $value;
+                $paramNames[] = $name;
+            }
+
+            if (!empty($resolvedParams))
+            {
+                $url = remove_query_arg($paramNames, $baseUrl);
+                $url = add_query_arg($resolvedParams, $url);
+
+                $data[$key]['url'] = esc_url_raw($url);
+            }
+            else
+            {
+                $data[$key]['url'] = $baseUrl;
+            }
         }
 
         return parent::viewDataPrepare($data);
     }
 
+    private function getRowDomain($orig_url, $affiliate_url)
+    {
+        if ($orig_url != $affiliate_url)
+            return TextHelper::getHostName($orig_url);
+
+        if ($this->isWooSource())
+            return TextHelper::getHostName(\home_url());
+
+        return $this->config('domain');
+    }
+
+    /**
+     * A Feed module carries no merchant column, so the shop is the domain the offer was
+     * saved with, worked out from the row the same way prepareResults() does.
+     */
+    protected function isSameShop(array $item, array $row, array $r): bool
+    {
+        $r = $this->mapProduct($r);
+        $affiliate_url = isset($r['affiliate link']) ? $r['affiliate link'] : '';
+
+        $domain = isset($item['domain']) ? (string) $item['domain'] : '';
+
+        return $this->getRowDomain($row['orig_url'], $affiliate_url) === $domain;
+    }
+
     public function mapProduct(array $data)
     {
+        // WooCommerce rows already use the Feed's field names.
+        if ($this->isWooSource())
+            return $data;
+
         $mapping = $this->config('mapping');
 
         // Awin feeds trick for multiple image support
@@ -560,6 +756,9 @@ class FeedModule extends AffiliateFeedParserModule
 
     protected function mapAttributes(array $data)
     {
+        if ($this->isWooSource())
+            return isset($data['attributes']) && is_array($data['attributes']) ? $data['attributes'] : array();
+
         $mapping = $this->config('mapping');
         if (!isset($mapping['attributes']) || !$mapping['attributes'])
             return array();
@@ -654,10 +853,15 @@ class FeedModule extends AffiliateFeedParserModule
         }
         catch (\Throwable $e)
         {
+            $message = sprintf(
+                /* translators: %s: exception message */
+                esc_html__('AI mapping failed: %s', 'content-egg'),
+                esc_html($e->getMessage())
+            );
+
             throw new \RuntimeException(
-                __('AI mapping failed: ', 'content-egg') . $e->getMessage(),
-                0,
-                $e
+                esc_html($message),
+                0
             );
         }
 
@@ -671,8 +875,11 @@ class FeedModule extends AffiliateFeedParserModule
             $missing = implode(', ', $this->getConfigInstance()->missingRequired($mapping));
             throw new \RuntimeException(
                 sprintf(
-                    __('AI mapping did not cover required fields: %s. Please map them manually.', 'content-egg'),
-                    $missing
+                    esc_html__(
+                        'AI mapping did not cover required fields: %s. Please map them manually.',
+                        'content-egg'
+                    ),
+                    esc_html($missing)
                 )
             );
         }
@@ -689,7 +896,10 @@ class FeedModule extends AffiliateFeedParserModule
         if (!$apiKey)
         {
             throw new \RuntimeException(
-                __('OpenAI API key is not configured. Please add it under Content Egg → Settings → AI → OpenAI API Key.', 'content-egg')
+                esc_html__(
+                    'OpenAI API key is not configured. Please add it under Content Egg → Settings → AI → OpenAI API Key.',
+                    'content-egg'
+                )
             );
         }
 
@@ -781,7 +991,12 @@ class FeedModule extends AffiliateFeedParserModule
             case 'json':
                 return $prompt->suggestFieldsMappingJson($data, $fieldNames);
             default:
-                throw new \InvalidArgumentException("Unsupported format: $format");
+                throw new \InvalidArgumentException(
+                    sprintf(
+                        esc_html__('Unsupported format: %s', 'content-egg'),
+                        esc_html($format)
+                    )
+                );
         }
     }
 
@@ -816,5 +1031,72 @@ class FeedModule extends AffiliateFeedParserModule
             'min' => 'price_min',
             'max' => 'price_max',
         ];
+    }
+
+    /**
+     * Split an image field that may contain several comma-separated image URLs.
+     *
+     * A plain explode(',') breaks when a single URL legally contains commas
+     * (e.g. query params like ?io=transform:fit,height:800,width:800). To keep
+     * multi-image support without shredding such URLs, we only split on a comma
+     * that begins a new URL, i.e. one immediately followed by http://, https://
+     * or a protocol-relative //. Feed image URLs are always absolute, so this is
+     * a reliable boundary.
+     *
+     * @param string|array $str
+     * @return array
+     */
+    public static function splitImageUrlList($str)
+    {
+        if (is_array($str))
+        {
+            return $str;
+        }
+
+        $str = trim((string) $str);
+        if ($str === '')
+        {
+            return array();
+        }
+
+        $parts = preg_split('#\s*,\s*(?=(?:https?:)?//)#i', $str);
+        $parts = array_map('trim', $parts);
+        $parts = array_filter($parts, 'strlen');
+
+        return array_values($parts);
+    }
+
+    public static function normalizeImageUrl($url, $defaultScheme = 'https', $baseUrl = null)
+    {
+        if (!$url)
+        {
+            return $url;
+        }
+
+        $url = trim($url);
+
+        if (strpos($url, '//') === 0)
+        {
+            $scheme = rtrim($defaultScheme, ':');
+            return $scheme . ':' . $url;
+        }
+
+        if (preg_match('#^https?://#i', $url))
+        {
+            return $url;
+        }
+
+        if (preg_match('#^(data:|blob:)#i', $url))
+        {
+            return $url;
+        }
+
+        if ($baseUrl !== null && strpos($url, '/') === 0)
+        {
+            $baseUrl = rtrim($baseUrl, '/');
+            return $baseUrl . $url;
+        }
+
+        return $url;
     }
 }

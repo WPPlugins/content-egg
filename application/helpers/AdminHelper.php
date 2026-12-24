@@ -6,16 +6,16 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\components\ModuleManager;
-use ContentEgg\application\Plugin;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\components\ModuleName;
+use ContentEgg\application\components\ParserModule;
+use ContentEgg\application\Plugin;;
 
 /**
  * AdminHelper class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  *
  */
 class AdminHelper
@@ -136,11 +136,57 @@ class AdminHelper
 
 			if ($module->isAffiliateParser() && $module->isProductParser() && $module->isFeedParser())
 			{
+				// The "+ Add new [Feed]" placeholder (next free slot) is surfaced
+				// as a dedicated "Add a feed" button, not as a list row.
+				if (self::isAddNewFeedModule($module))
+				{
+					continue;
+				}
+
 				$results[] = $module;
 			}
 		}
 
 		return $results;
+	}
+
+	/**
+	 * The generic Feed placeholder module for the next free slot (Feed__N),
+	 * or null when the feed limit is reached. Used for the "Add a feed" button.
+	 */
+	public static function getAddNewFeedModule()
+	{
+		$modules = ModuleManager::getInstance()->getConfigurableModules();
+
+		foreach ($modules as $module)
+		{
+			if ($module->isDeprecated())
+			{
+				continue;
+			}
+
+			if ($module->isAffiliateParser() && $module->isProductParser() && $module->isFeedParser()
+				&& self::isAddNewFeedModule($module))
+			{
+				return $module;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * True for the generic Feed placeholder ("+ Add new [Feed]"): a Feed__N
+	 * module with no assigned name. Configured feeds always have a name.
+	 */
+	private static function isAddNewFeedModule($module)
+	{
+		if (strpos($module->getId(), ModuleManager::FEED_MODULES_PREFIX . '__') !== 0)
+		{
+			return false;
+		}
+
+		return !ModuleName::getInstance()->getName($module->getId());
 	}
 
 	public static function getCouponModules()
@@ -163,6 +209,26 @@ class AdminHelper
 		return $results;
 	}
 
+	public static function getMediaModules()
+	{
+		$modules = ModuleManager::getInstance()->getConfigurableModules();
+		$results = array();
+		foreach ($modules as $module)
+		{
+			if ($module->isDeprecated() && !$module->isActive())
+			{
+				continue;
+			}
+
+			if (in_array($module->getParserType(), array(ParserModule::PARSER_TYPE_IMAGE, ParserModule::PARSER_TYPE_VIDEO), true))
+			{
+				$results[] = $module;
+			}
+		}
+
+		return $results;
+	}
+
 	public static function getContentModules()
 	{
 		$modules = ModuleManager::getInstance()->getConfigurableModules();
@@ -174,7 +240,7 @@ class AdminHelper
 				continue;
 			}
 
-			if (!$module->isAffiliateParser())
+			if ($module->getParserType() === ParserModule::PARSER_TYPE_CONTENT)
 			{
 				$results[] = $module;
 			}
@@ -307,24 +373,18 @@ class AdminHelper
 			return '';
 		}
 
-		$url = Plugin::pluginPricingUrl('ce_pro_badge', 'badge_click');
-		return sprintf(
-			'<a href="%s" target="_blank" class="cegg-pro-link">
-            <span class="cegg-badge cegg-badge-pro">PRO Feature</span>
-        </a>',
-			esc_url($url)
-		);
+		$url = Plugin::pluginPricingUrl('ce_pro_badge', 'pro_badge_click');
+		return sprintf('<a href="%s" target="_blank" class="cegg-pro-link"><span class="cegg-badge cegg-badge-pro">PRO Feature</span></a>', esc_url($url));
 	}
 
 	public static function redirect($url, $status = 302, $fallback = '')
 	{
-		$default = $fallback ?: home_url('/');
-
-		$location = wp_validate_redirect($url, $default);
+		$default   = $fallback ?: home_url('/');
+		$location  = wp_validate_redirect($url, $default);
 
 		if (! $location)
 		{
-			wp_die('Invalid redirect URL.');
+			wp_die(esc_html__('Invalid redirect URL.', 'text-domain'));
 		}
 
 		if (! headers_sent())
@@ -333,7 +393,7 @@ class AdminHelper
 			exit;
 		}
 
-		// Fallback: headers already sent
+		// Fallback: headers already sent.
 		nocache_headers();
 
 		$js_url = wp_json_encode($location);
@@ -344,10 +404,8 @@ class AdminHelper
 			esc_attr('0;url=' . $location)
 		);
 		echo '</head><body>';
-		printf(
-			'<script>window.location.href=%s;</script>',
-			$js_url
-		);
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Safe JSON-encoded redirect URL.
+		printf('<script>window.location.href=%s;</script>', $js_url);
 		echo '</body></html>';
 		exit;
 	}

@@ -7,19 +7,21 @@ defined('\ABSPATH') || exit;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\BlockTemplateManager;
 use ContentEgg\application\components\ShortcodeAtts;
+use ContentEgg\application\components\ProductsAccess;
+use ContentEgg\application\components\ProductRefTokens;
 
-use function ContentEgg\prnx;
+use function ContentEgg\prn;
+use function ContentEgg\prnx;;
 
 /**
  * BlockShortcode class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class BlockShortcode extends EggShortcode
 {
-
     const shortcode = 'content-egg-block';
 
     private static $instance = null;
@@ -41,6 +43,20 @@ class BlockShortcode extends EggShortcode
         return $this->viewData($atts, $content);
     }
 
+    protected function renderAsyncPlaceholder($post_id, array $a, $content = '')
+    {
+        $html = $this->buildAsyncPlaceholderHtml(
+            'cegg-block-',
+            'cegg-block',
+            'block',
+            $post_id,
+            $a,
+            $content
+        );
+
+        return $this->getAsyncInlineCssOnce() . $html;
+    }
+
     public function viewData($atts, $content = '', $only_return_data = false)
     {
         $a = ShortcodeAtts::prepare($atts);
@@ -54,24 +70,50 @@ class BlockShortcode extends EggShortcode
             $post_id = $post->ID;
         }
         else
+        {
             $post_id = $a['post_id'];
+            if (!ProductsAccess::canShow($post_id))
+                return '';
+        }
+
+        // Products bound from other posts ("123/Amazon:B08"): drop the ones this
+        // page may not show. Done here, before an async placeholder is signed, so
+        // the payload never carries a token the async request would let through.
+        // A list left empty renders nothing rather than every product of the post.
+        if (!empty($a['products']) && is_array($a['products']))
+        {
+            $a['products'] = array_values(array_filter($a['products'], function ($token)
+            {
+                $ref = ProductRefTokens::parse((string) $token);
+                return $ref['post_id'] <= 0 || ProductsAccess::canShow($ref['post_id']);
+            }));
+            if (!$a['products'])
+                return '';
+        }
 
         if (empty($a['template']))
-            return;
+            return '';
 
         if ($a['template'] != 'block_greenshift')
         {
             $tpl_manager = BlockTemplateManager::getInstance();
 
             if (!$tpl_manager->isTemplateExists($a['template']))
-                return;
+                return '';
 
-            if (!$template_file = $tpl_manager->getViewPath($a['template']))
+            $template_file = $tpl_manager->getViewPath($a['template']);
+            if (!$template_file)
                 return '';
 
             // Get supported modules for this tpl
-            $headers = \get_file_data($template_file, array('module_ids' => 'Modules', 'module_types' => 'Module Types', 'shortcoded' => 'Shortcoded'));
+            $headers = \get_file_data($template_file, array(
+                'module_ids'   => 'Modules',
+                'module_types' => 'Module Types',
+                'shortcoded'   => 'Shortcoded'
+            ));
+
             $supported_module_ids = array();
+
             if ($headers && !empty($headers['module_ids']))
             {
                 $supported_module_ids = explode(',', $headers['module_ids']);
@@ -98,13 +140,21 @@ class BlockShortcode extends EggShortcode
         if (!$supported_module_ids)
             return '';
 
+        /**
+         * Async mode (frontend only)
+         * - Do NOT use for editor preview or internal data-only calls.
+         */
+        if (!$this->isEditorRenderRequest() && !$only_return_data && !empty($a['async']))
+        {
+            return $this->renderAsyncPlaceholder($post_id, $a, $content);
+        }
+
         if ($a['modules'])
             $module_ids = $a['modules'];
         else
             $module_ids = ModuleManager::getInstance()->getParserModulesIdList(true);
 
-        if ($supported_module_ids)
-            $module_ids = array_intersect($module_ids, $supported_module_ids);
+        $module_ids = array_intersect($module_ids, $supported_module_ids);
 
         if ($a['exclude_modules'])
             $module_ids = array_diff($module_ids, $a['exclude_modules']);

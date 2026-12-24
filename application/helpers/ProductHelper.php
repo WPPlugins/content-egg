@@ -4,8 +4,7 @@ namespace ContentEgg\application\helpers;
 
 use ContentEgg\application\admin\import\ImportPrompt;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 defined('\ABSPATH') || exit;
 
@@ -14,7 +13,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  *
  */
 class ProductHelper
@@ -32,19 +31,26 @@ class ProductHelper
 	 *   %PRODUCT.specifications% / %PRODUCT.reviews%
 	 *   %SOURCE.extra.KEY% / %PRODUCT.extra.KEY%
 	 *   %SOURCE.ATTRIBUTE.NAME% / %PRODUCT.ATTRIBUTE.NAME%
+	 *
+	 * Pass $sanitizeValues when the result is saved as post content. Only the
+	 * resolved values are filtered, as they come from imported product data;
+	 * the template is the preset's own markup and shortcodes, kept as written.
 	 */
 	public static function replaceImportPatterns(
 		string $template,
 		array  $sourceProduct,
 		array  $product,
 		array  $ai = [],
-		string $keyword = ''
+		string $keyword = '',
+		bool   $sanitizeValues = false
 	): string
 	{
 		if ($template === '')
 		{
 			return '';
 		}
+
+		$clean = static fn(string $value): string => $sanitizeValues ? \wp_kses_post($value) : $value;
 
 		// Process spin-syntax first (“{a|b|c}” → one random variant)
 		$template = TextHelper::spin($template);
@@ -71,7 +77,7 @@ class ProductHelper
 			// ---------- 0.  %KEYWORD% ----------
 			if ($token === 'KEYWORD')
 			{
-				$replacements[$placeholder] = (string) $keyword;
+				$replacements[$placeholder] = $clean((string) $keyword);
 				continue;
 			}
 
@@ -93,7 +99,7 @@ class ProductHelper
 				// 2-a. Whole-object placeholders — %PRODUCT% / %SOURCE%
 				if (empty($segments))
 				{
-					$replacements[$placeholder] = ImportPrompt::getProductDataJsonStr($record);
+					$replacements[$placeholder] = $clean(ImportPrompt::getProductDataJsonStr($record));
 					continue;
 				}
 
@@ -102,25 +108,25 @@ class ProductHelper
 
 				if ($firstSeg === 'SPECIFICATIONS')
 				{
-					$replacements[$placeholder] = ImportPrompt::getProductDataJsonStr($record, ['specifications']);
+					$replacements[$placeholder] = $clean(ImportPrompt::getProductDataJsonStr($record, ['specifications']));
 					continue;
 				}
 
 				if ($firstSeg === 'REVIEWS')
 				{
-					$replacements[$placeholder] = ImportPrompt::getProductDataJsonStr($record, ['userReviews']);
+					$replacements[$placeholder] = $clean(ImportPrompt::getProductDataJsonStr($record, ['userReviews']));
 					continue;
 				}
 
 				// 2-c. Nested placeholders
-				$replacements[$placeholder] = self::resolveProductPlaceholder($record, $segments);
+				$replacements[$placeholder] = $clean(self::resolveProductPlaceholder($record, $segments));
 				continue;
 			}
 
 			// ---------- 3. %AI.title% / %AI.content% ----------
 			if ($root === 'AI' && !empty($segments))
 			{
-				$replacements[$placeholder] = self::resolveAIPlaceholder($segments[0], $ai);
+				$replacements[$placeholder] = $clean(self::resolveAIPlaceholder($segments[0], $ai));
 				continue;
 			}
 
@@ -208,23 +214,40 @@ class ProductHelper
 			return '';
 		}
 
-		/* 2) EXTRA lookup: %TYPE.extra.KEY% */
+		/* 2) EXTRA lookup: %TYPE.extra.KEY%, then extra.data.KEY (e.g. Amazon No API) */
 		if ($key === 'extra' && isset($path[1]))
 		{
-			return (string) ($extraLower[strtolower($path[1])] ?? '');
+			$extraKey = strtolower($path[1]);
+			if (isset($extraLower[$extraKey]))
+			{
+				return self::placeholderString($extraLower[$extraKey]);
+			}
+			$extraData = !empty($extraLower['data']) && is_array($extraLower['data'])
+				? array_change_key_case($extraLower['data'], CASE_LOWER)
+				: [];
+
+			return self::placeholderString($extraData[$extraKey] ?? '');
 		}
 
 		/* 3) Direct field or nested data: %TYPE.FIELD% or %TYPE.data.FIELD% */
 		if (isset($dataLower[$key]))
 		{
-			return (string) $dataLower[$key];
+			return self::placeholderString($dataLower[$key]);
 		}
 		if (isset($dataFieldLower[$key]))
 		{
-			return (string) $dataFieldLower[$key];
+			return self::placeholderString($dataFieldLower[$key]);
 		}
 
 		return '';
+	}
+
+	/**
+	 * A scalar as text; an array or object has no text form, so it gives ''.
+	 */
+	private static function placeholderString($value): string
+	{
+		return is_scalar($value) ? (string) $value : '';
 	}
 
 	// Deprecated method but used in autoblogging
@@ -401,5 +424,68 @@ class ProductHelper
 
 		$res = trim($res);
 		return $res;
+	}
+
+	/**
+	 * Split a delimited category string into its path segments.
+	 *
+	 * Feeds express a category either as a single label ("Bathroom Storage") or
+	 * as a delimited path ("Home > Bathroom > Bathroom Storage"). Modules that
+	 * receive the latter should store the whole path in categoryPath and keep the
+	 * leaf in category, which is what nested category creation and the preset
+	 * category mapping both expect.
+	 *
+	 * @param string   $raw        Raw category value from the feed.
+	 * @param string[] $separators Literal separators, not patterns.
+	 *
+	 * @return string[] Trimmed, non-empty segments with sequential keys, or [].
+	 */
+	public static function parseCategoryPath(string $raw, array $separators = array('>', '|')): array
+	{
+		$raw = trim($raw);
+
+		if ($raw === '')
+		{
+			return array();
+		}
+
+		$separators = array_filter(array_map('strval', $separators), 'strlen');
+
+		if (!$separators)
+		{
+			return array($raw);
+		}
+
+		// Some feeds (Linkwise) HTML-encode the chevron: "Home &gt; Bathroom".
+		// Only the separator's own encoded form is added; other entities in a
+		// segment, such as "&amp;", stay as they are.
+		if (in_array('>', $separators, true))
+		{
+			$separators[] = '&gt;';
+		}
+
+		$escaped = array_map(function ($sep)
+		{
+			return preg_quote($sep, '#');
+		}, $separators);
+
+		$pattern = '#\s*(?:' . implode('|', $escaped) . ')\s*#';
+
+		if (!preg_match($pattern, $raw))
+		{
+			return array($raw);
+		}
+
+		$path = preg_split($pattern, $raw);
+
+		if (!is_array($path))
+		{
+			return array($raw);
+		}
+
+		$path = array_map('trim', $path);
+
+		// array_filter preserves keys; re-index so the result is a real list.
+		return array_values(array_filter($path, 'strlen'));
 	}
 }

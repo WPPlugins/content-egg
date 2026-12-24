@@ -12,12 +12,14 @@ use ContentEgg\application\admin\GeneralConfig;
 
 use function ContentEgg\prnx;
 
+;
+
 /**
  * PixabayModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class PixabayModule extends ParserModule
 {
@@ -118,7 +120,7 @@ class PixabayModule extends ParserModule
 		}
 		catch (Exception $e)
 		{
-			throw new \Exception(strip_tags($e->getMessage()));
+			throw new \Exception(esc_html(wp_strip_all_tags($e->getMessage())));
 		}
 
 		if (!isset($results['hits']))

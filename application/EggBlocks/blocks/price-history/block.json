@@ -1,0 +1,70 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "eggb/price-history",
+    "version": "1.0.0",
+    "title": "Price History",
+    "category": "content-egg",
+    "icon": "chart-line",
+    "description": "Price history chart with a verdict on today's price, period tabs and a line per shop, from the prices Content Egg stored.",
+    "textdomain": "content-egg",
+    "editorScript": "file:./index.js",
+    "render": "file:./render.php",
+    "style": ["eggb-base"],
+    "attributes": {
+        "variant": {
+            "type": "string",
+            "default": "default",
+            "enum": ["default", "compact"]
+        },
+        "period": {
+            "type": "number",
+            "default": 0
+        },
+        "show_verdict": {
+            "type": "boolean",
+            "default": true
+        },
+        "show_stores": {
+            "type": "boolean",
+            "default": true
+        },
+        "show_facts": {
+            "type": "boolean",
+            "default": true
+        },
+        "show_best": {
+            "type": "boolean",
+            "default": true
+        },
+        "stores_limit": {
+            "type": "number",
+            "default": 0
+        },
+        "items": {
+            "type": "array",
+            "default": []
+        },
+        "color_scheme": {
+            "type": "string",
+            "default": "auto",
+            "enum": ["auto", "light", "dark"]
+        },
+        "style": {
+            "type": "object",
+            "default": {
+                "spacing": {
+                    "margin": { "bottom": "1.5rem" }
+                }
+            }
+        }
+    },
+    "supports": {
+        "html": false,
+        "anchor": false,
+        "align": ["wide", "full"],
+        "spacing": {
+            "margin": ["bottom"]
+        }
+    }
+}

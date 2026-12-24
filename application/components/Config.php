@@ -5,7 +5,6 @@ namespace ContentEgg\application\components;
 use ContentEgg\application\helpers\AdminHelper;
 use ContentEgg\application\Plugin;
 
-use function ContentEgg\prn;
 use function ContentEgg\prnx;
 
 defined('\ABSPATH') || exit;
@@ -15,11 +14,10 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 abstract class Config
 {
-
     protected $page_slug;
     protected $option_name;
     protected $option_values = array();
@@ -158,6 +156,17 @@ abstract class Config
         }
     }
 
+    /**
+     * Unconditionally sets an option value on this instance, keeping the
+     * in-memory cache in sync after a direct option write (set_current()
+     * skips keys absent from the cache, e.g. defined-but-never-stored
+     * options).
+     */
+    public function setOptionValue($option, $value)
+    {
+        $this->option_values[$option] = $value;
+    }
+
     public function register_settings()
     {
         \register_setting(
@@ -170,7 +179,6 @@ abstract class Config
         $this->options = $this->options();
 
         $sections = array();
-
         foreach ($this->options as $id => $field)
         {
             if (empty($field['title']))
@@ -213,7 +221,11 @@ abstract class Config
             {
                 $params['help_url'] = $field['help_url'];
             }
-
+            // WordPress puts args['class'] on the field's <tr>, so a page can show or hide the whole row.
+            if (!empty($field['row_class']))
+            {
+                $params['class'] = $field['row_class'];
+            }
             if (!empty($field['is_pro']))
             {
                 $params['is_pro'] = true;
@@ -245,11 +257,19 @@ abstract class Config
                 $title .= AdminHelper::getProFeatureWarning();
             }
 
-            \add_settings_field(
+            add_settings_field(
                 $id,
-                $title,
+                wp_kses(
+                    $title,
+                    array(
+                        'span' => array(
+                            'style' => true,
+                            'class' => true,
+                        ),
+                    )
+                ),
                 $field['callback'],
-                $this->page_slug, // menu slug
+                $this->page_slug,
                 $field['section'],
                 $params
             );
@@ -307,17 +327,106 @@ abstract class Config
         }
     }
 
+    /**
+     * The subject input of a price alert email. Empty means the built-in
+     * subject, so the field shows it: the owner sees what is active and has
+     * an example to edit. Saving it unchanged stores empty again.
+     */
+    public function render_email_subject($args)
+    {
+        $key = substr((string) $args['name'], strlen('email_subject_'));
+        $modern = \ContentEgg\application\PriceAlert::isModern();
+        if (trim((string) $args['value']) === '')
+            $args['value'] = \ContentEgg\application\components\PriceAlertMailer::exampleSubject($key, $modern);
+        // The stored description lists the classic tags; modern fills more.
+        if ($modern)
+            $args['description'] = \ContentEgg\application\components\email\EmailTokens::describe($key, true) . ' ' . \__('Leave empty to use the default subject.', 'content-egg');
+
+        $this->render_input($args);
+    }
+
+    /**
+     * An email body: the visual editor on the modern design, the plain textarea
+     * on classic, where TinyMCE could rewrite a stored template on save. Either
+     * way the field posts under the name the textarea always had. An empty body
+     * shows the built-in text, like the subject. The tag chips, reset, preview
+     * and test send are built by price_alert_email_admin.js.
+     */
+    public function render_email_body($args)
+    {
+        $key = substr((string) $args['name'], strlen('email_template_'));
+        $name = $args['option_name'] . '[' . $args['name'] . ']';
+        $modern = \ContentEgg\application\PriceAlert::isModern();
+        $id = $modern ? 'cegg_email_' . $key : $args['label_for'];
+        if (trim((string) $args['value']) === '')
+            $args['value'] = \ContentEgg\application\components\PriceAlertMailer::exampleBody($key, $modern);
+        // The tag buttons above the field already list what the modern mail fills.
+        if ($modern)
+            $args['description'] = '';
+
+        echo '<div class="cegg-email-body" data-key="' . \esc_attr($key) . '" data-field="' . \esc_attr($id) . '"'
+            . ' data-subject="' . \esc_attr($args['option_name'] . '[email_subject_' . $key . ']') . '"'
+            . ' data-design="' . \esc_attr($args['option_name'] . '[price_alert_design]') . '">';
+
+        if ($modern)
+        {
+            // TinyMCE with wpautop on strips the <p> tags when it saves, so a
+            // template nobody edited comes back as one block. Off, it keeps them;
+            // and a template stored as bare text gets its paragraphs here, the
+            // same way the mailer shows it, so the editor round trip changes nothing.
+            \wp_editor(\ContentEgg\application\components\PriceAlertMailer::paragraphs((string) $args['value']), $id, array(
+                'textarea_name' => $name,
+                'textarea_rows' => 12,
+                // Tall enough for the default text without a scrollbar.
+                'editor_height' => 300,
+                'media_buttons' => false,
+                'wpautop' => false,
+                'tinymce' => array(
+                    'toolbar1' => 'bold,italic,bullist,numlist,link,unlink,undo,redo',
+                    'toolbar2' => '',
+                ),
+            ));
+        }
+        else
+        {
+            echo '<textarea name="' . \esc_attr($name) . '" id="' . \esc_attr($id) . '" rows="8" class="large-text code">'
+                . \esc_html($args['value']) . '</textarea>';
+        }
+
+        echo '<p class="cegg-email-tags"></p>';
+        echo '<p>'
+            . '<button type="button" class="button cegg-email-preview">' . \esc_html__('Preview', 'content-egg') . '</button> '
+            . '<button type="button" class="button cegg-email-test">' . \esc_html__('Send test email', 'content-egg') . '</button> '
+            . '<button type="button" class="button-link cegg-email-reset">' . \esc_html__('Reset to default', 'content-egg') . '</button> '
+            . '<span class="cegg-email-status" role="status" style="margin-left:8px;"></span>'
+            . '</p>';
+        echo '<div class="cegg-email-result" hidden>'
+            . '<p class="cegg-email-subject" style="margin:8px 0;"></p>'
+            . '<iframe class="cegg-email-frame" sandbox="" title="' . \esc_attr__('Preview', 'content-egg') . '"'
+            . ' style="width:100%;max-width:680px;height:520px;border:1px solid #c3c4c7;background:#fff;"></iframe>'
+            . '</div>';
+
+        if ($args['description'])
+            echo '<p class="description">' . \wp_kses_post($args['description']) . '</p>';
+
+        echo '</div>';
+    }
+
     public function render_password($args)
     {
         echo '<input type="password" name="' . esc_attr($args['option_name']) . '['
             . esc_attr($args['name']) . ']" id="'
             . esc_attr($args['label_for']) . '" value="'
             . esc_attr($args['value']) . '" class="regular-text" />';
-        if (!empty($args['render_after']))
-            echo $args['render_after'];
-        if ($args['description'])
+
+        if (! empty($args['render_after']))
         {
-            echo '<p class="description">' . $args['description'] . '</p>';
+            echo wp_kses_post($args['render_after']);
+        }
+
+        if (! empty($args['description']))
+        {
+            echo '<p class="description">' . wp_kses_post($args['description']) . '</p>';
         }
     }
 
@@ -347,19 +456,14 @@ abstract class Config
 
     public function render_dropdown(array $args): void
     {
-        $name  = esc_attr("{$args['option_name']}[{$args['name']}]");
-        $id    = esc_attr($args['label_for']);
-        $value = $args['value'];
+        $name       = "{$args['option_name']}[{$args['name']}]";
+        $id         = (string) $args['label_for'];
+        $value      = $args['value'];
+        $fieldIsPro = ! empty($args['is_pro']);
 
-        $fieldIsPro     = ! empty($args['is_pro']);
-        $disableAll     = $fieldIsPro && ! Plugin::isPro() ? ' disabled' : '';
-
-        printf(
-            '<select name="%s" id="%s"%s>',
-            $name,
-            $id,
-            $disableAll
-        );
+        echo '<select name="' . esc_attr($name) . '" id="' . esc_attr($id) . '"'
+            . disabled($fieldIsPro && ! Plugin::isPro(), true, false)
+            . '>';
 
         foreach ($args['dropdown_options'] as $optValue => $optData)
         {
@@ -374,19 +478,15 @@ abstract class Config
                 $optPro   = false;
             }
 
-            $disableOpt = ($optPro && ! Plugin::isPro()) ? ' disabled' : '';
-
-            $suffix = ($optPro && ! Plugin::isPro())
-                ? ' <small>(Pro)</small>'
-                : '';
+            $suffix = ($optPro && ! Plugin::isPro()) ? '<small>(Pro)</small>' : '';
 
             printf(
                 '<option value="%s"%s%s>%s%s</option>',
-                esc_attr($optValue),
+                esc_attr((string) $optValue),
                 selected($value, $optValue, false),
-                $disableOpt,
+                disabled($optPro && ! Plugin::isPro(), true, false),
                 esc_html($optLabel),
-                $suffix
+                $suffix ? wp_kses($suffix, array('small' => array())) : ''
             );
         }
 
@@ -399,13 +499,9 @@ abstract class Config
 
         if (! empty($args['description']))
         {
-            printf(
-                '<p class="description">%s</p>',
-                wp_kses_post($args['description'])
-            );
+            echo '<p class="description">' . wp_kses_post($args['description']) . '</p>';
         }
     }
-
     public function render_checkbox_list($args)
     {
         if (empty($args['checkbox_options']))
@@ -417,11 +513,16 @@ abstract class Config
 
         echo '<div class="cegg-checkboxgroup">';
 
+        // value => note: shown checked and disabled, because something else
+        // keeps them on. A disabled box is not submitted, so the stored value
+        // stays whatever the user chose.
+        $locked = isset($args['locked_options']) && is_array($args['locked_options']) ? $args['locked_options'] : array();
+
         if ($args['checkbox_options'] && is_array($args['checkbox_options']))
         {
             foreach ($args['checkbox_options'] as $value => $name)
             {
-                if (in_array($value, $args['value']))
+                if (isset($locked[$value]) || in_array($value, (array) $args['value']))
                 {
                     $checked = ' checked="checked" ';
                 }
@@ -437,8 +538,12 @@ abstract class Config
                     . esc_attr($args['label_for'] . '-' . $value), '"';
                 if ($checked)
                     echo ' checked="checked" ';
+                if (isset($locked[$value]))
+                    echo ' disabled="disabled" ';
                 echo ' value="' . esc_attr($value) . '" />';
                 echo ' ' . esc_html($name);
+                if (isset($locked[$value]))
+                    echo ' <span class="description">(' . esc_html($locked[$value]) . ')</span>';
                 echo '</label>';
                 echo '</div>';
             }
@@ -509,76 +614,31 @@ abstract class Config
                 continue;
             }
 
-            if (!is_array($value))
+            // Preserve the historical quirk: a validator declared as a bare
+            // (non-array) value skips the option entirely without writing out.
+            $validator = $this->get_validator($option);
+            if ($validator && !is_array($validator))
             {
-                $value = trim($value);
+                continue;
             }
-            if ($validator = $this->get_validator($option))
+
+            $res = $this->evaluateOptionValidators($option, $value);
+            if (!$res['ok'])
             {
-                if (!is_array($validator))
+                \add_settings_error($option, $option, wp_kses_post((string) $res['error']));
+                $value = $this->get_current($option);
+                if (!empty($res['when']))
                 {
-                    continue;
-                }
-                foreach ($validator as $v)
-                {
-                    if (!is_array($v))
+                    // A condition list ('is_active' => 1, 'api_mode' => ...) resets each field it names.
+                    foreach (is_array($res['when']) ? array_keys($res['when']) : array($res['when']) as $when_option)
                     {
-                        if ($v == 'allow_empty')
-                        {
-                            if ($value === '')
-                            {
-                                break;
-                            }
-                            else
-                            {
-                                continue;
-                            }
-                        }
-
-                        // filter
-                        $value = call_user_func($v, $value);
-                    }
-                    else
-                    {
-                        // check 'when' condition
-                        if (!empty($v['when']))
-                        {
-                            $when_value = $this->get_submitted_value($v['when']);
-                            if (!$when_value)
-                            {
-                                continue;
-                            }
-                        }
-
-                        if (!empty($v['type']) && $v['type'] == 'filter')
-                        {
-                            // filter
-                            $value = call_user_func($v['call'], $value);
-                        }
-                        else
-                        {
-                            // validator
-                            if (empty($v['arg']))
-                            {
-                                $res = call_user_func($v['call'], $value);
-                            }
-                            else
-                            {
-                                $res = call_user_func($v['call'], $value, $v['arg']);
-                            }
-                            if (!$res)
-                            {
-                                \add_settings_error($option, $option, $v['message']);
-                                $value = $this->get_current($option);
-                                if (!empty($v['when']))
-                                {
-                                    $this->out[$v['when']] = $this->get_current($v['when']);
-                                }
-                                break;
-                            }
-                        } // .validator
+                        $this->out[$when_option] = $this->get_current($when_option);
                     }
                 }
+            }
+            else
+            {
+                $value = $res['value'];
             }
             $this->out[$option] = $value;
         }
@@ -586,9 +646,197 @@ abstract class Config
         return $this->out;
     }
 
+    /**
+     * Runs the filter/validator chain for a single option against the current
+     * submitted-value context ($this->input / $this->out), with NO side effects
+     * (no add_settings_error, no is_active reverts). This is the shared core of
+     * the admin validate() pipeline and the agent abilities layer, so the two
+     * paths validate identically and cannot drift.
+     *
+     * @param bool $apply_filters When false, filter callbacks are skipped and
+     *   only pass/fail validators run. Dry-run callers (activation readiness,
+     *   patch validation) pass false because some filters persist data as a
+     *   side effect (e.g. saveModuleName / processLinkIndexBackfiller); a
+     *   read-only check must not trigger those. The unconditional leading
+     *   trim() is always applied (it is pure).
+     *
+     * @return array{ok: bool, value: mixed, error: ?string, when: mixed}
+     */
+    public function evaluateOptionValidators($option, $value, $apply_filters = true)
+    {
+        if (!is_array($value))
+        {
+            $value = trim($value);
+        }
+
+        $validator = $this->get_validator($option);
+        if (!$validator || !is_array($validator))
+        {
+            return array('ok' => true, 'value' => $value, 'error' => null, 'when' => null);
+        }
+
+        foreach ($validator as $v)
+        {
+            if (!is_array($v))
+            {
+                if ($v == 'allow_empty')
+                {
+                    if ($value === '')
+                    {
+                        break;
+                    }
+                    else
+                    {
+                        continue;
+                    }
+                }
+
+                // filter (function name)
+                if ($apply_filters)
+                {
+                    $value = call_user_func($v, $value);
+                }
+                continue;
+            }
+
+            // check 'when' condition
+            if (!empty($v['when']))
+            {
+                if (!$this->evaluate_when_condition($v['when']))
+                {
+                    continue;
+                }
+            }
+
+            if (!empty($v['type']) && $v['type'] == 'filter')
+            {
+                // filter
+                if ($apply_filters)
+                {
+                    $value = call_user_func($v['call'], $value);
+                }
+                continue;
+            }
+
+            // validator
+            if (empty($v['arg']))
+            {
+                $res = call_user_func($v['call'], $value);
+            }
+            else
+            {
+                $res = call_user_func($v['call'], $value, $v['arg']);
+            }
+
+            if (!$res)
+            {
+                return array(
+                    'ok' => false,
+                    'value' => $value,
+                    'error' => isset($v['message']) ? $v['message'] : sprintf(
+                        /* translators: %s: option key */
+                        __('Invalid value for "%s".', 'content-egg'),
+                        $option
+                    ),
+                    'when' => !empty($v['when']) ? $v['when'] : null,
+                );
+            }
+        }
+
+        return array('ok' => true, 'value' => $value, 'error' => null, 'when' => null);
+    }
+
+    /**
+     * Agent-abilities entry point: validate a partial settings patch against the
+     * current stored values WITHOUT persisting and WITHOUT admin side effects.
+     * `when` conditions resolve against current values overlaid with the patch,
+     * so activation-gated requirements evaluate correctly. Filters are not run
+     * (see evaluateOptionValidators); callers own their own sanitization.
+     *
+     * @return array{values: array, errors: array<string,string>}
+     */
+    public function validatePatchValues(array $patch)
+    {
+        $saved_input = $this->input;
+        $saved_out = $this->out;
+
+        $this->input = array_merge($this->getOptionValues(), $patch);
+        $this->out = array();
+
+        $values = array();
+        $errors = array();
+        foreach ($patch as $key => $value)
+        {
+            $key = (string) $key;
+            if (!$this->option_exists($key))
+            {
+                continue;
+            }
+            $res = $this->evaluateOptionValidators($key, $value, false);
+            if ($res['ok'])
+            {
+                $values[$key] = $res['value'];
+                $this->out[$key] = $res['value'];
+            }
+            else
+            {
+                $errors[$key] = (string) $res['error'];
+            }
+        }
+
+        $this->input = $saved_input;
+        $this->out = $saved_out;
+
+        return array('values' => $values, 'errors' => $errors);
+    }
+
+    /**
+     * Agent-abilities entry point: the options that currently BLOCK activation,
+     * i.e. what the admin validate() pipeline would use to snap is_active back
+     * to 0 when the module is turned on. Empty array => safe to activate.
+     *
+     * Mirrors the two admin activation gates: the is_active field's own
+     * requirement validator, and any field whose conditional (`when`) validator
+     * fails once is_active = 1 (e.g. a required API key). Read-only: filters are
+     * not run.
+     *
+     * @return array<string,string> option key => reason message
+     */
+    public function getActivationBlockers()
+    {
+        $saved_input = $this->input;
+        $saved_out = $this->out;
+
+        $this->input = array_merge($this->getOptionValues(), array('is_active' => 1));
+        $this->out = array();
+
+        $blockers = array();
+        foreach (array_keys($this->options()) as $option)
+        {
+            $option = (string) $option;
+            $value = ($option === 'is_active') ? 1 : $this->get_current($option);
+            $res = $this->evaluateOptionValidators($option, $value, false);
+            if ($res['ok'])
+            {
+                continue;
+            }
+            // is_active's own validator (requirement check), or a conditional
+            // validator that only fires because the module is being activated.
+            if ($option === 'is_active' || !empty($res['when']))
+            {
+                $blockers[$option] = (string) $res['error'];
+            }
+        }
+
+        $this->input = $saved_input;
+        $this->out = $saved_out;
+
+        return $blockers;
+    }
+
     public function is_checkbox($option)
     {
-        if ($this->options[$option]['callback'][1] == 'render_checkbox')
+        if (isset($this->options[$option]['callback'][1]) && $this->options[$option]['callback'][1] == 'render_checkbox')
         {
             return true;
         }
@@ -612,9 +860,14 @@ abstract class Config
             $out = $this->out;
         }
 
-        if (!$this->option_exists($option))
+        if (! $this->option_exists($option))
         {
-            throw new \Exception('Options "' . $option . '" does not exists.');
+            throw new \Exception(
+                sprintf(
+                    'Options "%s" does not exist.',
+                    esc_html($option)
+                )
+            );
         }
 
         if (!isset($input[$option]) && $this->is_checkbox($option))
@@ -624,7 +877,12 @@ abstract class Config
 
         if (!isset($input[$option]))
         {
-            throw new \Exception('Options "' . $option . '" does not exists.');
+            throw new \Exception(
+                sprintf(
+                    'Options "%s" does not exist.',
+                    esc_html($option)
+                )
+            );
         }
 
         if (isset($out[$option]))
@@ -653,6 +911,59 @@ abstract class Config
         return $result;
     }
 
+    /**
+     * Machine-readable option metadata for the agent abilities layer:
+     * plain-text titles/descriptions, defaults, sections and choice lists —
+     * no HTML, no render callbacks.
+     */
+    public function getOptionsMeta()
+    {
+        $meta = array();
+        foreach ($this->options() as $key => $def)
+        {
+            $entry = array(
+                'title' => isset($def['title']) ? \wp_strip_all_tags((string) $def['title']) : (string) $key,
+                'default' => isset($def['default']) ? $def['default'] : '',
+            );
+
+            if (!empty($def['description']) && is_string($def['description']))
+            {
+                $description = preg_replace('/<br\s*\/?>/i', ' ', $def['description']);
+                $description = trim((string) preg_replace('/\s+/u', ' ', \wp_strip_all_tags($description)));
+                $entry['description'] = \ContentEgg\application\helpers\TextHelper::truncate($description, 160);
+            }
+
+            if (isset($def['section']))
+            {
+                $entry['section'] = \wp_strip_all_tags((string) $def['section']);
+            }
+
+            foreach (array('dropdown_options', 'checkbox_options') as $choices_key)
+            {
+                if (isset($def[$choices_key]) && is_array($def[$choices_key]))
+                {
+                    $entry['choices'] = array_map(static function ($label)
+                    {
+                        return \wp_strip_all_tags((string) $label);
+                    }, $def[$choices_key]);
+                }
+            }
+
+            if (isset($def['callback']))
+            {
+                $callback_name = is_array($def['callback']) ? end($def['callback']) : $def['callback'];
+                if ($callback_name === 'render_password')
+                {
+                    $entry['is_password'] = true;
+                }
+            }
+
+            $meta[$key] = $entry;
+        }
+
+        return $meta;
+    }
+
     protected function render_help_icon($args)
     {
         if (!empty($args['help_url']))
@@ -679,8 +990,95 @@ abstract class Config
     public static function updateOption($option, $value, $slug)
     {
         $options = get_option($slug, []);
+
+        // A site that has never saved its settings holds '' (see __construct()).
+        if (!is_array($options))
+            $options = [];
+
         $options[$option] = $value;
 
         return update_option($slug, $options);
+    }
+
+    /**
+     * Evaluates validator "when" condition(s).
+     *
+     * Supported formats:
+     * 1) string: 'is_active' (truthy check of that submitted field)
+     * 2) array:  ['api_mode' => 'creators'] (field == value)
+     * 3) array:  ['is_active' => 1, 'api_mode' => 'creators'] (AND)
+     * 4) array:  ['api_mode' => ['paapi5', 'auto']] (field in list)
+     *
+     * @param mixed $when
+     * @return bool
+     */
+    protected function evaluate_when_condition($when)
+    {
+        // Backward-compatible: string field name means "truthy"
+        if (is_string($when))
+        {
+            $when_value = $this->get_submitted_value($when);
+            return (bool) $when_value;
+        }
+
+        // New: associative array means field === expected (AND across all pairs)
+        if (is_array($when))
+        {
+            foreach ($when as $field => $expected)
+            {
+                $actual = $this->get_submitted_value($field);
+
+                // expected === true => require truthy
+                if ($expected === true)
+                {
+                    if (!(bool) $actual)
+                    {
+                        return false;
+                    }
+                    continue;
+                }
+
+                // expected === false => require falsy
+                if ($expected === false)
+                {
+                    if ((bool) $actual)
+                    {
+                        return false;
+                    }
+                    continue;
+                }
+
+                // expected is array => actual must be in list
+                if (is_array($expected))
+                {
+                    // Compare as strings to avoid '1' vs 1 issues
+                    $actual_str = is_scalar($actual) ? (string) $actual : '';
+                    $expected_strs = array();
+                    foreach ($expected as $e)
+                    {
+                        $expected_strs[] = is_scalar($e) ? (string) $e : '';
+                    }
+                    if (!in_array($actual_str, $expected_strs, true))
+                    {
+                        return false;
+                    }
+                    continue;
+                }
+
+                // Scalar expected => compare as strings (safe for posted form values)
+                $expected_str = is_scalar($expected) ? (string) $expected : '';
+                $actual_str   = is_scalar($actual) ? (string) $actual : '';
+
+                if ($actual_str !== $expected_str)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        // Unknown format: fail closed (don’t run validator)
+        return false;
     }
 }

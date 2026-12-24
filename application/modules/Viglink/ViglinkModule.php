@@ -9,19 +9,22 @@ use ContentEgg\application\libs\viglink\ViglinkApi;
 use ContentEgg\application\components\ContentProduct;
 use ContentEgg\application\admin\PluginAdmin;
 use ContentEgg\application\helpers\TextHelper;
-use ContentEgg\application\components\LinkHandler;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\components\LinkHandler;;
 
 /**
  * ViglinkModule class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ViglinkModule extends AffiliateParserModule
 {
+    public function isGtinSearchAllowed()
+    {
+        return true;
+    }
+
 
 	private $api_client = null;
 
@@ -291,6 +294,20 @@ class ViglinkModule extends AffiliateParserModule
 			'Tractor Supply' => 'tractorsupply.com',
 			'JCPenney' => 'jcpenney.com',
 			'Verizon' => 'verizon.com',
+			'Target' => 'target.com',
+			'The Home Depot' => 'homedepot.com',
+			'Lowe\'s' => 'lowes.com',
+			'Ace Hardware' => 'acehardware.com',
+			'Wayfair' => 'wayfair.com',
+			'REI' => 'rei.com',
+			'Scheels' => 'scheels.com',
+			'Sur La Table' => 'surlatable.com',
+			'Crate & Barrel' => 'crateandbarrel.com',
+			'WebstaurantStore' => 'webstaurantstore.com',
+			'Blain Farm & Fleet' => 'farmandfleet.com',
+			'MidwayUSA' => 'midwayusa.com',
+			'Public Lands' => 'publiclands.com',
+			'Barnes and Noble' => 'barnesandnoble.com',
 		);
 
 		return \apply_filters('cegg_viglink_merchant2domain', $m2d);

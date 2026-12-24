@@ -7,21 +7,25 @@ defined('\ABSPATH') || exit;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\components\ContentProduct;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\components\ProductScanState;
+use ContentEgg\application\components\ProductIndexer;
+use ContentEgg\application\helpers\ArrayHelper;
 
 /**
  * ProductModel class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ProductModel extends Model
 {
 
-    const TRANSIENT_LAST_SYNC_DATE = 'cegg_products_last_sync';
     const PRODUCTS_TTL = 3600;
+
+    /** Bump to force one background rebuild on update (see maybeScanProducts()). */
+    const INDEX_VERSION = 2;
+    const INDEX_VERSION_OPTION = 'cegg_product_index_version';
 
     public function tableName()
     {
@@ -47,6 +51,7 @@ class ProductModel extends Model
                     title text,
                     img text,
                     url text,
+                    domain varchar(255) DEFAULT NULL,
                     PRIMARY KEY  (id),
                     KEY uid (unique_id(80),module_id(30)),
                     KEY post_id (post_id)
@@ -70,7 +75,7 @@ class ProductModel extends Model
 
     public function scanProducts()
     {
-        global $wpdb;                 // or $db = $this->getDb();
+        global $wpdb;
         $per_page  = 100;
         $meta_keys = $this->getCeMetaKeys();
 
@@ -110,7 +115,7 @@ class ProductModel extends Model
         }
     }
 
-    private function getCeMetaKeys()
+    public function getCeMetaKeys()
     {
         $module_ids = array_keys(ModuleManager::getInstance()->getAffiliateParsers(true, true));
         $meta_keys = array();
@@ -122,23 +127,51 @@ class ProductModel extends Model
         return $meta_keys;
     }
 
+    /**
+     * The table is kept current by ProductIndexer. A full rebuild runs inline only
+     * when forced (the admin "Scan" button); otherwise a stale index is rebuilt in
+     * the background and the request never waits for it.
+     */
     public function maybeScanProducts($forced = false)
     {
-        if (!$this->getLastSync() || $forced)
+        if ($forced)
         {
             $this->truncateTable();
             ProductModel::model()->scanProducts();
-            \set_transient(self::TRANSIENT_LAST_SYNC_DATE, time(), self::PRODUCTS_TTL);
+            ProductScanState::touch();
+            $this->markIndexCurrent();
 
             return true;
         }
 
+        if (!$this->isIndexCurrent())
+            ProductIndexer::scheduleRebuild();
+
         return false;
+    }
+
+    public function isIndexCurrent(): bool
+    {
+        return (int) \get_option(self::INDEX_VERSION_OPTION, 0) === self::INDEX_VERSION;
+    }
+
+    public function markIndexCurrent(): void
+    {
+        \update_option(self::INDEX_VERSION_OPTION, self::INDEX_VERSION, false);
+    }
+
+    public function deleteFor(int $post_id, ?string $module_id = null): void
+    {
+        $where = array('post_id = %d', array($post_id));
+        if ($module_id !== null)
+            $where = array('post_id = %d AND module_id = %s', array($post_id, $module_id));
+
+        $this->deleteAll($where);
     }
 
     public function getLastSync()
     {
-        return \get_transient(self::TRANSIENT_LAST_SYNC_DATE);
+        return ProductScanState::get();
     }
 
     private function processProducts(array $metas)
@@ -146,18 +179,14 @@ class ProductModel extends Model
         $all_products = array();
         foreach ($metas as $meta)
         {
-            if (!$data = @unserialize($meta->meta_value))
+            // null for corrupted data
+            if (!$data = ArrayHelper::unserializeArray($meta->meta_value))
             {
                 continue;
             }
 
-            // corrupted data?
-            if (!is_array($data))
-            {
-                continue;
-            }
-
-            $all_products = array_merge($all_products, $this->processModuleData($data, $meta));
+            $module_id = str_replace(ContentManager::META_PREFIX_DATA, '', $meta->meta_key);
+            $all_products = array_merge($all_products, $this->rowsForModuleData($data, (int) $meta->post_id, $module_id, (int) $meta->meta_id));
         }
         if ($all_products)
         {
@@ -165,7 +194,7 @@ class ProductModel extends Model
         }
     }
 
-    private function processModuleData(array $data, $meta)
+    public function rowsForModuleData(array $data, int $post_id, string $module_id, int $meta_id): array
     {
         $products = array();
         foreach ($data as $unique_id => $d)
@@ -184,6 +213,7 @@ class ProductModel extends Model
                 'title' => '',
                 'img' => '',
                 'url' => '',
+                'domain' => '',
             );
             foreach ($product as $k => $v)
             {
@@ -218,9 +248,9 @@ class ProductModel extends Model
             $product['id'] = null;
             $product['create_date'] = \current_time('mysql');
             $product['unique_id'] = $d['unique_id'];
-            $product['module_id'] = str_replace(ContentManager::META_PREFIX_DATA, '', $meta->meta_key);
-            $product['meta_id'] = $meta->meta_id;
-            $product['post_id'] = $meta->post_id;
+            $product['module_id'] = $module_id;
+            $product['meta_id'] = $meta_id;
+            $product['post_id'] = $post_id;
 
             $products[] = $product;
         }

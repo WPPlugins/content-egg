@@ -5,21 +5,22 @@ namespace ContentEgg\application\admin;
 defined('\ABSPATH') || exit;
 
 use ContentEgg\application\models\PriceAlertModel;
+use ContentEgg\application\helpers\ArrayHelper;
 use ContentEgg\application\helpers\FileHelper;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\ContentManager;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\AdminHelper;
-use ContentEgg\application\helpers\LogoHelper;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\helpers\LogoHelper;;
+use ContentEgg\application\components\ShopStore;
+use ContentEgg\application\components\ShopMigration;
 
 /**
  * ToolsController class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link httsp://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ToolsController
 {
@@ -66,6 +67,8 @@ class ToolsController
             'offer-urls-export'       => 'actionOfferUrlsExport',
             'feed-export'             => 'actionFeedDataExport',
             'feed-reset'             => 'actionFeedDataReset',
+            'feed-cache-clear'        => 'actionFeedCacheClear',
+            'feed-reschedule'         => 'actionFeedReschedule',
             'export-module-settings'  => 'actionExportModuleSettings',
             'import-module-settings'  => 'actionImportModuleSettings',
             'export-plugin-settings'  => 'actionExportPluginSettings',
@@ -83,6 +86,46 @@ class ToolsController
         call_user_func([$this, $routes[$action]]);
     }
 
+    /**
+     * The export keeps its column order for the sheets that read it by
+     * position: the original columns, the two links, then the columns the
+     * table gained later.
+     */
+    public static function subscriberCsvLine(array $subscriber): array
+    {
+        $original = array('id', 'unique_id', 'module_id', 'post_id', 'create_date', 'complet_date', 'price', 'start_price', 'price_factor');
+
+        $csv_line = array();
+        $csv_line['email'] = $subscriber['email'];
+        $csv_line['status'] = PriceAlertModel::getStatus($subscriber['status']);
+
+        foreach ($original as $key)
+        {
+            if (array_key_exists($key, $subscriber))
+                $csv_line[$key] = $subscriber[$key];
+        }
+
+        $csv_line['unsubscribe_url'] = \add_query_arg(array(
+            'ceggaction' => 'unsubscribe',
+            'email' => urlencode($subscriber['email']),
+            'key' => urlencode($subscriber['activkey']),
+        ), \get_site_url());
+        $csv_line['delete_url'] = \add_query_arg(array(
+            'ceggaction' => 'delete',
+            'email' => urlencode($subscriber['email']),
+            'key' => urlencode($subscriber['activkey']),
+        ), \get_site_url());
+
+        $ignore_fields = array_merge($original, array('activkey', 'email', 'status'));
+        foreach ($subscriber as $key => $value)
+        {
+            if (!in_array($key, $ignore_fields, true))
+                $csv_line[$key] = $value;
+        }
+
+        return $csv_line;
+    }
+
     private function actionSubscribersExport()
     {
         if (!\current_user_can('administrator'))
@@ -94,36 +137,9 @@ class ToolsController
         $subscribers = $total_price_alerts = PriceAlertModel::model()->findAll($where);
 
         $csv_arr = array();
-        $ignore_fields = array('activkey', 'email', 'status');
         foreach ($subscribers as $subscriber)
-        {
-            $csv_line = array();
-            $csv_line['email'] = $subscriber['email'];
-            $csv_line['status'] = PriceAlertModel::getStatus($subscriber['status']);
+            $csv_arr[] = self::subscriberCsvLine($subscriber);
 
-            foreach ($subscriber as $key => $s)
-            {
-                if (in_array($key, $ignore_fields))
-                    continue;
-                $csv_line[$key] = $s;
-            }
-
-            $unsubscribe_all_url = \add_query_arg(array(
-                'ceggaction' => 'unsubscribe',
-                'email' => urlencode($subscriber['email']),
-                'key' => urlencode($subscriber['activkey']),
-            ), \get_site_url());
-            $delete_url = \add_query_arg(array(
-                'ceggaction' => 'delete',
-                'email' => urlencode($subscriber['email']),
-                'key' => urlencode($subscriber['activkey']),
-            ), \get_site_url());
-
-            $csv_line['unsubscribe_url'] = $unsubscribe_all_url;
-            $csv_line['delete_url'] = $delete_url;
-
-            $csv_arr[] = $csv_line;
-        }
         $filename = 'subscribers-' . date('d-m-Y') . '.csv';
         FileHelper::sendDownloadHeaders($filename);
         echo FileHelper::array2Csv($csv_arr); // phpcs:ignore
@@ -136,7 +152,7 @@ class ToolsController
             die('You do not have permission to view this page.');
 
         if (isset($_GET['module']))
-            $module_id = TextHelper::clear(\sanitize_text_field(wp_unslash($_GET['module'])));
+            $module_id = TextHelper::clearModuleId(\sanitize_text_field(wp_unslash($_GET['module'])));
         else
             die('Module param can not be empty.');
 
@@ -152,7 +168,7 @@ class ToolsController
         $csv_arr = array();
         foreach ($results as $result)
         {
-            if (!$data = unserialize($result['meta_value']))
+            if (!$data = ArrayHelper::unserializeArray($result['meta_value']))
                 continue;
 
             $csv_line = array();
@@ -181,7 +197,7 @@ class ToolsController
             die('You do not have permission to view this page.');
 
         if (isset($_GET['module']))
-            $module_id = TextHelper::clear(\sanitize_text_field(wp_unslash($_GET['module'])));
+            $module_id = TextHelper::clearModuleId(\sanitize_text_field(wp_unslash($_GET['module'])));
         else
             die('Module param can not be empty.');
 
@@ -215,7 +231,7 @@ class ToolsController
             die('You do not have permission to view this page.');
 
         if (isset($_GET['module']))
-            $module_id = TextHelper::clear(\sanitize_text_field(wp_unslash($_GET['module'])));
+            $module_id = TextHelper::clearModuleId(\sanitize_text_field(wp_unslash($_GET['module'])));
         else
             die('Module param can not be empty.');
 
@@ -229,10 +245,71 @@ class ToolsController
 
         $config = $module->getConfigInstance();
         $is_active = $config->option('is_active');
+        $module->requestForceRefresh();
         $module->refreshFeedData($is_active);
 
         $redirect_url = admin_url(sprintf('admin.php?page=content-egg-modules--%s', $module_id));
         $redirect_url = AdminNotice::add2Url($redirect_url, 'feed_reseted', 'success');
+
+        AdminHelper::redirect($redirect_url);
+    }
+
+    private function actionFeedCacheClear()
+    {
+        if (!\current_user_can('administrator'))
+            die('You do not have permission to view this page.');
+
+        if (isset($_GET['module']))
+            $module_id = TextHelper::clearModuleId(\sanitize_text_field(wp_unslash($_GET['module'])));
+        else
+            die('Module param can not be empty.');
+
+        if (!ModuleManager::getInstance()->moduleExists($module_id))
+            die('The module does not exist.');
+
+        $module = ModuleManager::getInstance()->factory($module_id);
+
+        if (!$module->isFeedModule())
+            die('This module does not support feed cache.');
+
+        $module->feedFileCache()->delete();
+
+        $redirect_url = admin_url(sprintf('admin.php?page=content-egg-modules--%s', $module_id));
+        $redirect_url = AdminNotice::add2Url($redirect_url, 'feed_cache_cleared', 'success');
+
+        AdminHelper::redirect($redirect_url);
+    }
+
+    private function actionFeedReschedule()
+    {
+        if (!\current_user_can('administrator'))
+            die('You do not have permission to view this page.');
+
+        if (isset($_GET['module']))
+            $module_id = TextHelper::clearModuleId(\sanitize_text_field(wp_unslash($_GET['module'])));
+        else
+            die('Module param can not be empty.');
+
+        if (!ModuleManager::getInstance()->moduleExists($module_id))
+            die('The module does not exist.');
+
+        $module = ModuleManager::getInstance()->factory($module_id);
+
+        if (!$module->isFeedModule())
+            die('This module does not support feed sync.');
+
+        $redirect_url = admin_url(sprintf('admin.php?page=content-egg-modules--%s', $module_id));
+
+        // An import can start between rendering the button and clicking it.
+        if ($module->isImportInProgress())
+        {
+            $redirect_url = AdminNotice::add2Url($redirect_url, 'feed_sync_in_progress', 'warning');
+        }
+        else
+        {
+            $module->rescheduleImport();
+            $redirect_url = AdminNotice::add2Url($redirect_url, 'feed_sync_scheduled', 'success');
+        }
 
         AdminHelper::redirect($redirect_url);
     }
@@ -265,6 +342,7 @@ class ToolsController
         header('Content-Disposition: attachment; filename="' . $filename . '"');
         header('Content-Length: ' . strlen($json));
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo $json;
         exit;
     }
@@ -316,6 +394,10 @@ class ToolsController
 
         $settings[GeneralConfig::getInstance()->option_name()] = GeneralConfig::getInstance()->getOptionValues();
 
+        // Shops live outside the settings option, so they are not in
+        // getOptionValues() and would silently not travel with an export.
+        $settings[ShopStore::OPTION] = ShopStore::all();
+
         $json = wp_json_encode($settings, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
 
         if (false === $json)
@@ -335,6 +417,7 @@ class ToolsController
         header('Content-Disposition: attachment; filename="' . $filename . '"');
         header('Content-Length: ' . strlen($json));
 
+        // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         echo $json;
         exit;
     }
@@ -367,6 +450,27 @@ class ToolsController
 
         if (GeneralConfig::getInstance()->importOptions($settings))
         {
+            if (isset($settings[ShopStore::OPTION]) && is_array($settings[ShopStore::OPTION]))
+            {
+                $shops = array();
+                foreach ($settings[ShopStore::OPTION] as $shop)
+                {
+                    if (!is_array($shop))
+                        continue;
+
+                    if ($shop = ShopStore::sanitizeShop($shop))
+                        $shops[$shop['domain']] = $shop;
+                }
+
+                ShopStore::replaceAll($shops);
+            }
+
+            // A pre-95 export file carries merchant_names / merchants instead,
+            // and importOptions() has just written them back into the settings
+            // row. Re-fold, or the import lands as a site with no shops at all.
+            \delete_option(ShopStore::OPTION_MIGRATED);
+            ShopMigration::maybeRun();
+
             $redirect_url = AdminNotice::add2Url($redirect_url, 'plugin_settings_imported', 'success');
         }
         else

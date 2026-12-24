@@ -5,7 +5,7 @@ use ContentEgg\application\helpers\TemplateHelper;
 
 ?>
 
-<div class="cegg-list-card cegg-card <?php echo $i < count($items) - 1 ? ' mb-3' : ''; ?><?php TemplateHelper::border($params); ?>">
+<div class="cegg-list-card cegg-card position-relative <?php echo $i < count($items) - 1 ? ' mb-3' : ''; ?><?php TemplateHelper::border($params); ?>">
 
     <?php if ($this->isVisible('number', false)): ?>
         <div class="position-absolute top-50 z-3 start-0 translate-middle">
@@ -58,6 +58,19 @@ use ContentEgg\application\helpers\TemplateHelper;
                     </div>
                 <?php endif; ?>
 
+                <?php if ($this->isVisible('cashback') && TemplateHelper::getCashbackStr($item)): ?>
+                    <div class="cegg-card-cashback text-success small pt-1">
+                        <?php TemplateHelper::cashback($item); ?>
+                    </div>
+                <?php endif; ?>
+
+                <?php // The wide column, beside the promo - the price column it used
+                      // to sit in is the narrowest part of the row while this one has
+                      // room to spare. ?>
+                <?php if ($coupon = $this->couponChip()): ?>
+                    <div class="cegg-coupon-wrap"><?php TemplateHelper::couponChip($item, $coupon, $params); ?></div>
+                <?php endif; ?>
+
                 <?php if ($this->isVisible('description', false)): ?>
                     <div class="cegg-desc-small card-text small lh-sm  pt-3"><?php echo \wp_kses_post($item['description']); ?></div>
                 <?php endif; ?>
@@ -78,6 +91,11 @@ use ContentEgg\application\helpers\TemplateHelper;
                             <?php TemplateHelper::price($item); ?>
                         </div>
                     </div>
+                    <?php if ($this->isVisible('shipping_cost', false)): ?>
+                        <div class="cegg-shipping-cost pt-2 small text-body-secondary">
+                            <?php TemplateHelper::shippingCost($item); ?>
+                        </div>
+                    <?php endif; ?>
                     <div class="hstack justify-content-md-center gap-2">
 
                         <?php if ($this->isVisible('prime', false)): ?>
@@ -86,9 +104,15 @@ use ContentEgg\application\helpers\TemplateHelper;
                             </div>
                         <?php endif; ?>
 
-                        <?php if ($this->isVisible('stock_status', false)): ?>
+                        <?php $condition_label = TemplateHelper::conditionLabel($item); ?>
+                        <?php if ($this->isVisible('stock_status', false) || $condition_label !== ''): ?>
                             <div class="cegg-stock-status pt-2 small">
-                                <?php TemplateHelper::stockStatus($item); ?>
+                                <?php if ($this->isVisible('stock_status', false)): ?>
+                                    <?php TemplateHelper::stockStatus($item); ?>
+                                <?php endif; ?>
+                                <?php if ($condition_label !== ''): ?>
+                                    <span class="cegg-condition badge badge-secondary text-bg-secondary rounded-0"><?php echo esc_html($condition_label); ?></span>
+                                <?php endif; ?>
                             </div>
                         <?php endif; ?>
 
@@ -98,15 +122,37 @@ use ContentEgg\application\helpers\TemplateHelper;
             <?php endif; ?>
 
             <?php if ($this->isVisible('button')): ?>
-                <div class="cegg-card-button pt-3">
-                    <div class="d-grid"><?php TemplateHelper::button($item, $params, array('class' => 'stretched-link')); ?></div>
+                <?php $variants = TemplateHelper::getButtonVariants($item, $params); ?>
+
+                <div class="cegg-card-button pt-3 position-static">
+                    <div class="d-grid<?php echo count($variants) > 1 ? ' gap-2' : ''; ?> position-static">
+                        <?php foreach ($variants as $idx => $pair): ?>
+                            <?php list($btnItem, $btnParams) = $pair; ?>
+
+                            <?php
+                            if ($idx === 0)
+                            {
+                                // primary action stretches over the whole card
+                                $attrs = array('class' => 'stretched-link');
+                            }
+                            else
+                            {
+                                // keep secondary action clickable above stretched overlay
+                                $attrs = array('class' => 'position-relative z-3 pe-auto');
+                            }
+
+                            TemplateHelper::button($btnItem, $btnParams, $attrs);
+                            ?>
+                        <?php endforeach; ?>
+                    </div>
                 </div>
+
             <?php else: ?>
                 <?php TemplateHelper::link(' ', $item, $params, array('class' => 'stretched-link')); ?>
             <?php endif; ?>
 
             <?php if ($this->isVisible('shop_info')) : ?>
-                <div class="position-relative fs-6 z-3 small text-truncate">
+                <div class="position-relative mt-1 fs-6 z-3 small text-truncate">
                     <small><?php TemplateHelper::shopInfo($item); ?></small>
                 </div>
             <?php elseif ($this->isVisible('merchant')): ?>
@@ -115,6 +161,10 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </div>
             <?php endif; ?>
 
+            <?php // Fallback only: with no title column there is nowhere else. ?>
+            <?php if (!$this->isVisible('title') && ($coupon = $this->couponChip())): ?>
+                <div class="cegg-coupon-wrap"><?php TemplateHelper::couponChip($item, $coupon, $params, true); ?></div>
+            <?php endif; ?>
             <?php if ($this->isVisible('coupons', false)) : ?>
                 <div class="position-relative fs-6 z-3 small text-truncate">
                     <small><?php TemplateHelper::coupons($item); ?></small>

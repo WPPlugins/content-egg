@@ -4,24 +4,26 @@ namespace ContentEgg\application\admin;
 
 defined('\ABSPATH') || exit;
 
+use ContentEgg\application\admin\import\PresetRepository;
 use ContentEgg\application\components\ModuleManager;
 use ContentEgg\application\helpers\TextHelper;
 use ContentEgg\application\components\ContentManager;
+use ContentEgg\application\components\ProductDataService;
 use ContentEgg\application\components\ContentProduct;
+use ContentEgg\application\components\matching\OfferDecisions;
 use ContentEgg\application\components\ContentCoupon;
 use ContentEgg\application\components\ExtraData;
 use ContentEgg\application\components\LManager;
+use ContentEgg\application\helpers\ClickStatsHelper;
 use ContentEgg\application\Plugin;
-
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+use ContentEgg\application\ProductManagerLoader;
 
 /**
  * EggMetabox class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class EggMetabox
 {
@@ -34,7 +36,6 @@ class EggMetabox
             return;
 
         \add_action('wp_ajax_cegg_update_products', array($this, 'ajaxUpdateProducts'));
-
         \add_action('add_meta_boxes', array($this, 'addMetabox'));
         \add_action('save_post', array($this, 'saveMeta'));
     }
@@ -54,6 +55,14 @@ class EggMetabox
         if (!in_array($post_type, GeneralConfig::getInstance()->option('post_types')))
             return;
 
+        // One-writer rule: whenever a React presentation is active (sidebar or
+        // full workspace) the React Product Manager owns product management on
+        // every CE screen, so the Angular metabox does not register. Only the
+        // deprecated "metabox" mode (and any unrecognized/legacy value, which
+        // ProductManagerLoader::mode() normalizes to "metabox") renders Angular.
+        if (ProductManagerLoader::mode() !== 'metabox')
+            return;
+
         if (!ModuleManager::getInstance()->getModules(true))
         {
             \add_meta_box('content_meta_box', 'Content Egg', array($this, 'renderBlankMetabox'), $post_type, 'normal', 'high');
@@ -63,7 +72,7 @@ class EggMetabox
         $this->metadataInit();
         $title = 'Content Egg';
         if (Plugin::isFree())
-            $title .= '&nbsp;&nbsp;&nbsp;<a target="_blank" href="' . Plugin::pluginSiteUrl() . '">' . __('Upgrade to PRO Version', 'content-egg') . '</a>';
+            $title .= '&nbsp;&nbsp;&nbsp;<a target="_blank" href="' . \ContentEgg\application\Plugin::pluginPricingUrl('ce_metabox', 'go_pro_link') . '">' . __('Go PRO', 'content-egg') . '</a>';
         else
             $title .= ' Pro';
 
@@ -96,6 +105,8 @@ class EggMetabox
                 break;
         }
 
+        UnseenRejectionNotice::render((int) $post->ID);
+
         echo '<div ng-app="contentEgg" class="egg-container" id="content-egg" ng-cloak>';
         echo '<div ng-controller="ContentEggController" class="container-fluid" style="padding: 0px;">';
 
@@ -109,19 +120,21 @@ class EggMetabox
         // scroll to #module-product_id
         echo '
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        setTimeout(function() {
-            if (window.location.hash) {
-                var element = document.getElementById(window.location.hash.substring(1));
-                console.log(element);
-                if (element) {
-                    element.scrollIntoView();
-                }
+"use strict";
+document.addEventListener("DOMContentLoaded", function() {
+    setTimeout(function() {
+        if (window.location.hash) {
+            var element = document.getElementById(window.location.hash.substring(1));
+            console.log(element);
+            if (element) {
+                element.scrollIntoView();
             }
-        }, 500);
-    });
+        }
+    }, 500);
+});
 </script>
 ';
+
         echo '</div>';
         echo '</div>';
     }
@@ -135,37 +148,72 @@ class EggMetabox
     {
         global $post;
 
-        $modules = ModuleManager::getInstance()->getModules(true);
+        $post_id      = isset($post->ID) ? (int) $post->ID : 0;
+        $modules      = ModuleManager::getInstance()->getModules(true);
+        $statsEnabled = ClickStatsHelper::isEnabled();
+
+        // Warm link-id cache once for this post to speed up lookups
+        if ($statsEnabled && $post_id > 0)
+        {
+            ClickStatsHelper::warmCacheForPost($post_id);
+        }
 
         // modules data
         $init_data = array();
         $init_productGroups = array();
         foreach ($modules as $module)
         {
-            $post_meta = ContentManager::getData($post->ID, $module->getId());
+            $module_id = $module->getId();
+            $post_meta = ContentManager::getData($post_id, $module_id);
 
             if (!$post_meta || !is_array($post_meta))
                 continue;
+
+            $post_meta = ContentManager::applyBridgeMetaForModuleAdmin($post_meta, $module_id, $post_id, true);
 
             foreach ($post_meta as $key => $meta)
             {
                 if (!empty($meta['description']) && !TextHelper::isHtmlTagDetected($meta['description']))
                     $post_meta[$key]['description'] = TextHelper::br2nl($meta['description']);
 
-                if ($module->getId() == 'Coupon')
+                if ($module_id === 'Coupon')
                 {
                     if (!empty($post_meta[$key]['startDate']))
                         $post_meta[$key]['startDate'] *= 1000;
                     if (!empty($post_meta[$key]['endDate']))
                         $post_meta[$key]['endDate'] *= 1000;
                 }
-                if (!empty($meta['group']) && !in_array($meta['group'], $init_productGroups))
+
+                if (!empty($meta['group']) && !in_array($meta['group'], $init_productGroups, true))
                     $init_productGroups[] = $meta['group'];
+
+                // ---- Click stats enrichment ------------------------------------
+                // Always set numeric fields; UI will hide badges if zero.
+                $post_meta[$key]['_clicks_30d'] = 0;
+                $post_meta[$key]['_clicks']     = 0;
+
+                if ($statsEnabled && !empty($meta['unique_id']))
+                {
+                    $link_id = ClickStatsHelper::linkIdForTriplet(
+                        $post_id,
+                        (string) $module_id,
+                        (string) $meta['unique_id']
+                    );
+
+                    if ($link_id > 0)
+                    {
+                        $agg = ClickStatsHelper::aggregatesForLink($link_id);
+                        $post_meta[$key]['_clicks_30d'] = (int) ($agg['d30']  ?? 0);
+                        $post_meta[$key]['_clicks']     = (int) ($agg['total'] ?? 0);
+                    }
+                }
+                // -----------------------------------------------------------------
             }
-            $init_data[$module->getId()] = array_values($post_meta);
+
+            $init_data[$module_id] = array_values($post_meta);
         }
 
-        $init_productGroups = \apply_filters('cegg_static_product_groups', $init_productGroups, $post->ID);
+        $init_productGroups = \apply_filters('cegg_static_product_groups', $init_productGroups, $post_id);
         $init_productGroups = array_values(array_unique($init_productGroups));
 
         $this->addAppParam('initData', $init_data);
@@ -178,12 +226,12 @@ class EggMetabox
         {
             if (!$module->isParser())
                 continue;
-            $keywords_meta = \get_post_meta($post->ID, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
+            $keywords_meta = \get_post_meta($post_id, ContentManager::META_PREFIX_KEYWORD . $module->getId(), true);
             if (!$keywords_meta)
                 continue;
             $init_keywords[$module->getId()] = $keywords_meta;
 
-            $update_params_meta = \get_post_meta($post->ID, ContentManager::META_PREFIX_UPDATE_PARAMS . $module->getId(), true);
+            $update_params_meta = \get_post_meta($post_id, ContentManager::META_PREFIX_UPDATE_PARAMS . $module->getId(), true);
             if (!$update_params_meta)
                 continue;
             $init_updateParams[$module->getId()] = $update_params_meta;
@@ -230,12 +278,16 @@ class EggMetabox
 
         // ContentEgg angular application
         \wp_enqueue_style('contentegg-admin', \ContentEgg\PLUGIN_RES . '/css/admin.css', null, '' . Plugin::version());
-        // \wp_enqueue_script('angular-ui-bootstrap', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-ui-bootstrap/ui-bootstrap-tpls-2.5.0.min.js', array('angularjs'), Plugin::version);
         \wp_enqueue_script('angular-sortable', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-sortable.js', array('angularjs', 'jquery-ui-core', 'jquery-ui-widget', 'jquery-ui-mouse', 'jquery-ui-sortable'), Plugin::version);
         \wp_enqueue_script('angular-ui-tinymce', \ContentEgg\PLUGIN_RES . '/app/vendor/angular-tinymce.js', array('angularjs', 'wp-tinymce'), Plugin::version);
         \wp_enqueue_script('tinymce-code', \ContentEgg\PLUGIN_RES . '/app/vendor/tinymce-code/plugin.min.js', array('wp-tinymce'), Plugin::version);
         \wp_register_script('contentegg-metabox-app', \ContentEgg\PLUGIN_RES . '/app/app.js', array('angularjs'), Plugin::version());
         \wp_enqueue_script('contentegg-metabox-service', \ContentEgg\PLUGIN_RES . '/app/ModuleService.js', array('contentegg-metabox-app'), Plugin::version());
+        if (!PresetRepository::jsEnqueued())
+        {
+            \wp_enqueue_script('cegg-import-service', PluginAdmin::res('app/import/service.js'), ['contentegg-metabox-app'], Plugin::version(), true);
+            \wp_enqueue_script('cegg-toast-service', PluginAdmin::res('app/bs-toast.service.js'), ['contentegg-metabox-app'], Plugin::version(), true);
+        }
 
         // Bootstrap
         \wp_enqueue_style('cegg-bootstrap-admin', \ContentEgg\PLUGIN_RES . '/admin/bootstrap/css/bootstrap.css', array(), Plugin::version());
@@ -245,6 +297,7 @@ class EggMetabox
         // ContentEgg application params
         $this->addAppParam('active_modules', ModuleManager::getInstance()->getModulesIdList(true));
         $this->addAppParam('nonce', \wp_create_nonce('contentegg-metabox'));
+        $this->addAppParam('importNonce', \wp_create_nonce('cegg_import'));
 
         \wp_localize_script('contentegg-metabox-app', 'contentegg_params', $this->getAppParams());
     }
@@ -336,39 +389,40 @@ class EggMetabox
         if (!is_array($content))
             return;
 
-        $i = 0;
-        foreach ($content as $module_id => $data)
+        // The editor is a person: keeping an offer the agent rejected is their
+        // decision and clears the rejection. The form posts every module's
+        // whole list, so a rejection recorded after the form was loaded was
+        // never shown here: it is kept and its offer dropped (pages with a
+        // product passport).
+        $form_loaded_at = isset($_POST['cegg_form_loaded_at']) ? \absint(\wp_unslash($_POST['cegg_form_loaded_at'])) : 0;
+        $dropped_before = OfferDecisions::unseenDroppedCount();
+        OfferDecisions::runManual(function () use ($content, $post_id)
         {
-            $module_id = sanitize_text_field($module_id);
-            $i++;
-            if (!ModuleManager::getInstance()->moduleExists($module_id) || !ModuleManager::getInstance()->isModuleActive($module_id))
-                continue;
+            $i = 0;
+            foreach ($content as $module_id => $data)
+            {
+                $module_id = sanitize_text_field($module_id);
+                $i++;
+                if (!ModuleManager::getInstance()->moduleExists($module_id) || !ModuleManager::getInstance()->isModuleActive($module_id))
+                    continue;
 
-            $data = json_decode($data, true);
-            $data = $this->dataPrepare($data);
-            if ($i == count($content))
-                $last_iteration = true;
-            else
-                $last_iteration = false;
-            ContentManager::saveData($data, $module_id, $post_id, $last_iteration);
-        }
+                $data = json_decode($data, true);
+                $data = $this->dataPrepare($data);
+                if ($i == count($content))
+                    $last_iteration = true;
+                else
+                    $last_iteration = false;
+                ContentManager::saveData($data, $module_id, $post_id, $last_iteration);
+            }
+        }, $form_loaded_at);
+
+        // The rule stands, but the person is told on the next load of this edit screen.
+        UnseenRejectionNotice::remember((int) $post_id, OfferDecisions::unseenDroppedCount() - $dropped_before);
     }
 
-    private function dataPrepare($data)
+    private function dataPrepare($data): array
     {
-        if (!is_array($data))
-            return array();
-        foreach ($data as $i => $d)
-        {
-            foreach ($d as $key => $value)
-            {
-                if ($key == 'description' && !TextHelper::isHtmlTagDetected($value))
-                    $data[$i][$key] = TextHelper::nl2br($value);
-                if ($key == 'price')
-                    $data[$i][$key] = (float) $value;
-            }
-        }
-        return $data;
+        return ProductDataService::prepareItems($data);
     }
 
     public function ajaxUpdateProducts()
@@ -383,6 +437,10 @@ class EggMetabox
 
         if (!$post_id)
             \wp_die('Invalid post ID');
+
+        // The nonce is not bound to a post: check rights on this one.
+        if (!\current_user_can('edit_post', $post_id))
+            \wp_die('You don\'t have access to this post.');
 
         @set_time_limit(60);
 

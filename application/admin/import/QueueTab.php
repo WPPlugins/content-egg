@@ -8,9 +8,7 @@ use ContentEgg\application\admin\import\ProductImportScheduler;
 use ContentEgg\application\admin\import\ProductImportService;
 use ContentEgg\application\helpers\AdminHelper;
 use ContentEgg\application\models\ImportQueueModel;
-use ContentEgg\application\Plugin;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\Plugin;;
 
 defined('ABSPATH') || exit;
 
@@ -19,7 +17,7 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class QueueTab extends AbstractTab

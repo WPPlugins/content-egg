@@ -15,7 +15,7 @@ use ContentEgg\application\helpers\TextHelper;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class RelatedKeywordsModule extends ParserModule
 {
@@ -31,6 +31,11 @@ class RelatedKeywordsModule extends ParserModule
 	public function getParserType()
 	{
 		return self::PARSER_TYPE_CONTENT;
+	}
+
+	public function isDeprecated()
+	{
+		return true;
 	}
 
 	public function isFree()
@@ -68,7 +73,7 @@ class RelatedKeywordsModule extends ParserModule
 		}
 		catch (Exception $e)
 		{
-			throw new \Exception(strip_tags($e->getMessage()));
+			throw new \Exception(esc_html(wp_strip_all_tags($e->getMessage())));
 		}
 
 		if (!isset($results['suggestionGroups']) || !isset($results['suggestionGroups'][0]['searchSuggestions']))

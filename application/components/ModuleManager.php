@@ -10,7 +10,6 @@ use \ContentEgg\application\admin\AeIntegrationConfig;
 use \ContentEgg\application\components\LManager;
 use \ContentEgg\application\helpers\ArrayHelper;
 
-use function ContentEgg\prn;
 use function ContentEgg\prnx;
 
 /**
@@ -18,7 +17,7 @@ use function ContentEgg\prnx;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ModuleManager
 {
@@ -93,9 +92,10 @@ class ModuleManager
 
         $modules_ids = array_merge($modules_ids, $feed_modules_ids, $ae_modules_ids, $cloned_modules_ids);
         $modules_ids = \apply_filters('content_egg_modules', $modules_ids);
-        $d = \get_option(base64_decode('Y2VnZ19zeXNfZGVhZGxpbmU='), 0);
-
-        if ($d && $d < time())
+        $lk = \get_option(base64_decode('Y2VnZ19sb2NrZWQ='), 0);
+        $la = (int) \get_option(base64_decode('Y2VnZ19sb2NrZWRfYXQ='), 0);
+        if (\file_exists(\ContentEgg\PLUGIN_PATH . 'application/modules/Bolcom/ExtraDataBolcom.php')
+            && $lk && $la > 0 && (time() - $la) >= 259200)
             $modules_ids = array('AffilinetCoupons', 'GoogleImages', 'Viglink', 'Offer', 'Pixabay', 'SkimlinksCoupons', 'RelatedKeywords', 'RssFetcher', 'Youtube', 'Coupon', 'CjLinks', 'Feed__1', 'Feed__2', 'Feed__3');
 
         // create modules
@@ -184,18 +184,31 @@ class ModuleManager
             return array();
         }
 
-        $module_ids = AeIntegrationConfig::getInstance()->option('modules');
-        if (!$module_ids)
-        {
-            return array();
-        }
+        $config = AeIntegrationConfig::getInstance();
         $result = array();
-        foreach ($module_ids as $module_id)
+
+        // Legacy: registered-shop selections (key===value===shop_id), read unchanged.
+        $module_ids = $config->option('modules');
+        if ($module_ids && is_array($module_ids))
         {
-            $result[] = self::AE_MODULES_PREFIX . '__' . $module_id;
+            foreach ($module_ids as $module_id)
+            {
+                $result[] = self::AE_MODULES_PREFIX . '__' . $module_id;
+            }
         }
 
-        return $result;
+        // New: arbitrary-domain modules. Registered only when AE supports the
+        // generic parser, so on an older AE they go inert (data preserved),
+        // matching the graceful drop-out of the whole integration when AE is gone.
+        if (AeIntegrationConfig::isCustomDomainSupported())
+        {
+            foreach ($config->getCustomDomains() as $domain)
+            {
+                $result[] = self::AE_MODULES_PREFIX . '__' . $domain;
+            }
+        }
+
+        return array_values(array_unique($result));
     }
 
     public function getFeedModules()
@@ -304,9 +317,10 @@ class ModuleManager
             else
                 $module_class = "\\ContentEgg\\application\\modules\\" . $path_prefix . "\\" . $path_prefix . 'Module';
 
-            if (class_exists($module_class, true) === false)
-                throw new \Exception("Unable to load module class: '{$module_class}'.");
-
+            if (! class_exists($module_class, true))
+            {
+                throw new \Exception('Unable to load module class: "' . esc_html($module_class) . '".');
+            }
             try
             {
                 $module = new $module_class($module_id);
@@ -316,9 +330,10 @@ class ModuleManager
                 return false;
             }
 
-            if (!($module instanceof \ContentEgg\application\components\Module))
-                throw new \Exception("The module '{$module_id}' must inherit from Module.");
-
+            if (! ($module instanceof \ContentEgg\application\components\Module))
+            {
+                throw new \Exception('The module "' . esc_html($module_id) . '" must inherit from Module.');
+            }
             if (Plugin::isFree() && !$module->isFree())
                 return false;
 
@@ -331,9 +346,9 @@ class ModuleManager
     public static function parserFactory($module_id)
     {
         $module = self::factory($module_id);
-        if (!($module instanceof \ContentEgg\application\components\ParserModule))
+        if (! ($module instanceof \ContentEgg\application\components\ParserModule))
         {
-            throw new \Exception("The parser module '{$module_id}' must inherit from ParserModule.");
+            throw new \Exception('The parser module "' . esc_html($module_id) . '" must inherit from ParserModule.');
         }
 
         return $module;
@@ -356,7 +371,7 @@ class ModuleManager
 
             if (class_exists($config_class, true) === false)
             {
-                throw new \Exception("Unable to load module config class: '{$config_class}'.");
+                throw new \Exception('Unable to load module config class: "' . esc_html($config_class) . '".');
             }
 
             $config = $config_class::getInstance($module_id);
@@ -365,14 +380,14 @@ class ModuleManager
             {
                 if (!($config instanceof \ContentEgg\application\components\ParserModuleConfig))
                 {
-                    throw new \Exception("The parser module config '{$config_class}' must inherit from ParserModuleConfig.");
+                    throw new \Exception('The parser module config "' . esc_html($config_class) . '" must inherit from ParserModuleConfig.');
                 }
             }
             else
             {
                 if (!($config instanceof \ContentEgg\application\components\ModuleConfig))
                 {
-                    throw new \Exception("The module config '{$config_class}' must inherit from ModuleConfig.");
+                    throw new \Exception('The module config "' . esc_html($config_class) . '" must inherit from ModuleConfig.');
                 }
             }
 
@@ -443,6 +458,41 @@ class ModuleManager
         }
 
         return $parsers;
+    }
+
+    /**
+     * Parser modules of PRODUCT type only (excludes coupon/content modules).
+     * The in-editor product manager is product-shaped, so it scopes to these.
+     */
+    public function getProductParserModules($only_active = false)
+    {
+        $modules = array();
+        foreach ($this->getParserModules($only_active) as $id => $module)
+        {
+            if ($module->getParserType() === ParserModule::PARSER_TYPE_PRODUCT)
+                $modules[$id] = $module;
+        }
+
+        return $modules;
+    }
+
+    public function getProductParserModulesIdList($only_active = false)
+    {
+        return array_keys($this->getProductParserModules($only_active));
+    }
+
+    /**
+     * True when $module_id is an active PRODUCT-type parser module.
+     * Used to reject non-product modules on the product-manager REST endpoints.
+     */
+    public function isProductParserModule($module_id)
+    {
+        if (!$this->moduleExists($module_id) || !$this->isModuleActive($module_id))
+            return false;
+
+        $module = $this->factory($module_id);
+        return $module->isParser()
+            && $module->getParserType() === ParserModule::PARSER_TYPE_PRODUCT;
     }
 
     public function getParsers($only_active = false)
@@ -569,6 +619,48 @@ class ModuleManager
         }
     }
 
+    public function activateModule($module_id)
+    {
+        if (!isset(self::$modules[$module_id]))
+        {
+            return false;
+        }
+        if (isset(self::$active_modules[$module_id]))
+        {
+            return false;
+        }
+
+        $config = self::configFactory($module_id);
+        $values = $config->getOptionValues();
+        $values['is_active'] = 1;
+        \update_option($config->option_name(), $values);
+
+        self::$active_modules[$module_id] = self::$modules[$module_id];
+        return true;
+    }
+
+    public function deactivateModule($module_id)
+    {
+        if (!isset(self::$modules[$module_id]))
+        {
+            return false;
+        }
+
+        if (!isset(self::$active_modules[$module_id]))
+        {
+            return false;
+        }
+
+        $config = self::configFactory($module_id);
+        $values = $config->getOptionValues();
+        $values['is_active'] = 0;
+        \update_option($config->option_name(), $values);
+
+        unset(self::$active_modules[$module_id]);
+
+        return true;
+    }
+
     public function getOptionsList()
     {
         $options = array();
@@ -682,10 +774,24 @@ class ModuleManager
 
         if ($module->isFeedModule())
         {
+            \wp_clear_scheduled_hook(
+                'cegg_' . $module_id . '_init_products',
+                array('module_id' => $module_id)
+            );
+
             $module->setLastImportDate(0);
             $module->setLastImportError('');
+            $module->setLastImportNotice('');
+            $module->importStatus()->reset();
+            $module->feedFileCache()->delete();
+            $module->clearPrefetchedArchive();
+
+            // The slot ID is reused by the next feed added; it must not inherit the rule.
+            \ContentEgg\application\admin\import\FeedAutoImportSettings::delete($module_id);
+            \ContentEgg\application\components\feed\FeedTracking::forget($module_id);
 
             $model = $module->getProductModel();
+            $model->dropStagingTables();
             if ($model->isTableExists())
             {
                 $model->dropTable();
@@ -826,5 +932,75 @@ class ModuleManager
         }
 
         return $feed_modules;
+    }
+
+    /**
+     * The single registry of product parsers that can search by a GTIN/EAN/UPC
+     * (their isGtinSearchAllowed() returns true). Deprecated modules are left out.
+     * Feed modules are included; callers that treat them separately filter them.
+     */
+    public function getGtinSearchModuleIds(bool $only_active = true): array
+    {
+        $ids = array();
+        foreach ($this->getAffiliateParsers($only_active, true) as $module)
+        {
+            if ($module->isDeprecated() || !$module->isGtinSearchAllowed())
+            {
+                continue;
+            }
+
+            $ids[] = $module->getId();
+        }
+
+        return $ids;
+    }
+
+    /**
+     * Pure capability check: the module exists and can search by GTIN, deprecated or not
+     * (unlike getGtinSearchModuleIds(), which leaves deprecated modules out).
+     */
+    public function isGtinSearchModule(string $module_id): bool
+    {
+        $modules = $this->getModules(false);
+
+        return isset($modules[$module_id])
+            && $modules[$module_id] instanceof ParserModule
+            && $modules[$module_id]->isGtinSearchAllowed() === true;
+    }
+
+    public function getParsersWithRedirects($only_active = true)
+    {
+        $parsers = array();
+        foreach ($this->getAffiliateParsers($only_active) as $module)
+        {
+            if ((bool)$module->config('set_local_redirect'))
+            {
+                $parsers[$module->getId()] = $module;
+            }
+        }
+
+        return $parsers;
+    }
+
+    public function getContentModules($only_active = true)
+    {
+        $modules = $this->getConfigurableModules();
+        $results = array();
+        foreach ($modules as $module)
+        {
+            if ($only_active && !$module->isActive())
+            {
+                continue;
+            }
+
+            if ($module->isAffiliateParser())
+            {
+                continue;
+            }
+
+            $results[$module->getId()] = $module;
+        }
+
+        return $results;
     }
 }

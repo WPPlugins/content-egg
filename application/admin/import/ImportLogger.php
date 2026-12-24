@@ -1,8 +1,6 @@
 <?php
 
-namespace ContentEgg\application\admin\import;
-
-use function ContentEgg\prnx;
+namespace ContentEgg\application\admin\import;;
 
 defined('ABSPATH') || exit;
 
@@ -12,7 +10,7 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link    https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ImportLogger
 {

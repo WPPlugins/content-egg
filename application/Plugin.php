@@ -5,32 +5,45 @@ namespace ContentEgg\application;
 defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\CurrencyHelper;
+use ContentEgg\application\helpers\LogoHelper;
+use ContentEgg\application\components\families\FamilySchema;
+use ContentEgg\application\components\families\FamilyStore;
+use ContentEgg\application\components\families\FamilyWoo;
+use ContentEgg\application\components\families\PriceSummary;
 use ContentEgg\application\components\ExternalFeaturedImage;
 use ContentEgg\application\components\AggregateOffer;
 use ContentEgg\application\components\StructuredData;
 use ContentEgg\application\components\ShortcodePreprocessor;
 use ContentEgg\application\components\command\CommandFactory;
 use ContentEgg\application\components\Pattern;
-use ContentEgg\application\admin\SysNotice;
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\admin\import\AutoImportScheduler;
+use ContentEgg\application\admin\import\FeedAutoImportScheduler;
 use ContentEgg\application\blocks\productblock\ProductBlock;
+use ContentEgg\application\blocks\couponblock\CouponBlock;
+use ContentEgg\application\blocks\mediablock\MediaBlock;
 use ContentEgg\application\admin\import\ProductImportScheduler;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\admin\ProductMapMaintenance;
+use ContentEgg\application\components\LinkIndexIndexer;
+use ContentEgg\application\components\ProductIndexer;
+use ContentEgg\application\components\OfferCountService;
+use ContentEgg\application\components\PostSaveDataNotifier;
+use ContentEgg\application\components\TemplateManager;
+use ContentEgg\application\EggBlocks\EggBlocksLoader;
+use ContentEgg\application\licensing\LicenseGate;
 
 /**
  * Plugin class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class Plugin
 {
-    const version = '9.0.0';
-    const db_version = 80;
-    const wp_requires = '5.9';
+    const version = '12.2.1';
+    const db_version = 110;
+    const wp_requires = '6.0';
     const slug = 'content-egg';
     const short_slug = 'cegg';
     const name = 'Content Egg';
@@ -42,6 +55,7 @@ class Plugin
     private static $instance = null;
     private static $is_pro = null;
     private static $is_envato = null;
+    private static $is_blocked = null;
 
     public static function getInstance()
     {
@@ -53,6 +67,8 @@ class Plugin
 
     public static function registerComponents()
     {
+        LocalRedirector::initAction();
+
         // Register widgets early
         \add_action('widgets_init', function ()
         {
@@ -65,14 +81,47 @@ class Plugin
     {
         $this->loadTextdomain();
 
-        if (self::isFree() || (self::isPro() && self::isActivated()) || self::isEnvato())
+        // Self-hosted plugin updates + wordpress.org slug-collision defense.
+        // Registered on the core boot (not admin-only) so the WordPress background
+        // update cron sees the plugin too. The defense (keeping the same-slug free
+        // plugin from overwriting Pro) must run for EVERY Pro install regardless of
+        // license state; advertising updates still gates on a server-issued token
+        // and an unblocked license.
+        if (self::isPro())
+        {
+            $offer_updates = (string) \get_option(LicenseGate::OPT_TOKEN, '') !== '' && !self::isBlocked();
+            new Autoupdate(null, null, $offer_updates);
+        }
+
+        if (self::isFree() || (self::isPro() && self::isActivated()) || (self::isEnvato() && self::isActivated()))
         {
             EggShortcode::getInstance();
             BlockShortcode::getInstance();
             ShortcodePreprocessor::initAction();
             Pattern::initAction();
             ProductBlock::initAction();
+            CouponBlock::initAction();
+            MediaBlock::initAction();
+            \ContentEgg\application\blocks\pricedropsblock\PriceDropsBlock::initAction();
+            \ContentEgg\application\deals\Deals::init();
+
+            // Group the four core data blocks (products, coupons, images, videos)
+            // under their own "Content Egg" inserter category, separate from the
+            // editorial "Egg Blocks". Priority 11 keeps it above Egg Blocks.
+            add_filter('block_categories_all', function (array $categories): array
+            {
+                array_unshift($categories, array(
+                    'slug'  => 'content-egg',
+                    'title' => 'Content Egg',
+                    'icon'  => null,
+                ));
+                return $categories;
+            }, 11);
+            EggBlocksLoader::initAction();
             GalleryScheduler::initAction();
+            ProductMapMaintenance::initAction();
+            LinkIndexIndexer::initAction();
+            ProductIndexer::initAction();
             \add_action('wp_loaded', array($this, 'registerScripts'));
 
             if (!\is_admin())
@@ -80,33 +129,62 @@ class Plugin
                 \add_action('amp_post_template_css', array($this, 'registerAmpStyles'));
                 ModuleViewer::getInstance()->init();
                 ModuleUpdateVisit::getInstance()->init();
-                LocalRedirect::initAction();
                 CurrencyHelper::getInstance(GeneralConfig::getInstance()->option('lang'));
                 ProductSearch::initAction();
                 StructuredData::initAction();
             }
             ImageProxy::getInstance()->init();
             PriceAlert::getInstance()->init();
+            \ContentEgg\application\components\pricehistory\PriceHistoryMigration::init();
+            \ContentEgg\application\components\pricehistory\PriceHistoryMaintenance::init();
+            \ContentEgg\application\components\pricedrops\PriceDropIndex::init();
+            MaintenanceScheduler::initAction();
             AutoblogScheduler::initAction();
             ModuleUpdateScheduler::initAction();
             ProductPrefillScheduler::initAction();
+            ImageOptimizeScheduler::initAction();
+            VatRecalcScheduler::initAction();
+            LogoHelper::initAction();
+            FamilyStore::initAction();
+            FamilySchema::initAction();
+            PriceSummary::initAction();
+            require_once \ContentEgg\PLUGIN_PATH . 'application/EggBlocks/blocks/variant-switcher/VariantSwitcherRenderer.php';
+            \ContentEgg\application\EggBlocks\blocks\variantswitcher\VariantSwitcherRenderer::initShortcode();
             ProductImportScheduler::initAction();
             AutoImportScheduler::initAction();
+            \ContentEgg\application\components\feed\FeedNewItems::initAction();
+            \ContentEgg\application\components\feed\FeedNewItemsNotifier::initAction();
+            if (self::isPro())
+                FeedAutoImportScheduler::initAction();
+            LinkIndexScheduler::initAction();
             WooIntegrator::initAction();
+            // Registered here, not in WooIntegrator: that one bails out while WooCommerce is inactive.
+            \add_action('activated_plugin', array(GeneralConfig::class, 'enableProductPostType'));
+            FamilyWoo::initAction();
+            OfferCountService::initAction();
+            PostSaveDataNotifier::initAction();
+            AmazonWooCheckout::initAction();
             ExternalFeaturedImage::initAction();
             AggregateOffer::initAction();
             AffiliateDisclaimer::initAction();
+            ClicksRestController::getInstance()->init();
+            BlockRenderRestController::getInstance()->init();
+            ModulesRestController::getInstance()->init();
+            PostProductsRestController::getInstance()->init();
+            SiteProductsRestController::getInstance()->init();
+            AgentAccessRestController::getInstance()->init();
+            PriceAlertRestController::getInstance()->init();
             if (!self::isFree())
             {
                 DataRestController::getInstance()->init();
-                SystemScheduler::initAction();
             }
 
             CommandFactory::initAction();
+            abilities\AbilitiesRegistrar::initAction();
         }
 
-        if (!Plugin::isFree())
-            new SysNotice;
+        if (self::isPaidBuild())
+            MaintenanceCron::register();
     }
 
     public function registerScripts()
@@ -114,9 +192,17 @@ class Plugin
         \wp_register_style('cegg-bootstrap5', \ContentEgg\PLUGIN_RES . '/site/bootstrap/css/cegg-bootstrap.min.css', array(), Plugin::version());
         \wp_register_style('cegg-bootstrap5-full', \ContentEgg\PLUGIN_RES . '/site/bootstrap/css/cegg-bootstrap.full.min.css', array(), Plugin::version());
         \wp_register_style('cegg-products', \ContentEgg\PLUGIN_RES . '/site/css/cegg-products.min.css', array(), Plugin::version());
+        // Attach color-variant CSS to the handle so it travels with cegg-products
+        // wherever it's loaded (including the iframed block editor canvas).
+        if ($variant_css = TemplateManager::getVariantCss())
+        {
+            \wp_add_inline_style('cegg-products', $variant_css);
+        }
         \wp_register_script('cegg-bootstrap5', \ContentEgg\PLUGIN_RES . '/site/bootstrap/js/bootstrap.min.js');
         \wp_register_script('cegg-chartjs', \ContentEgg\PLUGIN_RES . '/vendor/chartjs/chart.js');
         \wp_register_script('cegg-chartjs-adapter-date-fns', \ContentEgg\PLUGIN_RES . '/vendor/chartjs/chartjs-adapter-date-fns.js', array('cegg-chartjs'));
+        \wp_register_script('cegg-price-history-chart', \ContentEgg\PLUGIN_RES . '/js/cegg-price-history-chart-min.js', array('cegg-chartjs-adapter-date-fns'), Plugin::version(), true);
+        \wp_register_script('cegg-products-view', \ContentEgg\PLUGIN_RES . '/js/cegg-products-view-min.js', array(), Plugin::version());
 
         //deprecated
         \wp_register_style('egg-bootstrap', \ContentEgg\PLUGIN_RES . '/bootstrap/css/egg-bootstrap.min.css', array(), Plugin::version());
@@ -214,6 +300,34 @@ class Plugin
             return true;
         else
             return false;
+    }
+
+    public static function isPaidBuild(): bool
+    {
+        if (class_exists('\\ContentEgg\\application\\Autoupdate', true))
+            return true;
+        if (\file_exists(\ContentEgg\PLUGIN_PATH . 'application/modules/Bolcom/ExtraDataBolcom.php'))
+            return true;
+        if (class_exists('\\ContentEgg\\application\\admin\\EnvatoConfig', true) || \get_option(self::slug . '_env_install'))
+            return true;
+        return false;
+    }
+
+    public static function isBlocked(): bool
+    {
+        if (self::$is_blocked === null)
+        {
+            if (!self::isPaidBuild())
+                self::$is_blocked = false;
+            else
+                self::$is_blocked = (new LicenseGate())->isBlocked();
+        }
+        return self::$is_blocked;
+    }
+
+    public static function canDeactivateLicense(): bool
+    {
+        return (new LicenseGate())->canDeactivate();
     }
 
     public static function apiRequest($body)

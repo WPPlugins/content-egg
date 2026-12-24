@@ -11,7 +11,7 @@ use ContentEgg\application\components\ParserModuleConfig;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class PixabayConfig extends ParserModuleConfig
 {
@@ -73,7 +73,7 @@ class PixabayConfig extends ParserModuleConfig
 					'medium' => __('Medium', 'content-egg'),
 					'large' => __('Large', 'content-egg'),
 				),
-				'default'          => 'medium',
+				'default'          => 'large',
 			),
 			'image_type'              => array(
 				'title'            => __('Type of image', 'content-egg'),

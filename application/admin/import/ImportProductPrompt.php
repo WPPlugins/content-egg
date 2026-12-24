@@ -4,7 +4,7 @@ namespace ContentEgg\application\admin\import;
 
 use ContentEgg\application\helpers\TextHelper;
 
-use function ContentEgg\prnx;
+use function ContentEgg\prnx;;
 
 defined('\ABSPATH') || exit;
 
@@ -13,7 +13,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class ImportProductPrompt extends ImportPrompt
@@ -174,7 +174,12 @@ EOD;
         $item = json_decode($response, true);
         if (json_last_error() !== JSON_ERROR_NONE || ! is_array($item))
         {
-            throw new \RuntimeException('Invalid JSON from AI: ' . json_last_error_msg());
+            throw new \RuntimeException(
+                sprintf(
+                    'Invalid JSON from AI: %s',
+                    esc_html(json_last_error_msg())
+                )
+            );
         }
 
         /* -----------------------------------------------------------------
@@ -199,7 +204,7 @@ EOD;
                     break;
 
                 case 'rating':
-                    $product['ratingDecimal'] = max(1.0, min(10.0, (float) $item['rating']));
+                    $product['ratingDecimal'] = round(max(1.0, min(10.0, (float) $item['rating'])), 1);
                     $product['rating']        = '';
                     break;
 

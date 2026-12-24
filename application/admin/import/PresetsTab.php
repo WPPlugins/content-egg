@@ -11,9 +11,6 @@ use ContentEgg\application\helpers\AdminHelper;
 use ContentEgg\application\models\ImportQueueModel;
 use ContentEgg\application\Plugin;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 defined('ABSPATH') || exit;
 
 /**
@@ -21,7 +18,7 @@ defined('ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class PresetsTab extends AbstractTab
@@ -29,6 +26,11 @@ class PresetsTab extends AbstractTab
     public function __construct()
     {
         parent::__construct('presets', __('Presets', 'content-egg'));
+    }
+
+    public function enqueueAssets(): void
+    {
+        wp_enqueue_style('cegg-bootstrap5-full');
     }
 
     /* ------------------------------------------------------------------
@@ -56,6 +58,10 @@ class PresetsTab extends AbstractTab
                 $this->handleDelete((int) ($_GET['preset_id'] ?? 0));
                 break;
 
+            case 'reset_presets':
+                $this->handleResetPresets();
+                break;
+
             case 'list':
             default:
                 $this->renderList();
@@ -64,7 +70,7 @@ class PresetsTab extends AbstractTab
     }
 
     /* ------------------------------------------------------------------
-       Sub-nav (All / Add)
+        Sub-nav (All / Add) + Reset button
     ------------------------------------------------------------------ */
     private function renderSubnav(string $current): void
     {
@@ -73,7 +79,10 @@ class PresetsTab extends AbstractTab
             'add'  => __('Add New',     'content-egg'),
         ];
 
-        echo '<ul class="subsubsub">';
+        echo '<div class="ce-subnav-wrapper" style="position: relative;">';
+
+        // All / Add
+        echo '<ul class="subsubsub" tyle="float: left">';
         foreach ($items as $slug => $label)
         {
             $url = add_query_arg(
@@ -93,7 +102,34 @@ class PresetsTab extends AbstractTab
                 $slug !== array_key_last($items) ? '<span class="separator"> | </span>' : ''
             );
         }
-        echo '</ul><br class="clear">';
+        echo '</ul>';
+
+        // Reset presets
+        $reset_url = wp_nonce_url(
+            add_query_arg(
+                [
+                    'page'   => ProductImportController::SLUG,
+                    'tab'    => $this->getSlug(),
+                    'action' => 'reset_presets',
+                ],
+                admin_url('admin.php')
+            ),
+            'ce_reset_presets'
+        );
+
+        printf(
+            '<div class="ce-subnav-right" style="float: right;margin-top: 10px;">' .
+                '<a href="%1$s" class="button button-secondary" ' .
+                'title="%4$s" ' .
+                'onclick="return confirm(\'%2$s\');">%3$s</a>' .
+                '</div>',
+            esc_url($reset_url),
+            esc_js(__('Are you sure you want to reset all presets to default settings? This will delete all your custom presets.', 'content-egg')),
+            esc_html__('Reset presets', 'content-egg'),
+            esc_attr__('Reset all presets to default settings (this will delete all your custom presets).', 'content-egg')
+        );
+
+        echo '<br class="clear"></div>';
     }
 
     /* ------------------------------------------------------------------
@@ -101,16 +137,9 @@ class PresetsTab extends AbstractTab
     ------------------------------------------------------------------ */
     private function renderList(): void
     {
-        // Screen option (once)
-        $screen = get_current_screen();
-        if (method_exists($screen, 'add_option'))
-        {
-            $screen->add_option('per_page', [
-                'label'   => __('Presets per page', 'content-egg'),
-                'default' => 20,
-                'option'  => 'import_presets_per_page',
-            ]);
-        }
+        // The per_page screen option is registered on load-{$hook} in
+        // ProductImportController: admin-header.php prints the Screen Options
+        // panel before this callback runs, so registering it here never showed.
 
         // Instantiate & prepare
         $table = new PresetListTable();
@@ -237,11 +266,12 @@ class PresetsTab extends AbstractTab
     {
         if (! $id || get_post_type($id) !== PresetPostType::POST_TYPE)
         {
-            wp_die(__('Invalid preset ID.', 'content-egg'));
+            wp_die(esc_html__('Invalid preset ID.', 'content-egg'));
         }
+
         if (! current_user_can('delete_post', $id))
         {
-            wp_die(__('You do not have permission to delete this preset.', 'content-egg'));
+            wp_die(esc_html__('You do not have permission to delete this preset.', 'content-egg'));
         }
 
         check_admin_referer('cegg_delete_preset_' . $id);
@@ -276,6 +306,33 @@ class PresetsTab extends AbstractTab
         // 3) All checks passed, delete
         wp_delete_post($id, true);
         $redirect_url = AdminNotice::add2Url($redirect_url, 'preset_deleted', 'success');
+        AdminHelper::redirect($redirect_url);
+    }
+
+    /* ------------------------------------------------------------------
+       Reset presets handler
+    ------------------------------------------------------------------ */
+    private function handleResetPresets(): void
+    {
+        if (! current_user_can('manage_options'))
+        {
+            wp_die('You do not have permission to reset presets.');
+        }
+
+        check_admin_referer('ce_reset_presets');
+
+        PresetRepository::resetToDefaults();
+
+        $redirect_url = add_query_arg(
+            [
+                'page'  => ProductImportController::SLUG,
+                'tab'   => $this->getSlug(),
+            ],
+            admin_url('admin.php')
+        );
+
+        $redirect_url = AdminNotice::add2Url($redirect_url, 'presets_reset', 'success');
+
         AdminHelper::redirect($redirect_url);
     }
 

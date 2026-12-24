@@ -3,10 +3,13 @@ defined('\ABSPATH') || exit;
 
 use ContentEgg\application\helpers\TemplateHelper;
 
+use function ContentEgg\prn;
+use function ContentEgg\prnx;
+
 ?>
 
 <div class="col">
-    <div class="cegg-grid-card cegg-card h-100 p-3<?php TemplateHelper::border($params); ?>">
+    <div class="cegg-grid-card cegg-card h-100 p-3 position-relative<?php TemplateHelper::border($params); ?>">
 
         <?php if ($this->isVisible('number', false)): ?>
             <div class="position-absolute z-3 top-0 start-50 translate-middle translate-middle">
@@ -44,6 +47,13 @@ use ContentEgg\application\helpers\TemplateHelper;
                 <div class="cegg-merchant small fs-6 text-body-secondary text-truncate">
                     <small><?php TemplateHelper::merchant($item); ?></small>
                 </div>
+            <?php endif; ?>
+
+            <?php // Measured, not assumed: the slot is 275px in a grid and 194px in
+                  // a tile, and the full chip needs 128px. An earlier compact here
+                  // was guesswork about tiles being narrow. ?>
+            <?php if ($coupon = $this->couponChip()): ?>
+                <div class="cegg-coupon-wrap"><?php TemplateHelper::couponChip($item, $coupon, $params); ?></div>
             <?php endif; ?>
 
             <?php if ($this->isVisible('rating')): ?>
@@ -91,6 +101,12 @@ use ContentEgg\application\helpers\TemplateHelper;
                 </div>
             <?php endif; ?>
 
+            <?php if ($this->isVisible('cashback') && TemplateHelper::getCashbackStr($item)): ?>
+                <div class="cegg-card-cashback text-success small pt-1">
+                    <?php TemplateHelper::cashback($item); ?>
+                </div>
+            <?php endif; ?>
+
             <?php if ($this->isVisible('title')): ?>
                 <?php TemplateHelper::title($item, 'card-title fs-6 fw-normal lh-base cegg-hover-title cegg-text-truncate-2 pt-2', 'div', $params); ?>
             <?php endif; ?>
@@ -105,14 +121,32 @@ use ContentEgg\application\helpers\TemplateHelper;
 
         </div>
         <?php if ($this->isVisible('button')): ?>
-            <div class="cegg-card-button pt-3">
-                <div class="d-grid">
-                    <?php TemplateHelper::button($item, $params, array('class' => 'stretched-link')); ?>
+            <?php $variants = TemplateHelper::getButtonVariants($item, $params); ?>
+
+            <div class="cegg-card-button pt-3 position-static">
+                <div class="d-grid<?php echo count($variants) > 1 ? ' gap-2' : ''; ?>">
+                    <?php foreach ($variants as $idx => $pair): ?>
+                        <?php list($btnItem, $btnParams) = $pair; ?>
+
+                        <?php
+                        if ($idx === 0)
+                        {
+                            // primary action: make the whole card clickable
+                            $attrs = array('class' => 'stretched-link');
+                        }
+                        else
+                        {
+                            // keep secondary action clickable above the stretched overlay
+                            $attrs = array('class' => 'position-relative z-3 pe-auto');
+                        }
+
+                        TemplateHelper::button($btnItem, $btnParams, $attrs);
+                        ?>
+                    <?php endforeach; ?>
                 </div>
             </div>
         <?php else: ?>
             <?php TemplateHelper::link(' ', $item, $params, array('class' => 'stretched-link')); ?>
         <?php endif; ?>
-
     </div>
 </div>

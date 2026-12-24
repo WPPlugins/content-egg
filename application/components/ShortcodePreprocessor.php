@@ -4,9 +4,7 @@ namespace ContentEgg\application\components;
 
 use ContentEgg\application\admin\GeneralConfig;
 use ContentEgg\application\EggShortcode;
-use ContentEgg\application\components\ModuleManager;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\components\ModuleManager;;
 
 defined('\ABSPATH') || exit;
 
@@ -15,7 +13,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ShortcodePreprocessor
 {

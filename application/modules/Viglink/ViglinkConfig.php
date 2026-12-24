@@ -4,16 +4,14 @@ namespace ContentEgg\application\modules\Viglink;
 
 defined('\ABSPATH') || exit;
 
-use ContentEgg\application\components\AffiliateParserModuleConfig;
-
-use function ContentEgg\prnx;
+use ContentEgg\application\components\AffiliateParserModuleConfig;;
 
 /**
  * AffiliatewindowConfig class file
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class ViglinkConfig extends AffiliateParserModuleConfig
 {

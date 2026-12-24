@@ -5,8 +5,7 @@ namespace ContentEgg\application\components;
 use ContentEgg\application\BlockShortcode;
 use ContentEgg\application\helpers\TemplateHelper;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 defined('\ABSPATH') || exit;
 
@@ -15,7 +14,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 class GreenshiftIntegrator extends Content
 {

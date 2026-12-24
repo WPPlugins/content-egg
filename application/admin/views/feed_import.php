@@ -1,4 +1,8 @@
-<?php defined('\ABSPATH') || exit; ?>
+<?php defined('\ABSPATH') || exit;
+
+$preset_titles = array_column($preset_options, 'title', 'id');
+$columns = $autoimport !== null ? 5 : 4;
+?>
 
 <div class="cegg5-container">
     <form action="<?php echo esc_url(add_query_arg('noheader', 'true')); ?>" id="cegg-feed-import" method="post" class="mt-4">
@@ -36,19 +40,20 @@
                     for ($m = 0; $m <= 12; $m++)
                     {
                         printf(
-                            '<option value="%1$d">%2$s</option>',
-                            $m,
+                            '<option value="%1$s">%2$s</option>',
+                            esc_attr($m),
                             (0 === $m)
                                 ? esc_html__('Immediately', 'content-egg')
                                 : sprintf(
                                     /* translators: %d = number of months */
                                     esc_html__('Within %d month(s)', 'content-egg'),
-                                    $m
+                                    intval($m)
                                 )
                         );
                     }
                     ?>
                 </select>
+
             </div>
         </div><!-- /.row -->
 
@@ -59,13 +64,16 @@
                     <th><?php esc_html_e('Module', 'content-egg'); ?></th>
                     <th><?php esc_html_e('Status', 'content-egg'); ?></th>
                     <th class="text-end"><?php esc_html_e('Products', 'content-egg'); ?></th>
+                    <?php if ($autoimport !== null) : ?>
+                        <th><?php esc_html_e('Auto-import', 'content-egg'); ?></th>
+                    <?php endif; ?>
                     <th class="text-center"><?php esc_html_e('Actions', 'content-egg'); ?></th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($feed_modules)) : ?>
                     <tr>
-                        <td colspan="4"><?php esc_html_e('No feed modules are active.', 'content-egg'); ?></td>
+                        <td colspan="<?php echo (int) $columns; ?>"><?php esc_html_e('No feed modules are active.', 'content-egg'); ?></td>
                     </tr>
                 <?php else : ?>
                     <?php foreach ($feed_modules as $module) : ?>
@@ -163,6 +171,123 @@
                                     : '—';
                                 ?>
                             </td>
+
+                            <?php if ($autoimport !== null) : ?>
+                                <td>
+                                    <?php
+                                    $ai_status  = $autoimport[$module_id] ?? array('rule' => null, 'waiting' => 0);
+                                    $ai_rule    = $ai_status['rule'];
+                                    $ai_on      = $ai_rule && $ai_rule['enabled'] && $ai_rule['paused'] === '';
+                                    $ai_paused  = $ai_rule && $ai_rule['paused'] !== '';
+                                    $ai_can_run = $last_import && $product_count;
+                                    ?>
+                                    <?php if ($ai_on) : ?>
+                                        <div class="d-flex align-items-center gap-2 mb-1">
+                                            <span class="badge rounded-pill bg-success-subtle text-success-emphasis"><?php esc_html_e('On', 'content-egg'); ?></span>
+                                            <span class="fw-semibold"><?php echo esc_html($preset_titles[$ai_rule['preset_id']] ?? '#' . $ai_rule['preset_id']); ?></span>
+                                        </div>
+                                        <div class="small">
+                                            <?php
+                                            printf(
+                                                /* translators: %d: daily limit */
+                                                esc_html__('New feed products become posts, up to %d a day.', 'content-egg'),
+                                                (int) $ai_rule['daily_limit']
+                                            );
+                                            ?>
+                                        </div>
+                                        <div class="small text-body-secondary">
+                                            <?php
+                                            if ($ai_rule['last_scan_at'])
+                                            {
+                                                printf(
+                                                    /* translators: 1: time ago, e.g. "2 hours", 2: number of new products */
+                                                    esc_html__('Last check: %1$s ago, %2$s new', 'content-egg'),
+                                                    esc_html(human_time_diff($ai_rule['last_scan_at'])),
+                                                    esc_html(number_format_i18n($ai_rule['last_scan_new']))
+                                                );
+                                            }
+                                            else
+                                            {
+                                                esc_html_e('First check after the next feed sync.', 'content-egg');
+                                            }
+                                            if ($ai_status['waiting'] > 0)
+                                            {
+                                                echo ' · ';
+                                                printf(
+                                                    /* translators: %s: number of products */
+                                                    esc_html__('%s waiting for the daily limit', 'content-egg'),
+                                                    esc_html(number_format_i18n($ai_status['waiting']))
+                                                );
+                                            }
+                                            ?>
+                                        </div>
+                                        <button
+                                            type="submit"
+                                            name="autoimport_disable"
+                                            value="<?php echo esc_attr($module_id); ?>"
+                                            class="btn btn-link btn-sm p-0 mt-1"
+                                            onclick='return confirm(<?php echo wp_json_encode(__('Turn off auto-import for this feed?', 'content-egg'), JSON_HEX_APOS); ?>);'>
+                                            <?php esc_html_e('Turn off', 'content-egg'); ?>
+                                        </button>
+                                    <?php else : ?>
+                                        <?php if ($ai_paused) : ?>
+                                            <div class="d-flex align-items-center gap-2 mb-1">
+                                                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis"><?php esc_html_e('Paused', 'content-egg'); ?></span>
+                                            </div>
+                                            <div class="small mb-2">
+                                                <?php
+                                                if ($ai_rule['paused'] === 'burst')
+                                                {
+                                                    printf(
+                                                        /* translators: %s: number of products */
+                                                        esc_html__('%s new products appeared in one sync, so none were imported. Check the feed, then turn on again.', 'content-egg'),
+                                                        esc_html(number_format_i18n($ai_rule['burst_count']))
+                                                    );
+                                                }
+                                                else
+                                                {
+                                                    esc_html_e('The preset was deleted. Select a preset above, then turn on again.', 'content-egg');
+                                                }
+                                                ?>
+                                            </div>
+                                        <?php else : ?>
+                                            <div class="fw-semibold mb-1"><?php esc_html_e('Import new products automatically', 'content-egg'); ?></div>
+                                        <?php endif; ?>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <label class="small text-nowrap mb-0" for="cegg-ai-limit-<?php echo esc_attr($module_id); ?>"><?php esc_html_e('Max per day', 'content-egg'); ?></label>
+                                            <input
+                                                type="number"
+                                                id="cegg-ai-limit-<?php echo esc_attr($module_id); ?>"
+                                                name="autoimport_limit[<?php echo esc_attr($module_id); ?>]"
+                                                value="<?php echo (int) ($ai_rule['daily_limit'] ?? 20); ?>"
+                                                min="1"
+                                                max="500"
+                                                class="form-control form-control-sm"
+                                                style="width: 5em"
+                                                onkeydown="if (event.key === 'Enter') { event.preventDefault(); this.nextElementSibling.click(); }"
+                                                <?php disabled(! $ai_can_run); ?>>
+                                            <button
+                                                type="submit"
+                                                name="autoimport_enable"
+                                                value="<?php echo esc_attr($module_id); ?>"
+                                                class="btn btn-sm btn-outline-primary text-nowrap"
+                                                <?php disabled(! $ai_can_run); ?>>
+                                                <?php $ai_paused ? esc_html_e('Turn on again', 'content-egg') : esc_html_e('Turn on', 'content-egg'); ?>
+                                            </button>
+                                        </div>
+                                        <div class="small text-body-secondary mt-1">
+                                            <?php
+                                            if (! $ai_can_run)
+                                                esc_html_e('Available after the first feed sync.', 'content-egg');
+                                            elseif ($ai_paused)
+                                                esc_html_e('Products in the feed now count as already imported.', 'content-egg');
+                                            else
+                                                esc_html_e('Products the merchant adds from now on become posts with the preset selected above.', 'content-egg');
+                                            ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </td>
+                            <?php endif; ?>
 
                             <!-- Action button -->
                             <td class="text-center">

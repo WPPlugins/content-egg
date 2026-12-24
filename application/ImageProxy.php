@@ -4,9 +4,6 @@ namespace ContentEgg\application;
 
 use ContentEgg\application\admin\GeneralConfig;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
-
 defined('\ABSPATH') || exit;
 
 /**
@@ -14,7 +11,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class ImageProxy
@@ -47,19 +44,25 @@ class ImageProxy
 
     public function proxyImage()
     {
-        // 1. Validate nonce
-        if (!isset($_GET['_nonce']) || !wp_verify_nonce(sanitize_key($_GET['_nonce']), 'ce_proxy_image'))
+        // 1. Validate the 'url' parameter
+        if (!isset($_GET['url']) || !is_string($_GET['url']))
         {
             wp_die('Access Denied.', 'Error', ['response' => 400]);
         }
 
-        // 2. Validate the 'url' parameter
-        if (!isset($_GET['url']))
+        $raw_url = wp_unslash($_GET['url']);
+
+        // 2. Validate the signature. A signature never expires, so proxied
+        // images keep working on pages served from a page cache. The nonce
+        // check is kept for URLs rendered before signatures were introduced.
+        $sig = isset($_GET['sig']) && is_string($_GET['sig']) ? $_GET['sig'] : '';
+        $signed = $sig !== '' && hash_equals(self::sign($raw_url), $sig);
+        if (!$signed && (!isset($_GET['_nonce']) || !wp_verify_nonce(sanitize_key($_GET['_nonce']), 'ce_proxy_image')))
         {
             wp_die('Access Denied.', 'Error', ['response' => 400]);
         }
 
-        $image_url = filter_var($_GET['url'], FILTER_VALIDATE_URL);
+        $image_url = filter_var($raw_url, FILTER_VALIDATE_URL);
         if (!$image_url)
         {
             wp_die('Access Denied.', 'Error', ['response' => 400]);
@@ -81,7 +84,8 @@ class ImageProxy
         $head = curl_init();
         curl_setopt($head, CURLOPT_URL, $image_url);
         curl_setopt($head, CURLOPT_NOBODY, true);
-        curl_setopt($head, CURLOPT_FOLLOWLOCATION, true);
+        // No redirects: the domain and IP checks above cover this URL only.
+        curl_setopt($head, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($head, CURLOPT_TIMEOUT, 5);
         curl_setopt($head, CURLOPT_CONNECTTIMEOUT, 3);
         curl_setopt($head, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; CE ImageProxy/1.0)');
@@ -94,7 +98,7 @@ class ImageProxy
 
         if ($http_code !== 200)
         {
-            wp_die('Failed to fetch image (HTTP ' . $http_code . ').', 'Error', ['response' => 500]);
+            wp_die(sprintf('Failed to fetch image (HTTP %d).', esc_html($http_code)), esc_html__('Error', 'content-egg'), ['response' => 500]);
         }
 
         $allowed_mime = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
@@ -118,7 +122,7 @@ class ImageProxy
         // 5. Perform the GET request to stream the actual image
         $ch = curl_init($image_url);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, false); // We'll stream directly
-        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
         curl_setopt($ch, CURLOPT_TIMEOUT, 5);
         curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 3);
         curl_setopt($ch, CURLOPT_USERAGENT, 'Mozilla/5.0 (compatible; CE ImageProxy/1.0)');
@@ -187,13 +191,19 @@ class ImageProxy
         $proxy_url = add_query_arg(
             [
                 'action' => 'ce_proxy_image',
-                '_nonce'  => wp_create_nonce('ce_proxy_image'),
+                'sig'    => self::sign($image_url),
                 'url'    => urlencode($image_url),
             ],
             admin_url('admin-ajax.php')
         );
 
         return $proxy_url;
+    }
+
+    /** Site-secret signature of an image URL; stable, so cached pages stay valid. */
+    private static function sign($image_url)
+    {
+        return substr(hash_hmac('sha256', (string) $image_url, wp_salt('nonce') . 'ce_proxy_image'), 0, 32);
     }
 
     public static function maybeGenerateProxyImageUrl($image_url)

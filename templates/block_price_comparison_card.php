@@ -9,7 +9,12 @@
 use ContentEgg\application\helpers\TemplateHelper;
 
 defined('\ABSPATH') || exit;
-$items = TemplateHelper::sortAllByPrice($data);
+// $items already arrives sorted by the block's own sort=/order=, so an explicit
+// one is taken as given — the local resort below knows neither, and would drop
+// back to price/asc. Without it the two are equivalent: this template always
+// defaults to price/asc.
+if (empty($params['sort_explicit']))
+    $items = TemplateHelper::sortAllByPrice($data);
 
 $item = TemplateHelper::selectItemByDescription($items);
 if ($title)
@@ -19,6 +24,7 @@ if (!empty($params['btn_text']))
     $btn_text = $params['btn_text'];
 else
     $btn_text = '';
+
 ?>
 
 <div class="container px-0 mb-5 mt-1" <?php $this->colorMode(); ?>>
@@ -76,10 +82,16 @@ else
                     <div class="cegg-desc-small small lh-sm pt-3"><?php TemplateHelper::description($item); ?></div>
                 <?php endif; ?>
 
-                <div class="d-grid gap-2 mt-3" style="max-width: 450px;">
+                <?php
+                // A shipping line belongs to the button above it: group the two
+                // tightly and leave more room between groups.
+                $this->setItem(reset($items), key($items));
+                $show_shipping = $this->isVisible('shipping_cost', false);
+                ?>
+                <div class="d-grid <?php echo $show_shipping ? 'gap-3' : 'gap-2'; ?> mt-3" style="max-width: 450px;">
                     <?php foreach ($items as $i => $btn_item): ?>
                         <?php
-                        if (empty($btn_text))
+                        if (empty($btn_text) && !TemplateHelper::isLinkedToBridge($btn_item))
                         {
                             if ($btn_item['price'])
                                 $params['btn_text'] = sprintf(TemplateHelper::__('%s at %s'), '%PRICE%', '%MERCHANT%');
@@ -90,8 +102,15 @@ else
                         }
                         ?>
                         <?php $this->setItem($btn_item, $i); ?>
+                        <?php if ($show_shipping): ?>
+                            <div class="d-grid gap-1">
+                        <?php endif; ?>
                         <?php if ($this->isVisible('button')): ?>
                             <?php TemplateHelper::button($btn_item, $params); ?>
+                        <?php endif; ?>
+                        <?php if ($show_shipping): ?>
+                                <div class="small text-body-secondary lh-sm text-center cegg-shipping-cost"><?php TemplateHelper::shippingCost($btn_item); ?></div>
+                            </div>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>

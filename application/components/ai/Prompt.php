@@ -2,8 +2,7 @@
 
 namespace ContentEgg\application\components\ai;
 
-use function ContentEgg\prn;
-use function ContentEgg\prnx;
+
 
 defined('\ABSPATH') || exit;
 
@@ -12,7 +11,7 @@ defined('\ABSPATH') || exit;
  *
  * @author keywordrush.com <support@keywordrush.com>
  * @link https://www.keywordrush.com
- * @copyright Copyright &copy; 2025 keywordrush.com
+ * @copyright Copyright &copy; 2026 keywordrush.com
  */
 
 class Prompt
@@ -48,8 +47,7 @@ class Prompt
             $ai_params['temperature'] = (float) $this->temperature;
         }
 
-        // GPT-5 models do not support temperature settings
-        if (isset($ai_params['temperature']) && strpos($this->client->getModel(), 'gpt-5') !== false)
+        if (isset($ai_params['temperature']) && !AiClient::supportsTemperature($this->client->getModel()))
         {
             unset($ai_params['temperature']);
         }
